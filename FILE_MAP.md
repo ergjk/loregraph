@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**151 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 156）
+## 2. 当前实际存在的文件登记（**151 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 158）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -203,7 +203,7 @@
 | 149 | `tests/pg/N5-02_conflict.sql` | N5-02 冲突治理断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B4EE80345789BDC986302A557A556F1C5C7F3B5D0092340BA0918D87027477F2`（4141 B / 51 行） |
 | 150 | `artifacts/evidence/N5/NARRATIVE_RKS_20261117.md` | N5 验收证据（RKS/冲突） | `artifacts\evidence\N5/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `57F8902A541EB6B73B40A71BF4DA2E828055D41FC661C4CB769484D8511B8465`（2055 B / 34 行） |
 | 151 | `docs/plans/N4_N9_EXECUTION_AND_ACCEPTANCE.md` | N4→N9 执行与验收标准 | `docs\plans/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `C1AF418E8780B8BAEC515802E7AD46C2099B6D3F74FCF2B6659BFAEFF9667DC4`（4030 B / 53 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **151**；磁盘 **156** = 登记 151 + 7 份未登记 TECH-AUDIT 材料。
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **151**；磁盘 **158** = 登记 151 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
