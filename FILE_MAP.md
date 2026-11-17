@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**169 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 177）
+## 2. 当前实际存在的文件登记（**170 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 177）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -221,7 +221,8 @@
 | 167 | `docs/plans/N8_RELEASE_PLAN.md` | N8 发布与回滚计划 | `docs\plans/` | 同 | **已落地（N8 发布与回滚计划；2026-11-17）** | 阶段证据；SHA256 `B31AA09B907C8AA8570E07E7A2C6B01AC6BD23D643DE892EDABFDBC9314C4DBB`（1674 B / 34 行） |
 | 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `958B3B715E2F00F81C8D0473650F7654EB3BB74B605C6D496F0AE8E0C5EA2927`（1152 B / 32 行） |
 | 169 | `artifacts/evidence/N8/RELEASE_20261117.md` | N8 证据（备份恢复+安全） | `artifacts\evidence\N8/` | 同 | **已落地（N8 证据（备份恢复+安全）；2026-11-17）** | 阶段证据；SHA256 `688DFECB7B60C1D714EAD3A02EA9CA9BBAA2363BF4E35C09962F4AC890914512`（1192 B / 17 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **169**；磁盘 **177** = 登记 169 + 7 份未登记 TECH-AUDIT 材料。
+| 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `31FACE6EDDE477FA733EDD0AD9544A9C0683C7D3ECC2649FA7A73463C0956A6F`（2297 B / 34 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **170**；磁盘 **177** = 登记 170 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
