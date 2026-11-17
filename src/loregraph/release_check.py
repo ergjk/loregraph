@@ -16,7 +16,7 @@ OUT = os.path.join(REPO, "artifacts", "evidence", "N8", "RELEASE_CHECK.json")
 SECRET_PATTERNS = [
     (r"MODEL_API_KEY\s*=\s*sk-[A-Za-z0-9]{8,}", "model_api_key"),
     (r"-----BEGIN (RSA |OPENSSH )?PRIVATE KEY-----", "private_key"),
-    (r"STAGING_PGPASSWORD\s*=\s*(?!\$)[A-Za-z0-9!@#%^&*._-]{12,}", "db_password"),
+    (r"STAGING_PGPASSWORD[ \t]*=[ \t]*(?!\$)[A-Za-z0-9!@#%^&*._-]{12,}", "db_password"),
 ]
 SKIP_DIRS = {".git", "__pycache__"}
 
