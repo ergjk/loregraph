@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','cli','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','cli','migrate','bench','dq','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -139,6 +139,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\005_domain.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\006_narrative.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\007_wiki.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\008_ledger.sql')
   Write-Host "APPLY_OK"
 }
 
@@ -156,7 +157,7 @@ function New-TestDb([string]$db) {
   Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
   Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
   $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql')) {
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql','008_ledger.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
 }
@@ -468,6 +469,49 @@ function Do-CLI {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-Migrate {
+  Do-Init; Do-Start
+  $db = 'lg_migrate_test'
+  try {
+    New-TestDb $db | Out-Null
+    $script = Join-Path (Get-RepoRoot) 'scripts\harness\apply_migrations.ps1'
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $script -Database $db -DataDir $DataDir -Port $Port -PgBin $PgBin
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $script -Database $db -DataDir $DataDir -Port $Port -PgBin $PgBin | Out-Null
+    $n = Invoke-Psql $db "SELECT count(*) FROM admin.schema_migration;"
+    if ("$n".Trim() -ne '8') { throw "ledger count expected 8, got $n" }
+    Remove-TestDb $db
+    Write-Host 'MIGRATE_OK'
+  } finally { Remove-TestDb $db; if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop } }
+}
+function Do-Bench {
+  Do-Init; Do-Start
+  $db = 'lg_bench_test'
+  try {
+    New-TestDb $db | Out-Null
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N8-02_bench.sql')
+    Write-Host 'BENCH_OK'
+  } finally { Remove-TestDb $db; if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop } }
+}
+function Do-DQ {
+  Do-Init; Do-Start
+  $db = 'lg_dq_test'
+  try {
+    New-TestDb $db | Out-Null
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N6-01_seed.sql')
+    $repo = Get-RepoRoot
+    $outDir = Join-Path $repo 'artifacts\evidence\DATAOPS'
+    New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+    $env:PGPASSWORD = Get-Password
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $py.Source (Join-Path $repo 'src\loregraph\data_quality.py') --database $db --out (Join-Path $outDir 'dq.json') 2>&1
+    $code = $LASTEXITCODE; $ErrorActionPreference = $oldEap; $env:PGPASSWORD = $null
+    $out | ForEach-Object { Write-Host $_ }
+    if ($code -ne 0) { throw "dq failed (exit $code)" }
+    Write-Host 'DQ_OK'
+  } finally { Remove-TestDb $db; if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop } }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -497,6 +541,9 @@ switch ($Action) {
   'n7' { Do-N7 }
   'n8' { Do-N8 }
   'cli' { Do-CLI }
+  'migrate' { Do-Migrate }
+  'bench' { Do-Bench }
+  'dq' { Do-DQ }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

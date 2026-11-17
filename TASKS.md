@@ -115,6 +115,10 @@
 | T-090 | **别名/同义归一**（小样本） | `DONE`（T-090；aliases_fused.json + eval 别名归一） | T-089 | `tests/data/aliases_fused.json` |
 | T-091 | **RKS 泄漏率夹具**（10×10=100 checks） | `DONE`（T-091；leakage=0/misses=0） | T-089 | `tests/pg/N7-01_rks_leakage.sql` |
 | T-092 | **评测报告 v2 + issues 更新** | `DONE`（QUALITY_V2；pass=false 如实） | T-089..091 | `artifacts/evidence/N7/QUALITY_V2_20261117.md` |
+| T-093 | **迁移台账**（admin.schema_migration + runner） | `DONE`（MIGRATE_OK；ledger=8 幂等） | T-078 | `migrations/008_ledger.sql`；`scripts/harness/apply_migrations.ps1` |
+| T-094 | **备份/PITR 方案**（plain dump 演练已有；PITR 未执行） | `DONE`（方案；PITR `NOT_RUN`） | T-078 | `docs/plans/BACKUP_PITR.md` |
+| T-095 | **性能/规模基准**（合成 5000 断言） | `DONE`（BENCH_OK：seed 125ms；查询 6/1ms） | T-078 | `tests/pg/N8-02_bench.sql` |
+| T-096 | **数据质量检查** | `DONE`（DQ_OK；critical=0） | T-078 | `src/loregraph/data_quality.py` |
 
 ## 3. 新任务登记格式
 

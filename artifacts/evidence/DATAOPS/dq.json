@@ -1,0 +1,19 @@
+{
+  "db": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "55432",
+    "PGUSER": "loregraph",
+    "PGPASSWORD": "***",
+    "PGDATABASE": "lg_dq_test"
+  },
+  "checks": {
+    "assertions_without_evidence": 2,
+    "orphan_canonical": 0,
+    "orphan_derived_items": 0,
+    "migration_ledger_present": true,
+    "migration_count": 0
+  },
+  "critical_issues": 0,
+  "ok": true,
+  "note": "assertions_without_evidence is a quality warning, not critical"
+}

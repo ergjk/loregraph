@@ -282,7 +282,7 @@
 |---|---|
 | 当前阶段 | **N4–N9 收口 + 私有仓库发布**；**下一任务群 T-078 执行中（批次 1 复核）**；远程 `origin`=https://github.com/ergjk/loregraph.git（私有） |
 | 最近完成 | **批次 3 应用层完成（2026-11-17）**：CLI/DB API/E2E/配置脱敏/契约；CLI_TEST_PASS。**批次 2 工程化完成（2026-11-17）**：CI 设计+workflow、离线发布包（zip+SHA256）、预提交检查；提交+push。**批次 1 复核完成（2026-11-17）**：TASKS 恢复/重建（77 行）、PROJECT_STATE §9.1 重建、release_check 远程策略修正；n5/n6/n7/n8 全部 exit 0；报告 `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md`；Git 提交+push |
-| ready-set | 批次 5 数据运维：迁移台账/备份PITR/性能基准/数据质量（T-093…T-096）；T-081 CI 待 `workflow` scope |
+| ready-set | 批次 6 发布/安全/文档：SECURITY/模板、README v2、RUNBOOK、发布候选包（T-097…T-100）；T-081 CI 待 `workflow` scope |
 | 阻塞与待裁决 | 用户输入项：staging 凭据（issue #3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、N1 v0.3.1（#5） |
 | 下一步 | 按 `docs/plans/NEXT_TASK_GROUP_26.md` 批次 2→7；每批验证+提交+push；不替代用户决策 |
 ### 立即（等待用户）
