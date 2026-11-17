@@ -63,6 +63,11 @@ def truncate(body, limit):
 def render_chapter(title, paras, rename):
     for key, value in rename.items():
         title = title.replace(key, value)
+    title = title.strip()
+    if len(title) > 60:
+        head, rest = title[:60], title[60:]
+        paras = [rest] + list(paras)
+        title = head
     lines = ["CHAPTER: " + title]
     for p in paras:
         for key, value in rename.items():

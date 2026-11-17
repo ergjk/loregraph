@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--extraction", required=True)
     ap.add_argument("--gold", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--aliases", default="")
+    ap.add_argument("--rks-leakage", default="")
     ap.add_argument("--database", default="")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=55432)
@@ -55,16 +57,28 @@ def main():
 
     extraction = json.load(open(args.extraction, "r", encoding="utf-8"))
     gold = json.load(open(args.gold, "r", encoding="utf-8"))
+    aliases = {}
+    if args.aliases and os.path.exists(args.aliases):
+        aliases = (json.load(open(args.aliases, "r", encoding="utf-8")) or {}).get("aliases", {})
+    alias_pairs = sorted(((k.lower(), v.lower()) for k, v in aliases.items()), key=lambda x: -len(x[0]))
+
+    def canon(text):
+        t = norm(text)
+        for a, b in alias_pairs:
+            t = t.replace(a, b)
+        return t
     max_chapters = int(gold.get("max_chapters", 2))
     ents, triples = collect(extraction, max_chapters)
-    gold_ents = {norm(x) for x in gold.get("entities", [])}
-    gold_triples = {(norm(a["subject"]), norm(a["object"])) for a in gold.get("assertions", [])}
+    ents = {canon(e) for e in ents}
+    triples = {(canon(s), canon(o)) for (s, o) in triples}
+    gold_ents = {canon(x) for x in gold.get("entities", [])}
+    gold_triples = {(canon(a["subject"]), canon(a["object"])) for a in gold.get("assertions", [])}
 
     entity = pr(ents, gold_ents)
     assertion = pr(triples, gold_triples)
 
     coverage = None
-    leakage = "NOT_RUN"
+    leakage = float(args.rks_leakage) if args.rks_leakage else "NOT_RUN"
     if args.database:
         try:
             total = int(run_sql(args.psql, args.host, args.port, args.user, args.database,
@@ -79,6 +93,7 @@ def main():
         "entity": entity, "assertion_triple": assertion,
         "evidence_coverage": coverage,
         "rks_leakage": leakage,
+        "aliases_applied": bool(alias_pairs),
         "thresholds": {"entity_recall": 0.5, "entity_precision": 0.5,
                        "assertion_recall": 0.3, "evidence_coverage": 1.0},
         "pass": bool(coverage == 1.0 and entity["recall"] >= 0.5 and assertion["recall"] >= 0.3),

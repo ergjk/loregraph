@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**185 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 192）
+## 2. 当前实际存在的文件登记（**189 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 196）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -239,7 +239,11 @@
 | 183 | `tests/cli/test_cli.py` | CLI E2E 测试（T-086） | `tests\cli/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `D1A8072752E4E43987C11F4306CCBA9882CDA5C0D477293F23783B8D60EF134B`（1857 B / 53 行） |
 | 184 | `docs/plans/CLI_CONTRACT.md` | CLI 契约（T-088） | `docs\plans/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `8B61732B91E45EA1FC4836A49F41FC790BC127FF321FAC7342F629B48CF1CCA2`（1493 B / 27 行） |
 | 185 | `artifacts/evidence/ENGINEERING_BATCH3_20261117.md` | 批次3证据 | `artifacts\evidence/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `FCEAE7905B63ACEA38F3563217F967BA0D309F61A69A0010722F9E1A9C69A810`（1241 B / 29 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **185**；磁盘 **192** = 登记 185 + 7 份未登记 TECH-AUDIT 材料。
+| 186 | `tests/data/gold_fused_4ch.json` | 4章金标准 | `tests\data/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `32876889B3CD4F7149D5B09BB31CEAD40CA694B95D552C274FD0A2C4D2DAB576`（597 B / 13 行） |
+| 187 | `tests/data/aliases_fused.json` | 别名归一表 | `tests\data/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `3CD362D1D535E8689CD649D01F7ADB18FA3C98B9CDC77F9F0BEA8009EF8F8BF1`（355 B / 12 行） |
+| 188 | `tests/pg/N7-01_rks_leakage.sql` | RKS泄漏率夹具 | `tests\pg/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `D3BA43D6CDD0AA036A6776EC7DB79ADF80D3E4D53AABDC9DC116ED434C08AE6A`（1900 B / 33 行） |
+| 189 | `artifacts/evidence/N7/QUALITY_V2_20261117.md` | N7评测报告v2 | `artifacts\evidence\N7/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `51E2ADABB4A14A951A11992D464AEE3E78881EBBD018F0E4C7558723A6E766EC`（1829 B / 22 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **189**；磁盘 **196** = 登记 189 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -323,6 +327,7 @@
 | 2026-11-17 | **批次1复核**：R-01 状态对账（TASKS 恢复/重建 77 行、PROJECT_STATE §9.1 重建）、R-02 证据审计、R-03 仓库审计（release_check 远程策略修正）、R-04 测试复现（n5/n6/n7/n8 exit0）；新增 #171 任务群、#172 复核报告；提交+push | T-078 批次1 |
 | 2026-11-17 | **批次2工程化**：新增 #173 CI 设计、#174 CI 工作流、#175 发布包脚本、#176 预提交检查、#177 发布 zip、#178 发布说明、#179 证据；build/预提交运行；提交+push | T-078 批次2 |
 | 2026-11-17 | **批次3应用层**：新增 #180 config.py、#181 db.py、#182 cli.py、#183 CLI E2E、#184 CLI 契约、#185 证据；`-Action cli` PASS；提交+push | T-078 批次3 |
+| 2026-11-17 | **批次4质量**：新增 #186 4章金标准、#187 别名表、#188 RKS夹具、#189 报告v2；N7 重跑（entity P=0.2963/R=1.0；assertion P=0.0789/R=0.6；RKS泄漏率0.0；pass=false 如实）；提交+push | T-078 批次4 |
 
 ---
 

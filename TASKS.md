@@ -111,6 +111,10 @@
 | T-086 | **CLI E2E 测试**（防剧透/计数/退出码） | `DONE`（CLI_TEST_PASS） | T-084+085 | `tests/cli/test_cli.py` |
 | T-087 | **配置加载/脱敏**（env-file/env/CLI；密码 ***） | `DONE`（2026-11-17） | T-078 | `src/loregraph/config.py` |
 | T-088 | **CLI 契约文档** | `DONE`（v0.1） | T-084 | `docs/plans/CLI_CONTRACT.md` |
+| T-089 | **扩大自建金标准**（4 章/8 实体/5 关系） | `DONE`（T-089；`tests/data/gold_fused_4ch.json`） | T-078 | 金标准文件 |
+| T-090 | **别名/同义归一**（小样本） | `DONE`（T-090；aliases_fused.json + eval 别名归一） | T-089 | `tests/data/aliases_fused.json` |
+| T-091 | **RKS 泄漏率夹具**（10×10=100 checks） | `DONE`（T-091；leakage=0/misses=0） | T-089 | `tests/pg/N7-01_rks_leakage.sql` |
+| T-092 | **评测报告 v2 + issues 更新** | `DONE`（QUALITY_V2；pass=false 如实） | T-089..091 | `artifacts/evidence/N7/QUALITY_V2_20261117.md` |
 
 ## 3. 新任务登记格式
 

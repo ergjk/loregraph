@@ -1,0 +1,13 @@
+{
+  "kind": "gold_fused_4ch",
+  "note": "人工小样本金标准：融合样本 4 章；覆盖主要人物/机构与 5 条关系；仍是抽样标注，不代表总体准确率。",
+  "max_chapters": 4,
+  "entities": ["林昭", "苏晚", "星澜学院", "安妮", "封雨珍", "封成荫", "殷文昊", "龙血学院"],
+  "assertions": [
+    {"subject": "林昭", "object": "星澜学院"},
+    {"subject": "林昭", "object": "安妮"},
+    {"subject": "林昭", "object": "苏晚"},
+    {"subject": "殷文昊", "object": "龙血学院"},
+    {"subject": "封雨珍", "object": "林昭"}
+  ]
+}

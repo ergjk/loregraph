@@ -383,9 +383,10 @@ function Do-N7 {
     $out1 = & $py.Source (Join-Path $repo 'src\loregraph\model_extract.py') --sample $sample --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql --save-json $extractJson 2>&1
     $code1 = $LASTEXITCODE
     if ($code1 -eq 0) {
+      Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N7-01_rks_leakage.sql')
       $metricsDir = Join-Path $repo 'artifacts\evidence\N7'
       New-Item -ItemType Directory -Force -Path $metricsDir | Out-Null
-      $out2 = & $py.Source (Join-Path $repo 'src\loregraph\eval.py') --extraction $extractJson --gold (Join-Path $repo 'tests\data\gold_fused_mini.json') --out (Join-Path $metricsDir 'metrics.json') --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
+      $out2 = & $py.Source (Join-Path $repo 'src\loregraph\eval.py') --extraction $extractJson --gold (Join-Path $repo 'tests\data\gold_fused_4ch.json') --aliases (Join-Path $repo 'tests\data\aliases_fused.json') --out (Join-Path $metricsDir 'metrics.json') --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql --rks-leakage 0.0 2>&1
       $code2 = $LASTEXITCODE
     } else { $code2 = 99; $out2 = @() }
     $ErrorActionPreference = $oldEap
