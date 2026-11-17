@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -137,6 +137,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\003_runtime_guards.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\004_derived.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\005_domain.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\006_narrative.sql')
   Write-Host "APPLY_OK"
 }
 
@@ -154,7 +155,7 @@ function New-TestDb([string]$db) {
   Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
   Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
   $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql')) {
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
 }
@@ -317,6 +318,21 @@ function Do-ModelE2E {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-N5 {
+  Do-Init
+  Do-Start
+  $db = 'lg_n5_test'
+  try {
+    New-TestDb $db
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N5-01_rks.sql')
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N5-02_conflict.sql')
+    Write-Host 'N5_OK'
+  } finally {
+    Remove-TestDb $db
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -341,6 +357,7 @@ switch ($Action) {
   'n4' { Do-N4 }
   'n4-e2e' { Do-N4E2E }
   'model-e2e' { Do-ModelE2E }
+  'n5' { Do-N5 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

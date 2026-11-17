@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**146 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 153）
+## 2. 当前实际存在的文件登记（**151 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 156）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -198,7 +198,12 @@
 | 144 | `src/loregraph/model_extract.py` | 真实模型抽取脚本（evidence/治理/派生） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `3824195DA27CF60624B5F27E775B120FEBB7C734DCBD53A1C23B6C11F6A25837`（8709 B / 161 行） |
 | 145 | `tests/pg/N4-03_model.sql` | N4-03 真实模型运行断言 | `tests\pg/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `41B0561D4B6F20426389F64FDACD6BF12225773226A72C530FC519D8AAA42F2F`（2375 B / 28 行） |
 | 146 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` | 真实模型首跑证据（tokens/结果/限制） | `artifacts\evidence\PREPROD/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `B5B6656D64EA463A0FEA87583BBDA0EDB664BF2447369A41158C7C6422735D7A`（2505 B / 34 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **146**；磁盘 **153** = 登记 146 + 7 份未登记 TECH-AUDIT 材料。
+| 147 | `migrations/006_narrative.sql` | N5 叙事/RKS 迁移（proposition/reveal/RKS 投影） | `migrations/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B836FBCD8F5EAC4D1FBF6E37ABB128AE1D609602EF2D08D356AAD0FD298ABF80`（4590 B / 104 行） |
+| 148 | `tests/pg/N5-01_rks.sql` | N5-01 RKS 位置/增量断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `F6FE2E64D9A44FC826BE3382316CF51D9F7E2DD354973B7A13404F4B09A1028C`（3573 B / 53 行） |
+| 149 | `tests/pg/N5-02_conflict.sql` | N5-02 冲突治理断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B4EE80345789BDC986302A557A556F1C5C7F3B5D0092340BA0918D87027477F2`（4141 B / 51 行） |
+| 150 | `artifacts/evidence/N5/NARRATIVE_RKS_20261117.md` | N5 验收证据（RKS/冲突） | `artifacts\evidence\N5/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `57F8902A541EB6B73B40A71BF4DA2E828055D41FC661C4CB769484D8511B8465`（2055 B / 34 行） |
+| 151 | `docs/plans/N4_N9_EXECUTION_AND_ACCEPTANCE.md` | N4→N9 执行与验收标准 | `docs\plans/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `C1AF418E8780B8BAEC515802E7AD46C2099B6D3F74FCF2B6659BFAEFF9667DC4`（4030 B / 53 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **151**；磁盘 **156** = 登记 151 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -276,6 +281,7 @@
 | 2026-11-17 | **预生产测试方案与输入清单**：新增 #138 `PREPROD_TEST_PLAN.md`、#139 `PREPROD_INPUT_CHECKLIST.md`（PROPOSED/待输入；`NOT_RUN`）；DECISIONS §1.8；登记 137→139、磁盘 146 | 用户问询/批准 |
 | 2026-11-17 | **小说融合+重命名样本 & model.env**：新增 #140 prepare_fusion_sample.py、#141 check_model_env.py、#142 FUSED_SAMPLE 证据；融合样本 4 章/63 段/15 断言 E2E PASS；登记 139→142、磁盘 149 | 用户指令（融合+重命名、自己确定） |
 | 2026-11-17 | **真实模型抽取首跑**：新增 #143 llm.py、#144 model_extract.py、#145 N4-03_model.sql、#146 PREPROD 证据；`-Action model-e2e` PASS（tokens=2595/实体 11/断言 19/快照 11；融合样本；本地 PG；无生产连接）；登记 142→146、磁盘 153 | 用户填 key 后执行 |
+| 2026-11-17 | **N5 收口**：新增 #147 migrations/006_narrative.sql、#148–#149 N5-01/N5-02、#150 N5 证据、#151 执行验收标准；`-Action n5` PASS（RKS 位置/增量/冲突）；登记 146→151、磁盘 156；Git 提交 + 标签 `n5-done` | N5/验收标准 |
 
 ---
 

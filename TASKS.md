@@ -1,3 +1,4 @@
+| T-073 | **N6 Wiki 与产品化**：Wiki/图谱/时间线/搜索/审阅（只读 current 快照、按位置防剧透） | `IN_PROGRESS`（2026-11-17 启动） | T-072 | `migrations/007+`、`src/loregraph/wiki.py`、`tests/pg/N6-*`、`artifacts/evidence/N6/` |
 # TASKS — 任务台账索引（根索引 + `agents/tasks/` 明细双层）
 
 | 项 | 值 |
@@ -181,6 +182,7 @@
 | T-070 | T-069 |
 | T-071 | T-069 |
 | T-072 | T-071 |
+| T-073 | T-072 |
 
 ## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
 
@@ -240,4 +242,4 @@
 > - 既有引用：`PROJECT_STATE.md:86,315`、`FILE_MAP.md:126,182` 以 T-054 引用"阶段预算口径修正（CONSULT-02）"；
 > - 台账现状：本表**无 T-054 条目**（历史最高 T-053；本次新增 T-055/T-056）；
 > - 可证产物：`docs/operations/SESSION_PHASES.md`、`scripts/harness/budget_warn.ps1`、`ENGINEERING_RULES.md:131`、本文件 §4.4/§4.7 记录 CONSULT-02 口径；
-> - 处置（用户 R-1 裁定，2026-11-16）：**保留既有引用；标记为缺号；不推断或补造任务内容/验收条件/状态；不重编号既有任务或引用；新任务使用 T-055/T-056**。
+| T-072 | **N5 增量知识与叙事理解**：时间/叙事/RKS/增量、跨章节与阅读位置验收 | `DONE`（2026-11-17；N5-01/02 PASS；Git `n5-done`） | T-071 | `migrations/006_narrative.sql`；`tests/pg/N5-01_rks.sql`、`N5-02_conflict.sql`；`artifacts/evidence/N5/` |

@@ -276,9 +276,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **N4 已收口**（真实模型 4 章端到端 N4-03 PASS；质量评测归 N7）；**N5 进行中**：增量知识与叙事理解（时间/叙事/RKS） |
+| 当前阶段 | **N5 已收口**（RKS/增量/冲突 PASS；Git `n5-done`）；**N6 进行中**：Wiki 与产品化（Wiki/图谱/时间线/搜索） |
 | 最近完成 | **真实模型抽取首跑（2026-11-17）**：`model.env` 填 key → 端点连通（HTTP 200）→ `model_extract.py` 跑融合样本（4 章）→ **`N4-03 PASS`**（tokens=2595 / entities=11 / assertions=19 / snapshot_items=11；本地隔离 PG；未连生产）；证据 `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md`；融合样本 E2E 同批完成 |
-| 下一步 | 质量/防剧透验收需提供**金标准/问题集/阈值**；staging 库凭据填 `staging.env`；可选 provider 调整（当前端点返回 deepseek-flash）；生产库不连不写 |
+| 下一步 | N6：派生视图/Wiki/时间线/图谱/搜索（只读 current 快照、按位置防剧透）；N7 质量评测需金标准（用户未提供则自建小样本+限制）；生产库不连不写 |
 | 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
 | 下一步 | N4 已到"合成样本端到端"里程碑；真实 LLM 抽取/实体消解/切分需 **D-10 + 外部模型处理批准**（当前禁止）；后续迭代：迁移台账、查询视图、增量联动、性能；无 Docker/无依赖/无远程 |
 | 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
@@ -345,3 +345,4 @@
 | 2026-11-17 | **融合+重命名样本 & model.env**：源小说（工作区外）→ `fused_renamed`（4 章/5558 字；重命名）→ stub E2E PASS（63 段/15 断言）；`model.env` 三行配置（key 留空）+ `check_model_env.py`；DECISIONS §1.9；登记 142、磁盘 149；真实模型 `NOT_RUN` | 用户指令"自己确定，随便修改，记得小说融合加重命名" |
 | 2026-11-17 | **真实模型抽取首跑**：`D:\loregraph-secrets\model.env` 填 key；连通 HTTP 200；`-Action model-e2e` 用融合样本 4 章，调用 4 次、tokens=2595、实体 11/断言 19/快照 11；`N4-03 PASS`；本地隔离 PG、未连生产；新增 4 文件（登记 146、磁盘 153）；质量评测仍 `NOT_RUN` | 用户"key 已填" |
 | 2026-11-17 | **N4 收口（用户目标 N4→git→N5→…）**：真实模型抽取 4 章 N4-03 PASS（tokens=2595/实体 11/断言 19/快照 11）；证据 PREPROD/MODEL_RUN；DECISIONS §1.11（N4 收口 + N5–N9 定义）；下一阶段 N5 增量知识与叙事理解 | 用户目标指令 |
+| 2026-11-17 | **N5 收口**：`-Action n5` PASS（N5-01 RKS 位置/线索/揭示/误信 + 增量失效/幂等；N5-02 冲突候选不改权威/supersede 保留历史/恰 1 active）；新增 006_narrative.sql、N5-01/02、N5 证据、N4→N9 执行验收标准；登记 151、磁盘 156；Git 提交 + 标签 `n5-done`；下一阶段 N6 | N5→git |
