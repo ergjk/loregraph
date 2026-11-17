@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**161 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 169）
+## 2. 当前实际存在的文件登记（**161 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 168）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -213,7 +213,7 @@
 | 159 | `artifacts/wiki/graph.json` | N6 生成物：graph | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `17F768DF10A563562CCC260643FCF0FB27394E7B44EFBB0E5AC8FE525774C3B9`（560 B / 26 行） |
 | 160 | `artifacts/wiki/search_demo.json` | N6 生成物：search demo | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `30E71736B673076B82B8C3164071A02C13B981215DC5D32468D5DD2472ACC118`（284 B / 12 行） |
 | 161 | `artifacts/wiki/index.html` | N6 生成物：index | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `96F2CEB4FF79C668F06F93A7F4F0D6F5B498E32998C5D50A3042ADB44B54B992`（446 B / 1 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **161**；磁盘 **169** = 登记 161 + 7 份未登记 TECH-AUDIT 材料。
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **161**；磁盘 **168** = 登记 161 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
