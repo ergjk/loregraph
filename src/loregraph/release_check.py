@@ -32,8 +32,13 @@ def main():
     result["git_tags"] = [t for t in run("git", "tag").splitlines() if t]
     result["git_log"] = run("git", "log", "--oneline", "-8").splitlines()
     result["tracked_files"] = int(run("git", "ls-files") and len(run("git", "ls-files").splitlines()) or 0)
-    if result["git_remotes"]:
-        result["blocking"].append("git remote configured (must be empty per plan)")
+    allowed = "github.com/ergjk/loregraph.git"
+    remotes = [l for l in result["git_remotes"].splitlines() if l.strip()]
+    if remotes:
+        if not all(allowed in r for r in remotes) or len(remotes) > 2:
+            result["blocking"].append("unexpected git remote(s)")
+    else:
+        result["warnings"].append("no git remote configured (offline mode)")
 
     secret_hits = []
     for root, dirs, files in os.walk(REPO):

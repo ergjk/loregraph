@@ -278,17 +278,13 @@
 > 每个新会话/阶段开工时由 Lead 先填本表（5 行），再开始执行；只写差异，不重做已完成。
 
 | 项 | 内容 |
+| 项 | 内容 |
 |---|---|
-| 当前阶段 | **N4–N9 全部收口**：N4(2785993)、N5(n5-done)、N6(n6-done)、N7(n7-done)、N8(n8-done)、N9(n9-done)；本地 Git、无远程、无生产写入 |
-| 最近完成 | **真实模型抽取首跑（2026-11-17）**：`model.env` 填 key → 端点连通（HTTP 200）→ `model_extract.py` 跑融合样本（4 章）→ **`N4-03 PASS`**（tokens=2595 / entities=11 / assertions=19 / snapshot_items=11；本地隔离 PG；未连生产）；证据 `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md`；融合样本 E2E 同批完成 |
-| 下一步 | **目标 N4→N9**（每阶段完成→本地 Git 提交）：N4 ✅(2785993)、N5 ✅(74c3f49, tag n5-done)、**N6 进行中**（Wiki/图谱/时间线/搜索）；N7 质量评测（用户未提供金标准则自建小样本+限制）、N8 发布/安全、N9 验收交付；生产库不连不写 |
-| 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
-| 下一步 | N4 已到"合成样本端到端"里程碑；真实 LLM 抽取/实体消解/切分需 **D-10 + 外部模型处理批准**（当前禁止）；后续迭代：迁移台账、查询视图、增量联动、性能；无 Docker/无依赖/无远程 |
-| 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
-| ready-set（脚本计算） | N3 工程骨架 + `pg_local_acceptance.ps1` 实现 → PG-01…12 执行 |
-| 阻塞与待裁决 | N3 实现中；D-03/D-04/D-10/D-07 细化待定；AD-08 首次 Git 提交；T-030；V8；N1 v0.3 陈旧行待 v0.3.1；PG-01…12 `NOT_RUN` |
-| 下一步 | N3：应用层骨架与 D-10 技术栈/依赖批准后接入同一 DB API；N4 数据域迁移；PG 验收保持 DB 级结论（不夸大为产品级）；不装依赖、无 Docker、无 Git 写 |
-
+| 当前阶段 | **N4–N9 收口 + 私有仓库发布**；**下一任务群 T-078 执行中（批次 1 复核）**；远程 `origin`=https://github.com/ergjk/loregraph.git（私有） |
+| 最近完成 | **批次 1 复核完成（2026-11-17）**：TASKS 恢复/重建（77 行）、PROJECT_STATE §9.1 重建、release_check 远程策略修正；n5/n6/n7/n8 全部 exit 0；报告 `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md`；Git 提交+push |
+| ready-set | 批次 2 工程化：CI 设计/实现、离线发布包、预提交检查（T-080…T-083） |
+| 阻塞与待裁决 | 用户输入项：staging 凭据（issue #3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、N1 v0.3.1（#5） |
+| 下一步 | 按 `docs/plans/NEXT_TASK_GROUP_26.md` 批次 2→7；每批验证+提交+push；不替代用户决策 |
 ### 立即（等待用户）
 1. **[已完成 2026-10-31]** AD-07：批准启动 N1（N1 已开始，见 §1）。
 2. **[已完成]** AP-01 状态同步；AP-04 V2 验证（V2 `VERIFIED`、V8 `NOT_RUN`）。
@@ -352,3 +348,4 @@
 | 2026-11-17 | **N6 收口**：`-Action n6` PASS（wiki/timeline/graph/search 生成；防剧透位置 3=0、位置 4=1）；新增 007_wiki、N6-01/02、wiki.py、证据、artifacts/wiki 5 文件；登记 161、磁盘更新；Git 提交 + `n6-done` | N6→git |
 | 2026-11-17 | **N7 收口**：`-Action n7` PASS（entity P=0.2727/R=1.0、assertion P=0.05/R=1.0、证据覆盖 1.0、RKS 泄漏率 NOT_RUN；自建小样本金标准+限制）；Git 提交 + `n7-done` | N7→git |
 | 2026-11-17 | **GitHub 发布**：gh 已登录账号 `ergjk`；git 复用 gh 凭据；新建**私有** `ergjk/loregraph` 并推送 main+5 tags；About/topics 已写；README 等 18 文件加 AI 生成声明（commit 2462e6f）；未解决事项开 9 issues（质量/RKS/staging/部署/N1/D-04/D-10/迁移性能/成本） | 用户指令（登录/推送/命名/About/issues/AI 声明） |
+| 2026-11-17 | **批次1复核完成**：R-01…R-04；TASKS 修复（77 行）、PROJECT_STATE 重建、release_check 修正；n5/n6/n7/n8 exit 0；报告 REVIEW_BATCH1；提交+push | T-078 批次1 |

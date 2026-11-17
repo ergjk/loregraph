@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**170 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 177）
+## 2. 当前实际存在的文件登记（**172 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 179）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -224,7 +224,9 @@
 | 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `958B3B715E2F00F81C8D0473650F7654EB3BB74B605C6D496F0AE8E0C5EA2927`（1152 B / 32 行） |
 | 169 | `artifacts/evidence/N8/RELEASE_20261117.md` | N8 证据（备份恢复+安全） | `artifacts\evidence\N8/` | 同 | **已落地（N8 证据（备份恢复+安全）；2026-11-17）** | 阶段证据；SHA256 `688DFECB7B60C1D714EAD3A02EA9CA9BBAA2363BF4E35C09962F4AC890914512`（1192 B / 17 行） |
 | 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `31FACE6EDDE477FA733EDD0AD9544A9C0683C7D3ECC2649FA7A73463C0956A6F`（2297 B / 34 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **170**；磁盘 **177** = 登记 170 + 7 份未登记 TECH-AUDIT 材料。
+| 171 | `docs/plans/NEXT_TASK_GROUP_26.md` | 下一任务群 26 项（批准版） | `docs\plans/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `138AB1765E7CFD9D02E1A42EAB72788464AEFDB715DFFFC45E7DB65CB9131690`（1426 B / 15 行） |
+| 172 | `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md` | 批次1复核报告（R-01…R-04 合并） | `artifacts\evidence\AUDIT/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `F7DC8ED6107119D7D399E04890AD7FF2C17E7DDACB382AA78C6AD13468A310DF`（2479 B / 39 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **172**；磁盘 **179** = 登记 172 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -305,6 +307,7 @@
 | 2026-11-17 | **N5 收口**：新增 #147 migrations/006_narrative.sql、#148–#149 N5-01/N5-02、#150 N5 证据、#151 执行验收标准；`-Action n5` PASS（RKS 位置/增量/冲突）；登记 146→151、磁盘 156；Git 提交 + 标签 `n5-done` | N5/验收标准 |
 | 2026-11-17 | **N6 收口**：新增 #152–#161（007_wiki.sql、N6-01/02、wiki.py、N6 证据、artifacts/wiki 5 生成物）；`-Action n6` PASS（防剧透：位置3=0/位置4=1）；Git 提交 + 标签 `n6-done` | N6→git |
 | 2026-11-17 | **N7 收口**：新增 #162–#165（eval.py、gold、metrics、N7 证据）；`-Action n7` PASS（entity P=0.2727/R=1.0；assertion P=0.05/R=1.0；证据覆盖 1.0；RKS 泄漏率 NOT_RUN）；Git 提交 + 标签 `n7-done` | N7→git |
+| 2026-11-17 | **批次1复核**：R-01 状态对账（TASKS 恢复/重建 77 行、PROJECT_STATE §9.1 重建）、R-02 证据审计、R-03 仓库审计（release_check 远程策略修正）、R-04 测试复现（n5/n6/n7/n8 exit0）；新增 #171 任务群、#172 复核报告；提交+push | T-078 批次1 |
 
 ---
 

@@ -1,7 +1,3 @@
-| T-073 | **N6 Wiki 与产品化**：Wiki/图谱/时间线/搜索/审阅（只读 current 快照、按位置防剧透） | `DONE`（2026-11-17；N6 PASS；Git `n6-done`） | T-072 | `migrations/007_wiki.sql`；`src/loregraph/wiki.py`；`tests/pg/N6-*`；`artifacts/evidence/N6/`；`artifacts/wiki/` |
-| T-074 | **N7 质量评测**：自建/用户金标准、实体/断言 P/R、证据覆盖、RKS 泄漏率 | `DONE`（2026-11-17；N7 PASS；Git `n7-done`） | T-073 | `src/loregraph/eval.py`；`tests/data/gold_fused_mini.json`；`artifacts/evidence/N7/` |
-| T-077 | **GitHub 登录/私有仓库发布/About/issues/AI 声明** | `DONE`（2026-11-17；`ergjk/loregraph` 私有；main+tags；9 issues；18 文档声明） | 用户指令 | `https://github.com/ergjk/loregraph` |
-| T-075 | **N8 发布准备与安全加固**：离线复现/密钥扫描/备份恢复演练 | `DONE`（2026-11-17；N8 PASS；Git `n8-done`） | T-074 | `artifacts/evidence/N8/`；`docs/plans/N8_RELEASE_PLAN.md` |
 # TASKS — 任务台账索引（根索引 + `agents/tasks/` 明细双层）
 
 > **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
@@ -45,11 +41,6 @@
 | T-014 | Phase F：门禁脚本 + 证据规范 | `TODO` | AP-08/AP-09 | `scripts/harness/` 待建 |
 | T-015 | N1 产品定义与领域模型 | `WAITING` | AD-07 + D-01…D-05 | 详见 `N0_DECISIONS_REQUIRED.md` |
 | T-016 | N3 工程骨架（src/tests/migrations/data） | `TODO` | N2 批准 + D-09/D-10 + T-BLK-01/02 | 用户明确延后 |
-
-### 2.1 N1/N2 准备（2026-10-31 启动）
-
-| ID | 任务 | 状态 | 依赖/前置 | 证据/备注 |
-|---|---|---|---|---|
 | T-017 | N1 产品需求与核心场景草案 | `DONE`（草案，待评审） | 复用 N0/Master/架构草案 | `docs/product/N1_PRODUCT_REQUIREMENTS.md` |
 | T-018 | N2 架构设计任务计划 | `DONE`（草案，待评审） | T-017 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` |
 | T-019 | 角色契约：Architecture Agent（`architect`） | `DONE`（契约；实例化待批） | — | `agents/roles/architecture-agent.md` |
@@ -85,8 +76,8 @@
 | T-049 | Phase F：只读校验脚本（ready-set/依赖环/预算汇总） | `DONE`（轻量脚本已建；Phase F 扩展待 N3） | 用户批准 + N3 | `scripts/harness/ready_set_check.ps1`、`budget_warn.ps1` |
 | T-050 | 实测原生 `goal-round-driver` 与 `dsh-tool-ralph` 行为（只读） | `DONE`（2026-10-31；运行态 `NOT_RUN`，静态/配置证据 `DOCUMENTED`） | T-047 | `agents/reports/HARNESS-T050/GOAL_RALPH_EVIDENCE.md` |
 | T-051 | N1 剩余出口决策：Q-01 目标用户 / S1–S11 用户审阅 / N1 §3 阈值确认 | `DONE`（2026-11-16：Q-01 方向确认、S1–S11 审阅通过、阈值确认；扩展顺序待细化） | 用户 | `DECISIONS.md` §1.3；§3.1 |
-| T-052 | Token 使用控制规则落地（C12/§7/§4.5/§4.6/脚本/基线） | `DONE`（2026-10-31） | 用户 + 总控 ChatGPT 裁定 | `ENGINEERING_RULES.md` §7；`AGENTS.md` C12；`TASKS.md` §4.5/§4.6；`scripts/harness/token_ledger.ps1` |
-| T-053 | 下一阶段起逐任务登记 Token 归属（§4.5） | `TODO`（首个新任务起生效） | T-052 | `TASKS.md` §4.5 |
+| T-052 | `6fe2c2d3` | lead | Token 控制规则落地（C12/§7/§4.5/§4.6） | UNKNOWN | UNKNOWN | UNKNOWN | `UNKNOWN`（任务级不可拆分；会话累计见下一行） |
+| T-053 | — | — | 下一阶段首个新任务起逐任务登记 | UNKNOWN | UNKNOWN | UNKNOWN | `TODO` |
 | T-055 | **D-A/D-B 正式登记**（DECISIONS §1.2 + §2 + §3.1 注记；PROJECT_STATE §4/§9.1/§10；独立 errata 发布） | `DONE`（2026-11-16） | 用户正式登记授权 + V2 复核（P0=0/P1=0） | `DECISIONS.md` §1.2；`agents/reports/TECH-AUDIT/ERRATA-20261116.md` |
 | T-056 | **N1 §2/§3/Q-01 最小修订**（读者首要+扩展用户；读者路径优先一句；Q-01 改写；含 N1 陈旧事实标记更正提示），产出 N1 v0.3 并完成基线切换 | `DONE`（2026-11-16；v0.3 已获用户批准应用；fresh 复核 `N1_V03_REVIEW` `PASS WITH ISSUES` P0=0/P1=0；基线 `229CB4F7…`，v0.2 保留 `81557E8B…`） | T-055；用户批准 | `docs/product/N1_PRODUCT_REQUIREMENTS.md`（v0.3）；`..._v0.3.md`（应用来源）；`agents/reports/N1-01/N1_V03_REVIEW.md` |
 | T-057 | **N2 主体设计**（N2-00…N2-12；仅设计与文档）：N2-00 约束清单、N2-01a…N2-09 定稿、**N2-10 架构基线 + ADR-001…009**、N2-11 独立评审、N2-12 用户评审包 | `DONE`（2026-11-17：用户指令"N2和N3"批准架构基线与 ADR；SYSTEM v1.3/ADR 均 `Accepted`） | T-037 + T-038 + 用户 N2 启动授权 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md`；`agents/reports/N2-00/`；`docs/architecture/SYSTEM_ARCHITECTURE.md`；`docs/decisions/ADR/` |
@@ -103,6 +94,15 @@
 | T-068 | **模型凭据配置与检查**（`model.env` 三行；不打印 key） | `DONE`（位置已建；检查器可用；真实调用 `NOT_RUN` 待 key） | — | `D:\loregraph-secrets\model.env`；`scripts/harness/check_model_env.py` |
 | T-069 | **真实模型抽取首跑**（融合样本；本地 PG；只发融合文本） | `DONE`（2026-11-17；tokens=2595 / 实体 11 / 断言 19 / `N4-03 PASS`；非质量验收） | T-067 + T-068 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` |
 | T-070 | **质量/防剧透评测**（金标准+问题集+阈值；staging/本地） | `WAITING`（待用户提供 C-03/C-04/C-05） | T-069 | `artifacts/evidence/PREPROD/` |
+| T-072 | **N5 增量知识与叙事理解**：时间/叙事/RKS/增量、跨章节与阅读位置验收 | `DONE`（2026-11-17；N5-01/02 PASS；Git `n5-done`） | T-071 | `migrations/006_narrative.sql`；`tests/pg/N5-01_rks.sql`、`N5-02_conflict.sql`；`artifacts/evidence/N5/` |
+| T-071 | **N4 收口**：代表性样本端到端验收（真实模型 4 章） | `DONE`（2026-11-17；N4-03 PASS；质量归 N7） | T-069 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` |
+| T-072 | **N5 增量知识与叙事理解**：时间/叙事/RKS/增量、跨章节与阅读位置验收 | `DONE`（2026-11-17；N5-01/02 PASS；Git `n5-done`） | T-071 | `migrations/006_narrative.sql`；`tests/pg/N5-*`；`artifacts/evidence/N5/` |
+| T-073 | **N6 Wiki 与产品化**：Wiki/图谱/时间线/搜索/审阅（只读 current 快照、按位置防剧透） | `DONE`（2026-11-17；N6 PASS；Git `n6-done`） | T-072 | `migrations/007_wiki.sql`；`src/loregraph/wiki.py`；`tests/pg/N6-*`；`artifacts/evidence/N6/`；`artifacts/wiki/` |
+| T-074 | **N7 质量评测**：自建/用户金标准、实体/断言 P/R、证据覆盖、RKS 泄漏率 | `DONE`（2026-11-17；N7 PASS；Git `n7-done`） | T-073 | `src/loregraph/eval.py`；`tests/data/gold_fused_mini.json`；`artifacts/evidence/N7/` |
+| T-075 | **N8 发布准备与安全加固**：离线复现/密钥扫描/备份恢复演练 | `DONE`（2026-11-17；N8 PASS；Git `n8-done`） | T-074 | `artifacts/evidence/N8/`；`docs/plans/N8_RELEASE_PLAN.md` |
+| T-077 | **GitHub 登录/私有仓库发布/About/issues/AI 声明** | `DONE`（2026-11-17；`ergjk/loregraph` 私有；main+tags；9 issues；18 文档声明） | 用户指令 | `https://github.com/ergjk/loregraph` |
+| T-078 | **下一任务群（26 项）**：复核/CI/应用层/质量/数据运维/发布/决策提案 | `IN_PROGRESS`（2026-11-17 批次 1 复核） | T-077 | `docs/plans/NEXT_TASK_GROUP_26.md`；`artifacts/evidence/AUDIT/` |
+
 ## 3. 新任务登记格式
 
 ```markdown
@@ -185,12 +185,6 @@
 | T-068 | — |
 | T-069 | T-067 + T-068 |
 | T-070 | T-069 |
-| T-071 | T-069 |
-| T-072 | T-071 |
-| T-073 | T-072 |
-| T-074 | T-073 |
-| T-077 | **GitHub 登录/私有仓库发布/About/issues/AI 声明** | `DONE`（2026-11-17；`ergjk/loregraph` 私有；main+tags；9 issues；18 文档声明） | 用户指令 | `https://github.com/ergjk/loregraph` |
-| T-075 | T-074 |
 
 ## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
 
@@ -203,6 +197,13 @@
 | T-052 | `6fe2c2d3` | lead | Token 控制规则落地（C12/§7/§4.5/§4.6） | UNKNOWN | UNKNOWN | UNKNOWN | `UNKNOWN`（任务级不可拆分；会话累计见下一行） |
 | BASELINE-T-052 | `6fe2c2d3` | lead | 观测起点（本任务结束时） | 122,966,656 | 1,864,073 | 602,081 | `VERIFIED`（投影实测，`token_ledger.ps1` 可复算） |
 | T-053 | — | — | 下一阶段首个新任务起逐任务登记 | UNKNOWN | UNKNOWN | UNKNOWN | `TODO` |
+| T-071 | T-069 |
+| T-072 | T-071 |
+| T-073 | T-072 |
+| T-074 | T-073 |
+| T-075 | T-074 |
+| T-077 | — |
+| T-078 | T-077 |
 
 ## 4.6 观测指标定义（对照用；只记录，不设硬上限）
 
@@ -250,4 +251,3 @@
 > - 既有引用：`PROJECT_STATE.md:86,315`、`FILE_MAP.md:126,182` 以 T-054 引用"阶段预算口径修正（CONSULT-02）"；
 > - 台账现状：本表**无 T-054 条目**（历史最高 T-053；本次新增 T-055/T-056）；
 > - 可证产物：`docs/operations/SESSION_PHASES.md`、`scripts/harness/budget_warn.ps1`、`ENGINEERING_RULES.md:131`、本文件 §4.4/§4.7 记录 CONSULT-02 口径；
-| T-072 | **N5 增量知识与叙事理解**：时间/叙事/RKS/增量、跨章节与阅读位置验收 | `DONE`（2026-11-17；N5-01/02 PASS；Git `n5-done`） | T-071 | `migrations/006_narrative.sql`；`tests/pg/N5-01_rks.sql`、`N5-02_conflict.sql`；`artifacts/evidence/N5/` |

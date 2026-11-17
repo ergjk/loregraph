@@ -2,24 +2,26 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M scripts/harness/pg_local_acceptance.ps1\n?? artifacts/evidence/N8/\n?? docs/plans/N8_RELEASE_PLAN.md\n?? src/loregraph/release_check.py",
-  "git_remotes": "",
+  "git_status": "M PROJECT_STATE.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M artifacts/wiki/graph.json\n M artifacts/wiki/search_demo.json\n M artifacts/wiki/timeline.json\n M artifacts/wiki/wiki.json\n M src/loregraph/release_check.py",
+  "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n5-done",
     "n6-done",
-    "n7-done"
+    "n7-done",
+    "n8-done",
+    "n9-done"
   ],
   "git_log": [
+    "bddd5f3 docs: record GitHub publication, repository URL and issue tracker",
+    "2462e6f docs: add AI-generated notices to repository documentation",
+    "c0e8a92 chore(n9): acceptance report and phase matrix for N4-N8",
+    "e8d14ad feat(n8): release and security hardening (backup/restore drill, secret scan)",
     "9111c69 feat(n7): quality evaluation with self-built gold, metrics and honest limitations",
     "3f0206f chore: fix registered count in PROJECT_STATE",
     "f4cf7f8 chore: sync PROJECT_STATE counts after N6",
-    "15c9602 chore: correct file counts after N6",
-    "79ef535 feat(n6): wiki/product views, spoiler-aware search and static generation",
-    "135da1c chore: sync PROJECT_STATE counts for N5 closure",
-    "3b85360 chore: fix N5 file counts (151 registered / 158 on disk)",
-    "74c3f49 feat(n5): RKS narrative projection, incremental invalidation and conflict governance"
+    "15c9602 chore: correct file counts after N6"
   ],
-  "tracked_files": 172,
+  "tracked_files": 177,
   "secret_hits": [],
   "external_dirs": {
     "data": true,
