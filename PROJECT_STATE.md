@@ -1,5 +1,7 @@
 # PROJECT_STATE — LoreGraph Next 权威项目状态
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
 **最后更新：** 2026-10-31（Harness 轨道登记；AP-01 已批准并应用，2026-10-31）

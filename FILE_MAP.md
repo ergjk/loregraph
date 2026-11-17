@@ -1,5 +1,7 @@
 # FILE_MAP — 路径映射与文件位置登记
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 用途 | 登记**现有文件 → 目标结构**的路径映射与迁移状态，保护历史报告引用与证据链 |

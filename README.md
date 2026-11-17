@@ -1,5 +1,7 @@
 # LoreGraph Next
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 **定位（`LOREGRAPH_NEXT_MASTER_PLAN.md` §1）：** 长篇小说知识构建与叙事理解平台——把原文逐步转化为有证据、有来源、有时间、有关系、可审核、可追溯、可持续更新的结构化知识，并派生 Wiki、时间线、关系图、叙事视图与检索能力。不是批量实体抽取脚本，也不是自动 Wiki 生成器。
 
 > 本文件只做**导航与约束索引**，不记录项目进度。**进度、阶段、阻塞与待批准事项一律以 [PROJECT_STATE.md](PROJECT_STATE.md) 为唯一权威。**

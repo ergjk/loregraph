@@ -1,5 +1,7 @@
 # N8 发布准备与安全加固计划（ACTIVE）
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 目标 | 在不依赖网络/依赖安装的前提下，形成可离线复现、可安全检查、可备份恢复的发布基线 |

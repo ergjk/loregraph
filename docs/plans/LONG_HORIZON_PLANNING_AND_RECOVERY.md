@@ -1,5 +1,7 @@
 # 长期任务规划与恢复机制 — 能力评估与最低复杂度方案（提案，未批准）
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 性质 | **评估 + 工程方案提案**；状态 `PROPOSED`，未获用户批准；**不安装插件、不改 Harness 配置、不改 N1/N2 状态** |

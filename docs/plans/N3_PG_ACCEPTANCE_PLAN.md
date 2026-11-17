@@ -1,5 +1,7 @@
 # N3 PostgreSQL 验收执行方案（P3 设计稿，N3 启动后实施）
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 状态 | **设计稿（DRAFT，2026-11-17）**；**未执行**、**未启动 N3**；需 N2-12-D6（N3 启动）批准后实施 |

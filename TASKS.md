@@ -3,6 +3,8 @@
 | T-075 | **N8 发布准备与安全加固**：离线复现/密钥扫描/备份恢复演练 | `DONE`（2026-11-17；N8 PASS；Git `n8-done`） | T-074 | `artifacts/evidence/N8/`；`docs/plans/N8_RELEASE_PLAN.md` |
 # TASKS — 任务台账索引（根索引 + `agents/tasks/` 明细双层）
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 性质 | 任务台账**索引**（根索引 + `agents/tasks/<T-xxx>.md` 明细，DS-D-03） |

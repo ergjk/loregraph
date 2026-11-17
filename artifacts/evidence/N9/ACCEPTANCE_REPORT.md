@@ -1,5 +1,7 @@
 # N9 验收报告 — N4→N8 阶段矩阵（2026-11-17）
 
+> **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
+
 | 项 | 值 |
 |---|---|
 | 结论 | **N4–N8 全部完成并各有本地 Git 提交/标签**；N9 验收材料已汇总；**N9 门禁通过（以本地/staging 级为准）** |
