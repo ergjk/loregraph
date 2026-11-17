@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**161 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 168）
+## 2. 当前实际存在的文件登记（**165 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 172）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -213,7 +213,11 @@
 | 159 | `artifacts/wiki/graph.json` | N6 生成物：graph | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `17F768DF10A563562CCC260643FCF0FB27394E7B44EFBB0E5AC8FE525774C3B9`（560 B / 26 行） |
 | 160 | `artifacts/wiki/search_demo.json` | N6 生成物：search demo | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `30E71736B673076B82B8C3164071A02C13B981215DC5D32468D5DD2472ACC118`（284 B / 12 行） |
 | 161 | `artifacts/wiki/index.html` | N6 生成物：index | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `96F2CEB4FF79C668F06F93A7F4F0D6F5B498E32998C5D50A3042ADB44B54B992`（446 B / 1 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **161**；磁盘 **168** = 登记 161 + 7 份未登记 TECH-AUDIT 材料。
+| 162 | `src/loregraph/eval.py` | N7 评测脚本（P/R/证据覆盖/RKS 占位） | `src\loregraph/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `BD8A7877A3B0F082355A0541ED0F6B563490F365E9FF074CADAFF88D44CF2127`（4076 B / 99 行） |
+| 163 | `tests/data/gold_fused_mini.json` | N7 自建小样本金标准 | `tests\data/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `E43F2D21B1FFA822BCAEBDD668C1D3D4C7033C925D22E5C3E8E04FA52847A19B`（334 B / 9 行） |
+| 164 | `artifacts/evidence/N7/metrics.json` | N7 指标结果 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `54DE7CCDE843CF4449340F4A8A2ACB135DD4F7CF974EA248459F1AA5383E089A`（814 B / 31 行） |
+| 165 | `artifacts/evidence/N7/QUALITY_20261117.md` | N7 评测证据 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `2B555123C7FE3543D41D2F4403BACC118942D389BC8059320306EB50FF4B2790`（1837 B / 27 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **165**；磁盘 **172** = 登记 165 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -293,6 +297,7 @@
 | 2026-11-17 | **真实模型抽取首跑**：新增 #143 llm.py、#144 model_extract.py、#145 N4-03_model.sql、#146 PREPROD 证据；`-Action model-e2e` PASS（tokens=2595/实体 11/断言 19/快照 11；融合样本；本地 PG；无生产连接）；登记 142→146、磁盘 153 | 用户填 key 后执行 |
 | 2026-11-17 | **N5 收口**：新增 #147 migrations/006_narrative.sql、#148–#149 N5-01/N5-02、#150 N5 证据、#151 执行验收标准；`-Action n5` PASS（RKS 位置/增量/冲突）；登记 146→151、磁盘 156；Git 提交 + 标签 `n5-done` | N5/验收标准 |
 | 2026-11-17 | **N6 收口**：新增 #152–#161（007_wiki.sql、N6-01/02、wiki.py、N6 证据、artifacts/wiki 5 生成物）；`-Action n6` PASS（防剧透：位置3=0/位置4=1）；Git 提交 + 标签 `n6-done` | N6→git |
+| 2026-11-17 | **N7 收口**：新增 #162–#165（eval.py、gold、metrics、N7 证据）；`-Action n7` PASS（entity P=0.2727/R=1.0；assertion P=0.05/R=1.0；证据覆盖 1.0；RKS 泄漏率 NOT_RUN）；Git 提交 + 标签 `n7-done` | N7→git |
 
 ---
 

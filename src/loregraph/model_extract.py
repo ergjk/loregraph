@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--psql", default=r"C:\Program Files\PostgreSQL\18\bin\psql.exe")
     ap.add_argument("--model-env", default=r"D:\loregraph-secrets\model.env")
     ap.add_argument("--max-chars", type=int, default=1200)
+    ap.add_argument("--save-json", default="")
     args = ap.parse_args()
 
     cfg = load_model_config(args.model_env)
@@ -84,6 +85,7 @@ def main():
     sql("INSERT INTO source.source_version(version_id,novel_id,version_no,content_hash,imported_by) VALUES (%s,'fused-sample',1,%s,'model-extract');" % (q(version_id), q(content_hash)))
 
     usage_total = {"prompt": 0, "completion": 0}
+    collected = []
     calls = 0
     entities = {}
     assertion_rows = []
@@ -101,6 +103,7 @@ def main():
         usage_total["completion"] += int(usage.get("completion_tokens", 0) or 0)
         sql("INSERT INTO runtime.token_usage(run_id,cache_read,uncached_input,output) VALUES (%s,0,%d,%d);" % (q(run_id), int(usage.get("prompt_tokens", 0) or 0), int(usage.get("completion_tokens", 0) or 0)))
         data = parse_json(raw)
+        collected.append({"chapter": title, "entities": ensure_list(data, "entities"), "assertions": ensure_list(data, "assertions")})
         # evidence: chapter text as one span/evidence (single anchored unit)
         fp = hashlib.sha256(body.encode("utf-8")).hexdigest()[:32]
         span_id, ev_id = sid(), sid()
@@ -150,6 +153,9 @@ def main():
         "snapshot_id": snapshot_id if entities else None,
         "sample_sha256": content_hash,
     }
+    if args.save_json:
+        with open(args.save_json, "w", encoding="utf-8") as fh:
+            json.dump({"summary": summary, "chapters": collected}, fh, ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False))
 
 

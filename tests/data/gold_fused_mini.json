@@ -1,0 +1,9 @@
+{
+  "kind": "gold_fused_mini",
+  "note": "自建小样本金标准：仅覆盖融合样本前 2 章的核心人物/机构与 1 条关系；不是完整标注，限制见 N7 证据。",
+  "max_chapters": 2,
+  "entities": ["林昭", "苏晚", "星澜学院"],
+  "assertions": [
+    {"subject": "林昭", "object": "星澜学院"}
+  ]
+}

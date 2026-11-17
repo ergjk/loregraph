@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -365,6 +365,41 @@ function Do-N6 {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-N7 {
+  Do-Init
+  Do-Start
+  $db = 'lg_n7_test'
+  try {
+    New-TestDb $db
+    $repo = Get-RepoRoot
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    if (-not $py) { throw 'python not found' }
+    $psql = Get-Bin 'psql'
+    $sample = 'D:\loregraph-data\samples\fused_renamed\text.txt'
+    $extractJson = 'D:\loregraph-pg-acceptance\model_extract_n7.json'
+    $env:PGPASSWORD = Get-Password
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out1 = & $py.Source (Join-Path $repo 'src\loregraph\model_extract.py') --sample $sample --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql --save-json $extractJson 2>&1
+    $code1 = $LASTEXITCODE
+    if ($code1 -eq 0) {
+      $metricsDir = Join-Path $repo 'artifacts\evidence\N7'
+      New-Item -ItemType Directory -Force -Path $metricsDir | Out-Null
+      $out2 = & $py.Source (Join-Path $repo 'src\loregraph\eval.py') --extraction $extractJson --gold (Join-Path $repo 'tests\data\gold_fused_mini.json') --out (Join-Path $metricsDir 'metrics.json') --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
+      $code2 = $LASTEXITCODE
+    } else { $code2 = 99; $out2 = @() }
+    $ErrorActionPreference = $oldEap
+    $env:PGPASSWORD = $null
+    $out1 | ForEach-Object { Write-Host $_ }
+    $out2 | ForEach-Object { Write-Host $_ }
+    if ($code1 -ne 0) { throw "model extraction failed (exit $code1)" }
+    if ($code2 -ne 0) { throw "evaluation failed (exit $code2)" }
+    Write-Host 'N7_OK'
+  } finally {
+    Remove-TestDb $db
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -391,6 +426,7 @@ switch ($Action) {
   'model-e2e' { Do-ModelE2E }
   'n5' { Do-N5 }
   'n6' { Do-N6 }
+  'n7' { Do-N7 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

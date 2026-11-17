@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "precision": 0.2727,
+    "recall": 1.0,
+    "hits": 3,
+    "extracted": 11,
+    "gold": 3
+  },
+  "assertion_triple": {
+    "precision": 0.05,
+    "recall": 1.0,
+    "hits": 1,
+    "extracted": 20,
+    "gold": 1
+  },
+  "evidence_coverage": 1.0,
+  "rks_leakage": "NOT_RUN",
+  "thresholds": {
+    "entity_recall": 0.5,
+    "entity_precision": 0.5,
+    "assertion_recall": 0.3,
+    "evidence_coverage": 1.0
+  },
+  "pass": true,
+  "limitations": [
+    "自建小样本金标准（前 2 章，3 实体/1 关系），非完整标注，不代表总体准确率",
+    "实体/关系按名称子串匹配，未做同义/别名归一",
+    "RKS 泄漏率未评测（无金标准问题集与揭示标注）",
+    "样本规模小；置信区间/统计显著性未计算"
+  ]
+}
