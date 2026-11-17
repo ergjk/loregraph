@@ -1,8 +1,10 @@
 {
   "repo": "D:\\loregraph-next",
-  "blocking": [],
+  "blocking": [
+    "secret-like content found in repo"
+  ],
   "warnings": [],
-  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M scripts/harness/pg_local_acceptance.ps1\n?? artifacts/evidence/ENGINEERING_BATCH3_20261117.md\n?? docs/plans/CLI_CONTRACT.md\n?? src/loregraph/cli.py\n?? src/loregraph/config.py\n?? src/loregraph/db.py\n?? tests/cli/",
+  "git_status": "M PROJECT_STATE.md\n M TASKS.md",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n5-done",
@@ -12,17 +14,22 @@
     "n9-done"
   ],
   "git_log": [
+    "8865da4 docs(decisions): D-04/D-10/N1-v0.3.1/staging/eval proposals (T-101..T-105)",
+    "33b7fb4 feat(release): security policy, templates, runbook, README v2 and v0.2.0 package (T-097..T-100)",
+    "2e50a96 feat(dataops): migration ledger, synthetic bench and data-quality checks (T-093..T-096)",
+    "cb06374 feat(n7): expanded gold set, alias normalization and RKS leakage fixture (T-089..T-092)",
+    "83b6ccd feat(cli): config/db-api/cli/e2e and contract (T-084..T-088)",
     "61838fe docs: record CI workflow-scope blocker and batch-2 push",
     "53e3754 feat(ci): batch-2 engineering (CI design/template, release packaging, precommit checks); workflow blocked by token scope",
-    "911e9a8 feat(ci): GitHub Actions CI, release packaging and pre-commit checks (T-080..T-083)",
-    "d445345 chore(review): batch-1 consistency/evidence/repo/test review; register next task group",
-    "bddd5f3 docs: record GitHub publication, repository URL and issue tracker",
-    "2462e6f docs: add AI-generated notices to repository documentation",
-    "c0e8a92 chore(n9): acceptance report and phase matrix for N4-N8",
-    "e8d14ad feat(n8): release and security hardening (backup/restore drill, secret scan)"
+    "911e9a8 feat(ci): GitHub Actions CI, release packaging and pre-commit checks (T-080..T-083)"
   ],
-  "tracked_files": 186,
-  "secret_hits": [],
+  "tracked_files": 216,
+  "secret_hits": [
+    {
+      "path": "docs\\plans\\STAGING_READINESS.md",
+      "kind": "db_password"
+    }
+  ],
   "external_dirs": {
     "data": true,
     "secrets": true,
@@ -30,5 +37,5 @@
     "staging_env": true
   },
   "python_syntax_errors": [],
-  "ok": true
+  "ok": false
 }
