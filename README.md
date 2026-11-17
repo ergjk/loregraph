@@ -2,6 +2,27 @@
 
 > **AI 生成声明 / AI-Generated Notice：** 本文件由 AI 代理（DeepSeek Harness）在用户授权、评审与登记流程下生成或维护；可能存在未经人工逐字复核的内容。状态事实以 `PROJECT_STATE.md` 为准，决策效力以用户批准与 `DECISIONS.md` 为准；未经用户验收，不构成生产承诺。Content is AI-generated/assisted under user authorization; verify before production use.
 
+## 快速开始（本地隔离验收）
+
+```powershell
+# 一次性：初始化隔离集群（工作区外数据目录、localhost、非默认端口）
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acceptance.ps1 -Action init
+# 核心验收（每项自建/清理测试库）
+... -Action cli     # CLI E2E
+... -Action n5      # RKS/冲突
+... -Action n6      # Wiki/防剧透
+... -Action migrate # 迁移台账
+... -Action dq      # 数据质量
+... -Action bench   # 合成基准
+... -Action n8      # 备份恢复 + 安全扫描
+```
+`-Action n7` 需 `D:\loregraph-secrets\model.env`（真实模型）；生产库禁止连接。
+
+## 仓库地图
+
+- `docs/product/` 需求基线；`docs/architecture/` 架构基线与设计；`docs/decisions/ADR/` 决策
+- `src/loregraph/` CLI/DB API/流水线/评测；`migrations/` 迁移；`tests/` 验收；`scripts/harness/` 工具
+- `artifacts/evidence/` 证据；`artifacts/wiki/` 静态产物；`artifacts/releases/` 发布候选
 > **GitHub：** 私有仓库 [ergjk/loregraph](https://github.com/ergjk/loregraph) · 未解决事项跟踪：[Issues](https://github.com/ergjk/loregraph/issues)（9 项） · 所有重要文档含 AI 生成声明。
 
 **定位（`LOREGRAPH_NEXT_MASTER_PLAN.md` §1）：** 长篇小说知识构建与叙事理解平台——把原文逐步转化为有证据、有来源、有时间、有关系、可审核、可追溯、可持续更新的结构化知识，并派生 Wiki、时间线、关系图、叙事视图与检索能力。不是批量实体抽取脚本，也不是自动 Wiki 生成器。
@@ -11,7 +32,7 @@
 
 ---
 
-## 1. 当前目录包含什么（实测：**196 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
+## 1. 当前目录包含什么（实测：**203 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
 
 ### 1.1 状态、导航与代理契约（9）
 

@@ -119,6 +119,10 @@
 | T-094 | **备份/PITR 方案**（plain dump 演练已有；PITR 未执行） | `DONE`（方案；PITR `NOT_RUN`） | T-078 | `docs/plans/BACKUP_PITR.md` |
 | T-095 | **性能/规模基准**（合成 5000 断言） | `DONE`（BENCH_OK：seed 125ms；查询 6/1ms） | T-078 | `tests/pg/N8-02_bench.sql` |
 | T-096 | **数据质量检查** | `DONE`（DQ_OK；critical=0） | T-078 | `src/loregraph/data_quality.py` |
+| T-097 | **SECURITY.md + issue/PR 模板 + AI 声明检查** | `DONE`（T-097；PRECOMMIT_OK） | T-078 | `SECURITY.md`；`.github/` |
+| T-098 | **README v2**（Quickstart/仓库地图/限制） | `DONE`（T-098） | T-078 | `README.md` |
+| T-099 | **RUNBOOK**（验收/迁移/发布/回滚/排查） | `DONE`（T-099） | T-078 | `docs/operations/RUNBOOK.md` |
+| T-100 | **发布候选包 v0.2.0**（zip+SHA256+notes） | `DONE`（T-100） | T-078 | `artifacts/releases/` |
 
 ## 3. 新任务登记格式
 

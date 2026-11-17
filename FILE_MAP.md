@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**196 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 203）
+## 2. 当前实际存在的文件登记（**203 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 210）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -250,7 +250,14 @@
 | 194 | `docs/plans/BACKUP_PITR.md` | 备份/PITR 方案 | `docs\plans/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `2FCE54AB92C00A18EB269452367F39CF773FA56283C29BACCDE8B469F6EEEDFC`（870 B / 12 行） |
 | 195 | `artifacts/evidence/DATAOPS/dq.json` | dq 结果 | `artifacts\evidence\DATAOPS/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `DC4C0EE531544A1912F4C19538ED9E2274FD609DDE34081D4E57C697826ABFBB`（460 B / 19 行） |
 | 196 | `artifacts/evidence/DATAOPS/BATCH5_20261117.md` | 批次5证据 | `artifacts\evidence\DATAOPS/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `DDA9D3DED1DD40BD372FF9FBF83409617FAF7D0BFD3929F34B1A923579E90E36`（1149 B / 14 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **196**；磁盘 **203** = 登记 196 + 7 份未登记 TECH-AUDIT 材料。
+| 197 | `SECURITY.md` | 安全策略（T-097） | `/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `666C0D1420F854A69903CDE0A0B01021FCE2E6F690DD3FE09579870692CE1D61`（1074 B / 24 行） |
+| 198 | `.github/ISSUE_TEMPLATE/bug_report.md` | bug issue 模板 | `.github\ISSUE_TEMPLATE/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `90CCA88DF962E1B019D28853D43FBA46102F0F19B737B8000D87800B71988971`（414 B / 24 行） |
+| 199 | `.github/ISSUE_TEMPLATE/feature_request.md` | feature issue 模板 | `.github\ISSUE_TEMPLATE/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `9516DC90EBA78E8D44E5239E534F2D657E5CEE6C2041F1F6342B1C06AAB90032`（359 B / 19 行） |
+| 200 | `.github/pull_request_template.md` | PR 模板 | `.github/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `03BAB7D9D6FC90FCA66E210E2AF8A3F1BD40C1729DF8B6B01E2DDE0EAA3E255A`（329 B / 10 行） |
+| 201 | `docs/operations/RUNBOOK.md` | 运行手册（T-099） | `docs\operations/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `466532FE50609D592DBE91C750082AFC71617F08B9EDF538579D5F0B99272698`（2123 B / 62 行） |
+| 202 | `D:/loregraph-next/artifacts/releases/loregraph-v0.2.0-20261117-222129.zip` | 发布候选包 v0.2.0（T-100） | `D:\loregraph-next\artifacts\releases/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `62F68C66AAE805114C9284E38810FD4A3DE7F651D0D71401B2B31B4AD1C11BC5`（327908 B / 2373 行） |
+| 203 | `artifacts/evidence/RELEASE_20261117.md` | 批次6证据 | `artifacts\evidence/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `F3D27C4A2584E59FA7A31F518F62E612978F8232398509CFBD68A791B3B583C5`（894 B / 13 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **203**；磁盘 **210** = 登记 203 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -336,6 +343,7 @@
 | 2026-11-17 | **批次3应用层**：新增 #180 config.py、#181 db.py、#182 cli.py、#183 CLI E2E、#184 CLI 契约、#185 证据；`-Action cli` PASS；提交+push | T-078 批次3 |
 | 2026-11-17 | **批次4质量**：新增 #186 4章金标准、#187 别名表、#188 RKS夹具、#189 报告v2；N7 重跑（entity P=0.2963/R=1.0；assertion P=0.0789/R=0.6；RKS泄漏率0.0；pass=false 如实）；提交+push | T-078 批次4 |
 | 2026-11-17 | **批次5数据运维**：新增 #190 迁移台账、#191 runner、#192 基准、#193 dq、#194 PITR 方案、#195 dq 结果、#196 证据；migrate/bench/dq 全 PASS；提交+push | T-078 批次5 |
+| 2026-11-17 | **批次6发布/安全/文档**：SECURITY/issue+PR 模板/RUNBOOK/README v2/发布包 v0.2.0；登记 203；提交+push | T-078 批次6 |
 
 ---
 
