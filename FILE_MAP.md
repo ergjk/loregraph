@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**137 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 144）
+## 2. 当前实际存在的文件登记（**142 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 149）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -189,7 +189,12 @@
 | 135 | `tests/data/sample_story.txt` | N4 自撰合成样本（2 章 11 段） | `tests\data/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `9E01B510EB98489CF66AE67EF040709C295727E4283B91F362FBA1B1E493F133`（744 B / 27 行） |
 | 136 | `tests/pg/N4-02_e2e.sql` | N4 端到端 SQL 断言 | `tests\pg/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `B68BC4DD94B06FD0C9F324E5D38A73AACACDED8DB963A76AA4EF46FE131CA58B`（2608 B / 33 行） |
 | 137 | `artifacts/evidence/N4/PIPELINE_E2E_20261117.md` | N4 流水线端到端证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `3FDD77B178B2DABE010F79F3AA7570D9366C58BA2F8A998C78C6E519F9FD8E0A`（2675 B / 30 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **137**；磁盘 **144** = 登记 137 + 7 份未登记 TECH-AUDIT 材料。
+| 138 | `docs/plans/PREPROD_TEST_PLAN.md` | 预生产测试方案（PROPOSED，待输入） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `0B84EF18821FEF3438A4834CB828685531C72D72F8EABB0B8DBE4DCDE582203F`（5160 B / 81 行） |
+| 139 | `docs/plans/PREPROD_INPUT_CHECKLIST.md` | 预生产测试输入清单（待提供） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `18B7AF967EA445C744C7A74F720A8B03FF87FF837252824AF56EDDEB1B709606`（4189 B / 61 行） |
+| 140 | `scripts/harness/prepare_fusion_sample.py` | 融合+重命名样本生成器（仅标准库） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `8A2ACC8B575B57F390A170CB8803DCBFC97B608B24BD1A4C382E3B60014F08B2`（5275 B / 143 行） |
+| 141 | `scripts/harness/check_model_env.py` | model.env 检查/连通性测试（不打印 key） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `94710D46351E89971D0E5317DC7DDF74E2B075139148D37D6D3D3BB82D89EF2D`（2876 B / 73 行） |
+| 142 | `artifacts/evidence/N4/FUSED_SAMPLE_20261117.md` | 融合样本 E2E 证据 | `artifacts\evidence\N4/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `F79AEB13D6F3CEE09887B0E5115978AE2332963D7A93C3B578417AF03F382164`（1707 B / 17 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **142**；磁盘 **149** = 登记 142 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -264,6 +269,8 @@
 | 2026-11-17 | **N3 PG-01…PG-12 验收**：新增 #111–#130（migrations 003/004、tests/pg 17 个场景、验收汇总）；harness `-Action scenarios` **12/12 PASS，exit 0**；登记 110→130、磁盘 137；`DB_ACCEPTED`（runtime 范围） | N3 执行 |
 | 2026-11-17 | **N4 核心数据域迁移**：新增 #131 migrations/005_domain.sql、#132 tests/pg/N4-01_schema.sql、#133 N4 证据；真实 PG `-Action n4` PASS（24 表/6 schema + 功能冒烟）；登记 130→133、磁盘 140 | N4 启动 |
 | 2026-11-17 | **N4 流水线端到端验收**：新增 #134 src/loregraph/pipeline.py、#135 tests/data/sample_story.txt、#136 tests/pg/N4-02_e2e.sql、#137 N4 E2E 证据；harness `-Action n4-e2e` PASS（10 断言/3 实体/派生快照 3 条；确定性 stub，无模型）；登记 133→137、磁盘 144 | N4 流水线 |
+| 2026-11-17 | **预生产测试方案与输入清单**：新增 #138 `PREPROD_TEST_PLAN.md`、#139 `PREPROD_INPUT_CHECKLIST.md`（PROPOSED/待输入；`NOT_RUN`）；DECISIONS §1.8；登记 137→139、磁盘 146 | 用户问询/批准 |
+| 2026-11-17 | **小说融合+重命名样本 & model.env**：新增 #140 prepare_fusion_sample.py、#141 check_model_env.py、#142 FUSED_SAMPLE 证据；融合样本 4 章/63 段/15 断言 E2E PASS；登记 139→142、磁盘 149 | 用户指令（融合+重命名、自己确定） |
 
 ---
 

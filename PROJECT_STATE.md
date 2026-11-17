@@ -32,7 +32,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **137 个受管文件**（Git 已提交 2 次：7e9aa5b/56100ab；N4 流水线新增 4 文件待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 144） | `git status --porcelain` + `Get-ChildItem -Recurse`（144 文件；登记 137） |
+| 工作区 | **139 个受管文件**（Git 已提交 3 次：7e9aa5b/56100ab/ebe7f16；预生产方案 2 文档待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 146） | `git status --porcelain`（7 项）+ `Get-ChildItem -Recurse`（146 文件；登记 139） |
 | remote | 无 | 未经授权，未配置 |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
@@ -137,6 +137,8 @@
 | **N3-CLOSE** | **N3 收口**：PG-01…PG-12 DB 级验收 12/12 PASS；应用层留待 D-10/依赖批准 | 2026-11-17 | `DECISIONS.md` §1.7；`artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md` |
 | **GIT-FIRST-COMMIT** | **首次本地 Git 提交**（不 push/不连远程；AD-08/DS-D-06 解除冻结） | 2026-11-17 | `DECISIONS.md` §1.7 |
 | **N4-START** | **N4 启动**：核心数据域迁移（原生 PG、无依赖；不含 Legacy 迁移 D-06） | 2026-11-17 | `DECISIONS.md` §1.7 |
+| **PREPROD-PLAN** | **预生产测试方案与输入清单**（staging 隔离；生产不连不写；执行前需输入批准；当前 `NOT_RUN`） | 2026-11-17 | `DECISIONS.md` §1.8；`docs/plans/PREPROD_TEST_PLAN.md`；`docs/plans/PREPROD_INPUT_CHECKLIST.md` |
+| **TESTDATA-FUSION** | **融合+重命名测试样本 + `model.env` 配置位置**（真实模型待 key） | 2026-11-17 | `DECISIONS.md` §1.9；`D:\loregraph-data\samples\fused_renamed\`；`D:\loregraph-secrets\model.env` |
 | **N3-PG-ACCEPT** | **PG-01…PG-12 验收通过（DB 级 runtime）**：12/12 PASS，exit 0；原生 PG 18.6，无 Docker | 2026-11-17 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；TASKS T-060 |
 
 ---
@@ -273,7 +275,9 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **N3 已收口（DB 级 PG-01…12 PASS）**；**首次本地 Git 提交已完成**；**N4 进行中**：核心数据域迁移（source/evidence/knowledge/narrative/governance/derived；原生 PG、无依赖） |
+| 当前阶段 | **N4 本地验收完成（合成样本/DB 级）**；**预生产方案已产出**；**融合+重命名样本已生成并通过 stub E2E**；**真实模型 `NOT_RUN`（待 `model.env` 填 key）** |
+| 最近完成 | **预生产测试方案与输入清单（2026-11-17）**：`docs/plans/PREPROD_TEST_PLAN.md`（环境/staging 门禁/测试矩阵/指标/证据/停止条件/回退）+ `docs/plans/PREPROD_INPUT_CHECKLIST.md`（A 授权/B 环境/C 数据评测/D 生产边界，逐项待提供）；`DECISIONS.md` §1.8 + §2 `PREPROD-PLAN`；**未执行**任何 staging/生产/外部模型操作 |
+| 下一步 | 请在 `D:\loregraph-secrets\model.env` 填 `MODEL_API_KEY`（前两行已预置）→ 运行 `check_model_env.py` 验证 → 真实模型抽取；staging DB 凭据填 `staging.env`；生产库不连不写 |
 | 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
 | 下一步 | N4 已到"合成样本端到端"里程碑；真实 LLM 抽取/实体消解/切分需 **D-10 + 外部模型处理批准**（当前禁止）；后续迭代：迁移台账、查询视图、增量联动、性能；无 Docker/无依赖/无远程 |
 | 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
@@ -336,3 +340,5 @@
 | 2026-11-17 | **N2 架构批准收口 + N3 启动（用户指令"N2和N3"）**：`DECISIONS.md` §1.6 + §2 `N2-ARCH-BASELINE`/`N3-START`；`SYSTEM_ARCHITECTURE.md` 升级 v1.3 `Accepted`、ADR-001…009 转 `Accepted`；docs/architecture 成员文档状态转 `Accepted`；`TASKS.md` T-057 `DONE`、新增 T-061（N3 工程骨架与 PG 验收，`IN_PROGRESS`）。**PG-01…12 仍 `NOT_RUN`；无依赖安装/Docker/外部模型/Git 写；不进入 N4+** | 用户目标指令 "N2和N3" |
 | 2026-11-17 | **N3 骨架 + harness 冒烟**：新增 src/README、migrations/001+002、tests/README、scripts/harness/pg_local_acceptance.ps1、证据 HARNESS_SMOKE_20261117.md；真实 PG 18.6 隔离集群 `-Action all` **exit 0**（10 表 / 12 函数 / 清理完成；系统服务未动）；FILE_MAP 登记 110、磁盘 117。**PG-01…12 仍 `NOT_RUN`；无依赖安装/Docker/外部模型/Git 写** | N3 实施（第 1 步） |
 | 2026-11-17 | **N3 PG-01…12 验收**：`pg_local_acceptance.ps1 -Action scenarios` 12/12 PASS（exit 0；原生 PG 18.6；每场景独立库；崩溃恢复/租约/未知结果/预算/不降级/并发/备份/迁移回滚/D1/D6-D7 派生原子性/D9/D8）；新增 20 文件（登记 130、磁盘 137）；`DB_ACCEPTED`（runtime 范围）；应用层未实现、N4 未启动；无依赖安装/Docker/外部模型/Git 写 | N3 执行 |
+| 2026-11-17 | **预生产测试方案与输入清单**：新增 `docs/plans/PREPROD_TEST_PLAN.md`（staging 环境/门禁/测试矩阵/指标/证据/停止条件）、`docs/plans/PREPROD_INPUT_CHECKLIST.md`（A 授权/B 环境/C 数据评测/D 生产边界，逐项待提供）；`DECISIONS.md` §1.8 + `PREPROD-PLAN`；TASKS T-065 `DONE`、T-066 `WAITING`；登记 139、磁盘 146。**未执行 staging/生产/外部模型；生产库不连不写；无依赖安装/Git 提交** | 用户问询/批准 |
+| 2026-11-17 | **融合+重命名样本 & model.env**：源小说（工作区外）→ `fused_renamed`（4 章/5558 字；重命名）→ stub E2E PASS（63 段/15 断言）；`model.env` 三行配置（key 留空）+ `check_model_env.py`；DECISIONS §1.9；登记 142、磁盘 149；真实模型 `NOT_RUN` | 用户指令"自己确定，随便修改，记得小说融合加重命名" |

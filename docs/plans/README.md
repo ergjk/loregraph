@@ -31,3 +31,6 @@
 
 - 计划文档不得覆盖上级决策；阶段推进需证据 + 用户验收（Master §7；`PROJECT_STATE.md` §7）。
 - 迁移进本目录时，须同批更新 `FILE_MAP.md`、`README.md` 与 `PROJECT_STATE.md` 引用。
+
+| [PREPROD_TEST_PLAN.md](PREPROD_TEST_PLAN.md) | 预生产测试方案（PROPOSED，待输入） |
+| [PREPROD_INPUT_CHECKLIST.md](PREPROD_INPUT_CHECKLIST.md) | 预生产测试输入清单（待提供） |

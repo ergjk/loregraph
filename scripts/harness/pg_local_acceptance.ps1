@@ -10,6 +10,7 @@ param(
   [string]$PgBin = 'C:\Program Files\PostgreSQL\18\bin',
   [ValidateSet('PG-01','PG-02','PG-03','PG-04','PG-05','PG-06','PG-07','PG-08','PG-09','PG-10','PG-11','PG-12')]
   [string]$Scenario = 'PG-01',
+  [string]$SamplePath = '',
   [switch]$KeepCluster
 )
 
@@ -274,13 +275,14 @@ function Do-N4E2E {
     $psql = Get-Bin 'psql'
     $env:PGPASSWORD = Get-Password
     $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    $out = & $py.Source (Join-Path $repo 'src\loregraph\pipeline.py') --text (Join-Path $repo 'tests\data\sample_story.txt') --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
+    $sample = if ($SamplePath) { $SamplePath } else { Join-Path $repo 'tests\data\sample_story.txt' }
+    $out = & $py.Source (Join-Path $repo 'src\loregraph\pipeline.py') --text $sample --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
     $code = $LASTEXITCODE
     $ErrorActionPreference = $oldEap
     $env:PGPASSWORD = $null
     $out | ForEach-Object { Write-Host $_ }
     if ($code -ne 0) { throw "pipeline failed (exit $code)" }
-    Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N4-02_e2e.sql')
+    if (-not $SamplePath) { Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N4-02_e2e.sql') }
     Write-Host 'N4_E2E_OK'
   } finally {
     Remove-TestDb $db

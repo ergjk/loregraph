@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 当前目录包含什么（实测：**137 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
+## 1. 当前目录包含什么（实测：**142 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -63,7 +63,7 @@
 | [ENGINEERING_RULES.md](ENGINEERING_RULES.md) | 工程规则（骨架，Phase B/N3 完善） |
 | [SECURITY_RULES.md](SECURITY_RULES.md) | 安全规则（骨架，审批并集见 `AGENTS.md` C2） |
 
-### 1.6 证据与工件（`artifacts/`，9）
+### 1.6 证据与工件（`artifacts/`，10）
 
 | 路径 | 作用 |
 |---|---|
@@ -73,7 +73,7 @@
 | [artifacts/releases/README.md](artifacts/releases/README.md) | 发布工件（N6） |
 | [artifacts/evidence/AP-04/EVIDENCE_V2_TEAM_INHERITANCE.md](artifacts/evidence/AP-04/EVIDENCE_V2_TEAM_INHERITANCE.md) | **V2 Team 协议继承验证证据**（V2 `VERIFIED`、V8 `NOT_RUN`） |
 
-### 1.7 `docs/` 文档区（37）
+### 1.7 `docs/` 文档区（39）
 
 | 路径 | 作用 |
 |---|---|
@@ -156,7 +156,7 @@
 |---|---|
 | [config/README.md](config/README.md) | **非运行时配置**声明（设计/登记）；`skills/`、`mcp/` 待 Phase C/E |
 
-### 1.10 `scripts/` 区（4）
+### 1.10 `scripts/` 区（6）
 
 | 路径 | 作用 |
 |
