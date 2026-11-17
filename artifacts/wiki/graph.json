@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "17ac6874-7535-40e5-8988-fbce58fb17bd",
+      "label": "苏晚",
+      "type": "person"
+    },
+    {
+      "id": "fd35821a-5fdc-4b9e-ac4b-9662d686353c",
+      "label": "林昭",
+      "type": "person"
+    }
+  ],
+  "edges": [
+    {
+      "source": "entity:fd35821a-5fdc-4b9e-ac4b-9662d686353c",
+      "predicate": "knows",
+      "target": "secret:star"
+    },
+    {
+      "source": "entity:17ac6874-7535-40e5-8988-fbce58fb17bd",
+      "predicate": "located_at",
+      "target": "place:north"
+    }
+  ]
+}

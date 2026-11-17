@@ -31,7 +31,7 @@ def run_sql(psql, host, port, user, database, sql):
     env["PGCLIENTENCODING"] = "UTF8"
     proc = subprocess.run(
         [psql, "-h", host, "-p", str(port), "-U", user, "-d", database,
-         "-w", "-v", "ON_ERROR_STOP=1", "-q", "-f", "-"],
+         "-w", "-v", "ON_ERROR_STOP=1", "-q", "-t", "-A", "-f", "-"],
         input=sql.encode("utf-8"), capture_output=True, env=env)
     if proc.returncode != 0:
         err = proc.stderr.decode("utf-8", errors="replace").strip()

@@ -1,4 +1,5 @@
-| T-073 | **N6 Wiki 与产品化**：Wiki/图谱/时间线/搜索/审阅（只读 current 快照、按位置防剧透） | `IN_PROGRESS`（2026-11-17 启动） | T-072 | `migrations/007+`、`src/loregraph/wiki.py`、`tests/pg/N6-*`、`artifacts/evidence/N6/` |
+| T-073 | **N6 Wiki 与产品化**：Wiki/图谱/时间线/搜索/审阅（只读 current 快照、按位置防剧透） | `DONE`（2026-11-17；N6 PASS；Git `n6-done`） | T-072 | `migrations/007_wiki.sql`；`src/loregraph/wiki.py`；`tests/pg/N6-*`；`artifacts/evidence/N6/`；`artifacts/wiki/` |
+| T-074 | **N7 质量评测与加固**：自建/用户金标准、实体/断言 P/R、证据覆盖、RKS 泄漏率；修复可修问题 | `IN_PROGRESS`（2026-11-17 启动） | T-073 | `src/loregraph/eval.py`、`artifacts/evidence/N7/` |
 # TASKS — 任务台账索引（根索引 + `agents/tasks/` 明细双层）
 
 | 项 | 值 |
@@ -183,6 +184,7 @@
 | T-071 | T-069 |
 | T-072 | T-071 |
 | T-073 | T-072 |
+| T-074 | T-073 |
 
 ## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
 

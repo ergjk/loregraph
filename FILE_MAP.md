@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**151 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 158）
+## 2. 当前实际存在的文件登记（**161 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 169）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -203,7 +203,17 @@
 | 149 | `tests/pg/N5-02_conflict.sql` | N5-02 冲突治理断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B4EE80345789BDC986302A557A556F1C5C7F3B5D0092340BA0918D87027477F2`（4141 B / 51 行） |
 | 150 | `artifacts/evidence/N5/NARRATIVE_RKS_20261117.md` | N5 验收证据（RKS/冲突） | `artifacts\evidence\N5/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `57F8902A541EB6B73B40A71BF4DA2E828055D41FC661C4CB769484D8511B8465`（2055 B / 34 行） |
 | 151 | `docs/plans/N4_N9_EXECUTION_AND_ACCEPTANCE.md` | N4→N9 执行与验收标准 | `docs\plans/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `C1AF418E8780B8BAEC515802E7AD46C2099B6D3F74FCF2B6659BFAEFF9667DC4`（4030 B / 53 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **151**；磁盘 **158** = 登记 151 + 7 份未登记 TECH-AUDIT 材料。
+| 152 | `migrations/007_wiki.sql` | N6 wiki 派生视图/防剧透搜索迁移 | `migrations/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `7EA27CF968230FAFD2FA31457284BEBF3317636413F957999489A9AD338738F9`（2755 B / 69 行） |
+| 153 | `tests/pg/N6-01_seed.sql` | N6 seed 数据 | `tests\pg/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `C3A145FC7E19FED959FA503743861C2F5605AAF37863D7C31536405F9FB9E50F`（2370 B / 32 行） |
+| 154 | `tests/pg/N6-02_views.sql` | N6-02 视图/搜索断言 | `tests\pg/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `59D2FC46B702A7BD3D1087764909F29CEBB5F7F7B16545D1FF2175BD536C1A15`（1566 B / 28 行） |
+| 155 | `src/loregraph/wiki.py` | N6 静态 Wiki 生成器 | `src\loregraph/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `990CEDAE037FD477E55FF4BA63402AC7D3DA59F7A6851495FD25166334214DF9`（4330 B / 79 行） |
+| 156 | `artifacts/evidence/N6/WIKI_20261117.md` | N6 验收证据 | `artifacts\evidence\N6/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `496C284FFC2C41D877B5740BDFE1CDBF59C3427CB8A599239F14D226285D462D`（2012 B / 28 行） |
+| 157 | `artifacts/wiki/wiki.json` | N6 生成物：wiki | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `0731634F8A288D9A4D3143363B9DD0CC9457AD937363E13E22E43C5DA40D2A58`（305 B / 14 行） |
+| 158 | `artifacts/wiki/timeline.json` | N6 生成物：timeline | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `B49C2632CEB45F01ABCE27557CD0E226EB3ED38B443B9C24B6455315FFA82EA2`（184 B / 9 行） |
+| 159 | `artifacts/wiki/graph.json` | N6 生成物：graph | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `17F768DF10A563562CCC260643FCF0FB27394E7B44EFBB0E5AC8FE525774C3B9`（560 B / 26 行） |
+| 160 | `artifacts/wiki/search_demo.json` | N6 生成物：search demo | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `30E71736B673076B82B8C3164071A02C13B981215DC5D32468D5DD2472ACC118`（284 B / 12 行） |
+| 161 | `artifacts/wiki/index.html` | N6 生成物：index | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `96F2CEB4FF79C668F06F93A7F4F0D6F5B498E32998C5D50A3042ADB44B54B992`（446 B / 1 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **161**；磁盘 **169** = 登记 161 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -282,6 +292,7 @@
 | 2026-11-17 | **小说融合+重命名样本 & model.env**：新增 #140 prepare_fusion_sample.py、#141 check_model_env.py、#142 FUSED_SAMPLE 证据；融合样本 4 章/63 段/15 断言 E2E PASS；登记 139→142、磁盘 149 | 用户指令（融合+重命名、自己确定） |
 | 2026-11-17 | **真实模型抽取首跑**：新增 #143 llm.py、#144 model_extract.py、#145 N4-03_model.sql、#146 PREPROD 证据；`-Action model-e2e` PASS（tokens=2595/实体 11/断言 19/快照 11；融合样本；本地 PG；无生产连接）；登记 142→146、磁盘 153 | 用户填 key 后执行 |
 | 2026-11-17 | **N5 收口**：新增 #147 migrations/006_narrative.sql、#148–#149 N5-01/N5-02、#150 N5 证据、#151 执行验收标准；`-Action n5` PASS（RKS 位置/增量/冲突）；登记 146→151、磁盘 156；Git 提交 + 标签 `n5-done` | N5/验收标准 |
+| 2026-11-17 | **N6 收口**：新增 #152–#161（007_wiki.sql、N6-01/02、wiki.py、N6 证据、artifacts/wiki 5 生成物）；`-Action n6` PASS（防剧透：位置3=0/位置4=1）；Git 提交 + 标签 `n6-done` | N6→git |
 
 ---
 

@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -138,6 +138,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\004_derived.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\005_domain.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\006_narrative.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\007_wiki.sql')
   Write-Host "APPLY_OK"
 }
 
@@ -155,7 +156,7 @@ function New-TestDb([string]$db) {
   Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
   Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
   $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql')) {
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
 }
@@ -333,6 +334,37 @@ function Do-N5 {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-N6 {
+  Do-Init
+  Do-Start
+  $db = 'lg_n6_test'
+  try {
+    New-TestDb $db
+    $repo = Get-RepoRoot
+    Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N6-01_seed.sql')
+    Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N6-02_views.sql')
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    if (-not $py) { throw 'python not found' }
+    $psql = Get-Bin 'psql'
+    $outDir = Join-Path $repo 'artifacts\wiki'
+    $env:PGPASSWORD = Get-Password
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $py.Source (Join-Path $repo 'src\loregraph\wiki.py') --database $db --out $outDir --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    $env:PGPASSWORD = $null
+    $out | ForEach-Object { Write-Host $_ }
+    if ($code -ne 0) { throw "wiki generation failed (exit $code)" }
+    foreach ($f in @('wiki.json','timeline.json','graph.json','search_demo.json','index.html')) {
+      if (-not (Test-Path (Join-Path $outDir $f))) { throw "missing generated file: $f" }
+    }
+    Write-Host 'N6_OK'
+  } finally {
+    Remove-TestDb $db
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -358,6 +390,7 @@ switch ($Action) {
   'n4-e2e' { Do-N4E2E }
   'model-e2e' { Do-ModelE2E }
   'n5' { Do-N5 }
+  'n6' { Do-N6 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

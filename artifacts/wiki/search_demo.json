@@ -1,0 +1,12 @@
+{
+  "query": "secret",
+  "at_position_3": [],
+  "at_position_4": [
+    {
+      "kind": "assertion",
+      "item_key": "8a82c9ec-1f0d-4f02-bf8e-ae5068ad91ae",
+      "title": "entity:fd35821a-5fdc-4b9e-ac4b-9662d686353c knows secret:star",
+      "visible_from": 4
+    }
+  ]
+}
