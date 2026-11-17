@@ -32,7 +32,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **139 个受管文件**（Git 已提交 3 次：7e9aa5b/56100ab/ebe7f16；预生产方案 2 文档待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 146） | `git status --porcelain`（7 项）+ `Get-ChildItem -Recurse`（146 文件；登记 139） |
+| 工作区 | **151 个受管文件**（Git 本地已提交 7 次；无远程；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 158） | `git status --porcelain` + `Get-ChildItem -Recurse`（158 文件；登记 151） |
 | remote | 无 | 未经授权，未配置 |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
@@ -278,7 +278,7 @@
 |---|---|
 | 当前阶段 | **N5 已收口**（RKS/增量/冲突 PASS；Git `n5-done`）；**N6 进行中**：Wiki 与产品化（Wiki/图谱/时间线/搜索） |
 | 最近完成 | **真实模型抽取首跑（2026-11-17）**：`model.env` 填 key → 端点连通（HTTP 200）→ `model_extract.py` 跑融合样本（4 章）→ **`N4-03 PASS`**（tokens=2595 / entities=11 / assertions=19 / snapshot_items=11；本地隔离 PG；未连生产）；证据 `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md`；融合样本 E2E 同批完成 |
-| 下一步 | N6：派生视图/Wiki/时间线/图谱/搜索（只读 current 快照、按位置防剧透）；N7 质量评测需金标准（用户未提供则自建小样本+限制）；生产库不连不写 |
+| 下一步 | **目标 N4→N9**（每阶段完成→本地 Git 提交）：N4 ✅(2785993)、N5 ✅(74c3f49, tag n5-done)、**N6 进行中**（Wiki/图谱/时间线/搜索）；N7 质量评测（用户未提供金标准则自建小样本+限制）、N8 发布/安全、N9 验收交付；生产库不连不写 |
 | 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
 | 下一步 | N4 已到"合成样本端到端"里程碑；真实 LLM 抽取/实体消解/切分需 **D-10 + 外部模型处理批准**（当前禁止）；后续迭代：迁移台账、查询视图、增量联动、性能；无 Docker/无依赖/无远程 |
 | 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
