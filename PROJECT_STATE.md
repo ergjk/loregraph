@@ -35,7 +35,7 @@
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
 | 工作区 | **161 个受管文件**（Git 本地已提交 7 次；无远程；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 168） | `git status --porcelain` + `Get-ChildItem -Recurse`（168 文件；登记 161） |
-| remote | 无 | 未经授权，未配置 |
+| remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
 **已批准的写操作记录（累计）**
@@ -142,6 +142,7 @@
 | **PREPROD-PLAN** | **预生产测试方案与输入清单**（staging 隔离；生产不连不写；执行前需输入批准；当前 `NOT_RUN`） | 2026-11-17 | `DECISIONS.md` §1.8；`docs/plans/PREPROD_TEST_PLAN.md`；`docs/plans/PREPROD_INPUT_CHECKLIST.md` |
 | **TESTDATA-FUSION** | **融合+重命名测试样本 + `model.env` 配置位置**（真实模型待 key） | 2026-11-17 | `DECISIONS.md` §1.9；`D:\loregraph-data\samples\fused_renamed\`；`D:\loregraph-secrets\model.env` |
 | **N4-CLOSE** | **N4 收口**：真实模型 4 章端到端 N4-03 PASS；质量评测归 N7 | 2026-11-17 | `DECISIONS.md` §1.11；`artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` |
+| **GITHUB-PUBLISH** | **GitHub 登录 + 私有仓库 `ergjk/loregraph` 发布**（main+tags+About+9 issues+AI 声明） | 2026-11-17 | `DECISIONS.md` §1.12；`https://github.com/ergjk/loregraph` |
 | **N3-PG-ACCEPT** | **PG-01…PG-12 验收通过（DB 级 runtime）**：12/12 PASS，exit 0；原生 PG 18.6，无 Docker | 2026-11-17 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；TASKS T-060 |
 
 ---
@@ -350,3 +351,4 @@
 | 2026-11-17 | **N5 收口**：`-Action n5` PASS（N5-01 RKS 位置/线索/揭示/误信 + 增量失效/幂等；N5-02 冲突候选不改权威/supersede 保留历史/恰 1 active）；新增 006_narrative.sql、N5-01/02、N5 证据、N4→N9 执行验收标准；登记 151、磁盘 156；Git 提交 + 标签 `n5-done`；下一阶段 N6 | N5→git |
 | 2026-11-17 | **N6 收口**：`-Action n6` PASS（wiki/timeline/graph/search 生成；防剧透位置 3=0、位置 4=1）；新增 007_wiki、N6-01/02、wiki.py、证据、artifacts/wiki 5 文件；登记 161、磁盘更新；Git 提交 + `n6-done` | N6→git |
 | 2026-11-17 | **N7 收口**：`-Action n7` PASS（entity P=0.2727/R=1.0、assertion P=0.05/R=1.0、证据覆盖 1.0、RKS 泄漏率 NOT_RUN；自建小样本金标准+限制）；Git 提交 + `n7-done` | N7→git |
+| 2026-11-17 | **GitHub 发布**：gh 已登录账号 `ergjk`；git 复用 gh 凭据；新建**私有** `ergjk/loregraph` 并推送 main+5 tags；About/topics 已写；README 等 18 文件加 AI 生成声明（commit 2462e6f）；未解决事项开 9 issues（质量/RKS/staging/部署/N1/D-04/D-10/迁移性能/成本） | 用户指令（登录/推送/命名/About/issues/AI 声明） |
