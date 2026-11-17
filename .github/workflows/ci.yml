@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  postgres-sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install and start PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql postgresql-client
+          sudo service postgresql start
+          for i in $(seq 1 30); do pg_isready && break; sleep 1; done
+
+      - name: Create test role and database
+        run: |
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE loregraph LOGIN PASSWORD 'ci_password' SUPERUSER;"
+          sudo -u postgres createdb -O loregraph loregraph_ci
+
+      - name: Apply migrations twice (idempotency)
+        env:
+          PGPASSWORD: ci_password
+        run: |
+          set -e
+          for pass in 1 2; do
+            echo "--- migration pass $pass ---"
+            for f in migrations/00*.sql; do
+              echo "apply $f"
+              psql -h 127.0.0.1 -U loregraph -d loregraph_ci -v ON_ERROR_STOP=1 -q -f "$f"
+            done
+          done
+
+      - name: SQL acceptance tests
+        env:
+          PGPASSWORD: ci_password
+        run: |
+          set -e
+          run() { echo "--- $1 ---"; psql -h 127.0.0.1 -U loregraph -d loregraph_ci -v ON_ERROR_STOP=1 -f "$1"; }
+          run tests/pg/N4-01_schema.sql
+          run tests/pg/N5-01_rks.sql
+          run tests/pg/N5-02_conflict.sql
+          run tests/pg/N6-01_seed.sql
+          run tests/pg/N6-02_views.sql
+
+      - name: Python syntax check
+        run: python -m compileall -q src
+
+      - name: Release/security check
+        run: python src/loregraph/release_check.py

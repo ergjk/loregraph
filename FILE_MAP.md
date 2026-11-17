@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**172 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 179）
+## 2. 当前实际存在的文件登记（**179 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 192）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -226,7 +226,14 @@
 | 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `31FACE6EDDE477FA733EDD0AD9544A9C0683C7D3ECC2649FA7A73463C0956A6F`（2297 B / 34 行） |
 | 171 | `docs/plans/NEXT_TASK_GROUP_26.md` | 下一任务群 26 项（批准版） | `docs\plans/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `138AB1765E7CFD9D02E1A42EAB72788464AEFDB715DFFFC45E7DB65CB9131690`（1426 B / 15 行） |
 | 172 | `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md` | 批次1复核报告（R-01…R-04 合并） | `artifacts\evidence\AUDIT/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `F7DC8ED6107119D7D399E04890AD7FF2C17E7DDACB382AA78C6AD13468A310DF`（2479 B / 39 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **172**；磁盘 **179** = 登记 172 + 7 份未登记 TECH-AUDIT 材料。
+| 173 | `docs/plans/CI_DESIGN.md` | CI 设计（T-080） | `docs\plans/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `208D7A2B862D9B8626A8EE38572D129971617B1FC0CD4EF8211ABF9B229B09D4`（1212 B / 13 行） |
+| 174 | `.github/workflows/ci.yml` | GitHub Actions CI（T-081） | `.github\workflows/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `FABF196C5D06D2673F3D7081CAC67957662C0A0D749D00E046CC0678B9C66BE8`（1652 B / 55 行） |
+| 175 | `scripts/harness/build_release.ps1` | 离线发布包脚本（T-082） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `791EA28F2B764692980324511A23A466F489FA4CE0A7CFA22A78C5429DBB2198`（2000 B / 36 行） |
+| 176 | `scripts/harness/precommit_check.ps1` | 预提交检查脚本（T-083） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `47D507CCDD247B3EB6474604085848654C68052FC6823D4C8347862D289D57C9`（1767 B / 31 行） |
+| 177 | `artifacts/releases/loregraph-v0.1.0-20261117-220500.zip` | 发布候选 zip v0.1.0 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `EE3FE137351AE324AD94433EB19B7DF9489F0105D7BEFA7C45DCA01C9858AFEC`（309062 B / 2279 行） |
+| 178 | `artifacts/releases/RELEASE_NOTES.md` | 发布说明 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `DF0F22EEB9E4F04109578342736D81EF6AAA57DBEB1638863481BF9DD1C1A88E`（332 B / 7 行） |
+| 179 | `artifacts/evidence/ENGINEERING_20261117.md` | 批次2工程化证据 | `artifacts\evidence/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `51F0C63E279E761F09D3886C1E8AE4B0390191084A85E7A888D5C764232BE75F`（1479 B / 26 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **179**；磁盘 **192** = 登记 179 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -308,6 +315,7 @@
 | 2026-11-17 | **N6 收口**：新增 #152–#161（007_wiki.sql、N6-01/02、wiki.py、N6 证据、artifacts/wiki 5 生成物）；`-Action n6` PASS（防剧透：位置3=0/位置4=1）；Git 提交 + 标签 `n6-done` | N6→git |
 | 2026-11-17 | **N7 收口**：新增 #162–#165（eval.py、gold、metrics、N7 证据）；`-Action n7` PASS（entity P=0.2727/R=1.0；assertion P=0.05/R=1.0；证据覆盖 1.0；RKS 泄漏率 NOT_RUN）；Git 提交 + 标签 `n7-done` | N7→git |
 | 2026-11-17 | **批次1复核**：R-01 状态对账（TASKS 恢复/重建 77 行、PROJECT_STATE §9.1 重建）、R-02 证据审计、R-03 仓库审计（release_check 远程策略修正）、R-04 测试复现（n5/n6/n7/n8 exit0）；新增 #171 任务群、#172 复核报告；提交+push | T-078 批次1 |
+| 2026-11-17 | **批次2工程化**：新增 #173 CI 设计、#174 CI 工作流、#175 发布包脚本、#176 预提交检查、#177 发布 zip、#178 发布说明、#179 证据；build/预提交运行；提交+push | T-078 批次2 |
 
 ---
 
