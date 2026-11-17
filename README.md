@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 当前目录包含什么（实测：**142 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
+## 1. 当前目录包含什么（实测：**146 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -160,7 +160,7 @@
 
 | 路径 | 作用 |
 |
-### 1.11 `src/`、`migrations/`、`tests/` 区（29）
+### 1.11 `src/`、`migrations/`、`tests/` 区（33）
 
 | 文件 | 说明 |
 |---|---|

@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**142 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 149）
+## 2. 当前实际存在的文件登记（**146 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 153）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -194,7 +194,11 @@
 | 140 | `scripts/harness/prepare_fusion_sample.py` | 融合+重命名样本生成器（仅标准库） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `8A2ACC8B575B57F390A170CB8803DCBFC97B608B24BD1A4C382E3B60014F08B2`（5275 B / 143 行） |
 | 141 | `scripts/harness/check_model_env.py` | model.env 检查/连通性测试（不打印 key） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `94710D46351E89971D0E5317DC7DDF74E2B075139148D37D6D3D3BB82D89EF2D`（2876 B / 73 行） |
 | 142 | `artifacts/evidence/N4/FUSED_SAMPLE_20261117.md` | 融合样本 E2E 证据 | `artifacts\evidence\N4/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `F79AEB13D6F3CEE09887B0E5115978AE2332963D7A93C3B578417AF03F382164`（1707 B / 17 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **142**；磁盘 **149** = 登记 142 + 7 份未登记 TECH-AUDIT 材料。
+| 143 | `src/loregraph/llm.py` | OpenAI 兼容 LLM 客户端（标准库，不打印 key） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `17B8A975A5239AB568197754288C5D50B45605BE76B06D75219D6869B84C9BC8`（2331 B / 62 行） |
+| 144 | `src/loregraph/model_extract.py` | 真实模型抽取脚本（evidence/治理/派生） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `3824195DA27CF60624B5F27E775B120FEBB7C734DCBD53A1C23B6C11F6A25837`（8709 B / 161 行） |
+| 145 | `tests/pg/N4-03_model.sql` | N4-03 真实模型运行断言 | `tests\pg/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `41B0561D4B6F20426389F64FDACD6BF12225773226A72C530FC519D8AAA42F2F`（2375 B / 28 行） |
+| 146 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` | 真实模型首跑证据（tokens/结果/限制） | `artifacts\evidence\PREPROD/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `B5B6656D64EA463A0FEA87583BBDA0EDB664BF2447369A41158C7C6422735D7A`（2505 B / 34 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **146**；磁盘 **153** = 登记 146 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -271,6 +275,7 @@
 | 2026-11-17 | **N4 流水线端到端验收**：新增 #134 src/loregraph/pipeline.py、#135 tests/data/sample_story.txt、#136 tests/pg/N4-02_e2e.sql、#137 N4 E2E 证据；harness `-Action n4-e2e` PASS（10 断言/3 实体/派生快照 3 条；确定性 stub，无模型）；登记 133→137、磁盘 144 | N4 流水线 |
 | 2026-11-17 | **预生产测试方案与输入清单**：新增 #138 `PREPROD_TEST_PLAN.md`、#139 `PREPROD_INPUT_CHECKLIST.md`（PROPOSED/待输入；`NOT_RUN`）；DECISIONS §1.8；登记 137→139、磁盘 146 | 用户问询/批准 |
 | 2026-11-17 | **小说融合+重命名样本 & model.env**：新增 #140 prepare_fusion_sample.py、#141 check_model_env.py、#142 FUSED_SAMPLE 证据；融合样本 4 章/63 段/15 断言 E2E PASS；登记 139→142、磁盘 149 | 用户指令（融合+重命名、自己确定） |
+| 2026-11-17 | **真实模型抽取首跑**：新增 #143 llm.py、#144 model_extract.py、#145 N4-03_model.sql、#146 PREPROD 证据；`-Action model-e2e` PASS（tokens=2595/实体 11/断言 19/快照 11；融合样本；本地 PG；无生产连接）；登记 142→146、磁盘 153 | 用户填 key 后执行 |
 
 ---
 

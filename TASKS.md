@@ -95,7 +95,8 @@
 | T-066 | **预生产（staging）测试执行**：P1 就绪→P2 真实抽取→P3 RKS→P4 增量/性能成本→P5 报告 | `WAITING`（依赖 checklist 必需项与 D-10/模型/样本/staging/预算批准；生产库禁止连接） | T-065 + 输入完成 | `artifacts/evidence/PREPROD/` |
 | T-067 | **小说融合+重命名测试样本**（工作区外；不提交原文） | `DONE`（2026-11-17；4 章/63 段/15 断言 stub E2E PASS） | — | `D:\loregraph-data\samples\fused_renamed\`；`scripts/harness/prepare_fusion_sample.py` |
 | T-068 | **模型凭据配置与检查**（`model.env` 三行；不打印 key） | `DONE`（位置已建；检查器可用；真实调用 `NOT_RUN` 待 key） | — | `D:\loregraph-secrets\model.env`；`scripts/harness/check_model_env.py` |
-| T-069 | **真实模型抽取验收**（融合/授权样本；仅 staging/local） | `WAITING`（待 T-068 填 key 与 A-02 批准） | T-067 + T-068 | `artifacts/evidence/PREPROD/` |
+| T-069 | **真实模型抽取首跑**（融合样本；本地 PG；只发融合文本） | `DONE`（2026-11-17；tokens=2595 / 实体 11 / 断言 19 / `N4-03 PASS`；非质量验收） | T-067 + T-068 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` |
+| T-070 | **质量/防剧透评测**（金标准+问题集+阈值；staging/本地） | `WAITING`（待用户提供 C-03/C-04/C-05） | T-069 | `artifacts/evidence/PREPROD/` |
 ## 3. 新任务登记格式
 
 ```markdown
@@ -177,6 +178,7 @@
 | T-067 | — |
 | T-068 | — |
 | T-069 | T-067 + T-068 |
+| T-070 | T-069 |
 
 ## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
 
