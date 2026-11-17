@@ -123,6 +123,11 @@
 | T-098 | **README v2**（Quickstart/仓库地图/限制） | `DONE`（T-098） | T-078 | `README.md` |
 | T-099 | **RUNBOOK**（验收/迁移/发布/回滚/排查） | `DONE`（T-099） | T-078 | `docs/operations/RUNBOOK.md` |
 | T-100 | **发布候选包 v0.2.0**（zip+SHA256+notes） | `DONE`（T-100） | T-078 | `artifacts/releases/` |
+| T-101 | **D-04 自动通过策略提案** | `DONE`（提案；待用户裁决 issue #6） | T-078 | `docs/decisions/D04_AUTO_APPROVAL_PROPOSAL.md` |
+| T-102 | **D-10 技术栈/依赖提案** | `DONE`（提案；待用户批准 issue #7） | T-078 | `docs/decisions/D10_TECH_STACK_PROPOSAL.md` |
+| T-103 | **N1 v0.3.1 增量修订草案** | `DONE`（草案；待用户批准 issue #5） | T-078 | `docs/decisions/N1_V031_PATCH_PROPOSAL.md` |
+| T-104 | **staging 接入准备清单** | `WAITING`（凭据缺失；清单已就绪） | T-078 | `docs/plans/STAGING_READINESS.md` |
+| T-105 | **正式评测数据接入清单** | `WAITING`（数据缺失；清单已就绪） | T-078 | `docs/plans/EVAL_DATASET_INTAKE.md` |
 
 ## 3. 新任务登记格式
 
