@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -400,6 +400,46 @@ function Do-N7 {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-N8 {
+  Do-Init
+  Do-Start
+  $db = 'lg_n8_test'
+  $db2 = 'lg_n8_restore'
+  $dump = 'D:\loregraph-pg-acceptance\n8-backup.dump'
+  try {
+    New-TestDb $db
+    Invoke-Psql $db "INSERT INTO source.novel(novel_id,title) VALUES ('n8-backup','N8 Backup');" | Out-Null
+    $psql = Get-Bin 'psql'; $dumpExe = Get-Bin 'pg_dump'
+    $env:PGPASSWORD = Get-Password
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    & $dumpExe -h 127.0.0.1 -p $Port -U loregraph -d $db -f $dump
+    $codeDump = $LASTEXITCODE
+    Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db2 + " WITH (FORCE);") | Out-Null
+    Invoke-Psql 'postgres' ("CREATE DATABASE " + $db2 + ";") | Out-Null
+    $env:PGPASSWORD = Get-Password
+    & $psql -h 127.0.0.1 -p $Port -U loregraph -d $db2 -w -v ON_ERROR_STOP=1 -f $dump | Out-Null
+    $codeRestore = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    $env:PGPASSWORD = $null
+    if ($codeDump -ne 0 -or $codeRestore -ne 0) { throw "backup/restore failed (dump=$codeDump restore=$codeRestore)" }
+    $n = Invoke-Psql $db2 "SELECT count(*) FROM source.novel WHERE novel_id='n8-backup';"
+    if ("$n".Trim() -ne '1') { throw "restore verification failed (count=$n)" }
+    Remove-Item -Force $dump -ErrorAction SilentlyContinue
+    $repo = Get-RepoRoot
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $py.Source (Join-Path $repo 'src\loregraph\release_check.py') 2>&1
+    $codeCheck = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    $out | ForEach-Object { Write-Host $_ }
+    if ($codeCheck -ne 0) { throw "release check failed (exit $codeCheck)" }
+    Write-Host 'N8_OK'
+  } finally {
+    Remove-TestDb $db; Remove-TestDb $db2
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -427,6 +467,7 @@ switch ($Action) {
   'n5' { Do-N5 }
   'n6' { Do-N6 }
   'n7' { Do-N7 }
+  'n8' { Do-N8 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

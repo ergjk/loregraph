@@ -1,0 +1,32 @@
+{
+  "repo": "D:\\loregraph-next",
+  "blocking": [],
+  "warnings": [],
+  "git_status": "M scripts/harness/pg_local_acceptance.ps1\n?? artifacts/evidence/N8/\n?? docs/plans/N8_RELEASE_PLAN.md\n?? src/loregraph/release_check.py",
+  "git_remotes": "",
+  "git_tags": [
+    "n5-done",
+    "n6-done",
+    "n7-done"
+  ],
+  "git_log": [
+    "9111c69 feat(n7): quality evaluation with self-built gold, metrics and honest limitations",
+    "3f0206f chore: fix registered count in PROJECT_STATE",
+    "f4cf7f8 chore: sync PROJECT_STATE counts after N6",
+    "15c9602 chore: correct file counts after N6",
+    "79ef535 feat(n6): wiki/product views, spoiler-aware search and static generation",
+    "135da1c chore: sync PROJECT_STATE counts for N5 closure",
+    "3b85360 chore: fix N5 file counts (151 registered / 158 on disk)",
+    "74c3f49 feat(n5): RKS narrative projection, incremental invalidation and conflict governance"
+  ],
+  "tracked_files": 172,
+  "secret_hits": [],
+  "external_dirs": {
+    "data": true,
+    "secrets": true,
+    "model_env": true,
+    "staging_env": true
+  },
+  "python_syntax_errors": [],
+  "ok": true
+}

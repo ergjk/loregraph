@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**165 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 172）
+## 2. 当前实际存在的文件登记（**169 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 177）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -217,7 +217,11 @@
 | 163 | `tests/data/gold_fused_mini.json` | N7 自建小样本金标准 | `tests\data/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `E43F2D21B1FFA822BCAEBDD668C1D3D4C7033C925D22E5C3E8E04FA52847A19B`（334 B / 9 行） |
 | 164 | `artifacts/evidence/N7/metrics.json` | N7 指标结果 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `54DE7CCDE843CF4449340F4A8A2ACB135DD4F7CF974EA248459F1AA5383E089A`（814 B / 31 行） |
 | 165 | `artifacts/evidence/N7/QUALITY_20261117.md` | N7 评测证据 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `2B555123C7FE3543D41D2F4403BACC118942D389BC8059320306EB50FF4B2790`（1837 B / 27 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **165**；磁盘 **172** = 登记 165 + 7 份未登记 TECH-AUDIT 材料。
+| 166 | `src/loregraph/release_check.py` | N8 安全/release 检查 | `src\loregraph/` | 同 | **已落地（N8 安全/release 检查；2026-11-17）** | 阶段证据；SHA256 `01FF65D2FAA5D3E67D509D4B9381D0053570DDDA4898215F60E7023E02207F85`（3981 B / 93 行） |
+| 167 | `docs/plans/N8_RELEASE_PLAN.md` | N8 发布与回滚计划 | `docs\plans/` | 同 | **已落地（N8 发布与回滚计划；2026-11-17）** | 阶段证据；SHA256 `B31AA09B907C8AA8570E07E7A2C6B01AC6BD23D643DE892EDABFDBC9314C4DBB`（1674 B / 34 行） |
+| 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `958B3B715E2F00F81C8D0473650F7654EB3BB74B605C6D496F0AE8E0C5EA2927`（1152 B / 32 行） |
+| 169 | `artifacts/evidence/N8/RELEASE_20261117.md` | N8 证据（备份恢复+安全） | `artifacts\evidence\N8/` | 同 | **已落地（N8 证据（备份恢复+安全）；2026-11-17）** | 阶段证据；SHA256 `688DFECB7B60C1D714EAD3A02EA9CA9BBAA2363BF4E35C09962F4AC890914512`（1192 B / 17 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **169**；磁盘 **177** = 登记 169 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 

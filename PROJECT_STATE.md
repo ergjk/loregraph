@@ -276,7 +276,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **N7 已收口**（自建金标准评测 PASS；Git `n7-done`）；**N8 进行中**：发布准备与安全加固 |
+| 当前阶段 | **N8 已收口**（备份恢复 + 安全扫描 PASS；Git `n8-done`）；**N9 进行中**：验收交付 |
 | 最近完成 | **真实模型抽取首跑（2026-11-17）**：`model.env` 填 key → 端点连通（HTTP 200）→ `model_extract.py` 跑融合样本（4 章）→ **`N4-03 PASS`**（tokens=2595 / entities=11 / assertions=19 / snapshot_items=11；本地隔离 PG；未连生产）；证据 `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md`；融合样本 E2E 同批完成 |
 | 下一步 | **目标 N4→N9**（每阶段完成→本地 Git 提交）：N4 ✅(2785993)、N5 ✅(74c3f49, tag n5-done)、**N6 进行中**（Wiki/图谱/时间线/搜索）；N7 质量评测（用户未提供金标准则自建小样本+限制）、N8 发布/安全、N9 验收交付；生产库不连不写 |
 | 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
