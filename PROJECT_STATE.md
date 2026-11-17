@@ -32,7 +32,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **151 个受管文件**（Git 本地已提交 7 次；无远程；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 158） | `git status --porcelain` + `Get-ChildItem -Recurse`（158 文件；登记 151） |
+| 工作区 | **151 个受管文件**（Git 本地已提交 7 次；无远程；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 168） | `git status --porcelain` + `Get-ChildItem -Recurse`（168 文件；登记 161） |
 | remote | 无 | 未经授权，未配置 |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
