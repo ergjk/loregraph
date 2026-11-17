@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M FILE_MAP.md\n M scripts/harness/precommit_check.ps1",
+  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M scripts/harness/pg_local_acceptance.ps1\n?? artifacts/evidence/ENGINEERING_BATCH3_20261117.md\n?? docs/plans/CLI_CONTRACT.md\n?? src/loregraph/cli.py\n?? src/loregraph/config.py\n?? src/loregraph/db.py\n?? tests/cli/",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n5-done",
@@ -12,14 +12,14 @@
     "n9-done"
   ],
   "git_log": [
+    "61838fe docs: record CI workflow-scope blocker and batch-2 push",
+    "53e3754 feat(ci): batch-2 engineering (CI design/template, release packaging, precommit checks); workflow blocked by token scope",
     "911e9a8 feat(ci): GitHub Actions CI, release packaging and pre-commit checks (T-080..T-083)",
     "d445345 chore(review): batch-1 consistency/evidence/repo/test review; register next task group",
     "bddd5f3 docs: record GitHub publication, repository URL and issue tracker",
     "2462e6f docs: add AI-generated notices to repository documentation",
     "c0e8a92 chore(n9): acceptance report and phase matrix for N4-N8",
-    "e8d14ad feat(n8): release and security hardening (backup/restore drill, secret scan)",
-    "9111c69 feat(n7): quality evaluation with self-built gold, metrics and honest limitations",
-    "3f0206f chore: fix registered count in PROJECT_STATE"
+    "e8d14ad feat(n8): release and security hardening (backup/restore drill, secret scan)"
   ],
   "tracked_files": 186,
   "secret_hits": [],

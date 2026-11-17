@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**179 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 186）
+## 2. 当前实际存在的文件登记（**185 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 192）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -233,7 +233,13 @@
 | 177 | `artifacts/releases/loregraph-v0.1.0-20261117-220500.zip` | 发布候选 zip v0.1.0 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `EE3FE137351AE324AD94433EB19B7DF9489F0105D7BEFA7C45DCA01C9858AFEC`（309062 B / 2279 行） |
 | 178 | `artifacts/releases/RELEASE_NOTES.md` | 发布说明 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `DF0F22EEB9E4F04109578342736D81EF6AAA57DBEB1638863481BF9DD1C1A88E`（332 B / 7 行） |
 | 179 | `artifacts/evidence/ENGINEERING_20261117.md` | 批次2工程化证据 | `artifacts\evidence/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `51F0C63E279E761F09D3886C1E8AE4B0390191084A85E7A888D5C764232BE75F`（1479 B / 26 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **179**；磁盘 **186** = 登记 179 + 7 份未登记 TECH-AUDIT 材料。
+| 180 | `src/loregraph/config.py` | 配置加载/脱敏（T-087） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `A15E66B43AE2B50EDE950AE01C14F904A41ADAD9366A8BB4D4B44E7F2C68CC14`（1661 B / 57 行） |
+| 181 | `src/loregraph/db.py` | DB API 封装（T-085） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `B9B601CEDA9EA68412E94EF7ABED5B5EE3375D646F93E3689BD453A06158E31B`（1576 B / 55 行） |
+| 182 | `src/loregraph/cli.py` | CLI 入口（T-084） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `4B9BB789CA53F1962DFD3F893FAA3F70983167E592E3B5B15169D07FD6E8D116`（4661 B / 121 行） |
+| 183 | `tests/cli/test_cli.py` | CLI E2E 测试（T-086） | `tests\cli/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `D1A8072752E4E43987C11F4306CCBA9882CDA5C0D477293F23783B8D60EF134B`（1857 B / 53 行） |
+| 184 | `docs/plans/CLI_CONTRACT.md` | CLI 契约（T-088） | `docs\plans/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `8B61732B91E45EA1FC4836A49F41FC790BC127FF321FAC7342F629B48CF1CCA2`（1493 B / 27 行） |
+| 185 | `artifacts/evidence/ENGINEERING_BATCH3_20261117.md` | 批次3证据 | `artifacts\evidence/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `FCEAE7905B63ACEA38F3563217F967BA0D309F61A69A0010722F9E1A9C69A810`（1241 B / 29 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **185**；磁盘 **192** = 登记 185 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -316,6 +322,7 @@
 | 2026-11-17 | **N7 收口**：新增 #162–#165（eval.py、gold、metrics、N7 证据）；`-Action n7` PASS（entity P=0.2727/R=1.0；assertion P=0.05/R=1.0；证据覆盖 1.0；RKS 泄漏率 NOT_RUN）；Git 提交 + 标签 `n7-done` | N7→git |
 | 2026-11-17 | **批次1复核**：R-01 状态对账（TASKS 恢复/重建 77 行、PROJECT_STATE §9.1 重建）、R-02 证据审计、R-03 仓库审计（release_check 远程策略修正）、R-04 测试复现（n5/n6/n7/n8 exit0）；新增 #171 任务群、#172 复核报告；提交+push | T-078 批次1 |
 | 2026-11-17 | **批次2工程化**：新增 #173 CI 设计、#174 CI 工作流、#175 发布包脚本、#176 预提交检查、#177 发布 zip、#178 发布说明、#179 证据；build/预提交运行；提交+push | T-078 批次2 |
+| 2026-11-17 | **批次3应用层**：新增 #180 config.py、#181 db.py、#182 cli.py、#183 CLI E2E、#184 CLI 契约、#185 证据；`-Action cli` PASS；提交+push | T-078 批次3 |
 
 ---
 

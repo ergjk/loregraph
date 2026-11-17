@@ -106,6 +106,11 @@
 | T-081 | **CI 实现**（workflow：迁移幂等+SQL验收+语法/secret） | `BLOCKED`（token 缺 `workflow` scope；模板 `docs/plans/ci.yml.template`；需用户 `gh auth refresh -s workflow`） | T-080 | `docs/plans/ci.yml.template`；GitHub issue |
 | T-082 | **离线发布包脚本** | `DONE`（zip 309062B；SHA256 EE3FE137…） | T-078 | `scripts/harness/build_release.ps1`；`artifacts/releases/` |
 | T-083 | **预提交检查脚本** | `DONE`（登记后应 PASS） | T-078 | `scripts/harness/precommit_check.ps1` |
+| T-084 | **CLI 入口**（version/status/search/wiki/eval） | `DONE`（2026-11-17；CLI_TEST_PASS） | T-078 | `src/loregraph/cli.py` |
+| T-085 | **DB API 封装**（psql/DBError/脱敏） | `DONE`（2026-11-17） | T-078 | `src/loregraph/db.py` |
+| T-086 | **CLI E2E 测试**（防剧透/计数/退出码） | `DONE`（CLI_TEST_PASS） | T-084+085 | `tests/cli/test_cli.py` |
+| T-087 | **配置加载/脱敏**（env-file/env/CLI；密码 ***） | `DONE`（2026-11-17） | T-078 | `src/loregraph/config.py` |
+| T-088 | **CLI 契约文档** | `DONE`（v0.1） | T-084 | `docs/plans/CLI_CONTRACT.md` |
 
 ## 3. 新任务登记格式
 
@@ -212,6 +217,11 @@
 | T-081 | **CI 实现**（workflow：迁移幂等+SQL验收+语法/secret） | `BLOCKED`（token 缺 `workflow` scope；模板 `docs/plans/ci.yml.template`；需用户 `gh auth refresh -s workflow`） | T-080 | `docs/plans/ci.yml.template`；GitHub issue |
 | T-082 | T-078 |
 | T-083 | T-078 |
+| T-084 | T-078 |
+| T-085 | T-078 |
+| T-086 | T-084 + T-085 |
+| T-087 | T-078 |
+| T-088 | T-084 |
 
 ## 4.6 观测指标定义（对照用；只记录，不设硬上限）
 

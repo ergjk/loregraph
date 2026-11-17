@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','cli','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -440,6 +440,33 @@ function Do-N8 {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-CLI {
+  Do-Init
+  Do-Start
+  $db = 'lg_cli_test'
+  try {
+    New-TestDb $db
+    $repo = Get-RepoRoot
+    Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N6-01_seed.sql')
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    if (-not $py) { throw 'python not found' }
+    $env:PGHOST = '127.0.0.1'; $env:PGPORT = "$Port"; $env:PGUSER = 'loregraph'; $env:PGDATABASE = $db
+    $env:PGPASSWORD = Get-Password
+    $env:LOREGRAPH_PSQL = (Get-Bin 'psql')
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $py.Source (Join-Path $repo 'tests\cli\test_cli.py') 2>&1
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    $env:PGPASSWORD = $null
+    $out | ForEach-Object { Write-Host $_ }
+    if ($code -ne 0) { throw "cli e2e failed (exit $code)" }
+    Write-Host 'CLI_OK'
+  } finally {
+    Remove-TestDb $db
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -468,6 +495,7 @@ switch ($Action) {
   'n6' { Do-N6 }
   'n7' { Do-N7 }
   'n8' { Do-N8 }
+  'cli' { Do-CLI }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {
