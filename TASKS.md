@@ -103,7 +103,7 @@
 | T-077 | **GitHub 登录/私有仓库发布/About/issues/AI 声明** | `DONE`（2026-11-17；`ergjk/loregraph` 私有；main+tags；9 issues；18 文档声明） | 用户指令 | `https://github.com/ergjk/loregraph` |
 | T-078 | **下一任务群（26 项）**：复核/CI/应用层/质量/数据运维/发布/决策提案 | `IN_PROGRESS`（2026-11-17 批次 1 复核） | T-077 | `docs/plans/NEXT_TASK_GROUP_26.md`；`artifacts/evidence/AUDIT/` |
 | T-080 | **CI 设计**（GitHub Actions/无 Docker） | `DONE`（2026-11-17；CI_DESIGN.md） | T-078 | `docs/plans/CI_DESIGN.md` |
-| T-081 | **CI 实现**（workflow：迁移幂等+SQL验收+语法/secret） | `DONE`（本地实现；Actions 待 push 后验证 `UNVERIFIED`） | T-080 | `.github/workflows/ci.yml` |
+| T-081 | **CI 实现**（workflow：迁移幂等+SQL验收+语法/secret） | `BLOCKED`（token 缺 `workflow` scope；模板 `docs/plans/ci.yml.template`；需用户 `gh auth refresh -s workflow`） | T-080 | `docs/plans/ci.yml.template`；GitHub issue |
 | T-082 | **离线发布包脚本** | `DONE`（zip 309062B；SHA256 EE3FE137…） | T-078 | `scripts/harness/build_release.ps1`；`artifacts/releases/` |
 | T-083 | **预提交检查脚本** | `DONE`（登记后应 PASS） | T-078 | `scripts/harness/precommit_check.ps1` |
 
@@ -209,7 +209,7 @@
 | T-077 | — |
 | T-078 | T-077 |
 | T-080 | T-078 |
-| T-081 | T-080 |
+| T-081 | **CI 实现**（workflow：迁移幂等+SQL验收+语法/secret） | `BLOCKED`（token 缺 `workflow` scope；模板 `docs/plans/ci.yml.template`；需用户 `gh auth refresh -s workflow`） | T-080 | `docs/plans/ci.yml.template`；GitHub issue |
 | T-082 | T-078 |
 | T-083 | T-078 |
 

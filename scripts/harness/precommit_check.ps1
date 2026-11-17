@@ -12,7 +12,7 @@ function Check([string]$name, [bool]$ok, [string]$detail) {
 }
 # 1) registered vs disk counts
 $registered = (Select-String -Path FILE_MAP.md -Pattern '^\| \d+ \|' | Measure-Object).Count
-$disk = (Get-ChildItem -Recurse -File -Force | Where-Object { $_.FullName -notmatch '\\\.git(\\|$)' -and $_.Name -ne 'PROJECT_STATE.md.bak' }).Count
+$disk = (Get-ChildItem -Recurse -File -Force | Where-Object { $_.FullName -notmatch '\\\.git(\\|$)' -and $_.FullName -notmatch '__pycache__' -and $_.Extension -ne '.pyc' -and $_.Name -ne 'PROJECT_STATE.md.bak' }).Count
 Check 'file-count' (($disk - $registered) -eq 7) "registered=$registered disk=$disk (expect disk-registered=7 unregistered TECH-AUDIT)"
 # 2) AI declaration in key docs
 $declFiles = @('README.md','PROJECT_STATE.md','DECISIONS.md','TASKS.md','FILE_MAP.md')
