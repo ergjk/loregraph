@@ -1,0 +1,44 @@
+# LoreGraph Next — Git 忽略规则
+# 依据：DS-D-05（S1 批准）、DS-C-11、HD-09（证据提交策略，待决）、HD-10（AGENTS.local.md，待决）
+# 原则：只忽略"确定不应入库"的内容；策略未决项一律以注释占位，待批准后再启用。
+# 注意：本项目当前尚无任何提交（main 为 unborn HEAD），本文件仅为提交前预置。
+
+# --- OS / 编辑器 ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# --- Python（N3 起生效） ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Node（若 N3 引入前端/工具链） ---
+node_modules/
+.pnpm-store/
+
+# --- 本地覆盖层（HD-10 待决：AGENTS.local.md 是否提交） ---
+# AGENTS.local.md
+# CLAUDE.local.md
+
+# --- 证据敏感输出（HD-09 待决：evidence 是否入库/脱敏范围） ---
+# artifacts/evidence/**/output/*.log
+# artifacts/evidence/**/*.secret*
+
+# --- 大样本 / 数据（DS-D-11 门槛待定：≤1MB/文件、总量≤10MB） ---
+# data/samples/**/*.zip
+# data/samples/**/*.tar*
+
+# --- 运行时临时产物 ---
+*.tmp
+*.bak
+.tmp/

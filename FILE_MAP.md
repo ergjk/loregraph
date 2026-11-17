@@ -1,0 +1,261 @@
+# FILE_MAP — 路径映射与文件位置登记
+
+| 项 | 值 |
+|---|---|
+| 用途 | 登记**现有文件 → 目标结构**的路径映射与迁移状态，保护历史报告引用与证据链 |
+| 依据 | DS-D-01/03/04/05/07/08/09（结构目标、双层索引、证据根、S1、路线 A、`src/` 延后、`archive/superseded/`）；AD-10/AD-11 |
+| 性质 | **路径登记表**，不是资产/任务/规则索引（见 `HARNESS_INVENTORY_REPORT.md`），也不记录项目进度（唯一状态权威 `PROJECT_STATE.md`） |
+| 迁移前置 | **DS-D-06（首次 Git 提交）未获批准 → 所有迁移动作冻结**；迁移另需 AP-12（批量文件操作）批准 |
+| 哈希基线 | 关键文件 SHA256 已登记于本表与 `README.md` §7；迁移前后必须比对 |
+
+---
+
+## 1. 登记原则
+
+1. **路线 A（已批准）**：N0 证据组与 Harness 分析组**原位保留**，不改正文、不改哈希。
+2. **只迁移非证据组（S3a）**：项目书 4 份 + 启动包 zip；迁移时**同批**更新本表、`README.md` 与 `PROJECT_STATE.md`（AP-01）。
+3. **S2（2026-10-31）已创建治理结构**：`docs/`、`agents/`、`artifacts/`、`config/` 与根级治理文档；**未移动任何既有文件**。
+4. **不改历史报告正文**：如需更新超链接，须用户单独授权"仅超链接更新"（DS-D-07 路线 B）。
+5. **状态词**：`已落地`｜`原位保留`｜`待迁移`｜`待批准`｜`冻结`｜`计划创建`。
+
+---
+
+## 2. 当前实际存在的文件登记（**130 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 137）
+
+### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
+|---|---|---|---|---|---|---|---|
+| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `4B63E1AA0E297630EE738DA5E788A5FE8E580B2D23EB8C7538EFFDED8DC2ED6D`（33,525 B / 313 行，2026-10-31 阶段预算口径修正后；历史 `40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
+| 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
+| 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
+| 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
+| 5 | `LOREGRAPH_NEXT_MASTER_PLAN.md` | 项目书 | 根 | `docs/plans/MASTER_PLAN.md` | **待迁移 · 冻结** | S3a | 迁移后对齐协议 §2 命名；需更新引用 |
+| 6 | `LOREGRAPH_SYSTEM_ARCHITECTURE.md` | 项目书（草案） | 根 | `docs/architecture/SYSTEM_ARCHITECTURE.md` | **待迁移 · 冻结** | S3a | 仍为**草案**；N2 前不得称基线 |
+| 7 | `LOREGRAPH_OVERALL_ARCHITECTURE_DRAFT.md` | 项目书（草案） | 根 | `docs/architecture/OVERALL_ARCHITECTURE_DRAFT.md` | **待迁移 · 冻结** | S3a | 同上 |
+| 8 | `LOREGRAPH_NEXT_HARNESS_TASKBOOK.md` | 执行基线（旧） | 根 | `docs/operations/HARNESS_TASKBOOK.md` | **待迁移 · 冻结** | S3a | 部分被 `AGENTS.md`/配置方案取代，后续转 `archive/superseded/` |
+| 9 | `LOREGRAPH_NEXT_STARTUP_PACKAGE.zip` | 原始包 | 根 | `archive/startup_package/` | **待迁移 · 冻结** | S3a | 原样归档；更新 `PROJECT_STATE` §3 |
+| 10 | `N0_LEGACY_AUDIT_REPORT.md` | N0 证据 | 根 | `artifacts/audit/n0/`（规划） | **原位保留** | S3b | DS-D-07：证据链/哈希 |
+| 11 | `N0_ASSET_CLASSIFICATION.md` | N0 证据 | 根 | `artifacts/audit/n0/`（规划） | **原位保留** | S3b | 同上；清点报告有相对链接 |
+| 12 | `N0_PRODUCT_GAP_ANALYSIS.md` | N0 证据 | 根 | `artifacts/audit/n0/`（规划） | **原位保留** | S3b | DS-D-07 |
+| 13 | `N0_TECHNICAL_RISK_REGISTER.md` | 活文档（风险） | 根 | `docs/operations/TECHNICAL_RISK_REGISTER.md`（规划） | **原位保留** | S3b | DS-D-07；持续维护 |
+| 14 | `N0_NEXT_ARCHITECTURE_PROPOSAL.md` | 提案 | 根 | `docs/architecture/N0_ARCHITECTURE_PROPOSAL.md`（规划） | **原位保留** | S3b | N2 输入，提案态 |
+| 15 | `N0_DECISIONS_REQUIRED.md` | 待决策 | 根 | `docs/decisions/PENDING_DECISIONS.md`（规划） | **原位保留** | S3b | 裁决后迁 `DECISIONS.md` |
+| 16 | `HARNESS_CAPABILITY_AUDIT.md` | Harness 证据 | 根 | `artifacts/audit/harness/`（规划） | **原位保留** | S3b | 证据层，§1–§8 禁改 |
+| 17 | `HARNESS_CONFIGURATION_PLAN.md` | Harness 方案 | 根 | `docs/plans/HARNESS_CONFIGURATION_PLAN.md`（规划） | **原位保留** | S3b | 整组保留避免断链 |
+| 18 | `HARNESS_INVENTORY_REPORT.md` | Harness 索引 | 根 | `docs/operations/harness/`（规划） | **原位保留** | S3b | 自身含 4 处相对链接 |
+| 19 | `HARNESS_PROTOCOL_ALIGNMENT.md` | Harness 分析 | 根 | `docs/operations/harness/`（规划） | **原位保留** | S3b | DS-D-07 |
+| 20 | `PROJECT_STRUCTURE_ALIGNMENT.md` | 结构方案 | 根 | 根（规划 `docs/operations/`） | **原位保留** | S3b | 结构层；被 README/FILE_MAP 引用 |
+| 21 | `AGENTS_MD_PROPOSAL.md` | 协议创建方案 | 根 | 根（规划 `docs/operations/`） | **原位保留** | S3b | 评审稿；已据此创建 `AGENTS.md` |
+| 22 | `AGENTS.md` | **代理契约（协议载体）** | 根 | 根 | **原位保留 · 已落地（AP-17，v1.0.4）** | — | **禁止移动**（原生发现）；SHA256 `2B9BAA63A5A117C11E9FD1B5B5615445DEBFC6CEABC75E55614BD77CDF3A5B3F`（23,047 B / 450 行；v1.0.4 仅 Part C）；Part A/B 变更需用户批准 |
+| 23 | `EVIDENCE_AGENTS_MD_INHERITANCE.md` | 验证证据 | 根 | `artifacts/evidence/AP-17/`（规划） | **原位保留（待归档）** | S3b | 归档前不得删除/改动 |
+| 24 | `PROJECT_STATE_UPDATE_DRAFT.md` | 状态同步草案 | 根 | `archive/superseded/`（规划） | **已应用（AP-01）；待归档** | — | 迁移冻结中 |
+| 25 | `artifacts/evidence/AP-04/EVIDENCE_V2_TEAM_INHERITANCE.md` | 验证证据（V2） | `artifacts/evidence/AP-04/` | 同 | **已落地（AP-04）** | — | V2 `VERIFIED`、V8 `NOT_RUN`；含逐字回答/矩阵/快照/限制 |
+
+### 2.2 S2 新增治理结构（24）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 备注 |
+|---|---|---|---|---|---|---|
+| 26 | `TASKS.md` | 任务索引 | 根 | 根 | **已落地（S2）** | 明细 `agents/tasks/`；历史全量见清点 §2 |
+| 27 | `DECISIONS.md` | 决策索引 | 根 | 根 | **已落地（S2）** | ADR 正文 `docs/decisions/ADR/` |
+| 28 | `BACKLOG.md` | 持久 backlog | 根 | 根 | **已落地（S2）** | 协议 §9 八字段 |
+| 29 | `ENGINEERING_RULES.md` | 工程规则 | 根 | 根 | **已落地（S2，骨架）** | Phase B/N3 完善 |
+| 30 | `SECURITY_RULES.md` | 安全规则 | 根 | 根 | **已落地（S2，骨架）** | 审批并集见 `AGENTS.md` C2 |
+| 31 | `docs/README.md` | 文档区索引 | `docs/` | 同 | **已落地（S2）** | 放置规则与权威层级 |
+| 32 | `docs/product/README.md` | 产品索引 | `docs/product/` | 同 | **已落地（S2）** | 正文 N1 交付 |
+| 33 | `docs/architecture/README.md` | 架构索引 | `docs/architecture/` | 同 | **已落地（S2）** | 草案/提案现状；N2 基线待建 |
+| 34 | `docs/decisions/README.md` | ADR 索引 | `docs/decisions/` | 同 | **已落地（S2）** | 双层：根索引 + 正文 |
+| 35 | `docs/decisions/ADR/README.md` | ADR 正文索引 | `docs/decisions/ADR/` | 同 | **已落地（Accepted：9 份；2026-11-17）** | SHA256 `1471831D8649B04A3252134C588C5813F573C41739E44514A70ADAD1BF44A8C0`（2243 B / 31 行） |
+| 36 | `docs/decisions/ADR/ADR-000-template.md` | ADR 模板 | `docs/decisions/ADR/` | 同 | **已落地（S2）** | 命名 ADR-NNN |
+| 37 | `docs/plans/README.md` | 计划索引 | `docs/plans/` | 同 | **已落地（S2）** | 正文暂在根（迁移冻结） |
+| 38 | `docs/operations/README.md` | 操作索引 | `docs/operations/` | 同 | **已落地（S2）** | 门禁/权限矩阵/风险册待建/迁移 |
+| 39 | `docs/operations/CONTEXT_HANDOFF.md` | 交接模板 | `docs/operations/` | 同 | **已落地（S2）** | 协议 §11 十二字段 |
+| 40 | `docs/operations/PROTOCOL_CHANGELOG.md` | 协议变更记录 | `docs/operations/` | 同 | **已落地（S2）** | v1.0.0/v1.0.1 |
+| 41 | `agents/README.md` | Agent 区索引 | `agents/` | 同 | **已落地（S2）** | 机制说明（无原生角色） |
+| 42 | `agents/roles/README.md` | 角色索引 | `agents/roles/` | 同 | **已落地（S2）** | 7 角色正文待 Phase D |
+| 43 | `agents/tasks/README.md` | 工作包规范 | `agents/tasks/` | 同 | **已落地（S2）** | 模板与命名 |
+| 44 | `agents/reports/README.md` | 报告规范 | `agents/reports/` | 同 | **已落地（S2）** | 协议 §11 报告 |
+| 45 | `artifacts/README.md` | 工件根索引 | `artifacts/` | 同 | **已落地（S2）** | 证据/审计/评估/发布 |
+| 46 | `artifacts/audit/README.md` | 审计工件索引 | `artifacts/audit/` | 同 | **已落地（S2）** | 内容迁移待 AP-12 |
+| 47 | `artifacts/evaluation/README.md` | 评估工件索引 | `artifacts/evaluation/` | 同 | **已落地（S2）** | N4/N5 |
+| 48 | `artifacts/releases/README.md` | 发布工件索引 | `artifacts/releases/` | 同 | **已落地（S2）** | N6 |
+| 49 | `config/README.md` | 配置登记说明 | `config/` | 同 | **已落地（S2）** | **非运行时配置**；skills/mcp 待 Phase C/E |
+
+### 2.3 N1/N2 准备新增（4）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 备注 |
+|---|---|---|---|---|---|---|
+| 50 | `agents/roles/architecture-agent.md` | 角色契约 | `agents/roles/` | 同 | **已落地（2026-10-31）** | Architecture Agent；**会话成员未实例化**（需批准） |
+| 51 | `agents/roles/architecture-reviewer-qa.md` | 角色契约 | `agents/roles/` | 同 | **已落地（2026-10-31）** | Architecture Reviewer/QA；独立评审；未实例化 |
+| 52 | `docs/product/N1_PRODUCT_REQUIREMENTS.md` | **N1 基线 v0.3（当前批准）** | `docs/product/` | 同 | **已落地（v0.3，已批准应用 2026-11-16）** | SHA256 `229CB4F7E7A3CE101E89FBC59CEB33748FBCC1FEDB7705EBF82F67937F813A03`（31,121 B / 306 行）；v0.2 见 #74，v0.1 见 #62 |
+| 53 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` | N2 计划 | `docs/plans/` | 同 | **已落地（v0.2 `ACTIVE`，2026-11-16 状态更新）** | 12 任务、依赖、G1/G2 验收；SHA256 `0B803180B84EF…FC8C`（14,059 B / 190 行） |
+
+### 2.4 AD-07 / N1 需求评审材料（4）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 备注 |
+|---|---|---|---|---|---|---|
+| 54 | `docs/decisions/D01-D05_DECISION_SHEET.md` | 决策单 | `docs/decisions/` | 同 | **已落地（待用户裁决）** | D-01…D-05 推荐/影响/取舍；**未裁决** |
+| 55 | `docs/plans/N1_5_CONCEPT_STRESS_TEST.md` | N1.5 方案 | `docs/plans/` | 同 | **已落地（未执行）** | 三段文本手工建模；材料授权 Q-10 |
+| 56 | `agents/reports/N1-01/REVIEW_PACK.md` | 评审包 | `agents/reports/N1-01/` | 同 | **已落地（评审中）** | 范围/清单/自检/待裁决 |
+| 57 | `agents/reports/N1-01/INDEPENDENT_REVIEW.md` | 独立评审 | `agents/reports/N1-01/` | 同 | **已落地** | `PASS WITH ISSUES`；IR-P0-01 已关闭、IR-P0-02 已由 v0.2 关闭 |
+
+### 2.5 N1 需求修订草案与复审（4）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 备注 |
+|---|---|---|---|---|---|---|
+| 58 | `docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md` | 修订草案 | `docs/product/` | 同 | **已落地（REV-DRAFT-3，已应用为 v0.2）** | Patch 来源；保留不修改；基线 v0.1 未覆盖 |
+| 59 | `agents/reports/N1-01/REVISION_REVIEW.md` | 复审 1 | `agents/reports/N1-01/` | 同 | **已落地** | `PASS WITH ISSUES`；5 项 P1 → 已在 v2 修正 |
+| 60 | `agents/reports/N1-01/REVISION_REVIEW_ROUND2.md` | 复审 2 | `agents/reports/N1-01/` | 同 | **已落地** | 无 P0；2 项 P1 → 已在 v3 修正 |
+| 61 | `agents/reports/N1-01/REVISION_REVIEW_ROUND3.md` | 复审 3（delta） | `agents/reports/N1-01/` | 同 | **已落地** | 无 P0/P1；P2 残留已在 v0.2 同批处理 |
+
+### 2.6 N1 v0.2 应用与验证（2）
+
+| # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 备注 |
+|---|---|---|---|---|---|---|
+| 62 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md` | 历史基线 | `docs/product/` | 同 | **已落地（只读保留）** | v0.1 原样副本；SHA256 `499FAA6470D83F86052649D825F5AA8B1C287357485AF89B232149E8414EFCD7`（11,640 B） |
+| 63 | `agents/reports/N1-01/APPLICATION_VERIFICATION.md` | 应用后验证 | `agents/reports/N1-01/` | 同 | **已落地（v0.2 应用后）** | 独立只读验证：修订完整性/链接/版本/问题关闭 |
+| 64 | `docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md` | 长期规划评估 | `docs/plans/` | 同 | **已落地（`PROPOSED`，待批准）** | 原生能力盘点/G1–G7 差距/插件证据/方案 A/职责边界；未安装插件 |
+| 65 | `scripts/harness/ready_set_check.ps1` | 只读校验脚本 | `scripts/harness/` | 同 | **已落地（T-048 第二批）** | 解析 TASKS §4.3 depends_on，计算 ready-set/blocked/unknown |
+| 66 | `scripts/harness/budget_warn.ps1` | 只读校验脚本 | `scripts/harness/` | 同 | **已落地（T-048 第三批）** | 解析 TASKS §4.4 + 会话 tokenUsage，输出预算预警 |
+| 67 | `agents/reports/HARNESS-T050/GOAL_RALPH_EVIDENCE.md` | T-050 证据 | `agents/reports/` | 同 | **已落地** | goal-round-driver / tool-ralph 只读实测与差距结论 |
+| 68 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE.md` | T-037 验收报告 | `agents/reports/N1-01/` | 同 | **已落地（`BLOCKED`，v1.1）** | N1 出口验收：8 条条件满足 3/部分 1/未满足 4 |
+| 69 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_REVIEW.md` | 验收复核 | `agents/reports/N1-01/` | 同 | **已落地** | 独立复核 `PASS WITH ISSUES`（BLOCKED 判定成立） |
+| 70 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_ADDENDUM.md` | 验收补充记录 | `agents/reports/N1-01/` | 同 | **已落地** | D-01…D-05 已裁定；T-037 仍 BLOCKED（剩余 4 项）；不覆盖原报告 |
+| 71 | `agents/reports/HARNESS-USAGE/TOKEN_USAGE_AUDIT_20261031.md` | Token 审计 | `agents/reports/` | 同 | **已落地** | 26 会话统计/Top10/重复证据/缺口；`62F0F441…` |
+| 72 | `scripts/harness/token_ledger.ps1` | 只读校验脚本 | `scripts/harness/` | 同 | **已落地（T-052）** | 解析 §4.5 记账 + 基线对照 |
+| 73 | `docs/operations/SESSION_PHASES.md` | 阶段归属登记 | `docs/operations/` | 同 | **已落地（T-054）** | 阶段预算唯一归属依据；跨阶段会话标 UNKNOWN |
+| 74 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.2.md` | 历史基线 v0.2 | `docs/product/` | 同 | **已落地（只读保留）** | v0.3 批准后原样保留；SHA256 `81557E8B23BF6C642F6AF2FF53DE3236F3CA9696C312ECE454CC0ADA2BA9B2E1`（26,620 B / 293 行） |
+| 75 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.3.md` | v0.3 候选稿（应用来源） | `docs/product/` | 同 | **已落地（应用来源保留，已应用为 v0.3 基线）** | SHA256 `B350C582E1130781B221F722456190EEB2FAF4B120529A5C9081E97F6291ED91`（29,988 B / 302 行） |
+| 76 | `agents/reports/N1-01/N1_V03_REVIEW.md` | v0.3 fresh 复核 | `agents/reports/N1-01/` | 同 | **已落地（`PASS WITH ISSUES`，P0=0/P1=0）** | 建议提交用户批准；SHA256 `8CCA4BA61B5A45E1BE79F7EDB445055C869B4C31B4F59FE1DEB38C799721E759`（5,571 B / 44 行） |
+| 77 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2.md` | T-037 N1 出口验收 v2 | `agents/reports/N1-01/` | 同 | **已落地（PASS 7/8 + #1 用户已接受残余）** | 不覆盖 v1.1；SHA256 `D1D2F63385E88AEE33A0C4146214AADD9A137C4E3BBEB7D0158B631FE7C6713C`（13,190 B / 133 行） |
+| 78 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2_REVIEW.md` | T-037 v2 独立复核 | `agents/reports/N1-01/` | 同 | **已落地（`PASS WITH ISSUES`，P0=0/P1=1/P2=4；P1-01 已关闭）** | SHA256 `DF8999C037F53DBEE23E97678E5200B1DCB7AD967A442C2C7543B134FDC3780A`（5,904 B / 44 行） |
+| 79 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2_REVIEW_DELTA.md` | T-037 v2 delta 复核 | `agents/reports/N1-01/` | 同 | **已落地（delta `PASS WITH ISSUES`，P0=0/P1=0；P2-03/04/05 已响应）** | SHA256 `3B6EAE8DC7DC2D85D433AC7E042B2FBA341D7A845D2256F01774630C8FD9D723`（4,353 B / 41 行） |
+| 80 | `agents/reports/N2-00/CONSTRAINTS_CHECKLIST.md` | N2-00 约束清单 | `agents/reports/N2-00/` | 同 | **已落地（M6，2026-11-16）** | C-*/R-*/U-* 编号约束与评审清单；SHA256 `3C9C644DC1C69700CF56B5E86C29C96A67976F6D11E4738BD022078D3D9C353B`（10,783 B / 140 行） |
+| 81 | `docs/architecture/DOMAIN_MODEL.md` | N2-01/02 领域模型（Accepted v1.2） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | O-01…O-20、写入契约、知识基座 §13；SHA256 `347B471CD19D2E2FA710B80DC19A8C5CAC68270758DF4A971C37A807AD2CC54C`（23,681 B / 259 行） |
+| 82 | `agents/reports/N2-11/N2-00_01a_PRECHECK.md` | N2-00/01a 预评审 | `agents/reports/N2-11/` | 同 | **已落地（`PASS WITH ISSUES`，P0=0/P1=4/P2=7；P1 已按 M8b 修订）** | SHA256 `27AAB7C7DDC980CEED1592AA0F5464E3AE24C4681CAB4ED2DD34DDF4680EA326`（8,657 B / 59 行） |
+| 83 | `docs/architecture/EVIDENCE_AND_PROVENANCE.md` | N2-03 证据与溯源模型（Accepted v1.0） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | 原文版本/坐标/指纹/失效检测/证据链；SHA256 `49FFB46EED21AB899E4A2BA02C222EDD280328E1C54BC16D0D23A9B587A1172A`（10,893 B / 164 行） |
+| 84 | `docs/architecture/NARRATIVE_MODEL.md` | N2-04 叙事模型（Accepted v1.1） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | Event/NU/RKS、三时间轴、揭示边界、防剧透语义；SHA256 `FA6BC5BBAC22BB7ADB54B757324BC39A7B828E637D64699B9D6648A61A9B45D7`（12,444 B / 177 行） |
+| 85 | `docs/architecture/MODULE_BOUNDARIES.md` | N2-05 模块边界（Accepted v1.0） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | M-01…M-10 职责/禁止职责/依赖 DAG/R-07；SHA256 `263C9DCEE0DB04C29659E714ED0497892391965CBA28E97076B0054F0CC05C2C`（9,184 B / 133 行） |
+| 86 | `docs/architecture/DATA_FLOW.md` | N2-06 数据流（Accepted v1.1） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | P0–P7 阶段/事务/幂等/恢复、LLM 上下文与 token 预算；SHA256 `0658C3B624A2AB908CC09EA5C14AE46DF243E26D01E06F350FDCCC24983C390A`（10,480 B / 140 行） |
+| 87 | `docs/architecture/INCREMENTAL_UPDATE.md` | N2-07 增量更新（Accepted v1.0） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | 受影响范围/幂等/恢复/冲突、R-05 自评；SHA256 `92A5F1B55DE32227C7830560D12D83F0C5D87FC5D303F0B4391AE2CA27DFBEC1`（9,157 B / 130 行） |
+| 88 | `docs/architecture/DATA_ARCHITECTURE.md` | N2-08 数据架构（逻辑）（Accepted v1.1） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | 逻辑实体/schema 归属/迁移/成本字段；无 DDL；SHA256 `FF7DCD4980BB6CF94CCE264EA5C4DD0A383B39AB1BCAF7913EE5A73B58FF93D2`（14,283 B / 192 行） |
+| 89 | `docs/architecture/SYSTEM_ARCHITECTURE.md` | N2-10 架构基线（Accepted v1.3） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；用户 N2-12 批准）** | 合并清单/自评/运行与恢复/PG-01…12；SHA256 `126427728FBC8F2E36B3A78F4392D908C410CD568A239B4D6A4233729F634C93`（16,009 B / 216 行） |
+| 90 | `docs/decisions/ADR/ADR-001-domain-concepts-candidate-canonical.md` | ADR-001 三概念分离/写入契约 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `7C1D2EEDAEC23A020B26601DF117CDCE91D4C92E511DFCD7C8F33B548A0058A9`（2,440 B / 46 行） |
+| 91 | `docs/decisions/ADR/ADR-002-unified-assertion-controlled-predicates.md` | ADR-002 统一 Assertion/受控谓词 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4CB1DDAF77E39841C1CEC0D0838AF8D5A297CB1832AC6E1691AE076FE11843FF`（2,354 B / 46 行） |
+| 92 | `docs/decisions/ADR/ADR-003-evidence-provenance-immutable-versions.md` | ADR-003 证据/不可变版本 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4EC8537E9277F2CEEDD9B51BDEB3D9EEB16649D9DC56CC671D8B0683B62165D4`（2,305 B / 46 行） |
+| 93 | `docs/decisions/ADR/ADR-004-layered-candidate-canonical-governance.md` | ADR-004 分层候选/权威治理 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `A76C5165F6A35B399BAC5E1D480E6BEDEEA822F4C826300EC7A052D30524F8CD`（2,334 B / 46 行） |
+| 94 | `docs/decisions/ADR/ADR-005-reimplement-runtime-pg-acceptance.md` | ADR-005 运行状态机/PG 验收 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `F732AAAF989B18B241B5C1B55923D9BD539715CF5A2FE2F44FA78D12F955AB63`（2,324 B / 45 行） |
+| 95 | `docs/decisions/ADR/ADR-006-modular-monolith-boundaries.md` | ADR-006 模块化单体/边界 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4F60025D7094377D4ECC1EE99F1C99AD9E94213A135127699A9F207468090B15`（2,103 B / 45 行） |
+| 96 | `docs/decisions/ADR/ADR-007-hybrid-route-pg-candidate.md` | ADR-007 技术路线 B/PG 候选 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `EED26489A72D8D8C224F2B16ED7442797678612939AD4E46E3637DE332C8C291`（2,358 B / 46 行） |
+| 97 | `docs/decisions/ADR/ADR-008-reader-first-rks-spoiler-semantics.md` | ADR-008 读者优先/RKS/防剧透 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4CA1CFC3B341DA50A440152A448765B02253511AD35ADCCDEDCB374E9D6EEF0A`（2,339 B / 46 行） |
+| 98 | `docs/decisions/ADR/ADR-009-blueprint-layering-version-governance.md` | ADR-009 Blueprint 分层/版本治理 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `17C788157DA04BBCD889C04F31E5F7B05F64C2277D96C30A7F6FFFE67F50DA22`（2,527 B / 46 行） |
+| 99 | `agents/reports/N2-11/arch-review.md` | N2-11 独立架构评审 | `agents/reports/N2-11/` | 同 | **已落地（PASS WITH ISSUES；P0=0/P1=6/P2=10）** | SHA256 `F5DEC1B8742529561D8D165BC2D4A6FFC8D15C9C7CA7D694B7917C729524F2A9`（9,941 B / 92 行） |
+| 100 | `agents/reports/N2-11/arch-review-delta.md` | N2-11 delta 1 复核 | `agents/reports/N2-11/` | 同 | **已落地（P0=0/P1=2/P2=12）** | SHA256 `9DFAE4ABC9B248B9E868B0E372B018AAE3BE31F158924480682012BC7467FF0B`（6,792 B / 49 行） |
+| 101 | `agents/reports/N2-11/arch-review-delta2.md` | N2-11 delta 2 最终复核 | `agents/reports/N2-11/` | 同 | **已落地（P0=0/P1=0/P2=10；可条件进入 N2-12）** | SHA256 `28EDE3019D4610E7E1CCE2A6C0F362D609BF5C5315737B4B81CC873DAC6EE4C7`（7,319 B / 58 行） |
+| 102 | `agents/reports/N2-12/ARCH_REVIEW_PACKAGE.md` | N2-12 用户架构评审包 | `agents/reports/N2-12\` | 同 | **已提交；用户 2026-11-17 批准（N2-12-D1/D2/D6）** | 提交清单/评审结论/决策请求；SHA256 `4B3A6F801DDCE2F97EAB417D7ABFD0AAFE2AEE59CEEF4D8109143EC9EC6BB687`（7,913 B / 104 行） |
+| 103 | `agents/reports/N2-12/PG_NO_DOCKER_ADDENDUM.md` | 无 Docker 原生 PG 验收补充 | `agents/reports/N2-12\` | 同 | **已落地（P1 实测；N3-PG-ENV-01 已采纳）** | 原生 PG 18.6 隔离集群冒烟证据；SHA256 `CD06ADC1EBC2B3D4D494ADCA1284207F35EA0B641000BB29679FC54BAAFC881A`（4,513 B / 56 行） |
+| 104 | `docs/plans/N3_PG_ACCEPTANCE_PLAN.md` | N3 PG 验收执行方案（P3 设计稿） | `docs/plans/` | 同 | **已落地（设计稿；N3 已启动，PG-01…12 待执行）** | 原生 PG 环境/脚本接口/PG-01…12/证据/验收/风险；SHA256 `A139D703A292DF1581BB8ABBEF0FE984740BE551EA367F570C68B238F8CF67C1`（8,004 B / 97 行） |
+| 105 | `src/README.md` | N3 工程骨架说明 | `src/` | 同 | **已落地（N3 骨架；无依赖）** | 目录规划/状态机落地/边界；SHA256 `4F1A23E95FE37308AC12270416E022778329DAD788BFD1701963C6662830080E`（1,988 B / 33 行） |
+| 106 | `migrations/001_runtime.sql` | runtime schema 迁移（真实 PG） | `migrations/` | 同 | **已落地（N3；10 表；已真实 PG 应用）** | run/job/checkpoint/lease/budget/unknown/stage/token/audit；SHA256 `5947F1FAC30CCE539C45FFECC8FA6BF9B67AE1114475C6E057424264F879176B`（4,742 B / 123 行） |
+| 107 | `migrations/002_runtime_functions.sql` | runtime PL/pgSQL 操作 | `migrations/` | 同 | **已落地（N3；12 函数；已真实 PG 应用）** | claim/heartbeat/commit/unknown/reconcile/budget/stage/complete/fail；SHA256 `751F694524F7890746827E43BE6AEAB4809BD14C4C8D5EE605FEE6AB8648D21B`（8,499 B / 186 行） |
+| 108 | `tests/README.md` | N3 验收矩阵说明 | `tests/` | 同 | **已落地（N3 骨架）** | PG-01…12 矩阵与证据约定；SHA256 `55E250A0F53CDAE15AACAC7980AF1DED68CA6D6A3EEA3DEFA06AA27B37D1FDE6`（1,472 B / 27 行） |
+| 109 | `scripts/harness/pg_local_acceptance.ps1` | 原生 PG 验收 harness（无 Docker） | `scripts/harness/` | 同 | **已落地并冒烟通过（exit 0）** | init/start/stop/status/apply/smoke/cleanup；SHA256 `B5835F2297361C53414FDC420A2510520C7A440E8E92F19E9F4FAEF342F65728`（6,135 B / 169 行） |
+| 110 | `artifacts/evidence/N3-PG/HARNESS_SMOKE_20261117.md` | N3 harness 端到端冒烟证据 | `artifacts/evidence/N3-PG/` | 同 | **已落地（exit 0；10 表/12 函数）** | 命令/环境/结果/清理/修复记录；SHA256 `A2B2BFDDEA47644542A326E33EA35BBB5081CF0390493D046492FCF3418328C9`（1,890 B / 25 行） |
+
+| 111 | `migrations/003_runtime_guards.sql` | runtime 预算守卫/revision pin | `migrations/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `0EAAC13D1CCC6DB37EC1BCE209E0E2C0E4D7CBB6702F4CEA9E31C355319BFB23`（3484 B / 80 行） |
+| 112 | `migrations/004_derived.sql` | derived 最小域 | `migrations/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `387EAA8CF9BAF0D76A4338B1BF16191028062C77A680E9EDA97DD71BF62C648E`（2468 B / 55 行） |
+| 113 | `tests/pg/PG-01a.sql` | PG-01 崩溃前 A | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `F7E003FE90C99366ABB1CD10CD2216CE6A49463289D5CADD4E5CFF2EE71CA8FA`（825 B / 16 行） |
+| 114 | `tests/pg/PG-01b.sql` | PG-01 崩溃恢复 B | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `1FC857CA03DDECDA415AE0AB8010202B84E9D30C55920AEDBE6C6FA2CBEF00CE`（1523 B / 25 行） |
+| 115 | `tests/pg/PG-02.sql` | PG-02 租约接管/fencing | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `D7A634E7E17C444E5CA72D475CF8C88D9317E0AAB3CE76F3632CC4F5D30595AC`（1067 B / 19 行） |
+| 116 | `tests/pg/PG-03.sql` | PG-03 未知结果对账 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `F7E34E36EAF58D4A136902E9672B8F61071767E6A4ED9AC017C0A85F32D392C8`（1293 B / 27 行） |
+| 117 | `tests/pg/PG-04.sql` | PG-04 预算超限出口 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `F9F8DDF98FBAC5F2281070B10A2D218927B5856F8A49E0917D8339379BC3AF6E`（1560 B / 30 行） |
+| 118 | `tests/pg/PG-05.sql` | PG-05 失败不降级 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `F1DF82E2D9D488BBD6274CC29C5FEA7FC40ECC23E69C576C5FAFC57BEF1C2E8E`（1075 B / 21 行） |
+| 119 | `tests/pg/PG-06.sql` | PG-06 并发单写者 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `FD9A40AA659DD27EDCE3B4516C8001C842859F04BA7B5298AEE4E21B8A21D3E7`（862 B / 17 行） |
+| 120 | `tests/pg/PG-07_setup.sql` | PG-07 备份前数据 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `99D168056107E89957C0BFA69451228966A269B46975820FF83D4C7A58553FAC`（587 B / 15 行） |
+| 121 | `tests/pg/PG-07_verify.sql` | PG-07 恢复后校验 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `77A305F36A43451C61A2B2368E329E6E0AC74B07657E6D10BD19FA566519BD47`（686 B / 14 行） |
+| 122 | `tests/pg/PG-08_migration.sql` | PG-08 探针迁移 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `2573FF78FB96C633D9336AC97E7191AEF4FB24359E24A6CA2AB4A5E9CA702A68`（309 B / 9 行） |
+| 123 | `tests/pg/PG-08_rollback.sql` | PG-08 回滚 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `78EE61D4F46CBFD041C1E0B33798C9D086527D8ABA6027389541F9FB867AC7F2`（171 B / 4 行） |
+| 124 | `tests/pg/PG-08_verify_applied.sql` | PG-08 迁移后校验 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `CA46DBF10F0624AC74212CD90209672C2288D8B76D4D94A8243DC0DD500B40B9`（353 B / 9 行） |
+| 125 | `tests/pg/PG-08_verify_rolledback.sql` | PG-08 回滚后校验 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `FC70585C378568CE6F552ADF72BB95561B31DAB2666628F3832A75EE05732B7B`（415 B / 9 行） |
+| 126 | `tests/pg/PG-09.sql` | PG-09 D1 阈值/终局门 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `DB4A840060A0AC98C316F97200BDC1B0CA368548AD4FC611077B1995AFAAF429`（1353 B / 25 行） |
+| 127 | `tests/pg/PG-10.sql` | PG-10 派生原子性 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `81E77F9E2C29D3B86D3FF5437B7D9C4A969CEB603702D89993657C38E5C4DFF4`（1891 B / 29 行） |
+| 128 | `tests/pg/PG-11.sql` | PG-11 D9 revision pin | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `27A9B791E08212A93322DC935E96DC0BFCE4C72C4BEB5D81DE105B17B92BD27B`（963 B / 17 行） |
+| 129 | `tests/pg/PG-12.sql` | PG-12 D8 预留释放 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `B19527707A5BF11A2CCAF62AE2D41B4B8CCE2EFFE4174031CD13E4388B1D0F5B`（1380 B / 29 行） |
+| 130 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md` | PG-01…12 验收汇总报告 | `artifacts\evidence\N3-PG/` | 同 | **已落地（12/12 PASS；DB 级）** | PG-01…12 验收汇总；SHA256 `703FD048F9080559012C15CB160720377E8FA93FBDA3BBCD61B3B381E8B34CBC`（3635 B / 49 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **130**；磁盘 **137** = 登记 130 + 7 份未登记 TECH-AUDIT 材料。
+
+> 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
+
+---
+
+## 3. 计划创建（当前不存在，勿误判为已完成）
+
+| 文件 | 目标位置 | 阶段 | 前置批准 |
+|---|---|---|---|
+| `docs/product/PRODUCT_VISION.md`、`REQUIREMENTS.md` | `docs/product/` | N1 | AD-07 + D-01…D-05 |
+| `docs/architecture/DOMAIN_MODEL.md`、`DATA_ARCHITECTURE.md` | `docs/architecture/` | N2 | N2 批准 |
+| `docs/decisions/ADR/ADR-001…` | `docs/decisions/ADR/` | N2 | 用户批准后 |
+| `docs/plans/MASTER_PLAN.md`（迁移） | `docs/plans/` | S3a | DS-D-06 + AP-12 |
+| `docs/operations/QUALITY_GATES.md` | `docs/operations/` | Phase F | AP-08/AP-09 |
+| `docs/operations/PERMISSION_MATRIX.md` | `docs/operations/` | Phase D | AP-05 |
+| `docs/operations/TECHNICAL_RISK_REGISTER.md`（迁移） | `docs/operations/` | S3b | AP-12 |
+| `config/skills/SKILLS_CATALOG.md` | `config/skills/` | Phase C | AP-03 / HD-01 |
+| `config/mcp/MCP_DESIGN.md` | `config/mcp/` | Phase E | HD-03（默认 0 安装） |
+| `.dsh/skills/<name>/SKILL.md`（15 个） | `.dsh/skills/` | Phase C | AP-03 |
+| `scripts/harness/*.ps1` | `scripts/harness/` | Phase F | AP-08/AP-09 |
+| `archive/startup_package/`、`archive/superseded/` | `archive/` | S3a/后 | AP-12 |
+| `src/`、`tests/`、`migrations/`、`data/samples/` | 根 | N3 | N2 批准 + D-09/D-10 + T-BLK-01/02 |
+
+---
+
+## 4. 迁移批次与前置
+
+| 批次 | 文件 | 前置（全部满足才执行） |
+|---|---|---|
+| **S3a** | #5–#9（5 个） | ① DS-D-06 首次 Git 提交（**未批准 → 冻结**）；② AP-12；③ 迁移前备份；④ 同批更新本表 + `README.md` + `PROJECT_STATE.md`（AP-01） |
+| **S3b** | #10–#19（10 个） | **按路线 A 不执行**；仅当用户另行授权"仅超链接更新"时重新评估 |
+
+---
+
+## 5. 变更日志
+
+| 日期 | 变更 | 依据 |
+|---|---|---|
+| 2026-10-31 | 建立本表；登记 19 个现有文件；S1 三个新文件已落地；证据组路线 A 原位保留；迁移冻结 | DS-D-01/03/05/07/08/09 |
+| 2026-10-31 | 登记 `PROJECT_STRUCTURE_ALIGNMENT.md`（20）、`AGENTS_MD_PROPOSAL.md`（21）、`AGENTS.md`（22，AP-17） | AG-01…AG-06 |
+| 2026-10-31 | 登记 `EVIDENCE_AGENTS_MD_INHERITANCE.md`（23）、`PROJECT_STATE_UPDATE_DRAFT.md`（24） | 状态同步要求 |
+| 2026-10-31 | **AP-01 批准并应用**：`PROJECT_STATE.md` 更新（旧哈希 `E0015AC3…`）；本表第 1 行与 README §7 同步登记 | 用户批准 AP-01 |
+| 2026-10-31 | **AP-04 收尾**：新增 `artifacts/evidence/AP-04/EVIDENCE_V2_TEAM_INHERITANCE.md`（第 25 个受管文件）；`PROJECT_STATE.md` 更新（V2 `VERIFIED`、V8 `NOT_RUN`） | 用户批准 AP-04 |
+| 2026-10-31 | **S2 治理结构**：登记 #26–#49（根级治理文档 5、`docs/` 10、`agents/` 4、`artifacts/` 4、`config/` 1）；`AGENTS.md` 升 v1.0.1（仅 Part C 事实维护）；A/B/C 文档一致性修正；独立校验后修正 `PROJECT_STATE.md` §9 的 25→49 计数并定稿为 19,562 B / SHA256 `4B63E1AA0E297630EE738DA5E788A5FE8E580B2D23EB8C7538EFFDED8DC2ED6D` | 用户授权 S2（2026-10-31） |
+| 2026-10-31 | **N1/N2 准备**：登记 #50–#53（2 角色契约、N1 需求草案、N2 任务计划，均未实例化/未批准）；`PROJECT_STATE.md` 更新为 21,201 B / SHA256 `4B63E1AA0E297630EE738DA5E788A5FE8E580B2D23EB8C7538EFFDED8DC2ED6D`；未创建 `src/`、未移动文件、未执行 Git | 用户指令（2026-10-31） |
+| 2026-10-31 | **AD-07 批准 + N1 评审材料**：登记 #54–#57（决策单、N1.5 准备、评审包、独立评审）；`PROJECT_STATE.md` 更新为 23,189 B / SHA256 `27534A2F3713AB68BDED12B8824C85DC4C77E5A184E81549380F5C0721765EB5`；`TASKS.md` 新增 T-032…T-038；N1 已启动、N2 未启动 | 用户批准 AD-07（2026-10-31） |
+| 2026-10-31 | **N1 修订草案 + 三轮复审**：登记 #58–#61（REV-DRAFT-3、REVISION_REVIEW、ROUND2、ROUND3）；`PROJECT_STATE.md` 更新为 24,978 B / SHA256 `4B63E1AA0E297630EE738DA5E788A5FE8E580B2D23EB8C7538EFFDED8DC2ED6D`；基线 `N1_PRODUCT_REQUIREMENTS.md` 哈希未变（未改）；P0/P1 全关闭，P2 残留待 v0.2 同批消解 | 用户授权修订草案 + 独立复审（2026-10-31） |
+| 2026-10-31 | **工程规范 C10（Read Once, Reference Many）**：`AGENTS.md` v1.0.2（20,438 B / `4374F7CE…`）；`PROJECT_STATE.md` 更新为 25,474 B / `BADA9346…`；`ENGINEERING_RULES.md` §5、`CONTEXT_HANDOFF.md` §2、`TASKS.md` 模板同步；**未新建文件（仍 61 受管）、未改 N1 基线/D 状态** | 用户指令（2026-10-31） |
+| 2026-10-31 | **N1 需求基线 v0.2 应用**：`N1_PRODUCT_REQUIREMENTS.md` 更新为 v0.2（26,620 B / `81557E8B…`）；v0.1 原样保留为 #62（`499FAA64…`）；新增 #63 应用后验证报告；`PROJECT_STATE.md` 更新为 26,020 B / `5F350292…`；**未裁决 D/Q、未启动 N2/N1.5/T-030、无代码/Git** | 用户批准 REV-DRAFT-3 应用（2026-10-31） |
+| 2026-10-31 | **工程规范：无进展停止与升级**：`ENGINEERING_RULES.md` 新增 §6（3 次规则/第一次升级/六要素停止报告/禁止绕过）；`AGENTS.md` 升 v1.0.3（21,660 B / `5909353D…`，仅 Part C 新增 C11）；`PROJECT_STATE.md` 更新为 26,526 B / `21BA018A…`；插件调查（loop-guard/think-like-codex/dsh-budget）**只读、未安装**，登记 BL-015/T-045/T-046；**未新建文件（仍 63 受管）、未改 N1 基线/D 项/N2 状态** | 用户指令（2026-10-31） |
+| 2026-10-31 | **长期规划与恢复评估**：新增 #64 `docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md`（`PROPOSED`）；专项 Research Agent 只读扫描（未安装）；登记 T-047/T-048/T-049、BL-016；**仅评估，未改 Harness 配置/N1/N2 状态、无代码/Git** | 用户指令（2026-10-31） |
+| 2026-10-31 | **方案 A 四批落地 + T-050**：新增 #65 `ready_set_check.ps1`、#66 `budget_warn.ps1`、#67 `GOAL_RALPH_EVIDENCE.md`；TASKS §4.3/§4.4；`PROJECT_STATE.md` 更新为 29,352 B / `6AD74970…`；T-046 裁定不引入插件（BL-015 REJECTED）；脚本实测 ready 2/blocked 7，预算 N1 84.8% WARN | 外部工程裁定 CONSULT-01（2026-10-31） |
+| 2026-10-31 | **T-037 N1 出口验收（BLOCKED）**：新增 #68 验收报告（v1.1）、#69 独立复核（`PASS WITH ISSUES`）；`DECISIONS.md` §3.1 补齐待决登记；`TASKS.md` T-037 → `BLOCKED`；`PROJECT_STATE.md` 更新为 29,966 B / `C799BD29…`；**未裁决任何事项、未执行 N1.5、未启动 N2** | 用户指令（2026-10-31） |
+| 2026-10-31 | **D-01…D-05 正式工程裁定记录**：`DECISIONS.md` §1.1（原文要点+编号核对）、§2、§3.1；`PROJECT_STATE.md` §4/§8/§10；`TASKS.md` T-022 完成、T-037 依赖更新、新增 T-051；新增 #70 验收补充记录（不覆盖原报告）；`PROJECT_STATE.md` 更新为 31,590 B / `E35CDBCE…`；**Q-01/S1–S11/D-09/Q-10/阈值仍待用户决定；T-037 保持 BLOCKED；未启动 N2** | 用户转达的正式工程裁定（2026-10-31） |
+| 2026-10-31 | **Token 使用控制落地（T-052）**：`ENGINEERING_RULES.md` §7、`AGENTS.md` v1.0.4（`33A937BC…`，仅 Part C 新增 C12）、`TASKS.md` §4.5/§4.6、新增 #72 `token_ledger.ps1`；`PROJECT_STATE.md` 更新为 32,658 B / `40A911B9…`；观测起点 `BASELINE-T-052` 已记；**未改 Harness 配置/未装插件/未启动 N1.5/N2/P2** | 用户 + 总控 ChatGPT 裁定（2026-10-31） |
+| 2026-10-31 | **阶段预算口径修正（T-054）**：新增 #73 `SESSION_PHASES.md`；`budget_warn.ps1` v2 阶段级聚合（去重/跨阶段 UNKNOWN）；`TASKS.md` §4.4/§4.7（删除遗留重复预算表行）；复算 N0 582,562 / N1 1,031,035（51.6%）/ UNKNOWN 3,001,056；旧 123.1%/124.3% 告警作废；2M 基准未调整；`PROJECT_STATE.md` 更新为 33,525 B / `BA414046…` | CONSULT-02 裁定（2026-10-31） |
+| 2026-11-16 | **N1 v0.3 批准与登记（T-056/S3）**：`N1_PRODUCT_REQUIREMENTS.md` 由 v0.2 升为 v0.3（31,121 B / `229CB4F7…`）；v0.2 原样保留为 #74；v0.3 候选稿（应用来源）登记 #75；fresh 复核报告登记 #76；README/PROJECT_STATE 同批更新；`TASKS.md` T-056 `DONE`；`DECISIONS.md` §2 登记 N1-v0.3 批准 | 用户批准 v0.3（2026-11-16）+ T-056 授权 + `N1_V03_REVIEW`（PASS WITH ISSUES，P0=0/P1=0） |
+| 2026-11-16 | **N1 出口验收 PASS + N2 启动（M2–M5）**：登记 #77 `N1_EXIT_ACCEPTANCE_v2.md`（v2.1-r2）、#78 M3 复核、#79 M3b delta；登记数 76→79；`TASKS.md` T-037/T-038 `DONE`；`DECISIONS.md` §1.4/§2 N1-EXIT/N2-START；`PROJECT_STATE.md` §1/§2/§4/§9.1/§10 同步；磁盘 86 | T-037 v2 + M3/M3b 复核 + 用户"继续 N2 主体"授权 |
+| 2026-11-16 | **M6：N2 计划状态更新 + N2-00 约束清单**：#53 更新为 v0.2 `ACTIVE`（`0B803180…`）；新增 #80 `agents/reports/N2-00/CONSTRAINTS_CHECKLIST.md`（`3C9C644D…`）；登记数 79→80；README 80 / agents 22；磁盘 87 | N2-00 任务（N2 计划 §2.1）+ N2 启动授权 |
+| 2026-11-16 | **M7/M8：N2-01a 草案 + 预评审**：新增 #81 `docs/architecture/DOMAIN_MODEL.md`（N2-01a DRAFT v0.1.1，`3E36E190…`）、#82 `agents/reports/N2-11/N2-00_01a_PRECHECK.md`（PASS WITH ISSUES，`27AAB7C7…`）；登记数 80→82；README 82 / docs 20 / agents 23；磁盘 89 | N2-01a + M8 预评审（P1 已修订） |
+| 2026-11-16 | **M9/M10：N2-01 定稿 + N2-02/03**：#81 更新为 N2-01/02 定稿 v1.1（`589A0887…`，256 行）；新增 #83 `docs/architecture/EVIDENCE_AND_PROVENANCE.md`（N2-03 v1.0，`1439768E…`）；登记数 82→83；README 83 / docs 21；磁盘 90 | N2-01/02/03 定稿（待 G1） |
+| 2026-11-16 | **M11：N2-04/05 定稿**：新增 #84 `NARRATIVE_MODEL.md`（N2-04 v1.0，`81579920…`）、#85 `MODULE_BOUNDARIES.md`（N2-05 v1.0，`C276F4B1…`）；登记数 83→85；README 85 / docs 23；磁盘 92 | N2-04/05 定稿（待 G1/G2） |
+| 2026-11-16 | **M12：N2-06/07 定稿**：新增 #86 `DATA_FLOW.md`（N2-06 v1.0，`0EF8DCE5…`）、#87 `INCREMENTAL_UPDATE.md`（N2-07 v1.0，`DCDA3B40…`）；登记数 85→87；README 87 / docs 25；磁盘 94 | N2-06/07 定稿（待 G2） |
+| 2026-11-16 | **M13：N2-08/09 定稿**：新增 #88 `DATA_ARCHITECTURE.md`（N2-08 v1.0，`7A2ECFD9…`）、#89 `SYSTEM_ARCHITECTURE.md`（N2-09 v1.0，`914C6B83…`）；登记数 87→89；README 89 / docs 27；磁盘 96 | N2-08/09 定稿（待 G2；N2-10 合并基线） |
+| 2026-11-16 | **M14：N2-10 基线合并 + 8 份 ADR**：#89 更新为 N2-10 v1.1 `Proposed`（`D13E55F5…`，208 行）；新增 #90–#97 ADR-001…008（`Proposed`）；登记数 89→97；README 97 / docs 35；磁盘 104 | N2-10 合并与 ADR 提案（待 N2-11/N2-12） |
+| 2026-11-17 | **M15/M15b：N2-11 评审与 P1 修订**：#81/#84/#86/#88/#89 更新为修订版（DOMAIN v1.2 `C9E6BD6A…`、NARRATIVE v1.1 `FC9DE8EE…`、DATA_FLOW v1.1 `560CB6F7…`、DATA_ARCH v1.1 `5F206132…`、SYSTEM v1.2 `1B73D70C…`）；新增 #98 ADR-009（D-01）；登记数 97→98；磁盘 106（含未登记 N2-11 评审材料） | N2-11 评审 P1 关闭 + ADR 补充 |
+| 2026-11-17 | **M15c/M16：P1 全部关闭 + N2-12 评审包**：#81/#84/#86/#88/#89/#90 更新为 M15c 修订哈希（`D54F0CC5…`/`544B0F1D…`/`1281860C…`/`AAD4ED5B…`/`5BC7F4E7…`/`D078EF81…`）；#35 ADR 索引更新为 9 份；新增 #99–#101 N2-11 评审/delta/delta2、#102 N2-12 评审包；登记 98→102、磁盘 109 | delta2 复核（P0=0/P1=0）+ M16 提交 |
+| 2026-11-17 | **无 Docker PG 可行性（P1）**：新增 #103 `PG_NO_DOCKER_ADDENDUM.md`（原生 PG 18.6 隔离集群冒烟，`CD06ADC1…`）；#102 评审包更新（`4B3A6F80…`）；登记 102→103、磁盘 110 | 用户批准的无 Docker PG 方案（P1） |
+| 2026-11-17 | **P2/P3：N3 原生 PG 环境采纳 + 方案设计**：新增 #104 `docs/plans/N3_PG_ACCEPTANCE_PLAN.md`（P3 设计稿，`A139D703…`）；DECISIONS §1.5 / N3-PG-ENV-01；登记 103→104、磁盘 111 | 用户目标指令 "P2-P3" |
+| 2026-11-17 | **N2 架构批准收口**：SYSTEM v1.3 与 ADR-001…009 转 `Accepted`；DECISIONS §1.6 / N2-ARCH-BASELINE / N3-START；TASKS T-057 `DONE`；登记仍 104（无新增文件） | 用户目标指令 "N2和N3" |
+| 2026-11-17 | **N3 骨架 + harness 冒烟**：新增 #105–#110（src/README、migrations 001/002、tests/README、scripts/harness/pg_local_acceptance.ps1、evidence/HARNESS_SMOKE）；登记 104→110、磁盘 117；真实 PG 18.6 隔离集群冒烟 **exit 0**（10 表/12 函数）；`PG-01…12` 仍 `NOT_RUN` | N3 启动（用户指令"N2和N3"） |
+| 2026-11-17 | **N3 PG-01…PG-12 验收**：新增 #111–#130（migrations 003/004、tests/pg 17 个场景、验收汇总）；harness `-Action scenarios` **12/12 PASS，exit 0**；登记 110→130、磁盘 137；`DB_ACCEPTED`（runtime 范围） | N3 执行 |
+
+---
+
+*本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

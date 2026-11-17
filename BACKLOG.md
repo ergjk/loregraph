@@ -1,0 +1,36 @@
+# BACKLOG — 持久工程 Backlog（协议 §9）
+
+| 项 | 值 |
+|---|---|
+| 性质 | 持久 backlog；**不替代** `TASKS.md`（已排期任务）与 `PROJECT_STATE.md`（状态权威） |
+| 字段 | ID · 描述 · 优先级 · 状态 · 来源 · 依赖 · 下一步 · 验收标准 |
+| 状态词 | `OPEN` ｜ `PENDING`（待决策/待批准）｜ `BLOCKED` ｜ `DONE` ｜ `DROPPED`（须写理由） |
+| 来源 | `HARNESS_INVENTORY_REPORT.md` §3.4（`GAP-R-*`）、`HARNESS_PROTOCOL_ALIGNMENT.md`（`PA-G-*`）、`PROJECT_STRUCTURE_ALIGNMENT.md`（`DS-*`）、独立校验发现 |
+| 维护 | 首席工程代理；子代理只提案 |
+
+## 1. Backlog 条目
+
+| ID | 描述 | 优先级 | 状态 | 来源 | 依赖 | 下一步 | 验收标准 |
+|---|---|---|---|---|---|---|---|
+| BL-001 | V8 变更传播测试（临时 `AGENTS.local.md`） | P2 | `PENDING` | `PROJECT_STATE` §8 | 用户单独批准 | 提交测试方案并执行 | 更新/删除节被观测到，证据落盘 |
+| BL-002 | AP-17 证据（`EVIDENCE_AGENTS_MD_INHERITANCE.md`）归档到 `artifacts/evidence/AP-17/` | P2 | `BLOCKED` | 结构方案 §6/§8 | AP-12；迁移冻结 | 迁移批准后移动并登记 | 文件落位、FILE_MAP 更新、哈希记录 |
+| BL-003 | 首次 Git 提交后启用 S3a 迁移（项目书 4 + zip） | P1 | `BLOCKED` | DS-D-06 / AD-08 | 用户批准首次提交 | 提交决策 → 迁移批次 | `git status` 仅预期变更，引用更新完成 |
+| BL-004 | QA 角色缺失（协议 §5 要求独立验证） | P1 | `OPEN` | `PA-G-05` / 方案 Phase D | AP-05 / AP-07？ | Phase D 建立角色契约与 fresh QA 流程 | QA 独立复测一次并留证 |
+| BL-005 | 质量门禁 A–E 与负向测试 | P1 | `OPEN` | `GAP-R-10` / 方案 Phase F | Phase B/C/D 完成 | 编写 `QUALITY_GATES.md` + `scripts/harness/` | 3 项负向测试通过并留证 |
+| BL-006 | 证据落盘/索引/保留规范（`artifacts/evidence/` 规则细化） | P1 | `OPEN` | `GAP-R-08` / HD-09 | Phase F | 定义命名、脱敏、保留期、提交策略 | 规范成文并通过 2 个任务试用 |
+| BL-007 | 遥测/隐私/日志保留策略（产品遥测默认开启） | P2 | `PENDING` | `GAP-R-12` / HD-08 | 用户决定 | 提供选项与影响 | 决定记录入 `DECISIONS.md` |
+| BL-008 | Python 依赖与版本基线（pytest 未安装） | P2 | `PENDING` | `GAP-R-13` / D-10 / T-BLK-02 | N3 前 | 定基线并锁版本（需批准安装） | 可复现安装与测试证据 |
+| BL-009 | 应急响应规则（越界/泄密/覆盖事件） | P2 | `OPEN` | `GAP-R-15` | Phase B | 补入 `SECURITY_RULES.md` §8 | 处置流程成文 |
+| BL-010 | `AGENTS.local.md` overlay 使用与提交约定 | P3 | `PENDING` | `GAP-R-17` / HD-10 | 用户决定 | 给出建议 | 决定记录 |
+| BL-011 | 旧任务书落盘为项目文件（或并入 AGENTS.md 附录） | P3 | `OPEN` | `GAP-R-01` | Phase B | 提出最小方案 | 任务来源可追溯 |
+| BL-012 | `HARNESS_PROTOCOL_ALIGNMENT.md` 中"文件数 15"等历史表述更新 | P3 | `OPEN` | 独立校验（2026-10-31） | 文档修订授权 | 授权后小修 | 与现状一致且不改历史结论 |
+| BL-013 | `PROJECT_STRUCTURE_ALIGNMENT.md` §9.1 基线哈希随文件演进更新 | P3 | `OPEN` | 本批结构变更 | 文档修订授权 | 追加新文件哈希表 | 哈希与现状一致 |
+| BL-014 | N1.5 概念压力测试（是否引入） | P2 | `PENDING` | D-09 | 用户裁决 | 裁决后建任务 | 决定记录 + 任务登记 |
+| BL-015 | Agent 防死循环/预算插件评估：`@mrweicodes/dsh-loop-guard`、`think-like-codex`、`dsh-budget`（**已调查、未安装、未启用**；结论见 T-045） | P2 | `REJECTED`（CONSULT-01：不引入，profile 不变） | 用户指令 2026-10-31 / 协议 §6 | 无 | 不引入；如需重新评估须用户新批准 | 决定记录 `DECISIONS.md` CONSULT-01 |
+| BL-016 | 长期规划/恢复自动化：TASKS `depends_on`/预算字段、恢复声明模板、Phase F 只读校验脚本（ready-set/依赖环/预算汇总）；**触发条件**：人工成本不可接受且用户批准后才评估单点插件 | P2 | `IN_PROGRESS`（方案 A 四批已落地；Phase F 扩展待 N3） | T-047 评估 | T-049；N3 | 继续 Phase F 扩展（依赖环检查/时间预算） | 恢复声明可用；ready-set/预算汇总可自动校验；无第二总控 |
+
+## 2. 使用规则
+
+- 每个重大阶段开始前复查未完成项（协议 §9）；不得静默丢弃。
+- `PENDING` 项若超过一个阶段未决，须在阶段汇报中重申。
+- 状态变化需在 `PROJECT_STATE.md` §10 或对应任务证据中留痕；本表不复制项目阶段状态。

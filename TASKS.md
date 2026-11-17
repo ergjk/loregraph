@@ -1,0 +1,228 @@
+# TASKS — 任务台账索引（根索引 + `agents/tasks/` 明细双层）
+
+| 项 | 值 |
+|---|---|
+| 性质 | 任务台账**索引**（根索引 + `agents/tasks/<T-xxx>.md` 明细，DS-D-03） |
+| 状态权威 | 项目阶段、阻塞、批准状态以 `PROJECT_STATE.md` 为准；本表只记录**任务级**状态 |
+| 历史全量 | `HARNESS_INVENTORY_REPORT.md` §2（`T-DONE-01…12` / `T-WAIT-*` / `T-PLAN-*` / `T-BLK-*`）——不在此重复 |
+| 维护 | 首席工程代理；子代理只提交任务状态提案（不直接改本文件） |
+| 任务证据 | 机器证据落 `artifacts/evidence/<task-id>/`；子代理报告落 `agents/reports/` |
+
+## 1. 状态词
+
+| 状态 | 含义 |
+|---|---|
+| `TODO` | 已登记未开始 |
+| `IN_PROGRESS` | 进行中（须有 owner） |
+| `WAITING` | 等待用户批准/外部条件（非阻塞失败） |
+| `BLOCKED` | 有明确未解除阻塞（须写阻塞项与解除条件） |
+| `DONE` | 交付物与证据齐备，待复核 |
+| `ACCEPTED` | 用户/Lead 验收通过 |
+
+## 2. 当前任务
+
+| ID | 任务 | 状态 | 依赖/前置 | 证据/备注 |
+|---|---|---|---|---|
+| T-001 | S1 结构基础文件（README/FILE_MAP/.gitignore） | `DONE` | DS-D-05 | `FILE_MAP.md` |
+| T-002 | 协议载体 `AGENTS.md` 创建（AP-17） | `DONE` | AG-01…AG-06 | `EVIDENCE_AGENTS_MD_INHERITANCE.md` |
+| T-003 | 状态同步（AP-01，P-01…P-14） | `DONE` | AP-01 | `PROJECT_STATE.md` §10 |
+| T-004 | V2 Team 协议继承验证（AP-04） | `DONE` | AP-04 | `artifacts/evidence/AP-04/…` |
+| T-005 | 文档一致性修正 A/B/C | `DONE` | 用户批准 | 本批；`PROJECT_STATE.md` §10 |
+| T-006 | S2 治理结构骨架（docs/agents/artifacts/config + 根索引） | `DONE` | 用户授权（2026-10-31） | `FILE_MAP.md` #26–#49 |
+| T-007 | V8 变更传播测试 | `WAITING` | 用户单独批准 | 见 `PROJECT_STATE.md` §8 |
+| T-008 | S3a 迁移（项目书 4 + zip） | `BLOCKED` | DS-D-06 首次提交 + AP-12 | 迁移冻结中 |
+| T-009 | 首次 Git 提交范围与时机 | `WAITING` | AD-08 / DS-D-06 | HEAD 仍 unborn |
+| T-010 | AP-17 证据归档至 `artifacts/evidence/AP-17/` | `TODO` | AP-12 | 当前根目录原位保留 |
+| T-011 | Phase C：15 个 Skills + `SKILLS_CATALOG.md` | `TODO` | AP-03 / HD-01 | 规划见配置方案 §4 |
+| T-012 | Phase D：7 角色契约 + 权限矩阵 | `TODO` | AP-05 / HD-07 | `agents/roles/` 已建索引 |
+| T-013 | Phase E：`MCP_DESIGN.md`（默认 0 安装） | `TODO` | HD-03 | `config/mcp/` 待建 |
+| T-014 | Phase F：门禁脚本 + 证据规范 | `TODO` | AP-08/AP-09 | `scripts/harness/` 待建 |
+| T-015 | N1 产品定义与领域模型 | `WAITING` | AD-07 + D-01…D-05 | 详见 `N0_DECISIONS_REQUIRED.md` |
+| T-016 | N3 工程骨架（src/tests/migrations/data） | `TODO` | N2 批准 + D-09/D-10 + T-BLK-01/02 | 用户明确延后 |
+
+### 2.1 N1/N2 准备（2026-10-31 启动）
+
+| ID | 任务 | 状态 | 依赖/前置 | 证据/备注 |
+|---|---|---|---|---|
+| T-017 | N1 产品需求与核心场景草案 | `DONE`（草案，待评审） | 复用 N0/Master/架构草案 | `docs/product/N1_PRODUCT_REQUIREMENTS.md` |
+| T-018 | N2 架构设计任务计划 | `DONE`（草案，待评审） | T-017 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` |
+| T-019 | 角色契约：Architecture Agent（`architect`） | `DONE`（契约；实例化待批） | — | `agents/roles/architecture-agent.md` |
+| T-020 | 角色契约：Architecture Reviewer / QA（`arch-reviewer`） | `DONE`（契约；实例化待批） | — | `agents/roles/architecture-reviewer-qa.md` |
+| T-021 | N1 需求独立评审（ephemeral 只读评审，非 T-030） | `DONE`（`PASS WITH ISSUES`） | T-017 | `agents/reports/N1-01/INDEPENDENT_REVIEW.md` |
+| T-022 | 用户裁决 P0 决策 D-01…D-05 | `DONE`（2026-10-31 正式工程裁定：项目总控 ChatGPT） | 用户 | `DECISIONS.md` §1.1；`PROJECT_STATE.md` §4 |
+| T-023 | AD-07：正式启动 N1 的批准 | `DONE`（2026-10-31） | 用户 | `PROJECT_STATE.md` §4/§10 |
+| T-024 | N1.5 概念压力测试（3 段真实文本手写建模，建议） | `ACCEPTED`（2026-11-16：**不执行**；用户书面接受验证力风险；Q-10 不适用） | D-09 裁决（不执行） | `DECISIONS.md` §1.3 |
+| T-025 | N2-00 输入与约束盘点 | `TODO`（可立即） | 无 | N2 计划 §5 |
+| T-026 | N2-01a 领域模型草案框架（标注待决） | `TODO`（可立即） | T-025 | `docs/architecture/DOMAIN_MODEL.md`（草案） |
+| T-027 | N2 核心设计（N2-01…N2-09） | `TODO` | N1 批准 + D-01…D-05 | `docs/architecture/*` |
+| T-028 | N2-10 架构基线与 ADR 提案 | `TODO` | T-027 + G1 评审 | `SYSTEM_ARCHITECTURE.md` + ADR |
+| T-029 | G1/G2 独立架构评审 | `TODO` | T-027/T-028 + Reviewer | `agents/reports/N2-11/` |
+| T-030 | Architecture Agent / Reviewer 会话实例化（持久成员） | `WAITING`（需批准） | 用户批准（永久占名额） | 建议先批准契约与评审流程 |
+| T-031 | **N2 Token 成本约束纳入**：把 2026-10-31 Token 成本检查结论写入 N2-06/N2-08 设计与验收（稳定前缀+按需检索；span 定位不重发全文；输入预算+超限策略；区分缓存/未缓存/输出成本；N4 前落实） | `TODO`（待 N1 获批后） | N1 批准 + N2 启动；登记见 `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` §5.1 | 不新建文档；更新 `DATA_FLOW.md`/`DATA_ARCHITECTURE.md` 及验收项 |
+| T-032 | N1 需求评审包（范围/清单/自检/待裁决） | `DONE`（2026-10-31） | T-017 | `agents/reports/N1-01/REVIEW_PACK.md` |
+| T-033 | N1 独立评审（ephemeral 只读，非持久 Agent） | `DONE`（`PASS WITH ISSUES`） | T-032 | `agents/reports/N1-01/INDEPENDENT_REVIEW.md` |
+| T-034 | D-01…D-05 决策单（推荐/影响/取舍/待裁决问题） | `DONE`（D-01…D-05 已裁定；Q-01 待决） | 复用 N0 决策 | `docs/decisions/D01-D05_DECISION_SHEET.md`；`DECISIONS.md` §1.1 |
+| T-035 | N1.5 概念压力测试：评估与准备（材料来源/授权 Q-10） | `DONE`（未执行） | 复用 N0 差距 §7 | `docs/plans/N1_5_CONCEPT_STRESS_TEST.md` |
+| T-036 | N1 基线修订草案（IR-P0-02 + I-02/03/04/05/07/08/09） | `DONE`（已应用为 v0.2） | 用户确认修订项 | `docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md` |
+| T-037 | N1 出口验收报告 | `DONE`（2026-11-16 重跑 v2.1-r2：**PASS 7/8 + #1 用户已接受残余**；M3 `PASS WITH ISSUES`（P1 已关闭）+ M3b delta `P0=0/P1=0`；报告 `N1_EXIT_ACCEPTANCE_v2.md`） | T-036 + T-022 + T-024 + T-051 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2.md`；复核 `..._v2_REVIEW.md`、`..._v2_REVIEW_DELTA.md`；原 v1.1/ADDENDUM 保留 |
+| T-038 | 申请进入 N2（需用户批准） | `DONE`（2026-11-16：用户明确"继续 N2 主体"授权；N2 启动，主体设计按 M6–M16 推进） | T-037 + 用户批准 | `DECISIONS.md` §1.4；`docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` |
+| T-039 | 修订草案独立复审（三轮，非设计者） | `DONE` | T-036 | `agents/reports/N1-01/REVISION_REVIEW*.md`（3 份） |
+| T-040 | 应用 Patch 生成 N1 基线 v0.2（同批消解 R3-01/R3-02 等 P2 残留） | `DONE`（2026-10-31） | 用户确认修订草案 | `N1_PRODUCT_REQUIREMENTS.md` v0.2（`81557E8B…`）；v0.1 保留 |
+| T-041 | N1 定稿后回填正式基线并更新索引 | `DONE`（2026-10-31） | T-040 | `N1_PRODUCT_REQUIREMENTS.md` v0.2、FILE_MAP/README |
+| T-042 | 工程规范：纳入 Read Once, Reference Many（资料复用与读取纪律） | `DONE`（2026-10-31） | 用户指令 | `ENGINEERING_RULES.md` §5、`AGENTS.md` C10、`docs/operations/CONTEXT_HANDOFF.md` §2 |
+| T-043 | v0.2 应用后独立只读验证（修订完整性/链接/版本/问题关闭） | `DONE`（2026-10-31） | T-040 | `agents/reports/N1-01/APPLICATION_VERIFICATION.md` |
+| T-044 | 工程规范：无进展停止与升级规则（3 次规则/第一次升级/六要素报告/禁止绕过） | `DONE`（2026-10-31） | 用户指令 | `ENGINEERING_RULES.md` §6、`AGENTS.md` C11 |
+| T-045 | 插件兼容性/权限调查：`dsh-loop-guard`、`think-like-codex`、`dsh-budget`（**不安装/不启用**） | `DONE`（2026-10-31） | 用户指令 | 调查结论见下方 §4.1；`BACKLOG.md` BL-015 |
+| T-046 | 是否引入循环守护/预算插件 | `DONE`（2026-10-31 裁定：**不引入**，profile 不变） | T-045 | `DECISIONS.md` CONSULT-01；`BACKLOG.md` BL-015 |
+| T-047 | 长期任务规划与恢复机制能力评估（原生 vs 插件、最低复杂度方案） | `DONE`（2026-10-31，提案待批） | 用户指令 | `docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md` |
+| T-048 | 落地方案 A（分批）：1 恢复声明 / 2 depends_on+ready-set / 3 预算+预警 / 4 评审门；goal 绑定暂缓（待 T-050） | `DONE`（2026-10-31，四批已实施） | T-047 | `PROJECT_STATE.md` §9.1；`TASKS.md` §4.3/§4.4；`scripts/harness/*.ps1`；`ENGINEERING_RULES.md` §3 |
+| T-049 | Phase F：只读校验脚本（ready-set/依赖环/预算汇总） | `DONE`（轻量脚本已建；Phase F 扩展待 N3） | 用户批准 + N3 | `scripts/harness/ready_set_check.ps1`、`budget_warn.ps1` |
+| T-050 | 实测原生 `goal-round-driver` 与 `dsh-tool-ralph` 行为（只读） | `DONE`（2026-10-31；运行态 `NOT_RUN`，静态/配置证据 `DOCUMENTED`） | T-047 | `agents/reports/HARNESS-T050/GOAL_RALPH_EVIDENCE.md` |
+| T-051 | N1 剩余出口决策：Q-01 目标用户 / S1–S11 用户审阅 / N1 §3 阈值确认 | `DONE`（2026-11-16：Q-01 方向确认、S1–S11 审阅通过、阈值确认；扩展顺序待细化） | 用户 | `DECISIONS.md` §1.3；§3.1 |
+| T-052 | Token 使用控制规则落地（C12/§7/§4.5/§4.6/脚本/基线） | `DONE`（2026-10-31） | 用户 + 总控 ChatGPT 裁定 | `ENGINEERING_RULES.md` §7；`AGENTS.md` C12；`TASKS.md` §4.5/§4.6；`scripts/harness/token_ledger.ps1` |
+| T-053 | 下一阶段起逐任务登记 Token 归属（§4.5） | `TODO`（首个新任务起生效） | T-052 | `TASKS.md` §4.5 |
+| T-055 | **D-A/D-B 正式登记**（DECISIONS §1.2 + §2 + §3.1 注记；PROJECT_STATE §4/§9.1/§10；独立 errata 发布） | `DONE`（2026-11-16） | 用户正式登记授权 + V2 复核（P0=0/P1=0） | `DECISIONS.md` §1.2；`agents/reports/TECH-AUDIT/ERRATA-20261116.md` |
+| T-056 | **N1 §2/§3/Q-01 最小修订**（读者首要+扩展用户；读者路径优先一句；Q-01 改写；含 N1 陈旧事实标记更正提示），产出 N1 v0.3 并完成基线切换 | `DONE`（2026-11-16；v0.3 已获用户批准应用；fresh 复核 `N1_V03_REVIEW` `PASS WITH ISSUES` P0=0/P1=0；基线 `229CB4F7…`，v0.2 保留 `81557E8B…`） | T-055；用户批准 | `docs/product/N1_PRODUCT_REQUIREMENTS.md`（v0.3）；`..._v0.3.md`（应用来源）；`agents/reports/N1-01/N1_V03_REVIEW.md` |
+| T-057 | **N2 主体设计**（N2-00…N2-12；仅设计与文档）：N2-00 约束清单、N2-01a…N2-09 定稿、**N2-10 架构基线 + ADR-001…009**、N2-11 独立评审、N2-12 用户评审包 | `DONE`（2026-11-17：用户指令"N2和N3"批准架构基线与 ADR；SYSTEM v1.3/ADR 均 `Accepted`） | T-037 + T-038 + 用户 N2 启动授权 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md`；`agents/reports/N2-00/`；`docs/architecture/SYSTEM_ARCHITECTURE.md`；`docs/decisions/ADR/` |
+| T-058 | **无 Docker 的 PostgreSQL 验收可行性（P1）**：原生 PG 18.6 隔离集群冒烟（工作区外数据目录/端口/localhost；系统服务未动） | `DONE`（2026-11-17；全部步骤 exit 0；PG-01…12 仍 `NOT_RUN`） | 用户批准的无 Docker PG 方案 | `agents/reports/N2-12/PG_NO_DOCKER_ADDENDUM.md` |
+| T-059 | **N3 PostgreSQL 验收执行方案（P3 设计稿）**：原生 PG 隔离实例环境、脚本接口、PG-01…12 场景/证据/验收/风险 | `DONE`（2026-11-17；设计稿，未执行） | T-058 | `docs/plans/N3_PG_ACCEPTANCE_PLAN.md` |
+| T-060 | **PG-01…PG-12 真实 PostgreSQL 验收执行**（N3） | `DONE`（2026-11-17；12/12 PASS，exit 0；DB 级 runtime；原生 PG 18.6） | T-061 + N3 批准 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；`tests/pg/` |
+| T-061 | **N3 工程骨架**：目录/说明/迁移与验收脚本（优先仅用本机已装工具；不装依赖） | `DONE`（2026-11-17：骨架+harness+PG 验收 12/12 PASS；应用层待 D-10/依赖批准，见 §1.7） | T-059 | `src/`、`migrations/`、`tests/pg/`、`scripts/harness/` |
+| T-062 | **首次本地 Git 提交**（AD-08/DS-D-06 解除冻结；不 push/不连远程） | `IN_PROGRESS`（提交执行中，完成后记录 commit hash） | 用户指令"N3，Git，N4" | `.git/`（本地仓库） |
+| T-063 | **N4 核心数据域迁移**：source/evidence/knowledge/narrative/governance/derived 表落地（原生 PG、无依赖；不含 Legacy 迁移） | `IN_PROGRESS`（2026-11-17 启动） | T-061 + N4-START | `migrations/005+`、`tests/pg/N4-*` |
+
+## 3. 新任务登记格式
+
+```markdown
+## T-xxx <标题>
+- 目标：
+- 输入定位（先经 `FILE_MAP.md`/`PROJECT_STATE.md`；引用路径/哈希，不整篇复制）：
+- 预期输出：
+- 依赖：
+- write_scopes（advisory）：
+- 验收标准（含负向用例）：
+- 证据要求：
+- 审批需求：
+- 状态：TODO | IN_PROGRESS | WAITING | BLOCKED | DONE | ACCEPTED
+- 评审门（独立 Reviewer + 证据路径 + 结论三档 PASS/PASS WITH ISSUES/FAIL；Lead 不自评）：
+- 负责人（role）：
+```
+
+> 派发与回传使用 `AGENTS.md` Part C4（协议 §11 十二字段）。本表不复制 `PROJECT_STATE.md` 的阶段/阻塞状态。
+
+## 4.1 插件调查结论（T-045，2026-10-31；**未安装、未启用**）
+
+| 插件 | 版本/许可 | 兼容性 | 权限/能力 | 结论 |
+|---|---|---|---|---|
+| `@mrweicodes/dsh-loop-guard` | 1.0.10 / MIT | peer 依赖覆盖 dsh `0.2.0-* <0.3.0`（与本机 `0.2.0-rc.1` 相容）；bundle patch 安装（profile 级） | 观测/打断 LLM 流并重发请求；npm 元数据未声明权限清单（权限面需实测复核） | **暂不引入**：profile 级影响所有工作区；重发增加 token 成本；需权限审查与回滚方案 |
+| `think-like-codex` | 0.1.2 / MIT | 仅声明 `node>=20`；**未声明 dsh engines**（兼容性未验证，`UNKNOWN`） | 注入 planning/evidence/anti-loop 策略（prompt/策略层） | **不引入**：与本项目 `AGENTS.md` Part A/B 治理重叠且可能冲突（禁止通过 preset 注入协议） |
+| `dsh-budget` | 0.4.20 / Apache-2.0 | dsh engines 含 `0.2.0-0 <0.3.0`；依赖 `dsh-token-meter`（本机已有）；bundle patch + client | 声明权限 `network:outbound` / `session:append` / `native-code:none`；webhook 告警（外发） | **暂缓**：需隐私/外发评审与批准；当前用现有 `tokenUsage` 投影即可（Reuse Before Rewrite） |
+
+**统一结论：** 三者均为第三方 **profile 级**插件（会改变全局 profile，影响所有工作区含 Legacy 会话）；本轮不安装、不启用、不改 Harness 全局配置。已登记 `BACKLOG.md` BL-015 与 T-046 待用户决定。
+
+## 4.2 长期规划/恢复生态扫描（T-047，2026-10-31；只读、未安装）
+
+| 类别 | 候选（版本/许可） | 判断 | 依据 |
+|---|---|---|---|
+| 检查点/恢复 | `dsh-checkpoint-rewind` 0.6.34 / Apache-2.0（声明 git:r/w 等权限） | 候选（需批准+隔离试装） | 与原生 checkpoint 重叠；权限偏高 |
+| 预算 | `dsh-budget` 0.4.20 / Apache-2.0（network:outbound 等） | 候选（需隐私评审） | webhook 外联 |
+| 循环防护 | `@mrweicodes/dsh-loop-guard` 1.0.10 / MIT | 候选（已知先例） | 打断+重发；同名分叉 |
+| 规划/目标 | `@goodandready/dsh-goal` 0.2.33 / MIT | 观察 | 与原生 goal 重叠、范围过宽 |
+| 任务板（3） | `dsh-todo-board` / `dsh-taskboard-kit` / `dsh-task-ledger` | 忽略/观察 | 与 `PROJECT_STATE`/`TASKS` 单一权威冲突；部分自行开会话 |
+| 总控 | `@menghuan1918/dsh-apollo` / `@nanmicoder/dsh-agent-teams` | **拒绝** | 实质为第二套总控（双 Planner） |
+| 规划占位 | `dsh-plugin-planner` 0.0.1 | 忽略 | 自述 name reserved，不可用 |
+
+**结论：** 不引入任何插件；原生已覆盖规划/恢复核心面；缺口在跨会话任务级续跑与无进展自动检测，先由 T-050 实测原生行为再决定。**未安装/未启用/未写文件。**
+
+> 详细评估：`docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md` §5.1；证据为 registry.npmjs.org 的 `/latest` 元数据（Research Agent 只读抓取）。
+
+## 4.3 depends_on 登记表（机器可读；`ready_set_check.ps1` 解析）
+
+> 规则：`—`=无依赖；依赖全部处于 `DONE/ACCEPTED` 时进入 ready-set；不在主表的依赖报 `UNKNOWN-DEP`。**本表为自动化来源；主表"依赖/前置"列保留人工说明。**
+
+| 任务 | depends_on |
+|---|---|
+| T-025 | — |
+| T-026 | T-025 |
+| T-027 | T-026, T-022 |
+| T-028 | T-027 |
+| T-029 | T-027, T-028 |
+| T-030 | — |
+| T-031 | T-022, T-023 |
+| T-037 | T-036, T-022, T-024, T-051 |
+| T-038 | T-037 |
+| T-048 | T-047 |
+| T-049 | T-048 |
+| T-050 | T-047 |
+| T-051 | — |
+| T-052 | — |
+| T-053 | T-052 |
+| T-055 | — |
+| T-056 | T-055 |
+| T-057 | T-037, T-038 |
+| T-058 | — |
+| T-059 | T-058 |
+| T-060 | T-061 |
+| T-061 | T-059 |
+| T-062 | — |
+| T-063 | T-061 + N4-START |
+
+## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
+
+> 规则：新任务完成时由 Lead 登记一行；字段取 `session_projcache` 投影的**该任务所属会话累计值差分**。无法按任务拆分时 `output` 等同列填 `UNKNOWN`。**估算值必须标"估算"，不得写 `VERIFIED`。**
+> 历史基线（2026-10-31 审计，事实值）：26 会话 output 1,243,401 / uncached 3,304,997 / cacheRead 148,183,552。
+
+| 任务 | Session | Agent | 任务标识 | cacheRead | uncached | output | 证据类别 |
+|---|---|---|---|---|---|---|---|
+| BASELINE-20261031 | 多会话（26） | lead+subagent | 2026-10-31 全量审计基线 | 148,183,552 | 3,304,997 | 1,243,401 | `VERIFIED`（投影实测，见 `HARNESS-USAGE/TOKEN_USAGE_AUDIT_20261031.md`） |
+| T-052 | `6fe2c2d3` | lead | Token 控制规则落地（C12/§7/§4.5/§4.6） | UNKNOWN | UNKNOWN | UNKNOWN | `UNKNOWN`（任务级不可拆分；会话累计见下一行） |
+| BASELINE-T-052 | `6fe2c2d3` | lead | 观测起点（本任务结束时） | 122,966,656 | 1,864,073 | 602,081 | `VERIFIED`（投影实测，`token_ledger.ps1` 可复算） |
+| T-053 | — | — | 下一阶段首个新任务起逐任务登记 | UNKNOWN | UNKNOWN | UNKNOWN | `TODO` |
+
+## 4.6 观测指标定义（对照用；只记录，不设硬上限）
+
+| 指标 | 定义 | 基线值（2026-10-31） |
+|---|---|---|
+| M1 主会话 Output 占比 | 主会话 output / 全部 output | **60.8%**（755,591 / 1,243,401） |
+| M2 校验类子代理 Output | "一致性校验/验证"类子代理 output 合计 | **196,236**（8 会话） |
+| M3 评审类任务 Output | 独立评审/复核类 output 合计 | **200,492**（5 会话） |
+| M4 重复读取次数 | 同参数 `read/grep/glob` 重复调用数 | **5**（dupReadCalls） |
+| M5 单任务平均 Output | output / 任务数 | **47,823**（1,243,401 / 26 会话，按会话近似为任务） |
+
+## 4.4 预算台账（轻量；`budget_warn.ps1` v2 解析）
+
+> **口径（CONSULT-02 裁定，2026-10-31）：**
+> 1. **阶段预算 = 该阶段全部归属会话的 billed 之和**（不是单会话）。
+> 2. `billed = uncachedInputTokens + outputTokens`。
+> 3. `cacheRead` **单独记录、不计入 billed**。
+> 4. 阶段归属以 `docs/operations/SESSION_PHASES.md` 为准；**不得**用文件最近修改时间代替。
+> 5. 跨阶段会话**整体标 `UNKNOWN`**，不计入任何阶段，单独报告（不静默计入或丢弃）；同一会话只计一次。
+> 6. 时间预算为人工记录；预警处置见 `ENGINEERING_RULES.md` §6（C11）与 §7（C12）。**暂不启用每任务硬性预算门禁。**
+>
+> **历史实测（非新预算）：** 2026-10-31 全量会话 billed 合计约 **4,599,873**（审计时点值，见 `HARNESS-USAGE/TOKEN_USAGE_AUDIT_20261031.md`）。该数包含跨阶段会话，与下方 2M 基准不是同一口径，**不得直接相减或据此调高预算**。
+
+| 范围 | 预算（tokens） | 预警阈值 | 时间预算 | 说明 |
+|---|---|---|---|---|
+| 会话累计 | 4,000,000 | 80% | 人工记录 | 单会话视角（legacy 视图，**不作阶段预算依据**） |
+| N1 阶段 | 2,000,000 | 80% | 2026-10-31 起 2 天 | **阶段级**：N1 归属会话 billed 之和（历史基准暂时保留，未调整） |
+
+## 4.7 预算口径纠正记录（2026-10-31，CONSULT-02）
+
+| 项 | 旧口径（v1 脚本） | 新口径（v2 脚本） |
+|---|---|---|
+| 被测量 | 最近修改的**单个 Session** 的累计 billed | 该阶段**全部归属会话**的 billed 之和 |
+| 归属依据 | 文件 `LastWriteTime`（隐式） | `docs/operations/SESSION_PHASES.md`（人工登记 + 会话元信息） |
+| 跨阶段会话 | 全额计入该会话所属"阶段" | 标 `UNKNOWN`，不计入任何阶段，单独报告 |
+| 重复计入 | 无保护 | 按目录名去重 |
+| **旧告警 123.1% / 124.3%** | 实为"单会话 6fe2c2d3 累计 / 2,000,000" | **作废**，不代表 N1 阶段消耗 |
+| **新口径 N1 阶段** | — | **51.6%**（1,031,035 / 2,000,000；15 个归属会话） |
+
+> 注：本节为纠正记录；预算数值表见上方 §4.4（唯一来源），此处不重复。原 2M 基准按裁定保留未调整。
+
+## 4.8 编号缺号记录（T-054）
+
+> **T-054 = 历史引用缺号（不补造、不重编号；原始任务内容待追溯）。**
+> - 既有引用：`PROJECT_STATE.md:86,315`、`FILE_MAP.md:126,182` 以 T-054 引用"阶段预算口径修正（CONSULT-02）"；
+> - 台账现状：本表**无 T-054 条目**（历史最高 T-053；本次新增 T-055/T-056）；
+> - 可证产物：`docs/operations/SESSION_PHASES.md`、`scripts/harness/budget_warn.ps1`、`ENGINEERING_RULES.md:131`、本文件 §4.4/§4.7 记录 CONSULT-02 口径；
+> - 处置（用户 R-1 裁定，2026-11-16）：**保留既有引用；标记为缺号；不推断或补造任务内容/验收条件/状态；不重编号既有任务或引用；新任务使用 T-055/T-056**。

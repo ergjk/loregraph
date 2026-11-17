@@ -1,0 +1,283 @@
+# pg_local_acceptance.ps1 - Native PostgreSQL 18 acceptance harness (N3, no Docker).
+# ASCII-only script (Windows PowerShell 5.1 safe). See docs/plans/N3_PG_ACCEPTANCE_PLAN.md.
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory=$true)]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','all')]
+  [string]$Action,
+  [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
+  [int]$Port = 55432,
+  [string]$PgBin = 'C:\Program Files\PostgreSQL\18\bin',
+  [ValidateSet('PG-01','PG-02','PG-03','PG-04','PG-05','PG-06','PG-07','PG-08','PG-09','PG-10','PG-11','PG-12')]
+  [string]$Scenario = 'PG-01',
+  [switch]$KeepCluster
+)
+
+$ErrorActionPreference = 'Stop'
+$BaseDir = Split-Path -Parent $DataDir
+$PwFile  = Join-Path $BaseDir 'pw.txt'
+$LogFile = Join-Path $BaseDir 'pg.log'
+
+function Get-Bin([string]$name) {
+  $p = Join-Path $PgBin ($name + '.exe')
+  if (-not (Test-Path $p)) { throw "PostgreSQL binary not found: $p" }
+  return $p
+}
+function Invoke-Pg([string]$exe, [string[]]$argv, [switch]$Quiet) {
+  $out = & $exe @argv 2>&1
+  $code = $LASTEXITCODE
+  if (-not $Quiet) { $out | ForEach-Object { Write-Host $_ } }
+  if ($code -ne 0) { throw "$exe failed (exit $code): $($argv -join ' ')" }
+  return $out
+}
+function Assert-OutsideWorkspace([string]$path) {
+  $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+  $full = [System.IO.Path]::GetFullPath($path)
+  if ($full.StartsWith($repo, [System.StringComparison]::OrdinalIgnoreCase)) {
+    throw "DataDir must be outside the repository: $full"
+  }
+}
+function Get-Password {
+  if (-not (Test-Path $PwFile)) {
+    New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
+    $pw = ([guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N'))
+    Set-Content -Path $PwFile -Value $pw -Encoding ascii
+  }
+  return (Get-Content -Path $PwFile -Raw).Trim()
+}
+function Assert-Stopped {
+  $pgctl = Get-Bin 'pg_ctl'
+  & $pgctl -D $DataDir status *> $null
+  if ($LASTEXITCODE -eq 0) { throw "cluster is running; stop it first" }
+}
+
+function Do-Init {
+  Assert-OutsideWorkspace $DataDir
+  if (Test-Path (Join-Path $DataDir 'PG_VERSION')) { throw "cluster already initialized: $DataDir" }
+  New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+  $pw = Get-Password
+  $initdb = Get-Bin 'initdb'
+  Invoke-Pg $initdb @('-D', $DataDir, '-U', 'loregraph', ('--pwfile=' + $PwFile),
+                      '--auth=scram-sha-256', '-E', 'UTF8', '--locale=C') -Quiet
+  Add-Content -Path (Join-Path $DataDir 'postgresql.conf') -Value @"
+# LoreGraph acceptance (N3)
+listen_addresses = '127.0.0.1'
+port = $Port
+max_connections = 20
+"@
+  @"
+# TYPE  DATABASE  USER  ADDRESS       METHOD
+local   all       all                 scram-sha-256
+host    all       all   127.0.0.1/32  scram-sha-256
+host    all       all   ::1/128       scram-sha-256
+"@ | Set-Content -Path (Join-Path $DataDir 'pg_hba.conf') -Encoding ascii
+  Write-Host "INIT_OK $DataDir port=$Port"
+}
+
+function Do-Start {
+  $pgctl = Get-Bin 'pg_ctl'
+  # Direct invocation only: no output capture (pipe) and no Start-Process -Wait
+  # (which waits for the spawned postgres child). pg_ctl writes to console and exits.
+  & $pgctl -D $DataDir -l $LogFile start
+  if ($LASTEXITCODE -ne 0) { throw "pg_ctl start failed (exit $LASTEXITCODE)" }
+  Start-Sleep -Seconds 2
+  $conn = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+  if (-not $conn) { throw "port $Port not listening after start" }
+  Write-Host "START_OK pid=$($conn[0].OwningProcess) port=$Port"
+}
+
+function Do-Stop {
+  $pgctl = Get-Bin 'pg_ctl'
+  & $pgctl -D $DataDir stop -m fast
+  $code = $LASTEXITCODE
+  Start-Sleep -Seconds 1
+  Write-Host "STOP_EXIT=$code"
+  if ($code -ne 0) { throw "pg_ctl stop failed (exit $code)" }
+}
+
+function Do-Status {
+  $pgctl = Get-Bin 'pg_ctl'
+  & $pgctl -D $DataDir status
+  Write-Host "STATUS_EXIT=$LASTEXITCODE"
+}
+
+function Invoke-Psql([string]$database, [string]$sql, [switch]$Quiet) {
+  $psql = Get-Bin 'psql'
+  $env:PGPASSWORD = Get-Password
+  $env:PGCLIENTENCODING = 'UTF8'
+  $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  $out = & $psql -h 127.0.0.1 -p $Port -U loregraph -d $database -w -v ON_ERROR_STOP=1 -t -A -c $sql 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $oldEap
+  $env:PGPASSWORD = $null
+  if (-not $Quiet) { $out | ForEach-Object { Write-Host $_ } }
+  if ($code -ne 0) { throw "psql failed (exit $code): $sql" }
+  return $out
+}
+
+function Invoke-SqlFile([string]$database, [string]$file) {
+  if (-not (Test-Path $file)) { throw "SQL file not found: $file" }
+  $psql = Get-Bin 'psql'
+  $env:PGPASSWORD = Get-Password
+  $env:PGCLIENTENCODING = 'UTF8'
+  $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  $out = & $psql -h 127.0.0.1 -p $Port -U loregraph -d $database -w -v ON_ERROR_STOP=1 -f $file 2>&1
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $oldEap
+  $env:PGPASSWORD = $null
+  $out | ForEach-Object { Write-Host $_ }
+  if ($code -ne 0) { throw "psql -f $file failed (exit $code)" }
+}
+
+function Do-Apply {
+  $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\001_runtime.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\002_runtime_functions.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\003_runtime_guards.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\004_derived.sql')
+  Write-Host "APPLY_OK"
+}
+
+function Do-Smoke {
+  $v = Invoke-Psql 'postgres' 'SELECT version();'
+  Write-Host "VERSION: $v"
+  $tables = Invoke-Psql 'postgres' "SELECT count(*) FROM information_schema.tables WHERE table_schema='runtime';"
+  Write-Host "RUNTIME_TABLES: $tables"
+  $fn = Invoke-Psql 'postgres' "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='runtime';"
+  Write-Host "RUNTIME_FUNCTIONS: $fn"
+  Write-Host "SMOKE_OK"
+}
+
+function New-TestDb([string]$db) {
+  Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
+  Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
+  $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql')) {
+    Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
+  }
+}
+function Remove-TestDb([string]$db) {
+  try { Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null } catch { }
+}
+function Get-RepoRoot { return (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path }
+function Invoke-ScenarioSql([string]$db, [string]$file) {
+  $full = Join-Path (Get-RepoRoot) ('tests\pg\' + $file)
+  if (-not (Test-Path $full)) { throw "scenario sql not found: $full" }
+  Invoke-SqlFile $db $full
+}
+function Write-ScenarioEvidence([string]$id, [string]$text) {
+  $dir = Join-Path $BaseDir ('evidence\N3-PG\' + $id)
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  Set-Content -Path (Join-Path $dir 'output.txt') -Value $text -Encoding UTF8
+}
+function Do-Scenario([string]$id) {
+  $db = 'lg_test_' + ($id -replace '-','').ToLower()
+  $log = New-Object System.Text.StringBuilder
+  [void]$log.AppendLine("SCENARIO $id db=$db port=$Port")
+  $ok = $false
+  try {
+    New-TestDb $db
+    switch ($id) {
+      'PG-01' {
+        Invoke-ScenarioSql $db 'PG-01a.sql'
+        $pgctl = Get-Bin 'pg_ctl'
+        & $pgctl -D $DataDir stop -m immediate
+        $codeStop = $LASTEXITCODE
+        Start-Sleep -Seconds 1
+        & $pgctl -D $DataDir -l $LogFile start
+        if ($LASTEXITCODE -ne 0) { throw ('restart after immediate stop failed (stop=' + $codeStop + ')') }
+        Start-Sleep -Seconds 2
+        Invoke-ScenarioSql $db 'PG-01b.sql'
+      }
+      'PG-07' {
+        Invoke-ScenarioSql $db 'PG-07_setup.sql'
+        $dump = Join-Path $BaseDir ('pg07-' + $db + '.dump')
+        $dumpExe = Get-Bin 'pg_dump'
+        $env:PGPASSWORD = Get-Password
+        $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        & $dumpExe -h 127.0.0.1 -p $Port -U loregraph -d $db -f $dump
+        $ErrorActionPreference = $oldEap
+        if ($LASTEXITCODE -ne 0) { throw 'pg_dump failed' }
+        $db2 = $db + '_restore'
+        Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db2 + " WITH (FORCE);") | Out-Null
+        Invoke-Psql 'postgres' ("CREATE DATABASE " + $db2 + ";") | Out-Null
+        $psqlExe = Get-Bin 'psql'
+        $env:PGPASSWORD = Get-Password
+        $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        & $psqlExe -h 127.0.0.1 -p $Port -U loregraph -d $db2 -w -v ON_ERROR_STOP=1 -f $dump
+        $code2 = $LASTEXITCODE; $ErrorActionPreference = $oldEap
+        if ($code2 -ne 0) { throw 'restore failed' }
+        $env:PGPASSWORD = $null
+        Invoke-ScenarioSql $db2 'PG-07_verify.sql'
+        Remove-TestDb $db2
+        Remove-Item -Force $dump -ErrorAction SilentlyContinue
+      }
+      'PG-08' {
+        Invoke-ScenarioSql $db 'PG-08_migration.sql'
+        Invoke-ScenarioSql $db 'PG-08_verify_applied.sql'
+        Invoke-ScenarioSql $db 'PG-08_rollback.sql'
+        Invoke-ScenarioSql $db 'PG-08_verify_rolledback.sql'
+      }
+      default {
+        Invoke-ScenarioSql $db ($id + '.sql')
+      }
+    }
+    $ok = $true
+    [void]$log.AppendLine("RESULT: PASS")
+  } catch {
+    [void]$log.AppendLine("RESULT: FAIL - " + $_.Exception.Message)
+    throw
+  } finally {
+    Remove-TestDb $db
+    Write-ScenarioEvidence $id $log.ToString()
+  }
+  Write-Host ("SCENARIO_RESULT " + $id + " PASS")
+}
+function Do-Scenarios {
+  $ids = @('PG-01','PG-02','PG-03','PG-04','PG-05','PG-06','PG-07','PG-08','PG-09','PG-10','PG-11','PG-12')
+  $passed = 0; $failed = @()
+  foreach ($s in $ids) {
+    try { Do-Scenario $s; $passed++ } catch { $failed += $s; Write-Host ("SCENARIO_RESULT " + $s + " FAIL: " + $_.Exception.Message) }
+  }
+  $summary = "SCENARIOS_TOTAL=$($ids.Count) PASSED=$passed FAILED=$($failed.Count) FAILED_IDS=$($failed -join ',')"
+  Write-Host $summary
+  $dir = Join-Path $BaseDir 'evidence\N3-PG'
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  Set-Content -Path (Join-Path $dir 'SUMMARY.txt') -Value $summary -Encoding UTF8
+  if ($failed.Count -gt 0) { throw ("scenarios failed: " + ($failed -join ',')) }
+}
+
+function Do-Cleanup {
+  $pgctl = Get-Bin 'pg_ctl'
+  cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
+  if ($LASTEXITCODE -eq 0) {
+    & $pgctl -D $DataDir stop -m fast
+    Start-Sleep -Seconds 1
+  }
+  if (Test-Path $DataDir) { Remove-Item -Recurse -Force $DataDir }
+  Remove-Item -Force $PwFile -ErrorAction SilentlyContinue
+  Write-Host "CLEANUP_OK (data dir removed; password removed)"
+}
+
+switch ($Action) {
+  'init'    { Do-Init }
+  'start'   { Do-Start }
+  'stop'    { Do-Stop }
+  'status'  { Do-Status }
+  'apply'   { Do-Apply }
+  'smoke'   { Do-Smoke }
+  'cleanup' { Do-Cleanup }
+  'scenario' { Do-Scenario $Scenario }
+  'scenarios' {
+    Do-Start
+    try { Do-Scenarios } finally {
+      if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+    }
+  }
+  'all' {
+    Do-Init; Do-Start
+    try { Do-Apply; Do-Smoke } finally {
+      if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+    }
+  }
+}
