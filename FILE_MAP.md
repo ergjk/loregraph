@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**130 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 137）
+## 2. 当前实际存在的文件登记（**133 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 140）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -182,7 +182,10 @@
 | 128 | `tests/pg/PG-11.sql` | PG-11 D9 revision pin | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `27A9B791E08212A93322DC935E96DC0BFCE4C72C4BEB5D81DE105B17B92BD27B`（963 B / 17 行） |
 | 129 | `tests/pg/PG-12.sql` | PG-12 D8 预留释放 | `tests\pg/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `B19527707A5BF11A2CCAF62AE2D41B4B8CCE2EFFE4174031CD13E4388B1D0F5B`（1380 B / 29 行） |
 | 130 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md` | PG-01…12 验收汇总报告 | `artifacts\evidence\N3-PG/` | 同 | **已落地（12/12 PASS；DB 级）** | PG-01…12 验收汇总；SHA256 `703FD048F9080559012C15CB160720377E8FA93FBDA3BBCD61B3B381E8B34CBC`（3635 B / 49 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **130**；磁盘 **137** = 登记 130 + 7 份未登记 TECH-AUDIT 材料。
+| 131 | `migrations/005_domain.sql` | N4 核心数据域迁移（24 表/6 schema） | `migrations/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `16A0CB5A7D910A51A3995C5A4B47840FF26E81242F11CB60C83D134819A38422`（11530 B / 282 行） |
+| 132 | `tests/pg/N4-01_schema.sql` | N4 数据域 schema 校验与功能冒烟 | `tests\pg/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `C61D29E64DCE636AAFE9902ED738F40B1773C51C016A056CC70D0BF114F21292`（3935 B / 51 行） |
+| 133 | `artifacts/evidence/N4/DOMAIN_SCHEMA_20261117.md` | N4 数据域迁移证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `A1DD3D2A3C65776A95A1F46FC92E9197B944099FDB0BA049EF5D889F09017124`（1878 B / 19 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **133**；磁盘 **140** = 登记 133 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -255,6 +258,7 @@
 | 2026-11-17 | **N2 架构批准收口**：SYSTEM v1.3 与 ADR-001…009 转 `Accepted`；DECISIONS §1.6 / N2-ARCH-BASELINE / N3-START；TASKS T-057 `DONE`；登记仍 104（无新增文件） | 用户目标指令 "N2和N3" |
 | 2026-11-17 | **N3 骨架 + harness 冒烟**：新增 #105–#110（src/README、migrations 001/002、tests/README、scripts/harness/pg_local_acceptance.ps1、evidence/HARNESS_SMOKE）；登记 104→110、磁盘 117；真实 PG 18.6 隔离集群冒烟 **exit 0**（10 表/12 函数）；`PG-01…12` 仍 `NOT_RUN` | N3 启动（用户指令"N2和N3"） |
 | 2026-11-17 | **N3 PG-01…PG-12 验收**：新增 #111–#130（migrations 003/004、tests/pg 17 个场景、验收汇总）；harness `-Action scenarios` **12/12 PASS，exit 0**；登记 110→130、磁盘 137；`DB_ACCEPTED`（runtime 范围） | N3 执行 |
+| 2026-11-17 | **N4 核心数据域迁移**：新增 #131 migrations/005_domain.sql、#132 tests/pg/N4-01_schema.sql、#133 N4 证据；真实 PG `-Action n4` PASS（24 表/6 schema + 功能冒烟）；登记 130→133、磁盘 140 | N4 启动 |
 
 ---
 

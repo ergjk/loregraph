@@ -88,8 +88,8 @@
 | T-059 | **N3 PostgreSQL 验收执行方案（P3 设计稿）**：原生 PG 隔离实例环境、脚本接口、PG-01…12 场景/证据/验收/风险 | `DONE`（2026-11-17；设计稿，未执行） | T-058 | `docs/plans/N3_PG_ACCEPTANCE_PLAN.md` |
 | T-060 | **PG-01…PG-12 真实 PostgreSQL 验收执行**（N3） | `DONE`（2026-11-17；12/12 PASS，exit 0；DB 级 runtime；原生 PG 18.6） | T-061 + N3 批准 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；`tests/pg/` |
 | T-061 | **N3 工程骨架**：目录/说明/迁移与验收脚本（优先仅用本机已装工具；不装依赖） | `DONE`（2026-11-17：骨架+harness+PG 验收 12/12 PASS；应用层待 D-10/依赖批准，见 §1.7） | T-059 | `src/`、`migrations/`、`tests/pg/`、`scripts/harness/` |
-| T-062 | **首次本地 Git 提交**（AD-08/DS-D-06 解除冻结；不 push/不连远程） | `IN_PROGRESS`（提交执行中，完成后记录 commit hash） | 用户指令"N3，Git，N4" | `.git/`（本地仓库） |
-| T-063 | **N4 核心数据域迁移**：source/evidence/knowledge/narrative/governance/derived 表落地（原生 PG、无依赖；不含 Legacy 迁移） | `IN_PROGRESS`（2026-11-17 启动） | T-061 + N4-START | `migrations/005+`、`tests/pg/N4-*` |
+| T-062 | **首次本地 Git 提交**（AD-08/DS-D-06 解除冻结；不 push/不连远程） | `DONE`（2026-11-17 本地首次提交 `7e9aa5b`；不 push/不连远程） | 用户指令"N3，Git，N4" | `.git/`（本地仓库） |
+| T-063 | **N4 核心数据域迁移**：source/evidence/knowledge/narrative/governance/derived 表落地（原生 PG、无依赖；不含 Legacy 迁移） | `DONE`（2026-11-17 首版：migrations/005_domain.sql 24 表/6 schema，真实 PG PASS；后续迭代待登记） | T-061 + N4-START | `migrations/005+`、`tests/pg/N4-*` |
 
 ## 3. 新任务登记格式
 

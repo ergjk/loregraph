@@ -32,7 +32,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **130 个受管文件全部未跟踪**（根目录 29 + 子目录 101；`git status` 聚合显示 34 项；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 137） | `git status --porcelain`（34 项）+ `Get-ChildItem -Recurse`（137 文件；登记 130） |
+| 工作区 | **133 个受管文件**（首次提交 7e9aa5b 已跟踪 137 文件；N4 新增 3 文件待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 140） | `git status --porcelain`（4 项：N4 新文件+文档修改）+ `Get-ChildItem -Recurse`（140 文件；登记 133） |
 | remote | 无 | 未经授权，未配置 |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
@@ -274,8 +274,8 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **N3 已收口（DB 级 PG-01…12 PASS）**；**首次本地 Git 提交已完成**；**N4 进行中**：核心数据域迁移（source/evidence/knowledge/narrative/governance/derived；原生 PG、无依赖） |
-| 最近完成 | **N3 收口 + Git 首次提交 + N4 启动（2026-11-17，用户指令"N3，Git，N4"）**：`DECISIONS.md` §1.7 + §2 `N3-CLOSE`/`GIT-FIRST-COMMIT`/`N4-START`；本地首次提交（不 push/不连远程）；N4 数据域迁移开始 |
-| 下一步 | N4：核心数据域迁移（005+）→ 真实 PG 应用与校验 → 证据/报告；应用层仍待 D-10/依赖批准；无 Docker/无依赖/无远程 |
+| 最近完成 | **N3 收口 + Git 首次提交 + N4 核心数据域（2026-11-17）**：首次本地提交 **`7e9aa5b`**（137 文件；无 push/远程）；新增 `migrations/005_domain.sql`（24 表/6 schema）与 `tests/pg/N4-01_schema.sql`；真实 PG `-Action n4` **PASS（exit 0）**；证据 `artifacts/evidence/N4/DOMAIN_SCHEMA_20261117.md` |
+| 下一步 | N4 迭代：迁移台账/约束与触发器、查询视图、数据质量校验、runtime↔业务域联动测试；应用层待 D-10/依赖批准；无 Docker/无依赖/无远程 |
 | 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
 | ready-set（脚本计算） | N3 工程骨架 + `pg_local_acceptance.ps1` 实现 → PG-01…12 执行 |
 | 阻塞与待裁决 | N3 实现中；D-03/D-04/D-10/D-07 细化待定；AD-08 首次 Git 提交；T-030；V8；N1 v0.3 陈旧行待 v0.3.1；PG-01…12 `NOT_RUN` |

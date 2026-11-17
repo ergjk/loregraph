@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -135,6 +135,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\002_runtime_functions.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\003_runtime_guards.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\004_derived.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\005_domain.sql')
   Write-Host "APPLY_OK"
 }
 
@@ -247,6 +248,19 @@ function Do-Scenarios {
   if ($failed.Count -gt 0) { throw ("scenarios failed: " + ($failed -join ',')) }
 }
 
+
+function Do-N4 {
+  Do-Init
+  Do-Start
+  try {
+    Do-Apply
+    $repo = Get-RepoRoot
+    Invoke-SqlFile 'postgres' (Join-Path $repo 'tests\pg\N4-01_schema.sql')
+    Write-Host 'N4_OK'
+  } finally {
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -268,6 +282,7 @@ switch ($Action) {
   'smoke'   { Do-Smoke }
   'cleanup' { Do-Cleanup }
   'scenario' { Do-Scenario $Scenario }
+  'n4' { Do-N4 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {
