@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 当前目录包含什么（实测：**133 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
+## 1. 当前目录包含什么（实测：**137 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -63,7 +63,7 @@
 | [ENGINEERING_RULES.md](ENGINEERING_RULES.md) | 工程规则（骨架，Phase B/N3 完善） |
 | [SECURITY_RULES.md](SECURITY_RULES.md) | 安全规则（骨架，审批并集见 `AGENTS.md` C2） |
 
-### 1.6 证据与工件（`artifacts/`，8）
+### 1.6 证据与工件（`artifacts/`，9）
 
 | 路径 | 作用 |
 |---|---|
@@ -160,7 +160,7 @@
 
 | 路径 | 作用 |
 |
-### 1.11 `src/`、`migrations/`、`tests/` 区（25）
+### 1.11 `src/`、`migrations/`、`tests/` 区（29）
 
 | 文件 | 说明 |
 |---|---|

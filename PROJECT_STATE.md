@@ -32,7 +32,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **133 个受管文件**（首次提交 7e9aa5b 已跟踪 137 文件；N4 新增 3 文件待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 140） | `git status --porcelain`（4 项：N4 新文件+文档修改）+ `Get-ChildItem -Recurse`（140 文件；登记 133） |
+| 工作区 | **137 个受管文件**（Git 已提交 2 次：7e9aa5b/56100ab；N4 流水线新增 4 文件待提交；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 144） | `git status --porcelain` + `Get-ChildItem -Recurse`（144 文件；登记 137） |
 | remote | 无 | 未经授权，未配置 |
 | 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
 
@@ -274,8 +274,8 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **N3 已收口（DB 级 PG-01…12 PASS）**；**首次本地 Git 提交已完成**；**N4 进行中**：核心数据域迁移（source/evidence/knowledge/narrative/governance/derived；原生 PG、无依赖） |
-| 最近完成 | **N3 收口 + Git 首次提交 + N4 核心数据域（2026-11-17）**：首次本地提交 **`7e9aa5b`**（137 文件；无 push/远程）；新增 `migrations/005_domain.sql`（24 表/6 schema）与 `tests/pg/N4-01_schema.sql`；真实 PG `-Action n4` **PASS（exit 0）**；证据 `artifacts/evidence/N4/DOMAIN_SCHEMA_20261117.md` |
-| 下一步 | N4 迭代：迁移台账/约束与触发器、查询视图、数据质量校验、runtime↔业务域联动测试；应用层待 D-10/依赖批准；无 Docker/无依赖/无远程 |
+| 最近完成 | **N4 流水线端到端（2026-11-17）**：`src/loregraph/pipeline.py`（确定性 stub，仅标准库+psql）+ 合成样本 + `N4-02 E2E`；`-Action n4-e2e` **PASS（exit 0）**（2 章/11 段/11 证据/3 实体/10 断言→候选→权威/派生快照 3 条）；证据 `artifacts/evidence/N4/PIPELINE_E2E_20261117.md`；Git 本地 2 commits（`7e9aa5b`/`56100ab`），N4 流水线将第 3 次提交 |
+| 下一步 | N4 已到"合成样本端到端"里程碑；真实 LLM 抽取/实体消解/切分需 **D-10 + 外部模型处理批准**（当前禁止）；后续迭代：迁移台账、查询视图、增量联动、性能；无 Docker/无依赖/无远程 |
 | 最近完成（旧） | **N3 PG-01…12 验收（2026-11-17）**：`-Action scenarios` **12/12 PASS，exit 0**（原生 PG 18.6 隔离集群；每场景独立库；结束清理；系统服务未动）；新增 migrations 003/004、tests/pg 17 个场景、验收报告 `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；FILE_MAP 登记 130、磁盘 137；**`DB_ACCEPTED`（runtime 范围）**；无依赖安装/Docker/外部模型/Git 写 |
 | ready-set（脚本计算） | N3 工程骨架 + `pg_local_acceptance.ps1` 实现 → PG-01…12 执行 |
 | 阻塞与待裁决 | N3 实现中；D-03/D-04/D-10/D-07 细化待定；AD-08 首次 Git 提交；T-030；V8；N1 v0.3 陈旧行待 v0.3.1；PG-01…12 `NOT_RUN` |

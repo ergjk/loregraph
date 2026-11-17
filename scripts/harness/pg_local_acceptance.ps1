@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -153,7 +153,7 @@ function New-TestDb([string]$db) {
   Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
   Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
   $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql')) {
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
 }
@@ -261,6 +261,32 @@ function Do-N4 {
     if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
   }
 }
+
+function Do-N4E2E {
+  Do-Init
+  Do-Start
+  $db = 'lg_n4_e2e'
+  try {
+    New-TestDb $db
+    $repo = Get-RepoRoot
+    $py = (Get-Command python -ErrorAction SilentlyContinue)
+    if (-not $py) { throw 'python not found (no dependency install allowed)' }
+    $psql = Get-Bin 'psql'
+    $env:PGPASSWORD = Get-Password
+    $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = & $py.Source (Join-Path $repo 'src\loregraph\pipeline.py') --text (Join-Path $repo 'tests\data\sample_story.txt') --database $db --host 127.0.0.1 --port $Port --user loregraph --psql $psql 2>&1
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    $env:PGPASSWORD = $null
+    $out | ForEach-Object { Write-Host $_ }
+    if ($code -ne 0) { throw "pipeline failed (exit $code)" }
+    Invoke-SqlFile $db (Join-Path $repo 'tests\pg\N4-02_e2e.sql')
+    Write-Host 'N4_E2E_OK'
+  } finally {
+    Remove-TestDb $db
+    if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop }
+  }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -283,6 +309,7 @@ switch ($Action) {
   'cleanup' { Do-Cleanup }
   'scenario' { Do-Scenario $Scenario }
   'n4' { Do-N4 }
+  'n4-e2e' { Do-N4E2E }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

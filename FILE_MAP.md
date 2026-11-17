@@ -20,7 +20,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**133 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 140）
+## 2. 当前实际存在的文件登记（**137 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 144）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -185,7 +185,11 @@
 | 131 | `migrations/005_domain.sql` | N4 核心数据域迁移（24 表/6 schema） | `migrations/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `16A0CB5A7D910A51A3995C5A4B47840FF26E81242F11CB60C83D134819A38422`（11530 B / 282 行） |
 | 132 | `tests/pg/N4-01_schema.sql` | N4 数据域 schema 校验与功能冒烟 | `tests\pg/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `C61D29E64DCE636AAFE9902ED738F40B1773C51C016A056CC70D0BF114F21292`（3935 B / 51 行） |
 | 133 | `artifacts/evidence/N4/DOMAIN_SCHEMA_20261117.md` | N4 数据域迁移证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `A1DD3D2A3C65776A95A1F46FC92E9197B944099FDB0BA049EF5D889F09017124`（1878 B / 19 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **133**；磁盘 **140** = 登记 133 + 7 份未登记 TECH-AUDIT 材料。
+| 134 | `src/loregraph/pipeline.py` | N4 确定性 stub 抽取流水线（仅标准库+psql） | `src\loregraph/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `8B61FF74B055A79396E8CD0F642D81133E639A731018DA17014D12945180472F`（8593 B / 163 行） |
+| 135 | `tests/data/sample_story.txt` | N4 自撰合成样本（2 章 11 段） | `tests\data/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `9E01B510EB98489CF66AE67EF040709C295727E4283B91F362FBA1B1E493F133`（744 B / 27 行） |
+| 136 | `tests/pg/N4-02_e2e.sql` | N4 端到端 SQL 断言 | `tests\pg/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `B68BC4DD94B06FD0C9F324E5D38A73AACACDED8DB963A76AA4EF46FE131CA58B`（2608 B / 33 行） |
+| 137 | `artifacts/evidence/N4/PIPELINE_E2E_20261117.md` | N4 流水线端到端证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `3FDD77B178B2DABE010F79F3AA7570D9366C58BA2F8A998C78C6E519F9FD8E0A`（2675 B / 30 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **137**；磁盘 **144** = 登记 137 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -259,6 +263,7 @@
 | 2026-11-17 | **N3 骨架 + harness 冒烟**：新增 #105–#110（src/README、migrations 001/002、tests/README、scripts/harness/pg_local_acceptance.ps1、evidence/HARNESS_SMOKE）；登记 104→110、磁盘 117；真实 PG 18.6 隔离集群冒烟 **exit 0**（10 表/12 函数）；`PG-01…12` 仍 `NOT_RUN` | N3 启动（用户指令"N2和N3"） |
 | 2026-11-17 | **N3 PG-01…PG-12 验收**：新增 #111–#130（migrations 003/004、tests/pg 17 个场景、验收汇总）；harness `-Action scenarios` **12/12 PASS，exit 0**；登记 110→130、磁盘 137；`DB_ACCEPTED`（runtime 范围） | N3 执行 |
 | 2026-11-17 | **N4 核心数据域迁移**：新增 #131 migrations/005_domain.sql、#132 tests/pg/N4-01_schema.sql、#133 N4 证据；真实 PG `-Action n4` PASS（24 表/6 schema + 功能冒烟）；登记 130→133、磁盘 140 | N4 启动 |
+| 2026-11-17 | **N4 流水线端到端验收**：新增 #134 src/loregraph/pipeline.py、#135 tests/data/sample_story.txt、#136 tests/pg/N4-02_e2e.sql、#137 N4 E2E 证据；harness `-Action n4-e2e` PASS（10 断言/3 实体/派生快照 3 条；确定性 stub，无模型）；登记 133→137、磁盘 144 | N4 流水线 |
 
 ---
 

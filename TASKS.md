@@ -89,7 +89,7 @@
 | T-060 | **PG-01…PG-12 真实 PostgreSQL 验收执行**（N3） | `DONE`（2026-11-17；12/12 PASS，exit 0；DB 级 runtime；原生 PG 18.6） | T-061 + N3 批准 | `artifacts/evidence/N3-PG/PG_ACCEPTANCE_20261117.md`；`tests/pg/` |
 | T-061 | **N3 工程骨架**：目录/说明/迁移与验收脚本（优先仅用本机已装工具；不装依赖） | `DONE`（2026-11-17：骨架+harness+PG 验收 12/12 PASS；应用层待 D-10/依赖批准，见 §1.7） | T-059 | `src/`、`migrations/`、`tests/pg/`、`scripts/harness/` |
 | T-062 | **首次本地 Git 提交**（AD-08/DS-D-06 解除冻结；不 push/不连远程） | `DONE`（2026-11-17 本地首次提交 `7e9aa5b`；不 push/不连远程） | 用户指令"N3，Git，N4" | `.git/`（本地仓库） |
-| T-063 | **N4 核心数据域迁移**：source/evidence/knowledge/narrative/governance/derived 表落地（原生 PG、无依赖；不含 Legacy 迁移） | `DONE`（2026-11-17 首版：migrations/005_domain.sql 24 表/6 schema，真实 PG PASS；后续迭代待登记） | T-061 + N4-START | `migrations/005+`、`tests/pg/N4-*` |
+| T-064 | **N4 流水线端到端（合成样本，确定性 stub）**：导入→切分→证据→实体/事件→Assertion→规则审核→权威→派生 | `DONE`（2026-11-17；E2E PASS，10 断言/3 实体/派生 3 条；无外部模型） | T-063 | `src/loregraph/pipeline.py`；`tests/pg/N4-02_e2e.sql`；`artifacts/evidence/N4/PIPELINE_E2E_20261117.md` |`n| T-063 | **N4 核心数据域迁移**：source/evidence/knowledge/narrative/governance/derived 表落地（原生 PG、无依赖；不含 Legacy 迁移） | `DONE`（2026-11-17 首版：migrations/005_domain.sql 24 表/6 schema，真实 PG PASS；后续迭代待登记） | T-061 + N4-START | `migrations/005+`、`tests/pg/N4-*` |
 
 ## 3. 新任务登记格式
 
@@ -165,7 +165,7 @@
 | T-060 | T-061 |
 | T-061 | T-059 |
 | T-062 | — |
-| T-063 | T-061 + N4-START |
+| T-064 | **N4 流水线端到端（合成样本，确定性 stub）**：导入→切分→证据→实体/事件→Assertion→规则审核→权威→派生 | `DONE`（2026-11-17；E2E PASS，10 断言/3 实体/派生 3 条；无外部模型） | T-063 | `src/loregraph/pipeline.py`；`tests/pg/N4-02_e2e.sql`；`artifacts/evidence/N4/PIPELINE_E2E_20261117.md` |`n| T-063 | T-061 + N4-START |`n| T-064 | T-063 |
 
 ## 4.5 Token 归属记账（2026-10-31 起；`token_ledger.ps1` 解析）
 
