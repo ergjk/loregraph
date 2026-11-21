@@ -1,7 +1,7 @@
-﻿# LoreGraph release v0.2.0 (20261117-222129)
+﻿# LoreGraph release v0.3.0 (20261121-181639)
 
-- Package: loregraph-v0.2.0-20261117-222129.zip
-- SHA256: 62F68C66AAE805114C9284E38810FD4A3DE7F651D0D71401B2B31B4AD1C11BC5
-- Size: 327908 bytes
+- Package: loregraph-v0.3.0-20261121-181639.zip
+- SHA256: 3FEE1C987A528C4252F7C747E80BD0006314FEF77096050A7244DF16917DAA01
+- Size: 350131 bytes
 - Scope: source, migrations, scripts, tests, docs; no data/keys/original texts.
 - AI-generated content notice applies (see README).

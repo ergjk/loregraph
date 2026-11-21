@@ -136,6 +136,10 @@
 | T-110 | **C3 数据质量扩展**（状态/证据/快照/台账一致性） | `DONE`（DQ_OK；critical=0） | T-079 | `src/loregraph/data_quality.py` |
 | T-111 | **D3 CLI 查询**（entity/assertion 子命令） | `DONE`（CLI_TEST_PASS） | T-079 | `src/loregraph/cli.py`；`tests/cli/test_cli.py` |
 | T-112 | **D1/D2 Wiki 详情视图**（实体/断言按位置过滤） | `DONE`（N10-01 PASS；wiki2 exit 0） | T-079 | `migrations/011_wiki_detail.sql`；`tests/pg/N10-01_wiki_detail.sql` |
+| T-113 | **E1/E2 性能与索引**：50k 基准 + 012 索引 | `DONE`（1897ms seed；7ms/0ms 查询） | T-079 | `migrations/012_perf_indexes.sql`；`tests/pg/N8-03_bench50k.sql` |
+| T-114 | **F1/F2/F3 文档**：CHANGELOG/实现映射/性能基线 | `DONE` | T-079 | `CHANGELOG.md`；`docs/operations/` |
+| T-115 | **G1 发布 v0.3.0**（zip+SHA） | `DONE`（本地产物） | T-079 | `artifacts/releases/` |
+| T-116 | **H2 预推送检查** | `DONE`（脚本+运行） | T-079 | `scripts/harness/prepush_check.ps1` |
 
 ## 3. 新任务登记格式
 

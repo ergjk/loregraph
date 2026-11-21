@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M artifacts/evidence/N8/RELEASE_CHECK.json\n M artifacts/evidence/RUN_ALL_LAST.json\n M artifacts/wiki/graph.json\n M artifacts/wiki/search_demo.json\n M artifacts/wiki/timeline.json\n M artifacts/wiki/wiki.json\n M scripts/harness/pg_local_acceptance.ps1\n M src/loregraph/model_extract.py\n?? migrations/010_audit_triggers.sql\n?? tests/pg/N9-02_audit.sql",
+  "git_status": "M artifacts/releases/RELEASE_NOTES.md\n M scripts/harness/pg_local_acceptance.ps1\n?? CHANGELOG.md\n?? artifacts/evidence/N10/BATCH_EFH_20261117.md\n?? artifacts/releases/loregraph-v0.3.0-20261121-181639.zip\n?? docs/operations/IMPLEMENTATION_STATUS.md\n?? docs/operations/PERFORMANCE_BASELINE.md\n?? migrations/012_perf_indexes.sql\n?? scripts/harness/prepush_check.ps1\n?? tests/pg/N8-03_bench50k.sql",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n5-done",
@@ -12,16 +12,16 @@
     "n9-done"
   ],
   "git_log": [
+    "cea59f7 feat(n10): wiki entity/assertion detail views with position gating (D1/D2)",
+    "cfb8ce0 feat(n10): data-quality expansion and CLI entity/assertion queries (C3/D3)",
+    "38d8fa7 feat(n10): audit triggers and extraction dedupe/retry hardening (C2/B1/B2)",
     "d7073ae feat(n10): verification suite, unit tests and data-integrity constraints (A1/A2/A3/C1)",
     "3881409 fix(security): avoid false-positive secret match on multiline placeholder",
     "08a6dec chore: close next task group (T-078); all batches delivered",
     "8865da4 docs(decisions): D-04/D-10/N1-v0.3.1/staging/eval proposals (T-101..T-105)",
-    "33b7fb4 feat(release): security policy, templates, runbook, README v2 and v0.2.0 package (T-097..T-100)",
-    "2e50a96 feat(dataops): migration ledger, synthetic bench and data-quality checks (T-093..T-096)",
-    "cb06374 feat(n7): expanded gold set, alias normalization and RKS leakage fixture (T-089..T-092)",
-    "83b6ccd feat(cli): config/db-api/cli/e2e and contract (T-084..T-088)"
+    "33b7fb4 feat(release): security policy, templates, runbook, README v2 and v0.2.0 package (T-097..T-100)"
   ],
-  "tracked_files": 223,
+  "tracked_files": 229,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

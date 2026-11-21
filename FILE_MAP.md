@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**222 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 229）
+## 2. 当前实际存在的文件登记（**230 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 237）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -276,7 +276,15 @@
 | 220 | `migrations/011_wiki_detail.sql` | Wiki 详情迁移 | `migrations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `FF3ED50FA0A22EB7AF29A08C9998E87B5216C1DB8207CB1A17A0EBD361C15B74`（1756 B / 37 行） |
 | 221 | `tests/pg/N10-01_wiki_detail.sql` | Wiki 详情测试 | `tests\pg/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `5D0CBD49FDD9BB638979539A2CB6664F1183667E610AE5FF20AFC7A16B219DEA`（1142 B / 19 行） |
 | 222 | `artifacts/evidence/N10/BATCH_D_20261117.md` | 批次D证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `E3A8E6A0BB2BE85F104E1D449B2790D5A7C3AE7258066799D74C91ED174C1EDF`（680 B / 12 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **222**；磁盘 **229** = 登记 222 + 7 份未登记 TECH-AUDIT 材料。
+| 223 | `migrations/012_perf_indexes.sql` | 性能索引迁移 | `migrations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `DFEC097DC096708FFBF8DCCB6DD1B71D38E3C3B5AFB42FDB5AF6AC6032C329AF`（737 B / 20 行） |
+| 224 | `tests/pg/N8-03_bench50k.sql` | 50k 基准 | `tests\pg/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `4C60A5E611B830625661A78324B3CFDA5B263DE76ADE0365E40DBBA1F1061438`（2239 B / 38 行） |
+| 225 | `scripts/harness/prepush_check.ps1` | 预推送检查 | `scripts\harness/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `204652D7049FC868E6A97F041FEFF9431C4BAC25B7A3E9CEC3EC4E91C2CD80DC`（1024 B / 22 行） |
+| 226 | `CHANGELOG.md` | CHANGELOG | `/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `D30B684C64F0D168BC7B30FEE91F3324B778DD3BB34B12B8EBB6DF80DCDA6C56`（1020 B / 19 行） |
+| 227 | `docs/operations/IMPLEMENTATION_STATUS.md` | 实现状态映射 | `docs\operations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `C641C2B96E1DF972DD16982D68AB2D4F0C4D0461AC1829A086BD72904F875176`（1594 B / 21 行） |
+| 228 | `docs/operations/PERFORMANCE_BASELINE.md` | 性能基线 | `docs\operations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `32EF5ED66A87A8C1A3356795565FEDFF3085B037178A57FC9852476D242D48F0`（876 B / 15 行） |
+| 229 | `artifacts/evidence/N10/BATCH_EFH_20261117.md` | 批次EFH证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3BEAE759461BB6F1FC6B64E38AE5C81B9C75FD3F6ED16363FD546BF4C1481D86`（1163 B / 20 行） |
+| 230 | `D:/loregraph-next/artifacts/releases/loregraph-v0.3.0-20261121-181639.zip` | 发布包 v0.3.0 | `D:\loregraph-next\artifacts\releases/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3FEE1C987A528C4252F7C747E80BD0006314FEF77096050A7244DF16917DAA01`（350131 B / 2585 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **230**；磁盘 **237** = 登记 230 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -368,6 +376,7 @@
 | 2026-11-17 | **N10 批次B**：审计触发器(010/N9-02) + 抽取去重/JSON 重试；unit/constraints/audit 通过；提交（push 待网络） | N10 自主加固 |
 | 2026-11-17 | **N10 批次C**：数据质量扩展(dq) + CLI entity/assertion + 测试库台账一致；dq/migrate/audit/cli 通过；提交 | N10 自主加固 |
 | 2026-11-17 | **N10 批次D**：Wiki 实体/断言详情视图（011+N10-01）；wiki2 PASS；提交 | N10 自主加固 |
+| 2026-11-17 | **N10 批次E/F/H**：50k 基准(1897ms/7ms/0ms)+性能索引(012)+CHANGELOG+实现映射+性能基线+prepush；发布 v0.3.0；提交（push 待网络） | N10 自主加固 |
 
 ---
 
