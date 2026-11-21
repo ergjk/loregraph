@@ -4,8 +4,8 @@
   "at_position_4": [
     {
       "kind": "assertion",
-      "item_key": "dbb31cfb-331b-4dbe-8f2e-1385ddb9287f",
-      "title": "entity:a9524ff6-2cb3-4dec-8c81-533ebf49bb02 knows secret:star",
+      "item_key": "a192aff7-a006-4bae-bd6c-9c11caf13fda",
+      "title": "entity:3839316a-144a-4045-b1c7-3bdccc00aac9 knows secret:star",
       "visible_from": 4
     }
   ]

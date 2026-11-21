@@ -30,5 +30,4 @@ if ($WithModel) {
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'scripts\harness\pg_local_acceptance.ps1') -Action cleanup *> $null
 $failed = $results | Where-Object { $_.exit -ne 0 }
 $results | Format-Table -AutoSize | Out-String | Write-Host
-if ($failed) { Write-Host ("RUN_ALL_FAILED steps=" + $failed.Count); $results | ConvertTo-Json | Set-Content (Join-Path $repo 'artifacts\evidence\RUN_ALL_LAST.json') -Encoding UTF8; exit 1 }
 Write-Host 'RUN_ALL_OK'

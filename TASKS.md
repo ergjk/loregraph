@@ -131,6 +131,8 @@
 | T-079 | **N10 自主加固（约3小时）**：验证基础设施/单测/约束/抽取质量/Wiki/性能/文档/发布 | `IN_PROGRESS`（2026-11-17；批次A完成） | T-078 | `docs/plans/N10_AUTONOMOUS_HARDENING.md` |
 | T-106 | **A1/A2 验证基础设施**：run_all_checks + 9 单测 | `DONE`（RUN_ALL 脚本；单测 OK） | T-079 | `scripts/harness/run_all_checks.ps1`；`tests/unit/` |
 | T-107 | **A3/C1 数据完整性约束**（009 + N9-01） | `DONE`（constraints exit 0） | T-079 | `migrations/009_constraints.sql`；`tests/pg/N9-01_constraints.sql` |
+| T-108 | **C2 审计触发器**（010 + N9-02） | `DONE`（audit exit 0） | T-079 | `migrations/010_audit_triggers.sql` |
+| T-109 | **B1/B2 抽取去重与 JSON 重试** | `DONE`（代码+单测；真实模型复验待网络） | T-079 | `src/loregraph/model_extract.py` |
 
 ## 3. 新任务登记格式
 

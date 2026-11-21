@@ -87,6 +87,7 @@ def main():
     usage_total = {"prompt": 0, "completion": 0}
     collected = []
     calls = 0
+    parse_failures = []
     entities = {}
     assertion_rows = []
     for idx, chapter in enumerate(chapters):
@@ -102,7 +103,22 @@ def main():
         usage_total["prompt"] += int(usage.get("prompt_tokens", 0) or 0)
         usage_total["completion"] += int(usage.get("completion_tokens", 0) or 0)
         sql("INSERT INTO runtime.token_usage(run_id,cache_read,uncached_input,output) VALUES (%s,0,%d,%d);" % (q(run_id), int(usage.get("prompt_tokens", 0) or 0), int(usage.get("completion_tokens", 0) or 0)))
-        data = parse_json(raw)
+        try:
+            data = parse_json(raw)
+        except Exception:
+            repair_user = user + "\n\n注意：你上一次输出无法解析为 JSON。请只输出一个合法 JSON 对象（不要 markdown 代码块）。"
+            raw2, usage2, _lat2 = chat(cfg, [{"role": "system", "content": SYSTEM},
+                                             {"role": "user", "content": repair_user}],
+                                       max_tokens=900, temperature=0.0)
+            calls += 1
+            usage_total["prompt"] += int(usage2.get("prompt_tokens", 0) or 0)
+            usage_total["completion"] += int(usage2.get("completion_tokens", 0) or 0)
+            sql("INSERT INTO runtime.token_usage(run_id,cache_read,uncached_input,output) VALUES (%s,0,%d,%d);" % (q(run_id), int(usage2.get("prompt_tokens", 0) or 0), int(usage2.get("completion_tokens", 0) or 0)))
+            try:
+                data = parse_json(raw2)
+            except Exception:
+                parse_failures.append(title)
+                continue
         collected.append({"chapter": title, "entities": ensure_list(data, "entities"), "assertions": ensure_list(data, "assertions")})
         # evidence: chapter text as one span/evidence (single anchored unit)
         fp = hashlib.sha256(body.encode("utf-8")).hexdigest()[:32]
@@ -156,6 +172,7 @@ def main():
     summary = {
         "run_id": run_id, "chapters": len(chapters), "model_calls": calls,
         "usage": usage_total, "entities": len(entities), "assertions": len(assertion_rows),
+        "parse_failures": parse_failures,
         "snapshot_id": snapshot_id if entities else None,
         "sample_sha256": content_hash,
     }
