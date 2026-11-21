@@ -145,6 +145,7 @@
 | T-120 | **P-01 技术积累展示页**（离线单文件 Dashboard；KPI/分布/失败/限制/复现；借鉴 Tabler 布局但手写、无依赖/CDN；明细未持久化已在页面标注） | `DONE`（2026-11-21；13 单测 OK；无外部请求） | T-119 | `artifacts/evidence/PROBE/index.html`；`src/loregraph/probe_dashboard.py` |
 | T-121 | **多书库 Web 浏览器**（stdlib 服务 + 静态前端；书架/实体/断言/图谱/章节/搜索/短引文；基于 novel-graph-lab MIT 图布局改造） | `DONE`（2026-11-21；31 单测通过；本地 200；无外部请求） | T-119 | `src/loregraph/book_web.py`；`webui/`；`books/` |
 | T-122 | **抽取→书库转换器**（断言短引文定位，≤200 字；多书目录） | `DONE`（`build_book.py`；样本书 82/82 条引文） | T-119 | `src/loregraph/build_book.py`；`books/mojiaoxueyuan/` |
+| T-123 | **旧 Wiki 编译项目参考评估**（只读审查；输出价值/风险/决策分级文档；不复制代码、不改基线） | `DONE`（2026-11-22） | T-119 | `docs/research/OLD_WIKI_COMPILER_VALUE.md` |
 
 ## 3. 新任务登记格式
 
