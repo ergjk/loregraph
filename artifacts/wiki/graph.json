@@ -1,24 +1,24 @@
 {
   "nodes": [
     {
-      "id": "16ba369f-775b-412f-bd84-a6ea514f4933",
-      "label": "苏晚",
+      "id": "a9524ff6-2cb3-4dec-8c81-533ebf49bb02",
+      "label": "林昭",
       "type": "person"
     },
     {
-      "id": "651071a0-f71a-4862-8ea8-d6f52a4bd78a",
-      "label": "林昭",
+      "id": "cf40af88-248a-4a79-90cc-2c4080ecc6d9",
+      "label": "苏晚",
       "type": "person"
     }
   ],
   "edges": [
     {
-      "source": "entity:651071a0-f71a-4862-8ea8-d6f52a4bd78a",
+      "source": "entity:a9524ff6-2cb3-4dec-8c81-533ebf49bb02",
       "predicate": "knows",
       "target": "secret:star"
     },
     {
-      "source": "entity:16ba369f-775b-412f-bd84-a6ea514f4933",
+      "source": "entity:cf40af88-248a-4a79-90cc-2c4080ecc6d9",
       "predicate": "located_at",
       "target": "place:north"
     }

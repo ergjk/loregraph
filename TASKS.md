@@ -128,6 +128,9 @@
 | T-103 | **N1 v0.3.1 增量修订草案** | `DONE`（草案；待用户批准 issue #5） | T-078 | `docs/decisions/N1_V031_PATCH_PROPOSAL.md` |
 | T-104 | **staging 接入准备清单** | `WAITING`（凭据缺失；清单已就绪） | T-078 | `docs/plans/STAGING_READINESS.md` |
 | T-105 | **正式评测数据接入清单** | `WAITING`（数据缺失；清单已就绪） | T-078 | `docs/plans/EVAL_DATASET_INTAKE.md` |
+| T-079 | **N10 自主加固（约3小时）**：验证基础设施/单测/约束/抽取质量/Wiki/性能/文档/发布 | `IN_PROGRESS`（2026-11-17；批次A完成） | T-078 | `docs/plans/N10_AUTONOMOUS_HARDENING.md` |
+| T-106 | **A1/A2 验证基础设施**：run_all_checks + 9 单测 | `DONE`（RUN_ALL 脚本；单测 OK） | T-079 | `scripts/harness/run_all_checks.ps1`；`tests/unit/` |
+| T-107 | **A3/C1 数据完整性约束**（009 + N9-01） | `DONE`（constraints exit 0） | T-079 | `migrations/009_constraints.sql`；`tests/pg/N9-01_constraints.sql` |
 
 ## 3. 新任务登记格式
 

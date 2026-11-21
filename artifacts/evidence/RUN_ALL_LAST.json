@@ -1,0 +1,66 @@
+﻿[
+    {
+        "step":  "precommit",
+        "exit":  1
+    },
+    {
+        "step":  "unit-tests",
+        "exit":  0
+    },
+    {
+        "step":  "harness-migrate",
+        "exit":  1
+    },
+    {
+        "step":  "cleanup-migrate",
+        "exit":  0
+    },
+    {
+        "step":  "harness-bench",
+        "exit":  0
+    },
+    {
+        "step":  "cleanup-bench",
+        "exit":  0
+    },
+    {
+        "step":  "harness-dq",
+        "exit":  0
+    },
+    {
+        "step":  "cleanup-dq",
+        "exit":  0
+    },
+    {
+        "step":  "harness-cli",
+        "exit":  0
+    },
+    {
+        "step":  "cleanup-cli",
+        "exit":  0
+    },
+    {
+        "step":  "harness-n5",
+        "exit":  1
+    },
+    {
+        "step":  "cleanup-n5",
+        "exit":  0
+    },
+    {
+        "step":  "harness-n6",
+        "exit":  0
+    },
+    {
+        "step":  "cleanup-n6",
+        "exit":  0
+    },
+    {
+        "step":  "harness-n8",
+        "exit":  0
+    },
+    {
+        "step":  "cleanup-n8",
+        "exit":  0
+    }
+]

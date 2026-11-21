@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**209 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 216）
+## 2. 当前实际存在的文件登记（**215 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 223）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -263,7 +263,13 @@
 | 207 | `docs/plans/STAGING_READINESS.md` | staging 接入清单 | `docs\plans/` | 同 | **已落地（T-101…105；2026-11-17；提案/清单）** | 决策提案；SHA256 `A2F0340D05DB8CA1BD9573C981BAF9AF7626F29B0157184956813FEEBC67101D`（931 B / 26 行） |
 | 208 | `docs/plans/EVAL_DATASET_INTAKE.md` | 正式评测接入清单 | `docs\plans/` | 同 | **已落地（T-101…105；2026-11-17；提案/清单）** | 决策提案；SHA256 `DF37BD2454EF297743D7C1D1A2CA00B3800E727959F2152932F5669D73641AC9`（1053 B / 17 行） |
 | 209 | `artifacts/evidence/DECISIONS_20261117.md` | 批次7证据 | `artifacts\evidence/` | 同 | **已落地（T-101…105；2026-11-17；提案/清单）** | 决策提案；SHA256 `B68F54A695131F3C9658AE297D304B3A7B05FE9EB0BF6AC19176232B9A8E3B5B`（873 B / 11 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **209**；磁盘 **216** = 登记 209 + 7 份未登记 TECH-AUDIT 材料。
+| 210 | `docs/plans/N10_AUTONOMOUS_HARDENING.md` | N10 自主加固 backlog | `docs\plans/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `7643DD3227872B7B68A2297CF01D6A44E847AEFF933E0863A41EC2B11C99B750`（2023 B / 30 行） |
+| 211 | `tests/unit/test_unit.py` | 单元测试（9 用例） | `tests\unit/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `4C4D7F653BF1E9E04DDD69D7AD44271049E3B8BF136D9B270C76A280C66FB443`（2736 B / 74 行） |
+| 212 | `scripts/harness/run_all_checks.ps1` | 全量验证脚本 | `scripts\harness/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `1E94C78872CED3264756D382FE6EEA556C12AD68FCAA2ABE90F5079B3188528C`（2115 B / 34 行） |
+| 213 | `migrations/009_constraints.sql` | 完整性约束迁移 | `migrations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `5B5A57FA60C3261E4A84500F42AB112768F90834C6E948D9129A50EF23D83EDC`（663 B / 17 行） |
+| 214 | `tests/pg/N9-01_constraints.sql` | 约束测试 | `tests\pg/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `06DB71BB1258625BB3CA274597163AE624F09502774825215EBB6E8139E59E06`（2157 B / 37 行） |
+| 215 | `artifacts/evidence/N10/BATCH_A_20261117.md` | 批次A证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `71255DA14066F9D3217F86CDEFBEE0BA1E046D440C78B6862E17B5F936065B2F`（1601 B / 21 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **215**；磁盘 **223** = 登记 215 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -351,6 +357,7 @@
 | 2026-11-17 | **批次5数据运维**：新增 #190 迁移台账、#191 runner、#192 基准、#193 dq、#194 PITR 方案、#195 dq 结果、#196 证据；migrate/bench/dq 全 PASS；提交+push | T-078 批次5 |
 | 2026-11-17 | **批次6发布/安全/文档**：SECURITY/issue+PR 模板/RUNBOOK/README v2/发布包 v0.2.0；登记 203；提交+push | T-078 批次6 |
 | 2026-11-17 | **批次7决策提案**：D-04/D-10/N1 v0.3.1/staging/评测接入 5 提案 + 证据；登记 209；提交+push；20+任务群全部完成（T-104/105 待用户凭据/数据） | T-078 批次7 |
+| 2026-11-17 | **N10 批次A**：新增 #210 backlog、#211 单测、#212 run_all、#213 约束迁移、#214 约束测试、#215 证据；修 3 个 run_all 失败；提交+push | N10 自主加固 |
 
 ---
 

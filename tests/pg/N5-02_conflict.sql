@@ -33,8 +33,8 @@ BEGIN
   INSERT INTO governance.review_decision(decision_id,candidate_id,action,actor,reason) VALUES (d2,c2,'accept','n5','conflict resolved after review');
   UPDATE governance.canonical_revision SET state='superseded' WHERE target_id=a1::text AND state='active';
   INSERT INTO governance.canonical_revision(target_kind,target_id,revision,decision_id,supersedes,state) VALUES ('assertion',a2::text,1,d2,1,'active');
-  UPDATE knowledge.assertion SET state='accepted' WHERE assertion_id=a2;
   UPDATE knowledge.assertion SET state='superseded' WHERE assertion_id=a1;
+  UPDATE knowledge.assertion SET state='accepted' WHERE assertion_id=a2;
   IF (SELECT count(*) FROM governance.canonical_revision WHERE target_kind='assertion' AND state='active') <> 1 THEN
     RAISE EXCEPTION 'expected exactly one active authority';
   END IF;

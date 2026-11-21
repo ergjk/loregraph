@@ -115,9 +115,12 @@ def main():
             if not name:
                 continue
             if name not in entities:
+                etype = ent.get("type") if ent.get("type") in ("person", "place", "org", "item") else "item"
+                exists = sql("SELECT count(*) FROM knowledge.entity WHERE type=%s AND lower(canonical_name)=lower(%s);" % (q(etype), q(name))).strip()
+                if exists != "0":
+                    continue
                 eid = sid()
                 entities[name] = eid
-                etype = ent.get("type") if ent.get("type") in ("person", "place", "org", "item") else "item"
                 sql("INSERT INTO knowledge.entity(entity_id,type,canonical_name,status) VALUES (%s,%s,%s,'candidate');" % (q(eid), q(etype), q(name)))
         # events (one per model event)
         for ev in ensure_list(data, "events"):
@@ -134,6 +137,9 @@ def main():
                 continue
             if pred not in ALLOWED_PREDICATES:
                 pred = "mentioned_with"
+            dup = sql("SELECT count(*) FROM knowledge.assertion WHERE subject_ref=%s AND predicate_id=%s AND object_kind='literal' AND coalesce(object_ref,'')=%s AND modality=%s AND state='accepted';" % (q(subj), q(pred), q(obj), q(modality))).strip()
+            if dup != "0":
+                continue
             aid, cid, did = sid(), sid(), sid()
             sql("INSERT INTO knowledge.assertion(assertion_id,subject_ref,predicate_id,object_kind,object_ref,modality,truth_status,blueprint_version,revision,state) VALUES (%s,%s,%s,'literal',%s,%s,'UNDECIDED','model-run',1,'accepted');" % (q(aid), q(subj), q(pred), q(obj), q(modality)))
             sql("INSERT INTO knowledge.evidence_assertion_link(evidence_id,assertion_id,is_primary) VALUES (%s,%s,true);" % (q(ev_id), q(aid)))
