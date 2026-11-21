@@ -351,3 +351,4 @@
 | 2026-11-17 | **批次1复核完成**：R-01…R-04；TASKS 修复（77 行）、PROJECT_STATE 重建、release_check 修正；n5/n6/n7/n8 exit 0；报告 REVIEW_BATCH1；提交+push | T-078 批次1 |
 | 2026-11-21 | **外部可学习代码补充审计（TECH-AUDIT v1.2 §17）**：NovelCanon（NOASSERTION，仅学机制）/StoryWeave（MIT，revealed_chapter 围栏+fence CSV）/lore-weave（AGPL，仅读调研）；新增 BL-EXP-01…04；无代码/依赖/基线变更；T-118 登记 | 用户指令（2026-11-21）；gh api 只读 |
 | 2026-11-21 | **P-01 全书分析技术积累（非 demo/版本）**：400 章实验完成（397 成功、3 空章；535,800 tokens/预算 1.2M；46.4 分钟；4 并发；实体 868/断言 2998/证据 397；DB 15.9MB；PROBE-01 PASS）；新增 `fullbook_probe.py`/节点文档/抽查/技术报告；未改 schema/基线/主计划 | 用户指令（2026-11-21）"/goal" |
+| 2026-11-21 | **P-01 展示页完成**：离线单文件 Dashboard（KPI/分布/失败/限制/复现；无外部请求/无 CDN；标注非 demo/版本）；生成器 `probe_dashboard.py` + stats.json + 13 单测通过；未改基线/schema/主计划 | 用户指令（2026-11-21） |

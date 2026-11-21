@@ -142,6 +142,7 @@
 | T-116 | **H2 预推送检查** | `DONE`（脚本+运行） | T-079 | `scripts/harness/prepush_check.ps1` |
 | T-118 | **外部可学习代码补充审计**（TECH-AUDIT v1.2 §17：NovelCanon/StoryWeave/lore-weave 只读代码审计、许可矩阵、勘误、4 项实验 backlog；无代码/依赖变更） | `DONE`（2026-11-21；gh api 只读审计） | T-079 | `agents/reports/TECH-AUDIT/TECHNOLOGY_LANDSCAPE_AND_BUILD_VS_BUY.md` §17 |
 | T-119 | **P-01 全书分析技术积累节点**（非 demo/版本）：`fullbook_probe.py` 分章/断点/预算/4 并发；400 章 → 397 成功、535,800 tokens、46.4 分钟；新增节点文档/抽查/报告 | `DONE`（2026-11-21；`PROBE-01 PASS`；覆盖率 99.25%） | T-079 | `docs/plans/PROBE_FULLBOOK_ACCUMULATION.md`；`artifacts/evidence/PROBE/` |
+| T-120 | **P-01 技术积累展示页**（离线单文件 Dashboard；KPI/分布/失败/限制/复现；借鉴 Tabler 布局但手写、无依赖/CDN；明细未持久化已在页面标注） | `DONE`（2026-11-21；13 单测 OK；无外部请求） | T-119 | `artifacts/evidence/PROBE/index.html`；`src/loregraph/probe_dashboard.py` |
 
 ## 3. 新任务登记格式
 

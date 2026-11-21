@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-01 全书分析技术积累 · 展示页</title>
+<style>
+:root { --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#2563eb; --warn:#b45309; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 20px 48px; }
+header { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; justify-content:space-between; margin-bottom:18px; }
+h1 { font-size:22px; margin:0 0 6px; }
+.badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+.badge { font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); }
+.badge.warn { color:var(--warn); border-color:#fcd34d; background:#fffbeb; font-weight:600; }
+.badge.ok { color:#047857; border-color:#a7f3d0; background:#ecfdf5; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.kpi-value { font-size:22px; font-weight:700; letter-spacing:.2px; }
+.kpi-label { color:var(--muted); font-size:13px; margin-top:2px; }
+.kpi-sub { color:var(--muted); font-size:12px; margin-top:4px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.section-title { font-size:16px; margin:0 0 12px; }
+.chart { width:100%; height:auto; }
+.chart-title { font-size:13px; font-weight:600; fill:var(--ink); }
+.bar-label { font-size:12px; fill:#334155; }
+.bar-value { font-size:12px; fill:var(--muted); }
+.budget { margin:4px 0 0; }
+.budget-track { height:12px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+.budget-fill { height:100%; background:linear-gradient(90deg,#3b82f6,#06b6d4); }
+.budget-label { font-size:13px; color:var(--muted); margin-top:6px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; background:#f8fafc; }
+code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+ul.limits { margin:0; padding-left:20px; }
+ul.limits li { margin:4px 0; }
+.muted { color:var(--muted); }
+.footer { margin-top:22px; color:var(--muted); font-size:12px; line-height:1.7; }
+.links a { color:var(--accent); text-decoration:none; margin-right:14px; }
+pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; overflow:auto; font-size:12px; }
+@media (max-width: 900px) { .grid { grid-template-columns:repeat(2, minmax(0,1fr)); } .two { grid-template-columns:1fr; } }
+@media (max-width: 520px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>P-01 · 全书分析技术积累</h1>
+    <div class="muted">只读证据视图 · 数据来自 summary.json / stats.json / TECH_REPORT.md</div>
+    <div class="badges">
+      <span class="badge warn">NOT A DEMO / NOT A RELEASE</span>
+      <span class="badge ok">run status: DONE</span>
+      <span class="badge">run_id: 98c8a2a6-fedf-46cc-b48b-ad7ce6106a71</span>
+      <span class="badge">非产品验收 · 不构成质量结论</span>
+    </div>
+  </div>
+</header>
+
+<div class="grid"><div class="kpi"><div class="kpi-value">400 / 397</div><div class="kpi-label">章节（已处理 / 有效产出）</div><div class="kpi-sub">有效覆盖率 99.25%</div></div><div class="kpi"><div class="kpi-value">397</div><div class="kpi-label">模型调用</div><div class="kpi-sub">0 调用失败 / 0 JSON 解析失败</div></div><div class="kpi"><div class="kpi-value">535,800</div><div class="kpi-label">Tokens</div><div class="kpi-sub">prompt 342,006 / completion 193,794</div></div><div class="kpi"><div class="kpi-value">46.4 分钟</div><div class="kpi-label">耗时</div><div class="kpi-sub">4 并发 / 批 8</div></div><div class="kpi"><div class="kpi-value">868</div><div class="kpi-label">实体</div><div class="kpi-sub">事件 1,757</div></div><div class="kpi"><div class="kpi-value">2,998</div><div class="kpi-label">断言</div><div class="kpi-sub">全部带证据链接</div></div><div class="kpi"><div class="kpi-value">397</div><div class="kpi-label">证据 / span</div><div class="kpi-sub">与章节产出一致</div></div><div class="kpi"><div class="kpi-value">15.9 MB</div><div class="kpi-label">数据库规模</div><div class="kpi-sub">current_assertion 查询 6.3 ms</div></div></div>
+
+<div class="card" style="margin-bottom:16px">
+  <h2 class="section-title">预算使用</h2>
+  <div class="budget"><div class="budget-track"><div class="budget-fill" style="width:44.6%"></div></div><div class="budget-label">535,800 / 1,200,000 tokens（44.6%）</div></div>
+  <div class="muted" style="margin-top:8px">硬预算上限已设置；实际未触发预算停止（stopped_budget=false）。</div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h2 class="section-title">抽取分布（描述性，非准确率）</h2>
+    <svg viewBox="0 0 720 170" role="img" aria-label="谓词分布（断言）" class="chart"><text x="0" y="14" class="chart-title">谓词分布（断言）</text><text x="0" y="40" class="bar-label">possesses</text><rect x="170" y="26" width="430" height="18" rx="4" fill="#2563eb" opacity="0.85"></rect><text x="608" y="40" class="bar-value">747</text><text x="0" y="70" class="bar-label">is_a</text><rect x="170" y="56" width="394" height="18" rx="4" fill="#2563eb" opacity="0.85"></rect><text x="572" y="70" class="bar-value">685</text><text x="0" y="100" class="bar-label">located_at</text><rect x="170" y="86" width="317" height="18" rx="4" fill="#2563eb" opacity="0.85"></rect><text x="495" y="100" class="bar-value">551</text><text x="0" y="130" class="bar-label">mentioned_with</text><rect x="170" y="116" width="297" height="18" rx="4" fill="#2563eb" opacity="0.85"></rect><text x="475" y="130" class="bar-value">517</text><text x="0" y="160" class="bar-label">knows</text><rect x="170" y="146" width="286" height="18" rx="4" fill="#2563eb" opacity="0.85"></rect><text x="464" y="160" class="bar-value">498</text></svg>
+    <svg viewBox="0 0 720 140" role="img" aria-label="模态分布（断言）" class="chart"><text x="0" y="14" class="chart-title">模态分布（断言）</text><text x="0" y="40" class="bar-label">world_fact</text><rect x="170" y="26" width="430" height="18" rx="4" fill="#0d9488" opacity="0.85"></rect><text x="608" y="40" class="bar-value">2,353</text><text x="0" y="70" class="bar-label">character_belief</text><rect x="170" y="56" width="107" height="18" rx="4" fill="#0d9488" opacity="0.85"></rect><text x="285" y="70" class="bar-value">588</text><text x="0" y="100" class="bar-label">hypothesis</text><rect x="170" y="86" width="8" height="18" rx="4" fill="#0d9488" opacity="0.85"></rect><text x="186" y="100" class="bar-value">48</text><text x="0" y="130" class="bar-label">reader_claim</text><rect x="170" y="116" width="2" height="18" rx="4" fill="#0d9488" opacity="0.85"></rect><text x="180" y="130" class="bar-value">9</text></svg>
+  </div>
+  <div class="card">
+    <h2 class="section-title">实体类型与章节断言</h2>
+    <svg viewBox="0 0 720 140" role="img" aria-label="实体类型分布" class="chart"><text x="0" y="14" class="chart-title">实体类型分布</text><text x="0" y="40" class="bar-label">item</text><rect x="170" y="26" width="430" height="18" rx="4" fill="#c2410c" opacity="0.85"></rect><text x="608" y="40" class="bar-value">433</text><text x="0" y="70" class="bar-label">place</text><rect x="170" y="56" width="192" height="18" rx="4" fill="#c2410c" opacity="0.85"></rect><text x="370" y="70" class="bar-value">194</text><text x="0" y="100" class="bar-label">person</text><rect x="170" y="86" width="147" height="18" rx="4" fill="#c2410c" opacity="0.85"></rect><text x="325" y="100" class="bar-value">149</text><text x="0" y="130" class="bar-label">org</text><rect x="170" y="116" width="91" height="18" rx="4" fill="#c2410c" opacity="0.85"></rect><text x="269" y="130" class="bar-value">92</text></svg>
+    <div class="muted" style="margin-top:10px">每章断言：min 2 / max 17 / avg 7.55（按证据分组）</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+  <h2 class="section-title">失败与异常（如实记录）</h2>
+  <table><thead><tr><th>章</th><th>原因</th><th>说明</th></tr></thead><tbody><tr><td>123</td><td><code>empty-body</code></td><td>源文件同号重复且正文内联在标题行</td></tr><tr><td>123</td><td><code>empty-body</code></td><td>重复记录（同一章号再次出现）</td></tr><tr><td>124</td><td><code>empty-body</code></td><td>源文件章头后无正文</td></tr></tbody></table>
+  <div class="muted" style="margin-top:8px">失败集中在源 TXT 章节格式（同号重复 / 正文内联 / 空正文），不是模型或流水线失败；无模型调用失败、无 JSON 解析失败。</div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h2 class="section-title">限制与未测量项</h2>
+    <ul class="limits">
+      <li><strong>明细未持久化</strong>：实体/断言清单随隔离库清理丢失；本页只有汇总。</li>
+      <li><strong>未做人工质量评测</strong>：产出量 ≠ 准确率；无正式金标准/问题集。</li>
+      <li><strong>未做 RKS/防剧透</strong>：全书无 reveal 标注，未构造读者位置问题集。</li>
+      <li><strong>单次运行</strong>：模型非确定性，结果不可复现为同一输出。</li>
+      <li><strong>货币成本未测</strong>：仅记录 tokens，按服务商账单计价。</li>
+      <li><strong>长章截断</strong>：每章最多 1200 字送模型。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2 class="section-title">复现命令（摘要）</h2>
+    <pre>python src/loregraph/fullbook_probe.py --database &lt;isolated_db&gt; \
+  --workers 4 --batch-size 8 --budget-tokens 1200000 \
+  --checkpoint artifacts/evidence/PROBE/checkpoint.json \
+  --out artifacts/evidence/PROBE \
+  --text "D:\loregraph-data\samples\魔女学院_第1-200章.txt" \
+  --text "D:\loregraph-data\samples\魔女学院_第201-400章.txt"
+
+psql ... -f tests/pg/PROBE-01.sql   # -&gt; PROBE-01 PASS</pre>
+    <div class="links" style="margin-top:10px">
+      <a href="TECH_REPORT.md">技术报告</a>
+      <a href="summary.json">运行汇总</a>
+      <a href="checkpoint.json">断点/失败记录</a>
+      <a href="stats.json">分布数据</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  AI 生成声明 / AI-Generated Notice：本页由 AI 代理根据既有实验证据生成，供技术积累查看；<strong>不是 demo、不是版本、不是发布物</strong>，不构成生产承诺或质量结论。
+  页面为离线单文件，无 CDN、无外部请求；数据来源与口径以 TECH_REPORT.md 为准。
+</div>
+</div>
+</body>
+</html>

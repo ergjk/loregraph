@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M scripts/harness/apply_migrations.ps1\n?? artifacts/evidence/PROBE/\n?? docs/plans/PROBE_FULLBOOK_ACCUMULATION.md\n?? src/loregraph/fullbook_probe.py\n?? tests/pg/PROBE-01.sql",
+  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/plans/PROBE_FULLBOOK_ACCUMULATION.md\n?? artifacts/evidence/PROBE/index.html\n?? artifacts/evidence/PROBE/stats.json\n?? src/loregraph/probe_dashboard.py\n?? tests/unit/test_probe_dashboard.py",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "5e7f5b8 feat(probe): P-01 full-book technical accumulation run (non-demo), evidence and report",
     "450e67f docs(research): v1.2 external code learning supplement (NovelCanon/StoryWeave/lore-weave)",
     "2ceae21 chore(n10): avoid evidence churn in precommit; refresh release-check evidence",
     "68fa6f9 feat(n10): finalize autonomous hardening - variance evidence, release v0.3.0, status closeout",
     "116f72c feat(n10): perf indexes/bench50k, docs, changelog and release 0.3.0 (E/F/G/H)",
     "cea59f7 feat(n10): wiki entity/assertion detail views with position gating (D1/D2)",
     "cfb8ce0 feat(n10): data-quality expansion and CLI entity/assertion queries (C3/D3)",
-    "38d8fa7 feat(n10): audit triggers and extraction dedupe/retry hardening (C2/B1/B2)",
-    "d7073ae feat(n10): verification suite, unit tests and data-integrity constraints (A1/A2/A3/C1)"
+    "38d8fa7 feat(n10): audit triggers and extraction dedupe/retry hardening (C2/B1/B2)"
   ],
-  "tracked_files": 239,
+  "tracked_files": 245,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

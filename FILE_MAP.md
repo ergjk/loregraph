@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**238 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 245）
+## 2. 当前实际存在的文件登记（**242 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 249）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -292,7 +292,11 @@
 | 236 | `artifacts/evidence/PROBE/TECH_REPORT.md` | P-01 技术报告 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `911FD7939A7544C16A5736B9F8E4B0E0B1F4B9C7FB3C145BCFA5EA902628ED6C`（5626 B / 76 行） |
 | 237 | `artifacts/evidence/PROBE/summary.json` | P-01 运行汇总 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `B4787498EEAC125BE1B7CF43BC2B5465BEDB1ED25E0A0FB6301537048E306F2D`（846 B / 39 行） |
 | 238 | `artifacts/evidence/PROBE/checkpoint.json` | P-01 断点 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `AD2A436C3D0ED97F17D170ECECA3EEC5FB7AC28FB70CB559E8725F7D6B101119`（4326 B / 423 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **238**；磁盘 **245** = 登记 238 + 7 份未登记 TECH-AUDIT 材料。
+| 239 | `artifacts/evidence/PROBE/stats.json` | P-01 分布数据（转录） | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `32B1802870E03D50FFB89E71188B11F0285FB578F8A18DC31DBB2B53C992C27D`（1346 B / 31 行） |
+| 240 | `artifacts/evidence/PROBE/index.html` | P-01 离线展示页 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `800DD27FB553F0E188C191C16B768F52E8B95783A3328C4041AD5002F40753CB`（11438 B / 127 行） |
+| 241 | `src/loregraph/probe_dashboard.py` | 展示页生成器 | `src\loregraph/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `C9A2354077D6A50B0669BF79228587613ED077A245AA1E2E5684B5970575E7DF`（13800 B / 291 行） |
+| 242 | `tests/unit/test_probe_dashboard.py` | 展示页单测 | `tests\unit/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `4C51E4FFBCE53497D9AA7BFAE5CEE610E9BD1E143586213AB9CB9986918CB135`（3174 B / 78 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **242**；磁盘 **249** = 登记 242 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -391,3 +395,4 @@
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
 | 2026-11-21 | **N10 收口**：B3 两轮方差（RKS 0；entity P/R 稳定；assertion P Δ=-0.0068）；新增 #231 variance、#232 最终证据；登记 232；提交+push | 用户授权自主 3 小时 |
 | 2026-11-21 | **P-01 全书技术积累实验**：400 章 / 397 成功（3 空章）/ 535,800 tokens / 46.4 分钟 / 4 并发；实体 868、断言 2998、证据 397；PROBE-01 PASS；新增 #233–#238；提交 | 用户指令 "/goal" |
+| 2026-11-21 | **P-01 展示页**：新增 #239 stats.json、#240 index.html、#241 probe_dashboard.py、#242 单测；离线单文件/无外部请求/标注非 demo；规划/TASKS/状态登记；提交 | 用户指令（2026-11-21） |

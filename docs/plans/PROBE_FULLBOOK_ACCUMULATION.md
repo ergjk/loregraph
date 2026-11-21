@@ -42,7 +42,11 @@ python src\loregraph\fullbook_probe.py --database lg_probe `
   --out artifacts\evidence\PROBE
 ```
 
-## 4. 验收（技术积累级，非产品验收）
+## 4. 展示页（离线单文件）
+
+实验证据有只读展示页：`artifacts/evidence/PROBE/index.html`（由 `src/loregraph/probe_dashboard.py` 生成；单文件、无 CDN/外部请求、双击可开）。页面标注 **NOT A DEMO / NOT A RELEASE**，仅呈现汇总指标、分布、失败与限制；**明细未持久化**，页面明确提示需抽样重跑 + `--save-json`。
+
+## 5. 验收（技术积累级，非产品验收）
 
 1. 全书 ≥95% 章节成功处理（失败章节清单落盘，不隐藏）；
 2. run 状态为 `DONE`（或预算停止时明确 `BLOCKED` + 保留进度）；
