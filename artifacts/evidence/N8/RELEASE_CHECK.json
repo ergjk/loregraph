@@ -2,9 +2,14 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "",
+  "git_status": "M artifacts/evidence/DATAOPS/dq.json\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M artifacts/wiki/graph.json\n M artifacts/wiki/search_demo.json\n M artifacts/wiki/timeline.json\n M artifacts/wiki/wiki.json",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
+    "n10-a",
+    "n10-b",
+    "n10-c",
+    "n10-d",
+    "n10-efh",
     "n5-done",
     "n6-done",
     "n7-done",
@@ -12,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "68fa6f9 feat(n10): finalize autonomous hardening - variance evidence, release v0.3.0, status closeout",
     "116f72c feat(n10): perf indexes/bench50k, docs, changelog and release 0.3.0 (E/F/G/H)",
     "cea59f7 feat(n10): wiki entity/assertion detail views with position gating (D1/D2)",
     "cfb8ce0 feat(n10): data-quality expansion and CLI entity/assertion queries (C3/D3)",
     "38d8fa7 feat(n10): audit triggers and extraction dedupe/retry hardening (C2/B1/B2)",
     "d7073ae feat(n10): verification suite, unit tests and data-integrity constraints (A1/A2/A3/C1)",
     "3881409 fix(security): avoid false-positive secret match on multiline placeholder",
-    "08a6dec chore: close next task group (T-078); all batches delivered",
-    "8865da4 docs(decisions): D-04/D-10/N1-v0.3.1/staging/eval proposals (T-101..T-105)"
+    "08a6dec chore: close next task group (T-078); all batches delivered"
   ],
-  "tracked_files": 237,
+  "tracked_files": 239,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

@@ -14,7 +14,7 @@
     "evidence_duplicates": 0,
     "snapshots_without_manifest": 0,
     "migration_ledger_present": true,
-    "migration_count": 10,
+    "migration_count": 12,
     "ledger_missing_migrations": []
   },
   "critical_issues": 0,
