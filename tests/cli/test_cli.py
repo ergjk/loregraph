@@ -42,6 +42,14 @@ def main():
     if code != 0 or "loregraph-cli" not in out:
         failures.append("version command failed")
 
+    code, out, err = run(["entity", "--name", "林昭"])
+    if code != 0 or json.loads(out)["count"] < 1:
+        failures.append("entity query failed")
+
+    code, out, err = run(["assertion", "--predicate", "knows"])
+    if code != 0 or json.loads(out)["count"] != 1:
+        failures.append("assertion query failed")
+
     if failures:
         print("CLI_TEST_FAILED: " + "; ".join(failures))
         return 1

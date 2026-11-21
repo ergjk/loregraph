@@ -133,6 +133,8 @@
 | T-107 | **A3/C1 数据完整性约束**（009 + N9-01） | `DONE`（constraints exit 0） | T-079 | `migrations/009_constraints.sql`；`tests/pg/N9-01_constraints.sql` |
 | T-108 | **C2 审计触发器**（010 + N9-02） | `DONE`（audit exit 0） | T-079 | `migrations/010_audit_triggers.sql` |
 | T-109 | **B1/B2 抽取去重与 JSON 重试** | `DONE`（代码+单测；真实模型复验待网络） | T-079 | `src/loregraph/model_extract.py` |
+| T-110 | **C3 数据质量扩展**（状态/证据/快照/台账一致性） | `DONE`（DQ_OK；critical=0） | T-079 | `src/loregraph/data_quality.py` |
+| T-111 | **D3 CLI 查询**（entity/assertion 子命令） | `DONE`（CLI_TEST_PASS） | T-079 | `src/loregraph/cli.py`；`tests/cli/test_cli.py` |
 
 ## 3. 新任务登记格式
 

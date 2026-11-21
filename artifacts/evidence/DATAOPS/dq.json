@@ -10,10 +10,14 @@
     "assertions_without_evidence": 2,
     "orphan_canonical": 0,
     "orphan_derived_items": 0,
+    "assertion_state_mismatch": 0,
+    "evidence_duplicates": 0,
+    "snapshots_without_manifest": 0,
     "migration_ledger_present": true,
-    "migration_count": 0
+    "migration_count": 10,
+    "ledger_missing_migrations": []
   },
   "critical_issues": 0,
   "ok": true,
-  "note": "assertions_without_evidence is a quality warning, not critical"
+  "note": "evidence/duplicate/manifest warnings are quality warnings; state mismatch and ledger gaps are critical"
 }

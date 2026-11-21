@@ -162,6 +162,12 @@ function New-TestDb([string]$db) {
   foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql','008_ledger.sql','009_constraints.sql','010_audit_triggers.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
+  # record ledger entries (simulates migration runner; keeps data_quality/dq consistent)
+  foreach ($m in (Get-ChildItem (Join-Path $repo 'migrations') -Filter '*.sql' | Sort-Object Name)) {
+    $version = ($m.BaseName -split '_')[0]
+    $hash = (Get-FileHash $m.FullName -Algorithm SHA256).Hash
+    Invoke-Psql $db ("SELECT admin.lg_record_migration('" + $version + "','" + $m.Name + "','" + $hash + "');") | Out-Null
+  }
 }
 function Remove-TestDb([string]$db) {
   try { Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null } catch { }
