@@ -27,9 +27,12 @@ CHAPTER_RE = re.compile(r"^第(\d+)章\s*(.*)$")
 
 
 def parse_book(paths):
-    chapters = []
+    """Parse chapters; merges duplicate chapter numbers and splits inline body after full-width gap."""
+    merged = {}
+    order = []
     for path in paths:
-        text = open(path, "r", encoding="utf-8").read()
+        with open(path, "r", encoding="utf-8") as fh:
+            text = fh.read()
         cur_no, cur_title, cur_paras = None, None, []
         for raw in text.splitlines():
             line = raw.strip()
@@ -38,14 +41,32 @@ def parse_book(paths):
             m = CHAPTER_RE.match(line)
             if m:
                 if cur_no is not None:
-                    chapters.append({"no": cur_no, "title": cur_title, "paragraphs": cur_paras})
-                cur_no, cur_title, cur_paras = int(m.group(1)), m.group(2).strip(), []
+                    _merge_chapter(merged, order, cur_no, cur_title, cur_paras)
+                rest = m.group(2).strip()
+                if "　　" in rest:
+                    cur_title, inline = rest.split("　　", 1)
+                    cur_paras = [inline.strip()] if inline.strip() else []
+                else:
+                    cur_title, cur_paras = rest, []
+                cur_no = int(m.group(1))
             elif cur_no is not None:
                 cur_paras.append(line)
         if cur_no is not None:
-            chapters.append({"no": cur_no, "title": cur_title, "paragraphs": cur_paras})
-    chapters.sort(key=lambda c: c["no"])
-    return chapters
+            _merge_chapter(merged, order, cur_no, cur_title, cur_paras)
+    return [merged[no] for no in sorted(order)]
+
+
+def _merge_chapter(merged, order, no, title, paras):
+    entry = {"no": no, "title": title, "paragraphs": list(paras)}
+    if no not in merged:
+        merged[no] = entry
+        order.append(no)
+        return
+    old = merged[no]
+    old_len = sum(len(p) for p in old["paragraphs"]) + len(old["title"] or "")
+    new_len = sum(len(p) for p in entry["paragraphs"]) + len(entry["title"] or "")
+    if new_len > old_len:
+        merged[no] = entry
 
 
 def call_extract(cfg, user):
@@ -74,17 +95,22 @@ def main():
     ap.add_argument("--model-env", default=r"D:\loregraph-secrets\model.env")
     ap.add_argument("--max-chars", type=int, default=1200)
     ap.add_argument("--max-chapters", type=int, default=0)
+    ap.add_argument("--chapters", default="", help="comma-separated chapter numbers (e.g. 123,124)")
     ap.add_argument("--budget-tokens", type=int, default=1200000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--checkpoint", default="artifacts/evidence/PROBE/checkpoint.json")
     ap.add_argument("--out", default="artifacts/evidence/PROBE")
+    ap.add_argument("--save-json", default="", help="write aggregated per-chapter extraction JSON")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
     os.makedirs(os.path.dirname(args.checkpoint) or ".", exist_ok=True)
     cfg = load_model_config(args.model_env)
     chapters = parse_book(args.text)
+    if args.chapters.strip():
+        wanted = {int(x) for x in args.chapters.split(",") if x.strip().isdigit()}
+        chapters = [c for c in chapters if c["no"] in wanted]
     if args.max_chapters > 0:
         chapters = chapters[:args.max_chapters]
     if not chapters:
@@ -125,6 +151,7 @@ def main():
             % (q(version_id), q(content_hash)))
 
     entities = {}
+    collected = []
     stopped_budget = False
     pending = [c for c in chapters if c["no"] not in done]
     batch_no = 0
@@ -166,8 +193,16 @@ def main():
             state["done"].append(no); done.add(no)
             if err:
                 state["failures"].append({"chapter": no, "reason": err})
+                collected.append({"no": no, "title": ch["title"], "error": err})
                 continue
             fp = hashlib.sha256(body.encode("utf-8")).hexdigest()[:32]
+            collected.append({
+                "no": no, "title": ch["title"], "evidence_fp": fp,
+                "entities": ensure_list(data, "entities"),
+                "events": ensure_list(data, "events"),
+                "assertions": ensure_list(data, "assertions"),
+                "tokens": {"prompt": prompt, "completion": completion},
+            })
             span_id, ev_id = sid(), sid()
             sql("INSERT INTO source.span(span_id,version_id,start_offset,end_offset,normalize_version,fingerprint) VALUES (%s,%s,0,%d,'N-1',%s);"
                 % (q(span_id), q(version_id), len(body), q(fp)))
@@ -236,6 +271,14 @@ def main():
     }
     json.dump(summary, open(os.path.join(args.out, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(state, open(args.checkpoint, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if args.save_json:
+        collected.sort(key=lambda c: c["no"])
+        book = {"node": "P-01", "not_a_demo": True, "content_hash": content_hash,
+                "chapters_total": len(chapters), "chapters_saved": len(collected),
+                "chapters": collected}
+        os.makedirs(os.path.dirname(os.path.abspath(args.save_json)), exist_ok=True)
+        json.dump(book, open(args.save_json, "w", encoding="utf-8"), ensure_ascii=False)
+        print("PROBE_BOOK_SAVED path=%s chapters=%d" % (args.save_json, len(collected)), flush=True)
     print(json.dumps(summary, ensure_ascii=False))
 
 

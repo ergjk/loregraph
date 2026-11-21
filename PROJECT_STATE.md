@@ -352,3 +352,4 @@
 | 2026-11-21 | **外部可学习代码补充审计（TECH-AUDIT v1.2 §17）**：NovelCanon（NOASSERTION，仅学机制）/StoryWeave（MIT，revealed_chapter 围栏+fence CSV）/lore-weave（AGPL，仅读调研）；新增 BL-EXP-01…04；无代码/依赖/基线变更；T-118 登记 | 用户指令（2026-11-21）；gh api 只读 |
 | 2026-11-21 | **P-01 全书分析技术积累（非 demo/版本）**：400 章实验完成（397 成功、3 空章；535,800 tokens/预算 1.2M；46.4 分钟；4 并发；实体 868/断言 2998/证据 397；DB 15.9MB；PROBE-01 PASS）；新增 `fullbook_probe.py`/节点文档/抽查/技术报告；未改 schema/基线/主计划 | 用户指令（2026-11-21）"/goal" |
 | 2026-11-21 | **P-01 展示页完成**：离线单文件 Dashboard（KPI/分布/失败/限制/复现；无外部请求/无 CDN；标注非 demo/版本）；生成器 `probe_dashboard.py` + stats.json + 13 单测通过；未改基线/schema/主计划 | 用户指令（2026-11-21） |
+| 2026-11-21 | **多书库 Web 浏览器（技术积累）**：stdlib `book_web.py`（127.0.0.1:8790，只读 API/无外部请求）+ 前端书架/实体/断言/图谱/章节/搜索/短引文；`build_book.py` 转换抽取数据并加 ≤200 字引文；样本书库 `books/mojiaoxueyuan`（10 章/32 实体/82 断言）；31 单测通过；未改基线/schema/主计划 | 用户指令（2026-11-21） |

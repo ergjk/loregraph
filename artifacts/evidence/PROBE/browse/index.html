@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-01 全书浏览（实体 / 断言 / 图谱）</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 4px}.muted{color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.badge.warn{color:#b45309;border-color:#fcd34d;background:#fffbeb}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.tab{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{font-size:20px}.kpi div:first-child{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input,select{padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;background:#fff;color:var(--ink)}
+input{min-width:220px;flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);background:#f8fafc;position:sticky;top:0}
+.list{max-height:520px;overflow:auto}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.item{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:#f8fafc}.item.active{background:#eff6ff}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:#f1f5f9;color:#334155;margin-right:4px}
+canvas{width:100%;height:520px;background:#0f172a;border-radius:10px;cursor:grab;display:block}
+.tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;display:none;z-index:9}
+.footer{margin-top:18px;color:var(--muted);font-size:12px}
+a{color:var(--accent);text-decoration:none;margin-right:12px}
+pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>P-01 · 全书浏览（实体 / 断言 / 图谱）</h1>
+    <div class="muted" id="meta">技术积累视图 · 非产品 · 数据来自 fullbook_probe.py --save-json</div>
+    <div class="badges"><span class="badge warn">NOT A DEMO / NOT A RELEASE</span><span class="badge">数据嵌入式 · 无外部请求</span><span class="badge">只读</span></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-p="overview">概览</div>
+  <div class="tab" data-p="entities">实体</div>
+  <div class="tab" data-p="assertions">断言</div>
+  <div class="tab" data-p="graph">图谱</div>
+  <div class="tab" data-p="chapters">章节</div>
+</div>
+
+<div class="panel active" id="p-overview">
+  <div class="grid" id="kpis"></div>
+  <div class="two">
+    <div class="card"><div class="row"><b>谓词分布</b></div><div id="preds"></div></div>
+    <div class="card"><div class="row"><b>说明</b></div>
+      <div class="muted">实体与断言来自逐章模型抽取；图谱边为断言的主客体关系。数字是产出量，不是准确率；无人工金标准评测。</div>
+      <div class="muted" style="margin-top:8px">明细来源：<code>book.json</code>（每章实体/事件/断言）。原文未入库。</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="p-entities">
+  <div class="row"><input id="ent-search" placeholder="搜索实体名…"><select id="ent-type"><option value="">全部类型</option></select><span class="muted" id="ent-count"></span></div>
+  <div class="two">
+    <div class="card list" id="ent-list"></div>
+    <div class="card"><div id="ent-detail" class="muted">选择左侧实体查看详情</div></div>
+  </div>
+</div>
+
+<div class="panel" id="p-assertions">
+  <div class="row"><input id="as-search" placeholder="搜索主体/客体/谓词…"><select id="as-pred"><option value="">全部谓词</option></select><select id="as-modal"><option value="">全部模态</option></select><span class="muted" id="as-count"></span></div>
+  <div class="card list"><table><thead><tr><th>章</th><th>主体</th><th>谓词</th><th>客体</th><th>模态</th></tr></thead><tbody id="as-body"></tbody></table></div>
+</div>
+
+<div class="panel" id="p-graph">
+  <div class="row"><span class="muted">拖拽节点；滚轮缩放；悬停看名称。只画有断言关系的实体。</span><span class="muted" id="graph-count"></span></div>
+  <canvas id="graph"></canvas>
+  <div class="tip" id="tip"></div>
+</div>
+
+<div class="panel" id="p-chapters">
+  <div class="card"><table><thead><tr><th>章</th><th>标题</th><th>实体</th><th>断言</th><th>事件</th><th>状态</th></tr></thead><tbody id="ch-body"></tbody></table></div>
+</div>
+
+<div class="footer">
+  AI 生成声明：本页由 AI 代理生成的技术积累视图，非产品/测试版/发布物；数据为模型抽取，未经人工校对。
+  <span id="links"></span>
+</div>
+</div>
+<script id="book-data" type="application/json">{"meta":{"node":"P-01","not_a_demo":true,"chapters_total":10,"chapters_saved":10},"chapters":[{"no":1,"title":"欢迎报考魔女学院！","error":null,"entities":6,"assertions":11,"events":2},{"no":2,"title":"不太妙的魔女学院","error":null,"entities":6,"assertions":12,"events":7},{"no":3,"title":"这是一趟说走就走的旅行","error":null,"entities":7,"assertions":8,"events":5},{"no":4,"title":"暴力抢人","error":null,"entities":4,"assertions":6,"events":2},{"no":5,"title":"进学院就送免费新手机","error":null,"entities":8,"assertions":8,"events":7},{"no":6,"title":"幕墙下的魔女学院","error":null,"entities":8,"assertions":10,"events":6},{"no":7,"title":"报名登记成为正式学生","error":null,"entities":12,"assertions":7,"events":7},{"no":8,"title":"天赋的觉醒是世界的赐福","error":null,"entities":4,"assertions":6,"events":3},{"no":9,"title":"魔女学院招男生的原因竟然是…","error":null,"entities":6,"assertions":6,"events":5},{"no":10,"title":"嚯～当女孩子可真棒～","error":null,"entities":4,"assertions":8,"events":5}],"entities":[{"name":"杨月涵","type":"person","types":["person"],"degree":5,"chapters":[1]},{"name":"魔女学院","type":"org","types":["org"],"degree":10,"chapters":[1,2,3,5,6,7,8,9]},{"name":"阿芙赫弥学院","type":"org","types":["org"],"degree":3,"chapters":[1,5]},{"name":"巫师学院","type":"org","types":["org"],"degree":2,"chapters":[1]},{"name":"圣天使学院","type":"org","types":["org"],"degree":2,"chapters":[1]},{"name":"魔女学院招生办","type":"org","types":["org"],"degree":0,"chapters":[1]},{"name":"穿越者","type":"unknown","types":["unknown"],"degree":1,"chapters":[1]},{"name":"男生","type":"unknown","types":["unknown"],"degree":1,"chapters":[1]},{"name":"女校","type":"unknown","types":["unknown"],"degree":2,"chapters":[1]},{"name":"三大顶级学院","type":"org","types":["org","unknown"],"degree":3,"chapters":[1,5]},{"name":"人类学院","type":"unknown","types":["unknown"],"degree":1,"chapters":[1]},{"name":"天使种族","type":"unknown","types":["unknown"],"degree":1,"chapters":[1]},{"name":"女朋友","type":"unknown","types":["unknown"],"degree":1,"chapters":[1]},{"name":"小涵","type":"person","types":["person"],"degree":15,"chapters":[2,6,10]},{"name":"白语","type":"person","types":["person"],"degree":9,"chapters":[2,3,7,10]},{"name":"白姐姐","type":"person","types":["person"],"degree":12,"chapters":[2,3,4,5,6,7,8,9]},{"name":"凶奴学院","type":"org","types":["org"],"degree":0,"chapters":[2]},{"name":"劣魔学院","type":"org","types":["org"],"degree":3,"chapters":[2]},{"name":"白语家","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"小涵家旁边","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"成年","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"586分","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"小涵家人","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"免费入学包吃包住并给报名者转五万的学院","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"男人","type":"unknown","types":["unknown"],"degree":1,"chapters":[2]},{"name":"录取通知书","type":"item","types":["item"],"degree":4,"chapters":[3,6,7]},{"name":"行李箱","type":"item","types":["item"],"degree":2,"chapters":[3,7]},{"name":"手机充电器","type":"item","types":["item"],"degree":0,"chapters":[3]},{"name":"兼职","type":"org","types":["org"],"degree":0,"chapters":[3]},{"name":"我","type":"person","types":["person","unknown"],"degree":26,"chapters":[3,4,5,7,8,9,10]},{"name":"白姐姐家","type":"unknown","types":["unknown"],"degree":1,"chapters":[3]},{"name":"魔女学院学员","type":"unknown","types":["unknown"],"degree":2,"chapters":[3]},{"name":"父母","type":"unknown","types":["unknown"],"degree":1,"chapters":[3]},{"name":"弟弟","type":"unknown","types":["unknown"],"degree":1,"chapters":[3]},{"name":"高铁","type":"place","types":["place"],"degree":5,"chapters":[4,5]},{"name":"学院","type":"org","types":["org"],"degree":2,"chapters":[4]},{"name":"学院相关人员","type":"unknown","types":["unknown"],"degree":1,"chapters":[4]},{"name":"灵视能力","type":"unknown","types":["unknown"],"degree":1,"chapters":[4]},{"name":"手机备忘录日记","type":"unknown","types":["unknown"],"degree":1,"chapters":[4]},{"name":"学院抢人规则","type":"unknown","types":["unknown"],"degree":1,"chapters":[4]},{"name":"邓晓楠","type":"person","types":["person"],"degree":3,"chapters":[5,7]},{"name":"少年","type":"person","types":["person"],"degree":3,"chapters":[5,7,9]},{"name":"预备魔女","type":"unknown","types":["unknown"],"degree":1,"chapters":[5]},{"name":"天才学院","type":"org","types":["org"],"degree":1,"chapters":[6]},{"name":"手机","type":"item","types":["item"],"degree":3,"chapters":[6,8]},{"name":"幕墙","type":"place","types":["place"],"degree":0,"chapters":[6]},{"name":"巨大城市","type":"place","types":["place"],"degree":1,"chapters":[6]},{"name":"进入魔女学院的凭证","type":"unknown","types":["unknown"],"degree":1,"chapters":[6]},{"name":"灵视技巧","type":"unknown","types":["unknown"],"degree":1,"chapters":[6]},{"name":"非魔女学院学生","type":"unknown","types":["unknown"],"degree":1,"chapters":[6]},{"name":"不正经的学院","type":"unknown","types":["unknown"],"degree":1,"chapters":[6]},{"name":"车站","type":"place","types":["place"],"degree":0,"chapters":[7]},{"name":"中央区域","type":"place","types":["place"],"degree":1,"chapters":[7]},{"name":"外围城区","type":"place","types":["place"],"degree":1,"chapters":[7]},{"name":"扫把","type":"item","types":["item"],"degree":1,"chapters":[7]},{"name":"单程票","type":"unknown","types":["unknown"],"degree":1,"chapters":[7]},{"name":"魔女学院所囊括的区域","type":"unknown","types":["unknown"],"degree":1,"chapters":[7]},{"name":"魔力驱动设备","type":"unknown","types":["unknown"],"degree":1,"chapters":[8]},{"name":"天赋","type":"unknown","types":["unknown"],"degree":2,"chapters":[8]},{"name":"世界赐予的礼物","type":"unknown","types":["unknown"],"degree":1,"chapters":[8]},{"name":"依靠运气的东西","type":"unknown","types":["unknown"],"degree":1,"chapters":[8]},{"name":"学姐","type":"person","types":["person"],"degree":2,"chapters":[9]},{"name":"魔力源","type":"item","types":["item"],"degree":2,"chapters":[9]},{"name":"灵视视角","type":"unknown","types":["unknown"],"degree":1,"chapters":[9]},{"name":"能量","type":"unknown","types":["unknown"],"degree":1,"chapters":[9]},{"name":"初始的魔力源","type":"unknown","types":["unknown"],"degree":1,"chapters":[9]},{"name":"魔女学院学生","type":"unknown","types":["unknown"],"degree":1,"chapters":[9]},{"name":"长椅","type":"place","types":["place"],"degree":1,"chapters":[10]},{"name":"女孩子","type":"unknown","types":["unknown"],"degree":1,"chapters":[10]},{"name":"长发","type":"unknown","types":["unknown"],"degree":1,"chapters":[10]},{"name":"魔女","type":"unknown","types":["unknown"],"degree":1,"chapters":[10]}],"assertions":[{"subject":"杨月涵","predicate":"mentioned_with","object":"魔女学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"杨月涵","predicate":"mentioned_with","object":"阿芙赫弥学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"杨月涵","predicate":"is_a","object":"穿越者","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"杨月涵","predicate":"is_a","object":"男生","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"魔女学院","predicate":"is_a","object":"女校","modality":"character_belief","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"阿芙赫弥学院","predicate":"is_a","object":"三大顶级学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"巫师学院","predicate":"is_a","object":"三大顶级学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"圣天使学院","predicate":"is_a","object":"三大顶级学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"巫师学院","predicate":"is_a","object":"人类学院","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"圣天使学院","predicate":"mentioned_with","object":"天使种族","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"杨月涵","predicate":"possesses","object":"女朋友","modality":"world_fact","chapter":1,"chapter_title":"欢迎报考魔女学院！"},{"subject":"小涵","predicate":"located_at","object":"白语家","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"白语","predicate":"located_at","object":"小涵家旁边","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"白语","predicate":"knows","object":"小涵","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"knows","object":"白语","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"is_a","object":"成年","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"possesses","object":"586分","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"mentioned_with","object":"魔女学院","modality":"character_belief","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"mentioned_with","object":"劣魔学院","modality":"character_belief","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵家人","predicate":"mentioned_with","object":"劣魔学院","modality":"character_belief","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"劣魔学院","predicate":"is_a","object":"免费入学包吃包住并给报名者转五万的学院","modality":"character_belief","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"is_a","object":"男人","modality":"world_fact","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"小涵","predicate":"mentioned_with","object":"女校","modality":"character_belief","chapter":2,"chapter_title":"不太妙的魔女学院"},{"subject":"我","predicate":"located_at","object":"白姐姐家","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"possesses","object":"录取通知书","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"knows","object":"白语","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"白语","predicate":"is_a","object":"魔女学院学员","modality":"character_belief","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"is_a","object":"魔女学院学员","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"possesses","object":"行李箱","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"mentioned_with","object":"父母","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"mentioned_with","object":"弟弟","modality":"world_fact","chapter":3,"chapter_title":"这是一趟说走就走的旅行"},{"subject":"我","predicate":"knows","object":"白姐姐","modality":"world_fact","chapter":4,"chapter_title":"暴力抢人"},{"subject":"我","predicate":"located_at","object":"高铁","modality":"world_fact","chapter":4,"chapter_title":"暴力抢人"},{"subject":"白姐姐","predicate":"is_a","object":"学院相关人员","modality":"character_belief","chapter":4,"chapter_title":"暴力抢人"},{"subject":"我","predicate":"possesses","object":"灵视能力","modality":"world_fact","chapter":4,"chapter_title":"暴力抢人"},{"subject":"我","predicate":"possesses","object":"手机备忘录日记","modality":"world_fact","chapter":4,"chapter_title":"暴力抢人"},{"subject":"白姐姐","predicate":"knows","object":"学院抢人规则","modality":"character_belief","chapter":4,"chapter_title":"暴力抢人"},{"subject":"白姐姐","predicate":"knows","object":"我","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"我","predicate":"mentioned_with","object":"魔女学院","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"邓晓楠","predicate":"is_a","object":"预备魔女","modality":"character_belief","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"少年","predicate":"mentioned_with","object":"阿芙赫弥学院","modality":"character_belief","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"少年","predicate":"located_at","object":"高铁","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"我","predicate":"located_at","object":"高铁","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"邓晓楠","predicate":"located_at","object":"高铁","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"白姐姐","predicate":"located_at","object":"高铁","modality":"world_fact","chapter":5,"chapter_title":"进学院就送免费新手机"},{"subject":"小涵","predicate":"knows","object":"白姐姐","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"小涵","predicate":"possesses","object":"录取通知书","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"白姐姐","predicate":"possesses","object":"手机","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"小涵","predicate":"located_at","object":"巨大城市","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"录取通知书","predicate":"is_a","object":"进入魔女学院的凭证","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"魔女学院","predicate":"is_a","object":"学院","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"天才学院","predicate":"is_a","object":"学院","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"小涵","predicate":"knows","object":"灵视技巧","modality":"character_belief","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"小涵","predicate":"is_a","object":"非魔女学院学生","modality":"world_fact","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"魔女学院","predicate":"is_a","object":"不正经的学院","modality":"character_belief","chapter":6,"chapter_title":"幕墙下的魔女学院"},{"subject":"录取通知书","predicate":"is_a","object":"单程票","modality":"character_belief","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"魔女学院","predicate":"located_at","object":"中央区域","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"外围城区","predicate":"is_a","object":"魔女学院所囊括的区域","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"白姐姐","predicate":"possesses","object":"扫把","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"白姐姐","predicate":"knows","object":"魔女学院","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"邓晓楠","predicate":"mentioned_with","object":"少年","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"我","predicate":"possesses","object":"行李箱","modality":"world_fact","chapter":7,"chapter_title":"报名登记成为正式学生"},{"subject":"我","predicate":"located_at","object":"魔女学院","modality":"world_fact","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"白姐姐","predicate":"knows","object":"我","modality":"world_fact","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"手机","predicate":"is_a","object":"魔力驱动设备","modality":"world_fact","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"天赋","predicate":"is_a","object":"世界赐予的礼物","modality":"character_belief","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"天赋","predicate":"is_a","object":"依靠运气的东西","modality":"character_belief","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"我","predicate":"possesses","object":"手机","modality":"world_fact","chapter":8,"chapter_title":"天赋的觉醒是世界的赐福"},{"subject":"我","predicate":"knows","object":"白姐姐","modality":"world_fact","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"我","predicate":"possesses","object":"灵视视角","modality":"world_fact","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"学姐","predicate":"possesses","object":"魔力源","modality":"world_fact","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"魔力源","predicate":"is_a","object":"能量","modality":"character_belief","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"魔女学院","predicate":"possesses","object":"初始的魔力源","modality":"world_fact","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"白姐姐","predicate":"is_a","object":"魔女学院学生","modality":"hypothesis","chapter":9,"chapter_title":"魔女学院招男生的原因竟然是…"},{"subject":"我","predicate":"is_a","object":"女孩子","modality":"world_fact","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"我","predicate":"knows","object":"白语","modality":"world_fact","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"我","predicate":"possesses","object":"长发","modality":"world_fact","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"白语","predicate":"located_at","object":"长椅","modality":"world_fact","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"白语","predicate":"knows","object":"我","modality":"world_fact","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"我","predicate":"mentioned_with","object":"小涵","modality":"character_belief","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"白语","predicate":"is_a","object":"学姐","modality":"character_belief","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"},{"subject":"我","predicate":"is_a","object":"魔女","modality":"character_belief","chapter":10,"chapter_title":"嚯～当女孩子可真棒～"}],"graph":{"nodes":[{"id":"杨月涵","type":"person","degree":5,"chapters":1},{"id":"魔女学院","type":"org","degree":10,"chapters":8},{"id":"阿芙赫弥学院","type":"org","degree":3,"chapters":2},{"id":"巫师学院","type":"org","degree":2,"chapters":1},{"id":"圣天使学院","type":"org","degree":2,"chapters":1},{"id":"魔女学院招生办","type":"org","degree":0,"chapters":1},{"id":"穿越者","type":"unknown","degree":1,"chapters":1},{"id":"男生","type":"unknown","degree":1,"chapters":1},{"id":"女校","type":"unknown","degree":2,"chapters":1},{"id":"三大顶级学院","type":"org","degree":3,"chapters":2},{"id":"人类学院","type":"unknown","degree":1,"chapters":1},{"id":"天使种族","type":"unknown","degree":1,"chapters":1},{"id":"女朋友","type":"unknown","degree":1,"chapters":1},{"id":"小涵","type":"person","degree":15,"chapters":3},{"id":"白语","type":"person","degree":9,"chapters":4},{"id":"白姐姐","type":"person","degree":12,"chapters":8},{"id":"凶奴学院","type":"org","degree":0,"chapters":1},{"id":"劣魔学院","type":"org","degree":3,"chapters":1},{"id":"白语家","type":"unknown","degree":1,"chapters":1},{"id":"小涵家旁边","type":"unknown","degree":1,"chapters":1},{"id":"成年","type":"unknown","degree":1,"chapters":1},{"id":"586分","type":"unknown","degree":1,"chapters":1},{"id":"小涵家人","type":"unknown","degree":1,"chapters":1},{"id":"免费入学包吃包住并给报名者转五万的学院","type":"unknown","degree":1,"chapters":1},{"id":"男人","type":"unknown","degree":1,"chapters":1},{"id":"录取通知书","type":"item","degree":4,"chapters":3},{"id":"行李箱","type":"item","degree":2,"chapters":2},{"id":"手机充电器","type":"item","degree":0,"chapters":1},{"id":"兼职","type":"org","degree":0,"chapters":1},{"id":"我","type":"person","degree":26,"chapters":7},{"id":"白姐姐家","type":"unknown","degree":1,"chapters":1},{"id":"魔女学院学员","type":"unknown","degree":2,"chapters":1},{"id":"父母","type":"unknown","degree":1,"chapters":1},{"id":"弟弟","type":"unknown","degree":1,"chapters":1},{"id":"高铁","type":"place","degree":5,"chapters":2},{"id":"学院","type":"org","degree":2,"chapters":1},{"id":"学院相关人员","type":"unknown","degree":1,"chapters":1},{"id":"灵视能力","type":"unknown","degree":1,"chapters":1},{"id":"手机备忘录日记","type":"unknown","degree":1,"chapters":1},{"id":"学院抢人规则","type":"unknown","degree":1,"chapters":1},{"id":"邓晓楠","type":"person","degree":3,"chapters":2},{"id":"少年","type":"person","degree":3,"chapters":3},{"id":"预备魔女","type":"unknown","degree":1,"chapters":1},{"id":"天才学院","type":"org","degree":1,"chapters":1},{"id":"手机","type":"item","degree":3,"chapters":2},{"id":"幕墙","type":"place","degree":0,"chapters":1},{"id":"巨大城市","type":"place","degree":1,"chapters":1},{"id":"进入魔女学院的凭证","type":"unknown","degree":1,"chapters":1},{"id":"灵视技巧","type":"unknown","degree":1,"chapters":1},{"id":"非魔女学院学生","type":"unknown","degree":1,"chapters":1},{"id":"不正经的学院","type":"unknown","degree":1,"chapters":1},{"id":"车站","type":"place","degree":0,"chapters":1},{"id":"中央区域","type":"place","degree":1,"chapters":1},{"id":"外围城区","type":"place","degree":1,"chapters":1},{"id":"扫把","type":"item","degree":1,"chapters":1},{"id":"单程票","type":"unknown","degree":1,"chapters":1},{"id":"魔女学院所囊括的区域","type":"unknown","degree":1,"chapters":1},{"id":"魔力驱动设备","type":"unknown","degree":1,"chapters":1},{"id":"天赋","type":"unknown","degree":2,"chapters":1},{"id":"世界赐予的礼物","type":"unknown","degree":1,"chapters":1},{"id":"依靠运气的东西","type":"unknown","degree":1,"chapters":1},{"id":"学姐","type":"person","degree":2,"chapters":1},{"id":"魔力源","type":"item","degree":2,"chapters":1},{"id":"灵视视角","type":"unknown","degree":1,"chapters":1},{"id":"能量","type":"unknown","degree":1,"chapters":1},{"id":"初始的魔力源","type":"unknown","degree":1,"chapters":1},{"id":"魔女学院学生","type":"unknown","degree":1,"chapters":1},{"id":"长椅","type":"place","degree":1,"chapters":1},{"id":"女孩子","type":"unknown","degree":1,"chapters":1},{"id":"长发","type":"unknown","degree":1,"chapters":1},{"id":"魔女","type":"unknown","degree":1,"chapters":1}],"edges":[{"source":"杨月涵","target":"魔女学院","label":"mentioned_with"},{"source":"杨月涵","target":"阿芙赫弥学院","label":"mentioned_with"},{"source":"杨月涵","target":"穿越者","label":"is_a"},{"source":"杨月涵","target":"男生","label":"is_a"},{"source":"魔女学院","target":"女校","label":"is_a"},{"source":"阿芙赫弥学院","target":"三大顶级学院","label":"is_a"},{"source":"巫师学院","target":"三大顶级学院","label":"is_a"},{"source":"圣天使学院","target":"三大顶级学院","label":"is_a"},{"source":"巫师学院","target":"人类学院","label":"is_a"},{"source":"圣天使学院","target":"天使种族","label":"mentioned_with"},{"source":"杨月涵","target":"女朋友","label":"possesses"},{"source":"小涵","target":"白语家","label":"located_at"},{"source":"白语","target":"小涵家旁边","label":"located_at"},{"source":"白语","target":"小涵","label":"knows"},{"source":"小涵","target":"白语","label":"knows"},{"source":"小涵","target":"成年","label":"is_a"},{"source":"小涵","target":"586分","label":"possesses"},{"source":"小涵","target":"魔女学院","label":"mentioned_with"},{"source":"小涵","target":"劣魔学院","label":"mentioned_with"},{"source":"小涵家人","target":"劣魔学院","label":"mentioned_with"},{"source":"劣魔学院","target":"免费入学包吃包住并给报名者转五万的学院","label":"is_a"},{"source":"小涵","target":"男人","label":"is_a"},{"source":"小涵","target":"女校","label":"mentioned_with"},{"source":"我","target":"白姐姐家","label":"located_at"},{"source":"我","target":"录取通知书","label":"possesses"},{"source":"我","target":"白语","label":"knows"},{"source":"白语","target":"魔女学院学员","label":"is_a"},{"source":"我","target":"魔女学院学员","label":"is_a"},{"source":"我","target":"行李箱","label":"possesses"},{"source":"我","target":"父母","label":"mentioned_with"},{"source":"我","target":"弟弟","label":"mentioned_with"},{"source":"我","target":"白姐姐","label":"knows"},{"source":"我","target":"高铁","label":"located_at"},{"source":"白姐姐","target":"学院相关人员","label":"is_a"},{"source":"我","target":"灵视能力","label":"possesses"},{"source":"我","target":"手机备忘录日记","label":"possesses"},{"source":"白姐姐","target":"学院抢人规则","label":"knows"},{"source":"白姐姐","target":"我","label":"knows"},{"source":"我","target":"魔女学院","label":"mentioned_with"},{"source":"邓晓楠","target":"预备魔女","label":"is_a"},{"source":"少年","target":"阿芙赫弥学院","label":"mentioned_with"},{"source":"少年","target":"高铁","label":"located_at"},{"source":"我","target":"高铁","label":"located_at"},{"source":"邓晓楠","target":"高铁","label":"located_at"},{"source":"白姐姐","target":"高铁","label":"located_at"},{"source":"小涵","target":"白姐姐","label":"knows"},{"source":"小涵","target":"录取通知书","label":"possesses"},{"source":"白姐姐","target":"手机","label":"possesses"},{"source":"小涵","target":"巨大城市","label":"located_at"},{"source":"录取通知书","target":"进入魔女学院的凭证","label":"is_a"},{"source":"魔女学院","target":"学院","label":"is_a"},{"source":"天才学院","target":"学院","label":"is_a"},{"source":"小涵","target":"灵视技巧","label":"knows"},{"source":"小涵","target":"非魔女学院学生","label":"is_a"},{"source":"魔女学院","target":"不正经的学院","label":"is_a"},{"source":"录取通知书","target":"单程票","label":"is_a"},{"source":"魔女学院","target":"中央区域","label":"located_at"},{"source":"外围城区","target":"魔女学院所囊括的区域","label":"is_a"},{"source":"白姐姐","target":"扫把","label":"possesses"},{"source":"白姐姐","target":"魔女学院","label":"knows"},{"source":"邓晓楠","target":"少年","label":"mentioned_with"},{"source":"我","target":"行李箱","label":"possesses"},{"source":"我","target":"魔女学院","label":"located_at"},{"source":"白姐姐","target":"我","label":"knows"},{"source":"手机","target":"魔力驱动设备","label":"is_a"},{"source":"天赋","target":"世界赐予的礼物","label":"is_a"},{"source":"天赋","target":"依靠运气的东西","label":"is_a"},{"source":"我","target":"手机","label":"possesses"},{"source":"我","target":"白姐姐","label":"knows"},{"source":"我","target":"灵视视角","label":"possesses"},{"source":"学姐","target":"魔力源","label":"possesses"},{"source":"魔力源","target":"能量","label":"is_a"},{"source":"魔女学院","target":"初始的魔力源","label":"possesses"},{"source":"白姐姐","target":"魔女学院学生","label":"is_a"},{"source":"我","target":"女孩子","label":"is_a"},{"source":"我","target":"白语","label":"knows"},{"source":"我","target":"长发","label":"possesses"},{"source":"白语","target":"长椅","label":"located_at"},{"source":"白语","target":"我","label":"knows"},{"source":"我","target":"小涵","label":"mentioned_with"},{"source":"白语","target":"学姐","label":"is_a"},{"source":"我","target":"魔女","label":"is_a"}]},"stats":{"entities":71,"assertions":82,"predicates":{"mentioned_with":13,"is_a":29,"possesses":15,"located_at":12,"knows":13},"modalities":{"world_fact":61,"character_belief":20,"hypothesis":1},"types":{"person":28,"org":19,"item":10,"place":8},"chapters_with_error":0}}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('book-data').textContent);
+  const S = DATA.stats, M = DATA.meta;
+  const $ = (id) => document.getElementById(id);
+  document.getElementById('meta').textContent =
+    `技术积累视图 · 非产品 · 章节 ${M.chapters_saved}/${M.chapters_total} · 实体 ${S.entities} · 断言 ${S.assertions}`;
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); $('p-' + t.dataset.p).classList.add('active');
+    if (t.dataset.p === 'graph') drawGraph();
+  });
+
+  // overview
+  const kpis = [
+    ['章节（有数据/总）', M.chapters_saved + ' / ' + M.chapters_total],
+    ['实体', S.entities], ['断言', S.assertions],
+    ['失败章节', S.chapters_with_error],
+    ['谓词种类', Object.keys(S.predicates).length],
+    ['模态种类', Object.keys(S.modalities).length],
+    ['实体类型', Object.keys(S.types).length],
+    ['图谱边', DATA.graph.edges.length],
+  ];
+  $('kpis').innerHTML = kpis.map(k => `<div class="kpi"><div>${k[0]}</div><b>${k[1]}</b></div>`).join('');
+  const maxP = Math.max(1, ...Object.values(S.predicates));
+  $('preds').innerHTML = Object.entries(S.predicates).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+    `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:130px;font-size:12px">${esc(k)}</span>`+
+    `<div style="flex:1;background:#e2e8f0;border-radius:6px;height:14px"><div style="width:${Math.round(v/maxP*100)}%;background:#2563eb;height:14px;border-radius:6px"></div></div>`+
+    `<span style="font-size:12px;color:#64748b">${v}</span></div>`).join('');
+
+  function esc(s){return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+  // entities
+  const typeSel = $('ent-type');
+  const types = [...new Set(DATA.entities.map(e=>e.type))].sort();
+  types.forEach(t => { const o=document.createElement('option'); o.value=t; o.textContent=t; typeSel.appendChild(o); });
+  let curEnt = null;
+  function renderEntities(){
+    const q = $('ent-search').value.trim().toLowerCase();
+    const t = typeSel.value;
+    const rows = DATA.entities.filter(e => (!t || e.type===t) && (!q || e.name.toLowerCase().includes(q)))
+      .sort((a,b)=>b.degree-a.degree).slice(0,500);
+    $('ent-count').textContent = rows.length + ' 个（最多显示 500）';
+    $('ent-list').innerHTML = rows.map(e =>
+      `<div class="item ${curEnt===e.name?'active':''}" data-name="${esc(e.name)}"><span class="tag">${esc(e.type)}</span><b>${esc(e.name)}</b> <span class="muted">· ${e.degree} 条断言</span></div>`
+    ).join('') || '<div class="muted" style="padding:10px">无匹配实体</div>';
+    $('ent-list').querySelectorAll('.item').forEach(el => el.onclick = () => { curEnt = el.dataset.name; renderEntities(); renderEntityDetail(curEnt); });
+  }
+  function renderEntityDetail(name){
+    const e = DATA.entities.find(x=>x.name===name); if(!e) return;
+    const asserts = DATA.assertions.filter(a=>a.subject===name || a.object===name).slice(0,300);
+    $('ent-detail').innerHTML = `<h3 style="margin:0 0 6px">${esc(name)}</h3>`+
+      `<div class="muted">类型：${e.types.map(esc).join(', ')} · 覆盖章节：${e.chapters.length} · 断言：${e.degree}</div>`+
+      `<div class="list" style="max-height:420px;margin-top:10px">${asserts.map(a =>
+        `<div class="item" style="cursor:default"><span class="tag">第${a.chapter}章</span> ${esc(a.subject)} <b>${esc(a.predicate)}</b> ${esc(a.object)} <span class="muted">· ${esc(a.modality)}</span></div>`).join('') || '<div class="muted">无</div>'}</div>`;
+  }
+  $('ent-search').oninput = renderEntities; typeSel.onchange = renderEntities;
+  renderEntities();
+
+  // assertions
+  const predSel = $('as-pred'), modSel = $('as-modal');
+  Object.keys(S.predicates).sort().forEach(p => { const o=document.createElement('option'); o.value=p;o.textContent=p;predSel.appendChild(o); });
+  Object.keys(S.modalities).sort().forEach(p => { const o=document.createElement('option'); o.value=p;o.textContent=p;modSel.appendChild(o); });
+  function renderAssertions(){
+    const q = $('as-search').value.trim().toLowerCase();
+    const p = predSel.value, m = modSel.value;
+    const rows = DATA.assertions.filter(a =>
+      (!p || a.predicate===p) && (!m || a.modality===m) &&
+      (!q || (a.subject+' '+a.predicate+' '+a.object).toLowerCase().includes(q)));
+    $('as-count').textContent = rows.length + ' 条';
+    $('as-body').innerHTML = rows.slice(0,800).map(a =>
+      `<tr><td>${a.chapter}</td><td>${esc(a.subject)}</td><td>${esc(a.predicate)}</td><td>${esc(a.object)}</td><td>${esc(a.modality)}</td></tr>`).join('')
+      || '<tr><td colspan="5" class="muted">无匹配</td></tr>';
+  }
+  $('as-search').oninput = renderAssertions; predSel.onchange=renderAssertions; modSel.onchange=renderAssertions;
+  renderAssertions();
+
+  // chapters
+  $('ch-body').innerHTML = DATA.chapters.slice().sort((a,b)=>a.no-b.no).map(c =>
+    `<tr><td>${c.no}</td><td>${esc(c.title)}</td><td>${c.entities}</td><td>${c.assertions}</td><td>${c.events}</td>`+
+    `<td>${c.error ? '<span style="color:#b45309">'+esc(c.error)+'</span>' : 'OK'}</td></tr>`).join('');
+
+  // links
+  $('links').innerHTML = ['../TECH_REPORT.md','../summary.json'].map(x=>`<a href="${x}">${x.replace('../','')}</a>`).join('');
+
+  // graph
+  const canvas = $('graph'), ctx = canvas.getContext('2d'), tip = $('tip');
+  let nodes = [], edges = [], W=800, H=520, view={x:0,y:0,k:1}, drag=null, hover=null;
+  function resize(){ const r=canvas.getBoundingClientRect(); W=canvas.width=r.width*devicePixelRatio; H=canvas.height=r.height*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); W=canvas.width/devicePixelRatio; H=canvas.height/devicePixelRatio; }
+  function initGraph(){
+    const by = new Map();
+    DATA.graph.nodes.forEach(n => by.set(n.id, {id:n.id, type:n.type, degree:n.degree, x:(Math.random()-.5)*W*.8, y:(Math.random()-.5)*H*.8, vx:0, vy:0}));
+    nodes = [...by.values()].filter(n => (n.degree||0) > 0).slice(0, 400);
+    const ids = new Set(nodes.map(n=>n.id));
+    edges = DATA.graph.edges.filter(e => ids.has(e.source) && ids.has(e.target)).slice(0, 1200);
+    $('graph-count').textContent = `节点 ${nodes.length} / 边 ${edges.length}（最多 400/1200）`;
+  }
+  function step(){
+    for (let i=0;i<120;i++){
+      for (const n of nodes){ n.vx*=.85; n.vy*=.85; }
+      for (let a=0;a<nodes.length;a++) for (let b=a+1;b<nodes.length;b++){
+        const A=nodes[a],B=nodes[b]; let dx=B.x-A.x, dy=B.y-A.y; let d=Math.hypot(dx,dy)||1;
+        if(d>260) continue; const f=1200/(d*d); A.vx-=dx/d*f; A.vy-=dy/d*f; B.vx+=dx/d*f; B.vy+=dy/d*f;
+      }
+      for (const e of edges){ const A=nodes.find(n=>n.id===e.source), B=nodes.find(n=>n.id===e.target); if(!A||!B) continue;
+        let dx=B.x-A.x, dy=B.y-A.y; let d=Math.hypot(dx,dy)||1; const f=(d-80)*.006; A.vx+=dx/d*f; A.vy+=dy/d*f; B.vx-=dx/d*f; B.vy-=dy/d*f; }
+      for (const n of nodes){ n.x+=n.vx; n.y+=n.vy; n.x=Math.max(-W*.45,Math.min(W*.45,n.x)); n.y=Math.max(-H*.45,Math.min(H*.45,n.y)); }
+    }
+  }
+  function drawGraph(){
+    resize(); if(!nodes.length) initGraph(); step();
+    const colors={person:'#60a5fa',place:'#34d399',org:'#fbbf24',item:'#f472b6',unknown:'#94a3b8'};
+    ctx.clearRect(0,0,W,H); ctx.save(); ctx.translate(W/2+view.x, H/2+view.y); ctx.scale(view.k,view.k);
+    for (const e of edges){ const A=nodes.find(n=>n.id===e.source), B=nodes.find(n=>n.id===e.target); if(!A||!B) continue;
+      ctx.strokeStyle='rgba(148,163,184,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); }
+    for (const n of nodes){ const r=Math.min(16,4+Math.sqrt(n.degree||1)*2); ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2); ctx.fillStyle=colors[n.type]||colors.unknown; ctx.fill(); ctx.strokeStyle='#0f172a'; ctx.lineWidth=1; ctx.stroke();
+      if(n===hover){ ctx.fillStyle='#fff'; ctx.font='12px sans-serif'; ctx.fillText(n.id,n.x+r+4,n.y+4); } }
+    ctx.restore();
+  }
+  canvas.addEventListener('mousemove', ev=>{ const r=canvas.getBoundingClientRect(); const x=ev.clientX-r.left, y=ev.clientY-r.top;
+    const wx=(x-W/2-view.x)/view.k, wy=(y-H/2-view.y)/view.k; hover=nodes.find(n=>Math.hypot(n.x-wx,n.y-wy)<16)||null;
+    if(hover){ tip.style.display='block'; tip.style.left=(ev.clientX+10)+'px'; tip.style.top=(ev.clientY+10)+'px'; tip.textContent=hover.id+' ('+hover.type+')'; } else tip.style.display='none'; drawGraph(); });
+  canvas.addEventListener('wheel', ev=>{ ev.preventDefault(); view.k=Math.max(.3,Math.min(2.5,view.k*(ev.deltaY<0?1.1:.9))); drawGraph(); }, {passive:false});
+  canvas.addEventListener('mousedown', ev=>{ const r=canvas.getBoundingClientRect(); drag={x:ev.clientX,y:ev.clientY,ox:view.x,oy:view.y}; });
+  window.addEventListener('mouseup', ()=>drag=null);
+  window.addEventListener('mousemove', ev=>{ if(!drag) return; view.x=drag.ox+ev.clientX-drag.x; view.y=drag.oy+ev.clientY-drag.y; drawGraph(); });
+  window.addEventListener('resize', ()=>{ if($('p-graph').classList.contains('active')) drawGraph(); });
+})();
+</script>
+</body>
+</html>

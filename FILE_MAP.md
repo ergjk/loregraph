@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**242 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 249）
+## 2. 当前实际存在的文件登记（**262 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 269）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -296,7 +296,27 @@
 | 240 | `artifacts/evidence/PROBE/index.html` | P-01 离线展示页 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `800DD27FB553F0E188C191C16B768F52E8B95783A3328C4041AD5002F40753CB`（11438 B / 127 行） |
 | 241 | `src/loregraph/probe_dashboard.py` | 展示页生成器 | `src\loregraph/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `C9A2354077D6A50B0669BF79228587613ED077A245AA1E2E5684B5970575E7DF`（13800 B / 291 行） |
 | 242 | `tests/unit/test_probe_dashboard.py` | 展示页单测 | `tests\unit/` | 同 | **已落地（P-01 展示；2026-11-21）** | 技术积累视图；SHA256 `4C51E4FFBCE53497D9AA7BFAE5CEE610E9BD1E143586213AB9CB9986918CB135`（3174 B / 78 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **242**；磁盘 **249** = 登记 242 + 7 份未登记 TECH-AUDIT 材料。
+| 243 | `artifacts/evidence/PROBE/browse/index.html` | P-01 单文件浏览页（早期样张） | `artifacts\evidence\PROBE\browse/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `D04CB0E40AA6C6E44AA8A435F6918C0B0DA2840636B4B84D870A0492D33CEB48`（45289 B / 234 行） |
+| 244 | `artifacts/evidence/PROBE/sample/summary.json` | 10 章样本运行汇总 | `artifacts\evidence\PROBE\sample/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `8F8E1959239DA3563D26EDC496027F09D60D75D7F33720164DFB4164C45425C8`（624 B / 26 行） |
+| 245 | `artifacts/evidence/PROBE/sample_book.json` | 10 章样本抽取明细（含实体/断言） | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `3507D446B4FFB4AB28D433A38F5581B0A07FDCF959328928BF3FB9A9CAE8103B`（18647 B / 1 行） |
+| 246 | `artifacts/evidence/PROBE/sample_ck.json` | 10 章样本断点 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `59F44B2D2BE22C4823F09612683E99E6CCDBDD6C891776EBC12E61C57597D51A`（303 B / 20 行） |
+| 247 | `books/README.md` | 书库目录约定 | `books/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `015FFA8D47FF2B2A34BF336B6309E6DE9936DEB3D90356A9B8E8CCAAF7B1A963`（685 B / 14 行） |
+| 248 | `books/mojiaoxueyuan/book.json` | 样本书库《魔女学院》10 章数据（含短引文） | `books\mojiaoxueyuan/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `4074CCAE0838549B866B7F5C743EFD372BB35480F0D69F54E8553E68E57989D0`（67775 B / 1 行） |
+| 249 | `books/mojiaoxueyuan/meta.json` | 样本书库元数据 | `books\mojiaoxueyuan/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `0426B62C1FDB3CF22DDD0CF9CAA007A140736CF37A9DAF34F82251A7510BDD0D`（390 B / 13 行） |
+| 250 | `docs/operations/BOOK_WEB.md` | 多书库 Web 使用文档 | `docs\operations/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `CCE04025F7F0AD0099D412BD441FA99D0E7DFBC621C2F71F130752AE2FDAB355`（2516 B / 61 行） |
+| 251 | `src/loregraph/book_web.py` | 本地多书库 stdlib 服务 | `src\loregraph/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `095CFEED6FE159FA091D2292293E99FD021C6876C6E9B04A4C4DEABA08F68DE3`（5903 B / 163 行） |
+| 252 | `src/loregraph/build_book.py` | 抽取→书库转换器（加短引文） | `src\loregraph/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `ECF98B46156ADCC20BEA259ADB8A7CB174737D2759B485C86A28824B2F13E5C4`（5533 B / 125 行） |
+| 253 | `src/loregraph/probe_browser.py` | P-01 单文件书浏览生成器 | `src\loregraph/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `8482491FC61F76B8A936C4E2217A7230AF5E95F219A87872248902606A7479AE`（20279 B / 350 行） |
+| 254 | `tests/unit/test_book_web.py` | 书库服务测试 | `tests\unit/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `63B1B9392FEBF2B899561F9B30EBDE40D2665EF67854E92FFC2B4083F1178AA5`（3315 B / 84 行） |
+| 255 | `tests/unit/test_build_book.py` | 书库转换测试 | `tests\unit/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `DB42721CEC010998C4BD2D49941C2F9EC5430322291CB0763A61F48CDD20A68B`（2067 B / 46 行） |
+| 256 | `tests/unit/test_probe.py` | 全书解析测试 | `tests\unit/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `1A935A213509D5C5799E48254A9271D35EA0E60C2DE9E8F3AEAF447AA1A0A4FA`（1992 B / 50 行） |
+| 257 | `tests/unit/test_probe_browser.py` | 单文件浏览生成器测试 | `tests\unit/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `CD13001177BF07D688AAFD84AFD01CFDCDA28C9EC847B45795F3FA1A12DDB71A`（2513 B / 62 行） |
+| 258 | `webui/app.js` | 书库前端逻辑 | `webui/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `14CDD55B64C3CFE50B9C8E865D26DBA45B0E6B10995F95ACD6FFC2A942A608E1`（15480 B / 241 行） |
+| 259 | `webui/index.html` | 书库前端页面 | `webui/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `5E0F6CBCA924A9C4565A429D556510C42EEA69EA0D66DDBFE989F41F85FECA2F`（5163 B / 123 行） |
+| 260 | `webui/style.css` | 书库前端样式 | `webui/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `153938C2C7E66168B1713D8DB1B5543008BAC960AB608B5CE0DF8D6894F79357`（5040 B / 65 行） |
+| 261 | `webui/vendor/LICENSE-novel-graph-lab.txt` | novel-graph-lab MIT 许可 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `9080B226E3ADCBF9C2CA8A4BA5AD39AA269D4E906FC8689D7AC3018376EB2D3A`（1148 B / 24 行） |
+| 262 | `webui/vendor/graph-utils.js` | vendored MIT 力导向图布局 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `94C92D870E107FB4C8DFBB21639FFF9E1DA5957DB53EDE691A3A2C159777B7D6`（3485 B / 36 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **262**；磁盘 **269** = 登记 262 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -396,3 +416,4 @@
 | 2026-11-21 | **N10 收口**：B3 两轮方差（RKS 0；entity P/R 稳定；assertion P Δ=-0.0068）；新增 #231 variance、#232 最终证据；登记 232；提交+push | 用户授权自主 3 小时 |
 | 2026-11-21 | **P-01 全书技术积累实验**：400 章 / 397 成功（3 空章）/ 535,800 tokens / 46.4 分钟 / 4 并发；实体 868、断言 2998、证据 397；PROBE-01 PASS；新增 #233–#238；提交 | 用户指令 "/goal" |
 | 2026-11-21 | **P-01 展示页**：新增 #239 stats.json、#240 index.html、#241 probe_dashboard.py、#242 单测；离线单文件/无外部请求/标注非 demo；规划/TASKS/状态登记；提交 | 用户指令（2026-11-21） |
+| 2026-11-21 | **多书库 Web 浏览器**：stdlib 服务 + 静态前端（书架/实体/断言/图谱/章节/搜索/短引文）；基于 novel-graph-lab（MIT）图布局改造；新增 books/ 书库与 build_book 转换器；登记 262；提交 | 用户指令（2026-11-21） |

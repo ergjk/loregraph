@@ -1,0 +1,26 @@
+{
+  "node": "P-01",
+  "not_a_demo": true,
+  "run_id": "7904b262-1845-42c1-b9c2-5fd418f6ee55",
+  "status": "DONE",
+  "chapters_total": 10,
+  "chapters_done": 10,
+  "coverage": 1.0,
+  "model_calls": 10,
+  "tokens": {
+    "prompt": 8301,
+    "completion": 4075,
+    "total": 12376
+  },
+  "budget_tokens": 30000,
+  "stopped_budget": false,
+  "elapsed_sec": 74.0,
+  "entities_total": 32,
+  "assertions_total": 77,
+  "evidence_total": 10,
+  "failures": [],
+  "content_hash": "6ab8088cec27e5a794bc8af38b8578c93adc7f9e6b32bf54a355b1bc467a09b1",
+  "database": "lg_browse",
+  "workers": 4,
+  "batch_size": 8
+}

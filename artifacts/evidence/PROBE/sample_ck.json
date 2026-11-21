@@ -1,0 +1,20 @@
+{
+  "content_hash": "6ab8088cec27e5a794bc8af38b8578c93adc7f9e6b32bf54a355b1bc467a09b1",
+  "done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "failures": [],
+  "calls": 10,
+  "prompt": 8301,
+  "completion": 4075,
+  "started_at": 1795274053.9553354
+}

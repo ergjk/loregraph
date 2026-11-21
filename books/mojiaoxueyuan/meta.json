@@ -1,0 +1,13 @@
+{
+  "id": "mojiaoxueyuan",
+  "title": "魔女学院",
+  "author": "用户自用样本",
+  "kind": "technical-accumulation",
+  "not_a_demo": true,
+  "chapters": 10,
+  "entities": 32,
+  "assertions": 82,
+  "source_note": "魔女学院_第1-200章.txt",
+  "quote_limit": 200,
+  "note": "AI-extracted; quotes are short evidence snippets (<=200 chars); no full source text stored."
+}

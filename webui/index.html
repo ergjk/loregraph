@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoreGraph · 书库浏览（技术积累）</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◆</span>
+    <div>
+      <h1>LoreGraph 书库浏览</h1>
+      <p class="muted">P-01 技术积累视图 · 非产品 · 数据由你本地抽取 · 仅 127.0.0.1</p>
+    </div>
+  </div>
+  <nav class="crumbs">
+    <button id="backShelf" class="link hidden">← 书库</button>
+    <span id="bookCrumb" class="muted"></span>
+  </nav>
+</header>
+
+<main>
+  <!-- 书库 -->
+  <section id="shelfView">
+    <div class="shelf-head">
+      <h2>书库</h2>
+      <p class="muted">每本书来自 <code>books/&lt;id&gt;/book.json</code>（AI 抽取，短引文，不含全书原文）。</p>
+    </div>
+    <div id="shelf" class="shelf"></div>
+    <p id="shelfEmpty" class="muted hidden">还没有书。先运行抽取 + <code>build_book.py</code> 生成 <code>books/&lt;id&gt;/</code>。</p>
+  </section>
+
+  <!-- 书籍视图 -->
+  <section id="bookView" class="hidden">
+    <div class="book-head">
+      <div>
+        <h2 id="bookTitle">—</h2>
+        <p id="bookMeta" class="muted">—</p>
+      </div>
+      <div id="bookBadges" class="badges"></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-p="overview">概览</button>
+      <button class="tab" data-p="entities">实体</button>
+      <button class="tab" data-p="assertions">断言</button>
+      <button class="tab" data-p="graph">图谱</button>
+      <button class="tab" data-p="chapters">章节</button>
+      <button class="tab" data-p="search">搜索</button>
+    </nav>
+
+    <section class="panel active" id="p-overview">
+      <div class="cards" id="kpis"></div>
+      <div class="two">
+        <div class="card"><h3>谓词分布</h3><div id="predBars"></div></div>
+        <div class="card"><h3>说明</h3>
+          <p class="muted">实体/断言/图谱来自逐章模型抽取；<b>产出量不等于准确率</b>，未做人工金标准评测。引文为原文短切片（≤200 字），仅用于核对，不代表完整上下文。</p>
+          <p class="muted">本页为技术积累视图，不是 demo/版本/发布物。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-entities">
+      <div class="toolbar">
+        <input id="entQ" placeholder="搜索实体名…">
+        <select id="entType"><option value="">全部类型</option></select>
+        <span id="entCount" class="muted"></span>
+      </div>
+      <div class="two">
+        <div class="card list" id="entList"></div>
+        <div class="card" id="entDetail"><p class="muted">选择左侧实体查看详情</p></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-assertions">
+      <div class="toolbar">
+        <input id="asQ" placeholder="搜索主体/客体/谓词…">
+        <select id="asPred"><option value="">全部谓词</option></select>
+        <select id="asModal"><option value="">全部模态</option></select>
+        <select id="asChapter"><option value="">全部章节</option></select>
+        <span id="asCount" class="muted"></span>
+      </div>
+      <div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>章</th><th>主体</th><th>谓词</th><th>客体</th><th>模态</th></tr></thead>
+        <tbody id="asBody"></tbody>
+      </table></div>
+      <div class="pager"><button id="asPrev">上一页</button><span id="asPage" class="muted"></span><button id="asNext">下一页</button></div>
+      </div>
+      <div class="card hidden" id="quoteBox"><h3>证据引文</h3><p id="quoteText" class="quote"></p></div>
+    </section>
+
+    <section class="panel" id="p-graph">
+      <div class="toolbar"><span class="muted">拖拽节点 / 滚轮缩放 / 点击节点查看实体。最多显示 400 节点、1200 边。</span><span id="graphCount" class="muted"></span></div>
+      <canvas id="graph" height="560"></canvas>
+    </section>
+
+    <section class="panel" id="p-chapters">
+      <div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>章</th><th>标题</th><th>实体</th><th>断言</th><th>事件</th></tr></thead>
+        <tbody id="chBody"></tbody>
+      </table></div></div>
+    </section>
+
+    <section class="panel" id="p-search">
+      <div class="toolbar"><input id="globalQ" placeholder="全局搜索：实体 / 断言 / 章节标题…"><button id="globalBtn">搜索</button></div>
+      <div class="two">
+        <div class="card list" id="searchEntities"><h3>实体</h3></div>
+        <div class="card list" id="searchAssertions"><h3>断言</h3></div>
+      </div>
+      <div class="card list" id="searchChapters"><h3>章节</h3></div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>本地静态服务 · 无外部请求 · 数据来自你本地抽取</span>
+  <span id="footStatus" class="muted"></span>
+</footer>
+<script src="/vendor/graph-utils.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
