@@ -30,6 +30,10 @@
 | BL-014 | N1.5 概念压力测试（是否引入） | P2 | `PENDING` | D-09 | 用户裁决 | 裁决后建任务 | 决定记录 + 任务登记 |
 | BL-015 | Agent 防死循环/预算插件评估：`@mrweicodes/dsh-loop-guard`、`think-like-codex`、`dsh-budget`（**已调查、未安装、未启用**；结论见 T-045） | P2 | `REJECTED`（CONSULT-01：不引入，profile 不变） | 用户指令 2026-10-31 / 协议 §6 | 无 | 不引入；如需重新评估须用户新批准 | 决定记录 `DECISIONS.md` CONSULT-01 |
 | BL-016 | 长期规划/恢复自动化：TASKS `depends_on`/预算字段、恢复声明模板、Phase F 只读校验脚本（ready-set/依赖环/预算汇总）；**触发条件**：人工成本不可接受且用户批准后才评估单点插件 | P2 | `IN_PROGRESS`（方案 A 四批已落地；Phase F 扩展待 N3） | T-047 评估 | T-049；N3 | 继续 Phase F 扩展（依赖环检查/时间预算） | 恢复声明可用；ready-set/预算汇总可自动校验；无第二总控 |
+| BL-EXP-01 | 证据字面验证最小原型（学习 NovelCanon 硬锚/stance 思想，自行实现、无依赖）：在现有 evidence/assertion 上计算硬锚命中率，未全命中不判 supports | P2 | `OPEN` | TECH-AUDIT v1.2 §17.2 N-1；用户指令（2026-11-21） | N10 数据质量基线；无外部依赖 | 新增最小 verifier + 单测 + 用 N7 数据评估误报 | 单测通过；评估报告落 `artifacts/evidence/`；不改现有 schema |
+| BL-EXP-02 | checkpoint/幂等键扩展（学习 NovelCanon 复合键思想）：把 pipeline/prompt/schema 版本加入幂等判定，避免"仅 content_hash"导致跨版本误复用 | P2 | `OPEN` | TECH-AUDIT v1.2 §17.2 N-4 | 用户批准；涉 runtime 迁移需 AP-07 | 设计键字段与失效规则；补幂等测试 | 重跑不重复、版本变更正确失效 |
+| BL-EXP-03 | RKS 泄漏评测格式升级（学习 StoryWeave fence CSV）：N7-01 输出逐条泄漏记录 + 负向注入金丝雀，验证检测器可抓到注入泄漏 | P2 | `OPEN` | TECH-AUDIT v1.2 §17.3 S-2 | N7-01 现存夹具 | 扩展 SQL/脚本输出 CSV 列与 canary | 0 泄漏且注入 canary 被检出；报告落证据 |
+| BL-EXP-04 | 抽取质量对照实验（强模型 vs GLiNER/GLiREL floor）：仅在用户批准依赖安装/模型下载与预算后执行，比较 P/R/成本/中文长篇表现 | P3 | `PENDING` | TECH-AUDIT v1.2 §17.3/§17.4 | 用户批准（AP-10 依赖/模型下载）+ 正式金标准 | 小样本对照实验与报告 | 有可复核的 P/R/成本报告；不升级为基线 |
 
 ## 2. 使用规则
 

@@ -349,3 +349,4 @@
 | 2026-11-17 | **N7 收口**：`-Action n7` PASS（entity P=0.2727/R=1.0、assertion P=0.05/R=1.0、证据覆盖 1.0、RKS 泄漏率 NOT_RUN；自建小样本金标准+限制）；Git 提交 + `n7-done` | N7→git |
 | 2026-11-17 | **GitHub 发布**：gh 已登录账号 `ergjk`；git 复用 gh 凭据；新建**私有** `ergjk/loregraph` 并推送 main+5 tags；About/topics 已写；README 等 18 文件加 AI 生成声明（commit 2462e6f）；未解决事项开 9 issues（质量/RKS/staging/部署/N1/D-04/D-10/迁移性能/成本） | 用户指令（登录/推送/命名/About/issues/AI 声明） |
 | 2026-11-17 | **批次1复核完成**：R-01…R-04；TASKS 修复（77 行）、PROJECT_STATE 重建、release_check 修正；n5/n6/n7/n8 exit 0；报告 REVIEW_BATCH1；提交+push | T-078 批次1 |
+| 2026-11-21 | **外部可学习代码补充审计（TECH-AUDIT v1.2 §17）**：NovelCanon（NOASSERTION，仅学机制）/StoryWeave（MIT，revealed_chapter 围栏+fence CSV）/lore-weave（AGPL，仅读调研）；新增 BL-EXP-01…04；无代码/依赖/基线变更；T-118 登记 | 用户指令（2026-11-21）；gh api 只读 |

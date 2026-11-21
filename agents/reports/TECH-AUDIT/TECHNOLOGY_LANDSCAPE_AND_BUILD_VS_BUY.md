@@ -1,15 +1,15 @@
-# LoreGraph Next — Technology Landscape & Build-vs-Buy Audit（v1.0 草案，待用户裁定）
+# LoreGraph Next — Technology Landscape & Build-vs-Buy Audit（v1.2 草案：含 2026-11-21 外部代码补充审计）
 
 | 项 | 值 |
 |---|---|
 | 任务 | N1.5 / Technology Route Review（Research + Read-only Audit） |
-| 状态 | **DRAFT v1.1 — 审计完成、经独立复核（`PASS WITH ISSUES`，P0=0/P1=1）修订后待用户裁定**；未修改任何权威文件（N1 v0.2、D-01…D-05、N2 计划、PROJECT_STATE、DECISIONS） |
-| 版本 | v1.0（2026-11-16 初稿）→ **v1.1**（按独立复核意见修订：补测试计划、修正证据等级/引用/许可证表述、补 O-8…O-12） |
-| 日期 | 2026-11-16 |
-| 执行 | 首席工程代理（Lead）+ 5 路只读专项调研（Graphiti/LightRAG/GraphRAG 源码审计、RKS 专项、基础设施选型） |
-| 边界 | 未安装依赖/服务、未连接数据库、未执行 Git、未处理未授权小说全文；**未部署任何候选项目**（测试全部 `NOT_RUN`） |
+| 状态 | **DRAFT v1.2 — 审计完成、经独立复核（`PASS WITH ISSUES`，P0=0/P1=1）修订后待用户裁定；2026-11-21 追加 §17 外部可学习代码补充审计**；未修改任何权威文件（N1 v0.2、D-01…D-05、N2 计划、PROJECT_STATE、DECISIONS） |
+| 版本 | v1.0（2026-11-16 初稿）→ **v1.1**（按独立复核意见修订：补测试计划、修正证据等级/引用/许可证表述、补 O-8…O-12）→ **v1.2**（2026-11-21：追加 §17 NovelCanon/StoryWeave/lore-weave 代码级补充审计与勘误，不改原结论） |
+| 日期 | 2026-11-16（初稿）｜2026-11-21（v1.2 补充） |
+| 执行 | 首席工程代理（Lead）+ 5 路只读专项调研（Graphiti/LightRAG/GraphRAG 源码审计、RKS 专项、基础设施选型）；v1.2 补充由 Lead 经 GitHub API 只读审计 |
+| 边界 | 未安装依赖/服务、未连接数据库、未执行 Git、未处理未授权小说全文；**未部署任何候选项目**（测试全部 `NOT_RUN`）；v1.2 补充仅通过 `gh api` 读取公开仓库文件/元数据，**未 clone、未运行、未复制代码** |
 | 证据等级 | 本报告沿用任务书词汇：`IMPLEMENTED`（源码/官方文档确认≈`DOCUMENTED`）｜`TESTED`（测试确认）｜`VERIFIED`（**本次实跑**——本报告内无任何 VERIFIED 级能力结论）｜`PARTIAL`｜`PLANNED`｜`UNKNOWN`｜`NOT_SUPPORTED`｜`NOT_FOUND`（在审计的源码/检索范围内 0 命中，**不等于**生态中不存在）。 |
-| 环境限制 | 本机 GitHub 直连不可用；源码证据来自 **PyPI sdist 解包**（Graphiti 0.31.2 / LightRAG 1.5.7 / GraphRAG 3.3.0）、官方文档、公开检索索引；社区指标与小项目许可多标 `UNKNOWN`。**未执行 Git 写操作**（仅只读 `git status`/哈希）。 |
+| 环境限制 | 本机 GitHub 直连不可用；源码证据来自 **PyPI sdist 解包**（Graphiti 0.31.2 / LightRAG 1.5.7 / GraphRAG 3.3.0）、官方文档、公开检索索引；社区指标与小项目许可多标 `UNKNOWN`。**未执行 Git 写操作**（仅只读 `git status`/哈希）。**v1.2 补充（2026-11-21）：GitHub API（`gh api`）只读可用**，补充审计的仓库事实以 API 返回的 commit SHA + 文件内容为准（`DOCUMENTED`，未运行）。 |
 
 ---
 
@@ -23,6 +23,7 @@
 4. **各候选定位**：LightRAG=检索/增量参考（MIT，活跃）；Graphiti=时态事实/实体消歧参考（Apache-2.0，活跃）；**GraphRAG=淘汰**（batch-first、无断点续跑、uuid 非幂等、**maintenance mode**）；小说阅读类项目=仅章节围栏，可作 RKS 泄漏评测基线；现成产品（路线 C）不满足证据/治理/RKS。
 5. **推荐路线 B（混合）**：保留 LoreGraph 领域层自研；基础设施"能买则买/能复用则复用"；借鉴 Graphiti（时态失效/episode 溯源）与 LightRAG（增量/证据链/状态机）机制，**不整体 Fork 任一项目做骨架**。路线 A（全栈自研）成本高但可达成；路线 C 不满足产品目标。
 6. 对 N1/D-01…D-05 的复审：**方向保留，局部需修改/延后**（详见 §9），并新增两项产品级裁决：读者优先的表述与 RKS 验证方式。
+7. **v1.2 补充（2026-11-21）**：代码级最相关的外部参考是 **NovelCanon**（同题中文长篇可追溯知识库；许可 `NOASSERTION`，只可学思想、不可复制代码）与 **StoryWeave**（MIT；`revealed_chapter` 围栏 + 泄漏评测 CSV，可直接借鉴 RKS 评测方法）；**lore-weave 为 AGPL-3.0，仅可读调研文档、代码不得并入**。详见 §17；原 §1–§16 结论未变。
 
 ---
 
@@ -98,6 +99,8 @@
 **LightRAG 关键证据（源码级，sdist 1.5.7）：** `operate.py:2456,2511,2759`（增量 upsert/源 id 合并）、`operate.py:2727-2735`（节点字段含 source_id/file_path/created_at）、`operate.py:2622`（描述 LLM 摘要合并）、`lightrag.py:5681`（删除重建）、`lightrag.py:1495`/`operate.py:5813-5829`（references/chunks 输出）、`base.py:1028-1084`（doc_status 状态机）、`constants.py:71-72`（200 source_id 截断）。**无时态、无冲突/失效、无 RKS/叙事。**
 
 **GraphRAG 关键证据（源码级，sdist 3.3.0）：** `index/update/incremental_index.py:29-58`（delta 差分）、`update/entities.py:33-66`（title 精确映射拼接）、`data_model/schemas.py:70-105`（text_unit_ids）、`schemas.py:107-123`（CommunityReport 无 text_unit_ids）、`graph_extractor.py:145-154`（upper-case 精确匹配）、`finalize_entities.py:42-50`（同 title 留 first）、`run_pipeline.py:131-146`（线性 pipeline，无断点）、`finalize_entities.py:49`（uuid4 非幂等）、`defaults.py:76-85`（社区报告 8k in/2k out）、README maintenance mode。**无时态/冲突/RKS/叙事。**
+
+> **v1.2 补充（2026-11-21，§17）**：新增两个代码级参考——**NovelCanon** 在证据验证（LiteralVerifier 硬锚）、实体消歧（确定性层+LLM 三值判定）、checkpoint 复合键与 usage 账本上有明确实现；**StoryWeave**（MIT）已实现 `revealed_chapter` 围栏与泄漏评测 CSV。二者均**未运行、未复制代码**，只作机制参考；详见 §17。原能力矩阵结论不变。
 
 ### 4.1 快速筛选结论（候选淘汰）
 
@@ -178,6 +181,8 @@
 
 **不必要自研（TOP6）**：文件解析、切分、LLM 适配、embedding、向量/图存储、可视化/标注/工作流引擎。
 **必须自研（TOP5）**：证据坐标与失效、Assertion/谓词治理、Event/Narrative Unit/RKS、候选→权威治理、受影响范围与恢复语义。
+
+> **v1.2 补充（2026-11-21）**：§17 的外部代码审计**不改变本矩阵结论**。可借鉴的仅是实现模式（证据硬锚规则、复合 checkpoint 键、证据 run/version 成员关系、泄漏评测 CSV），不是引入组件；`BUILD` 项保持自研，`REUSE` 项仍受 D-10/依赖批准约束。
 
 ### 6.1 基础设施候选清单（专项调研，2026-11-16 查询；版本/许可为查询时点）
 
@@ -343,6 +348,8 @@
 | O-10 | PG 递归/邻接表图查询的**规模边界**未验证 | 未实测；百万字级图节点/边量级未知 | 若 PG 图查询性能不足，需评估 Apache AGE/图库（涉许可证）；N3 前需基准 |
 | O-11 | **备份/容灾（DR）**未评估 | M0 无运维方案 | 权威库+证据+审核历史需备份/恢复演练；N3 需定义 RPO/RTO |
 | O-12 | **N1 出口仍 `BLOCKED`** | 8 项出口条件满足 3 项；剩余 Q-01/S1–S11 审阅/N1.5/阈值 | 本审计不能替代 N1 验收；路线 B 若采纳需先关闭 N1 或明确并行方式（需用户裁定） |
+| O-13 | **新发现代码项目的许可红线** | NovelCanon `NOASSERTION`（无可确认许可）；lore-weave `AGPL-3.0`（copyleft）；StoryWeave `MIT`（可参考） | NovelCanon/lore-weave **不得复制代码/并入产品**；只能学思想/读调研；若未来要复用须先解决许可 |
+| O-14 | **新参考项目未运行、指标不可迁移** | 只读代码与文档，未部署；StoryWeave 的 0/28,869 泄漏、entity F1 0.5682 等是**其**数据/项目上的数值 | 不能当作 LoreGraph 的质量证据；需自有夹具复测（N7-01 已有合成夹具） |
 
 ---
 
@@ -396,6 +403,12 @@
 - coreferee：https://pypi.org/project/coreferee/
 - BookPal（阅读伴侣 App）：https://apps.apple.com/cn/app/bookpal-your-reading-buddy/id6759203667
 
+**外部可学习代码补充（v1.2，2026-11-21，`gh api` 只读；commit SHA 为审计时点）**
+- NovelCanon：https://github.com/doebkblcya/NovelCanon （`596d47a587c3a5a2f3bc0be0535941ef887cd381`；license `NOASSERTION`；2★；2026-11-02 更新）
+- StoryWeave：https://github.com/Shashank-ssls/storyweave （`fa3a170f71a32e81442d2d49665d34b89ae55717`；MIT；`retrofit-v1.0-final`）
+- lore-weave：https://github.com/letuhao/lore-weave （`0d5684010655121fb5d0ac978d1a37b3e7be30a6`；AGPL-3.0；40★；仅读调研文档）
+- 关键文件/位置见 §17.2–§17.4；访问方式=GitHub API 只读，未 clone/未安装/未运行。
+
 **基础设施选型（专项调研，版本/许可为 2026-11-16 查询值）**
 - PyPI：`charset-normalizer` 3.5.2、`langchain-text-splitters` 1.1.3、`semantic-text-splitter` 0.33.2、`litellm` 1.109.1、`openai` 3.51.0、`splink` 5.0.0、`instructor` 1.17.0、`outlines` 1.3.3、`FlagEmbedding` 1.4.2、`sentence-transformers` 6.3.0、`HanLP` 2.1.7、`jieba` 0.42.1、`ebooklib` 0.21（AGPL-3.0+，慎用）
 - npm：`epubjs` 0.3.93（BSD-2）、`cytoscape` 3.35.0、`sigma` 4.0.6（MIT）、`@antv/g6` 5.1.1、`vis-timeline` 8.5.6
@@ -411,3 +424,99 @@
 3. 在 N2 阶段执行**隔离实测**（Docker + 授权样本）：至少验证 LightRAG 增量/证据链与 Graphiti 时态失效在本项目数据上的可用性，产出实测对比（当前所有指标 `UNKNOWN`）；
 4. **不要**在 N2 前安装/绑定任何候选项目；保持 `src/` 为空、无数据库（与现状一致）；
 5. 本报告为**未登记草案**（`agents/reports/TECH-AUDIT/`）；若你决定采纳并归档到根目录/治理索引，需另批（会改变受管文件计数与 `FILE_MAP`）。
+6. **v1.2 补充审计（§17）仅为研究输入**：NovelCanon/StoryWeave/lore-weave 的机制参考**不构成依赖批准、代码引入或路线变更**；后续实验见 `BACKLOG.md` BL-EXP-01…04，需按 C2 审批（依赖安装/数据外发另批）。
+
+---
+
+## 17. 外部可学习代码补充审计（v1.2，2026-11-21）
+
+### 17.1 方法与证据等级
+
+- **方式：** GitHub API（`gh api`）只读获取仓库元数据、目录树与文件内容；**未 clone、未安装依赖、未运行任何外部项目、未复制源码进入本仓库**。
+- **证据等级：** 文件内容已读 → `DOCUMENTED`（源码/文档确认）；涉及行为结论但未运行 → `PARTIAL`/`UNVERIFIED`；未实测的指标一律 `NOT_RUN`。
+- **审计时点/commit：** NovelCanon `596d47a587c3a5a2f3bc0be0535941ef887cd381`；StoryWeave `fa3a170f71a32e81442d2d49665d34b89ae55717`；lore-weave `0d5684010655121fb5d0ac978d1a37b3e7be30a6`（2026-11-21）。
+- **对象数量：** 3 个仓库；lore-weave 有 17,393 个路径，本轮**只读 README 与指定调研文档**，未做全仓代码审计。
+
+### 17.2 NovelCanon（同题中文长篇可追溯知识库；**只学思想，不复制代码**）
+
+**元数据：** 中文长篇→可按章节查询的结构化知识库（人物/关系/事件/因果、逐字证据、披露与故事时间、run 指纹）；`license=NOASSERTION`（仓库元数据无确认许可，仅有 `THIRD_PARTY_LICENSES`）；2★；2026-11-02 更新；Python `>=3.13,<3.15`；依赖 SQLAlchemy/Alembic/Pydantic/Typer/structlog/httpx/tenacity/jieba（**与本项目 stdlib-only 冲突，不引入**）。
+
+| # | 可学习机制 | 源码位置（commit `596d47a…`） | 对我们的价值 | 决策 |
+|---|---|---|---|---|
+| N-1 | **字面证据硬锚验证**：硬锚（实体 surface/关系/值/摘要等）必须 100% 命中才判 `supports+direct`；部分命中返回 `None`，不产生"弱支持"伪装；`stance ∈ supports/refutes/unclear`、`type ∈ direct/contextual/inferred` | `src/novelcanon/evidence/verifiers.py`（`LiteralVerifier`、`Verification`） | 我们的 evidence 目前主要验证"链接存在"；可加**硬锚命中率**与 stance 判定 | `ADAPT（思想）` |
+| N-2 | **实体消歧确定性层先行**：canonical_id 由「book + 稳定首提及锚点」派生（不依赖名称/ordinal/run）；泛称过滤；同章/跨章连续性规则；无法判断→`unresolved` 不盲目合并 | `src/novelcanon/resolution/resolver.py` | 我们的别名表弱；可把"确定性优先 + unresolved"作为归一策略 | `ADAPT（思想）` |
+| N-3 | **LLM 身份三值判定**：`same/different/uncertain` 批量判定，严格 JSON、id 必须为 0..n-1 排列、失败整批 uncertain（fail-closed）；缓存 + token 账本 | `src/novelcanon/resolution/judge.py` | 我们已有 JSON 重试；可补"不确定不合并/失败关闭"语义 | `ADAPT（思想）` |
+| N-4 | **章节 checkpoint 复合键**：`book_id, chapter_id, content_hash, pipeline_version, prompt_version, compression_version, schema_version`；任一变化即失效；复用记录来源 run | `src/novelcanon/pipeline/checkpoint.py` | 我们 N10 的幂等仅 content_hash；**版本维度不足**，可扩展 run 幂等键 | `ADAPT（思想）` |
+| N-5 | **证据 run/version 成员关系**：同 claim/span 多验证并存（v1/v2/跨 run），`evidence_id` 含 verification_version/run；消费端统一 `exact-current-first`（当前 run 优先，才回退 legacy NULL） | `migrations/versions/0017_evidence_run_version.py`；`src/novelcanon/evidence/selector.py` | 我们的 evidence 无 verification-run 维度；可避免"升级覆盖历史证据" | `ADAPT（思想）` |
+| N-6 | **token 账本**：每次调用记 input/cached/reasoning/output/retry/discarded + provider/model/book/run/chapter/stage，可汇总章/阶段/run/书 | `src/novelcanon/pipeline/ledger.py` | 我们的 `runtime.token_usage` 只有 prompt/completion；可扩展字段 | `ADAPT（思想）` |
+| N-7 | **查询路由 + RRF**：结构化可答问题不落生成式兜底；9 类确定性关键词路由 + explain；FTS/向量 RRF（k=60 版本化），融合前做 book/cutoff 过滤 | `src/novelcanon/query/router.py`；`src/novelcanon/retrieval/rrf.py` | 输出层/检索层参考；我们当前是 SQL 模板 | `REFERENCE` |
+| N-8 | **双时间轴**：事实带"披露章节"与"世界状态"两个时间轴；回答带结论+逐字证据+章节定位+run 指纹；无模型时降级为结构化事实/摘录回答 | `README.zh-CN.md`（"四层构成"、mermaid 流程） | 与我们的 RKS（读者知识）方向一致但不同轴；可校验我们的轴定义 | `REFERENCE` |
+| N-9 | **黄金集冻结**：评测集在查看正式结果前冻结；QA 带期望引用章节、实体合并对、事实/因果边；校验书 hash 防误用 | `src/novelcanon/eval/golden.py` | 我们缺正式问题集；可用其"冻结+引用期望"方法 | `ADAPT（方法）` |
+
+**许可结论：** `NOASSERTION` → **禁止复制任何代码/并入产品**；上述仅为可独立实现的机制思想，不构成依赖。**不采用其栈**（SQLAlchemy/Alembic/jieba 等与 stdlib-only/无依赖约束冲突）。
+
+### 17.3 StoryWeave（MIT；**可参考/可改写实现，但本轮不引入**）
+
+**元数据：** MIT；GitHub `Shashank-ssls/storyweave` `fa3a170…`；状态"academic project, retrofit-v1.0-final, not maintained as a product"；英文写作（The Ninth House 40 章评测）。
+
+| # | 可学习机制 | 源码/证据位置 | 我们的价值 | 决策 |
+|---|---|---|---|---|
+| S-1 | **`revealed_chapter` 围栏**：每个节点/边/显著属性带 `revealed_chapter`；过滤在**数据层**执行（README：`storyweave/query/fence.py`，由 `storyweave/db/repository.py` 执行），浏览器永不收到未来章节内容 | `storyweave/query/fence.py`；`storyweave/db/repository.py`；README | 我们的 RKS 已在 SQL 层做位置投影；可对照其"单点过滤/不靠视图层"原则 | `ADAPT（原则）` |
+| S-2 | **泄漏评测 CSV 格式**：列 `run,slug,chapter,endpoint,element_kind,element_id,element_revealed_chapter,detail`；含 `negative_injected` 金丝雀（如 "SYNTHETIC LEAK CANARY"），验证检测器能抓到注入泄漏 | `evidence/fence_leaks.csv` | 我们 N7-01 只有计数；可扩展为"记录每条泄漏 + 负向注入"格式 | `ADAPT（格式）` |
+| S-3 | **围栏评测规模与报告**：0 违规 / 28,869 elements（12,660 queries；R8），并如实报告关系 F1=0.0、entity F1=0.5682、alias F1=0.75 | `README.md`（结果表）；`evidence/retrofit/logs/`；`eval/*.py` | 提供"泄漏率+抽取质量同时如实报告"的范例 | `REFERENCE` |
+| S-4 | **抽取策略四原则**：实体必须"earn a node"、边必须"earn a line"；**citation or nothing**；模型提议、代码处置（schema 不合规即丢弃）；数据层执行而非视图层 | `docs/retrofit/design/ONTOLOGY.md` | 与我们的证据锚定/受控谓词一致；可强化"无引用即不落库" | `ADAPT（原则）` |
+| S-5 | **GLiNER floor + LLM 仅增强、本地优先** | README；`storyweave/extract/`；`storyweave/nlp/`；`eval/` | 低成本/离线路线参考；但需依赖与模型，**本轮不引入** | `REFERENCE` |
+
+**勘误（A-09）：** 本报告 §2/§5 曾写 StoryWeave 含 `query/fence.py`、`tools/eval_fence.py`（来源为检索快照）。**当前树实测：`storyweave/query/fence.py` 存在（确认）**；`tools/eval_fence.py` **未在当前树检出**（评测日志位于 `evidence/retrofit/logs/`，脚本为 `eval/*.py`）。原声明部分成立、部分未核实，特此更正；不影响"其围栏仅为位置门控、未建模读者认知状态"的原结论。
+
+### 17.4 lore-weave（AGPL-3.0；**只读调研，不碰代码**）
+
+**元数据：** `letuhao/lore-weave` @ `0d568401…`；AGPL-3.0；40★；面向小说作者/世界观创作者的 AI 协作平台（JSON 元数据描述）。**许可风险：AGPL 传染性**——不得将任何代码并入本项目产品依赖（与 §14 D-F 红线一致）。
+
+| # | 可学习内容 | 位置 | 决策 |
+|---|---|---|---|
+| L-1 | **质量导向的市场调研方法**：按"本体治理/实体消歧/类型控制/是否公布准确率"评估，而非吞吐量；指出 2026 市场综述结论"无工具公布准确率基准/语言支持/长文档处理规格" | `docs/03_planning/BOOK_TO_GAME/12_market_survey.md` | `REFERENCE（方法）` |
+| L-2 | **候选框架质量轴**：Cognee（自动本体+跨文档 dedup）、GraphRAG（社区摘要/索引贵）、LightRAG（成本/双层检索）、Graphiti（双时态，但非批量文档）、LlamaIndex PropertyGraphIndex、LangChain LLMGraphTransformer、neo4j-graphrag（RDF 本体） | 同上 | `REFERENCE` |
+| L-3 | **抽取模型质量轴**：GLiNER（零样本 NER，encoder 非 LLM）、GLiNER2（schema 多任务）、GLiREL（零样本关系）、GLiNER-Relex | 同上 | `REFERENCE`（未来实验，需许可/依赖批准） |
+
+**不做：** 全仓 17k 文件代码审计、不引用其代码、不以其架构为依据改变本项目路线。
+
+### 17.5 许可矩阵（可学习 vs 可复制）
+
+| 来源 | 许可 | 可读代码学习 | 可复制/改写进产品 | 可作依赖 | 本轮允许动作 |
+|---|---|---|---|---|---|
+| NovelCanon | `NOASSERTION` | ✅ | ❌ | ❌ | 只记录机制思想；不复制 |
+| StoryWeave | MIT | ✅ | ⚠️ 需署名/许可合规，且本轮不引入 | ❌（本轮） | 记录机制/评测格式；自研实现 |
+| lore-weave | AGPL-3.0 | ✅（仅文档） | ❌（copyleft 风险） | ❌ | 只读调研文档 |
+| Graphiti / LightRAG / GraphRAG | Apache-2.0 / MIT / MIT | ✅ | 参考（原审计已定） | 仅经 D-10 批准 | 机制参考 |
+| GLiNER | Apache-2.0（原审计 §6.1） | ✅ | 未来可评估 | 需批准 | 列入后续实验候选 |
+| BookNLP | MIT（原审计） | ✅（英文） | 参考 | 需批准 | 中文不支持，仅参考 |
+
+### 17.6 与 LoreGraph 分层（L0–L5）的映射
+
+| 我们的层 | 可借鉴的机制（来源） | 决策 | 说明 |
+|---|---|---|---|
+| L0 导入/切分/证据坐标 | NovelCanon ingestion/chapter_split（REFERENCE） | 不变 | 我们已有 span/evidence 坐标；不复制 |
+| L1 抽取（理解） | StoryWeave "citation or nothing / model proposes, code disposes"；ONNX 本体策略 | `ADAPT（原则）` | 强化"无引用不落库"；抽取仍用现有强模型 |
+| L2 治理（候选/权威/审计） | NovelCanon checkpoint 复合键、usage 账本、evidence run/version、exact-current-first | `ADAPT（思想）` | 自研实现；不引入 SQLAlchemy 栈 |
+| L3 RKS/防剧透 | StoryWeave revealed_chapter 围栏 + fence_leaks CSV（含负向金丝雀） | `ADAPT（原则/格式）` | 扩展我们 N7-01 夹具为"记录+负向注入" |
+| L4 输出/检索 | NovelCanon query router + RRF；StoryWeave 数据层过滤 | `REFERENCE` | 后续输出层实验，不改现有 SQL 模板 |
+| L5 评测 | NovelCanon golden 冻结/期望引用；StoryWeave 泄漏评测报告 | `ADAPT（方法）` | 正式问题集仍缺（issue #1/#2） |
+
+### 17.7 结论、限制与后续实验
+
+**结论：**
+1. **不存在可直接复制的 LoreGraph 核心实现**（RKS/叙事/坐标级证据/治理组合仍 0 命中）；但 NovelCanon 与 StoryWeave 提供了**机制级**参考，可让我们的证据验证、实体归一、断点/账本、RKS 评测少走弯路。
+2. **许可红线明确**：NovelCanon `NOASSERTION`、lore-weave `AGPL-3.0` 不可复制/不可依赖；StoryWeave MIT 也只在本轮作参考（不引入依赖）。
+3. 所有外部指标（StoryWeave 0/28,869 泄漏、F1 等）都是其项目/数据上的数值，**不能当作 LoreGraph 证据**；我们已有 N7-01 合成夹具，需自有数据复测。
+
+**限制（如实）：**
+- 未运行任何外部项目；未做全仓审计（仅指定文件）；未验证中文/长篇表现。
+- NovelCanon 代码质量/测试状态未评估；其 `NOASSERTION` 意味着法律状态不明。
+- 本补充不改变原 §1–§16 结论与 D-A/D-B 建议。
+
+**后续实验（见 BACKLOG BL-EXP-01…04）：**
+1. 证据字面验证器：在现有 evidence/assertion 上实现"硬锚命中率/stance"最小原型（无依赖），用 N7 数据评估误报；
+2. checkpoint 复合键：把 `pipeline/prompt/schema` 版本加入我们的幂等键，验证重跑不重复；
+3. RKS 泄漏评测：N7-01 输出改为 fence CSV 格式 + 负向注入金丝雀；
+4. 抽取质量对照：强模型 vs GLiNER/GLiREL floor（需用户批准依赖/模型下载，暂不执行）。
