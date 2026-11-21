@@ -7,10 +7,10 @@
     "gold": 8
   },
   "assertion_triple": {
-    "precision": 0.0789,
+    "precision": 0.0682,
     "recall": 0.6,
     "hits": 3,
-    "extracted": 38,
+    "extracted": 44,
     "gold": 5
   },
   "evidence_coverage": null,

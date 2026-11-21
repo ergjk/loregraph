@@ -281,8 +281,8 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **N4–N9 收口 + 私有仓库发布**；**下一任务群 T-078 全部执行完成（批次 1–7）**；待用户裁决 6 项（D-04/D-10/N1/staging/评测集/CI scope） |
-| 最近完成 | **下一任务群完成（2026-11-17）**：4 复核 + 26 任务（批次 1–7）：CI 设计/模板、发布包 v0.2.0、CLI/API、质量评测、迁移台账/基准/dq、SECURITY/RUNBOOK/README v2、5 份决策提案；全部提交+push。**批次 3 应用层完成（2026-11-17）**：CLI/DB API/E2E/配置脱敏/契约；CLI_TEST_PASS。**批次 2 工程化完成（2026-11-17）**：CI 设计+workflow、离线发布包（zip+SHA256）、预提交检查；提交+push。**批次 1 复核完成（2026-11-17）**：TASKS 恢复/重建（77 行）、PROJECT_STATE §9.1 重建、release_check 远程策略修正；n5/n6/n7/n8 全部 exit 0；报告 `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md`；Git 提交+push |
-| ready-set | **N10 批次 A–E/F/H 完成**（发布 v0.3.0 本地产物）；余项：B3 多轮方差（需模型网络）、GitHub push（网络恢复） |
+| 最近完成 | **N10 自主加固完成（2026-11-21）**：验证基础设施/约束/审计/数据质量/Wiki/CLI/抽取加固/方差/性能/文档/发布 v0.3.0；本地验证+提交，push 重试至 remote 同步。**下一任务群完成（2026-11-17）**：4 复核 + 26 任务（批次 1–7）：CI 设计/模板、发布包 v0.2.0、CLI/API、质量评测、迁移台账/基准/dq、SECURITY/RUNBOOK/README v2、5 份决策提案；全部提交+push。**批次 3 应用层完成（2026-11-17）**：CLI/DB API/E2E/配置脱敏/契约；CLI_TEST_PASS。**批次 2 工程化完成（2026-11-17）**：CI 设计+workflow、离线发布包（zip+SHA256）、预提交检查；提交+push。**批次 1 复核完成（2026-11-17）**：TASKS 恢复/重建（77 行）、PROJECT_STATE §9.1 重建、release_check 远程策略修正；n5/n6/n7/n8 全部 exit 0；报告 `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md`；Git 提交+push |
+| ready-set | **N10 全部完成**（A–H；发布 v0.3.0；B3 方差已测）；待用户裁决项保持 issues #1–#10 |
 | 阻塞与待裁决 | 用户输入项：staging 凭据（issue #3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、N1 v0.3.1（#5） |
 | 下一步 | 按 `docs/plans/NEXT_TASK_GROUP_26.md` 批次 2→7；每批验证+提交+push；不替代用户决策 |
 ### 立即（等待用户）

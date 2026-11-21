@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**230 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 237）
+## 2. 当前实际存在的文件登记（**232 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 239）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -284,7 +284,9 @@
 | 228 | `docs/operations/PERFORMANCE_BASELINE.md` | 性能基线 | `docs\operations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `32EF5ED66A87A8C1A3356795565FEDFF3085B037178A57FC9852476D242D48F0`（876 B / 15 行） |
 | 229 | `artifacts/evidence/N10/BATCH_EFH_20261117.md` | 批次EFH证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3BEAE759461BB6F1FC6B64E38AE5C81B9C75FD3F6ED16363FD546BF4C1481D86`（1163 B / 20 行） |
 | 230 | `D:/loregraph-next/artifacts/releases/loregraph-v0.3.0-20261121-181639.zip` | 发布包 v0.3.0 | `D:\loregraph-next\artifacts\releases/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3FEE1C987A528C4252F7C747E80BD0006314FEF77096050A7244DF16917DAA01`（350131 B / 2585 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **230**；磁盘 **237** = 登记 230 + 7 份未登记 TECH-AUDIT 材料。
+| 231 | `artifacts/evidence/N10/variance.json` | 两轮评测方差结果 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `D2BDCB6C0C4A5FB17A20B493AC9F336E5C26FFF66C6DC0556E6AEF795EBD2202`（806 B / 1 行） |
+| 232 | `artifacts/evidence/N10/BATCH_FINAL_20261121.md` | N10 最终证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `87BD04335CFA9634223B3BCBD78AB02074088C73DE558E05B3AFA5F3F79AF8BB`（1981 B / 30 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **232**；磁盘 **239** = 登记 232 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -381,3 +383,4 @@
 ---
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
+| 2026-11-21 | **N10 收口**：B3 两轮方差（RKS 0；entity P/R 稳定；assertion P Δ=-0.0068）；新增 #231 variance、#232 最终证据；登记 232；提交+push | 用户授权自主 3 小时 |
