@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','cli','migrate','bench','dq','constraints','audit','all')]
+  [ValidateSet('init','start','stop','status','apply','smoke','cleanup','scenario','scenarios','n4','n4-e2e','model-e2e','n5','n6','n7','n8','cli','migrate','bench','dq','constraints','audit','wiki2','all')]
   [string]$Action,
   [string]$DataDir = 'D:\loregraph-pg-acceptance\data',
   [int]$Port = 55432,
@@ -142,6 +142,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\008_ledger.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\009_constraints.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\010_audit_triggers.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\011_wiki_detail.sql')
   Write-Host "APPLY_OK"
 }
 
@@ -159,7 +160,7 @@ function New-TestDb([string]$db) {
   Invoke-Psql 'postgres' ("DROP DATABASE IF EXISTS " + $db + " WITH (FORCE);") | Out-Null
   Invoke-Psql 'postgres' ("CREATE DATABASE " + $db + ";") | Out-Null
   $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql','008_ledger.sql','009_constraints.sql','010_audit_triggers.sql')) {
+  foreach ($m in @('001_runtime.sql','002_runtime_functions.sql','003_runtime_guards.sql','004_derived.sql','005_domain.sql','006_narrative.sql','007_wiki.sql','008_ledger.sql','009_constraints.sql','010_audit_triggers.sql','011_wiki_detail.sql')) {
     Invoke-SqlFile $db (Join-Path $repo ('migrations\' + $m))
   }
   # record ledger entries (simulates migration runner; keeps data_quality/dq consistent)
@@ -541,6 +542,17 @@ function Do-Audit {
     Write-Host 'AUDIT_OK'
   } finally { Remove-TestDb $db; if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop } }
 }
+
+function Do-Wiki2 {
+  Do-Init; Do-Start
+  $db = 'lg_wiki2_test'
+  try {
+    New-TestDb $db | Out-Null
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N6-01_seed.sql')
+    Invoke-SqlFile $db (Join-Path (Get-RepoRoot) 'tests\pg\N10-01_wiki_detail.sql')
+    Write-Host 'WIKI2_OK'
+  } finally { Remove-TestDb $db; if (-not $KeepCluster) { Do-Cleanup } else { Do-Stop } }
+}
 function Do-Cleanup {
   $pgctl = Get-Bin 'pg_ctl'
   cmd /c "`"$pgctl`" -D `"$DataDir`" status >nul 2>&1"
@@ -575,6 +587,7 @@ switch ($Action) {
   'dq' { Do-DQ }
   'constraints' { Do-Constraints }
   'audit' { Do-Audit }
+  'wiki2' { Do-Wiki2 }
   'scenarios' {
     Do-Start
     try { Do-Scenarios } finally {

@@ -135,6 +135,7 @@
 | T-109 | **B1/B2 抽取去重与 JSON 重试** | `DONE`（代码+单测；真实模型复验待网络） | T-079 | `src/loregraph/model_extract.py` |
 | T-110 | **C3 数据质量扩展**（状态/证据/快照/台账一致性） | `DONE`（DQ_OK；critical=0） | T-079 | `src/loregraph/data_quality.py` |
 | T-111 | **D3 CLI 查询**（entity/assertion 子命令） | `DONE`（CLI_TEST_PASS） | T-079 | `src/loregraph/cli.py`；`tests/cli/test_cli.py` |
+| T-112 | **D1/D2 Wiki 详情视图**（实体/断言按位置过滤） | `DONE`（N10-01 PASS；wiki2 exit 0） | T-079 | `migrations/011_wiki_detail.sql`；`tests/pg/N10-01_wiki_detail.sql` |
 
 ## 3. 新任务登记格式
 
