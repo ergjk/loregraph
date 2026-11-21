@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**232 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 239）
+## 2. 当前实际存在的文件登记（**238 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 245）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -286,7 +286,13 @@
 | 230 | `D:/loregraph-next/artifacts/releases/loregraph-v0.3.0-20261121-181639.zip` | 发布包 v0.3.0 | `D:\loregraph-next\artifacts\releases/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3FEE1C987A528C4252F7C747E80BD0006314FEF77096050A7244DF16917DAA01`（350131 B / 2585 行） |
 | 231 | `artifacts/evidence/N10/variance.json` | 两轮评测方差结果 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `D2BDCB6C0C4A5FB17A20B493AC9F336E5C26FFF66C6DC0556E6AEF795EBD2202`（806 B / 1 行） |
 | 232 | `artifacts/evidence/N10/BATCH_FINAL_20261121.md` | N10 最终证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `87BD04335CFA9634223B3BCBD78AB02074088C73DE558E05B3AFA5F3F79AF8BB`（1981 B / 30 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **232**；磁盘 **239** = 登记 232 + 7 份未登记 TECH-AUDIT 材料。
+| 233 | `docs/plans/PROBE_FULLBOOK_ACCUMULATION.md` | P-01 节点定义（技术积累） | `docs\plans/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `43BBC9AD1635CFADDA78E77FD37B624140419B44C76FA25AC365F5CB27117756`（3437 B / 58 行） |
+| 234 | `src/loregraph/fullbook_probe.py` | 全书 probe 运行器 | `src\loregraph/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `18A61181546FF95A5B127A3483668356898B0050AADC338C863C5F51F2B2D353`（13260 B / 247 行） |
+| 235 | `tests/pg/PROBE-01.sql` | PROBE-01 抽查 | `tests\pg/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `045B0F8C01E665B9B80A95CBD0DAF36241E1E04E3B8135A50451BDFFA9DFF13B`（2589 B / 45 行） |
+| 236 | `artifacts/evidence/PROBE/TECH_REPORT.md` | P-01 技术报告 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `911FD7939A7544C16A5736B9F8E4B0E0B1F4B9C7FB3C145BCFA5EA902628ED6C`（5626 B / 76 行） |
+| 237 | `artifacts/evidence/PROBE/summary.json` | P-01 运行汇总 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `B4787498EEAC125BE1B7CF43BC2B5465BEDB1ED25E0A0FB6301537048E306F2D`（846 B / 39 行） |
+| 238 | `artifacts/evidence/PROBE/checkpoint.json` | P-01 断点 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `AD2A436C3D0ED97F17D170ECECA3EEC5FB7AC28FB70CB559E8725F7D6B101119`（4326 B / 423 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **238**；磁盘 **245** = 登记 238 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -384,3 +390,4 @@
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
 | 2026-11-21 | **N10 收口**：B3 两轮方差（RKS 0；entity P/R 稳定；assertion P Δ=-0.0068）；新增 #231 variance、#232 最终证据；登记 232；提交+push | 用户授权自主 3 小时 |
+| 2026-11-21 | **P-01 全书技术积累实验**：400 章 / 397 成功（3 空章）/ 535,800 tokens / 46.4 分钟 / 4 并发；实体 868、断言 2998、证据 397；PROBE-01 PASS；新增 #233–#238；提交 | 用户指令 "/goal" |

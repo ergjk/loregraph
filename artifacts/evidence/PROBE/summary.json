@@ -1,0 +1,39 @@
+{
+  "node": "P-01",
+  "not_a_demo": true,
+  "run_id": "98c8a2a6-fedf-46cc-b48b-ad7ce6106a71",
+  "status": "DONE",
+  "chapters_total": 400,
+  "chapters_done": 400,
+  "coverage": 1.0,
+  "model_calls": 397,
+  "tokens": {
+    "prompt": 342006,
+    "completion": 193794,
+    "total": 535800
+  },
+  "budget_tokens": 1200000,
+  "stopped_budget": false,
+  "elapsed_sec": 2784.9,
+  "entities_total": 868,
+  "assertions_total": 2998,
+  "evidence_total": 397,
+  "failures": [
+    {
+      "chapter": 123,
+      "reason": "empty-body"
+    },
+    {
+      "chapter": 123,
+      "reason": "empty-body"
+    },
+    {
+      "chapter": 124,
+      "reason": "empty-body"
+    }
+  ],
+  "content_hash": "1b8e32bfc079b1af16e80838a2158bb56d3be701ca2eb9bdf8bf9d21d743b515",
+  "database": "lg_probe",
+  "workers": 4,
+  "batch_size": 8
+}
