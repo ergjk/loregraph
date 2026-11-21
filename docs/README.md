@@ -15,6 +15,7 @@
 | `docs/decisions/` | ADR 正文（`ADR/`） | 模板与索引已建；正文待 N2 起 |
 | `docs/plans/` | 主计划、路线图、Harness 方案索引 | 索引已建；正文暂在根（迁移冻结） |
 | `docs/operations/` | 代理操作规范、交接、协议变更、门禁 | 索引 + 交接模板 + 协议变更已建 |
+| `docs/research/` | **研究/技术积累索引**（外部审计、调研参考、实验结论、外部代码参考） | **已建**：`docs/research/README.md`（长期储备入口） |
 
 ## 2. 放置规则
 
@@ -23,6 +24,7 @@
 3. **审计/评估/发布工件**放 `artifacts/{audit,evaluation,releases}/`。
 4. **不创建空壳**：占位文件必须写明状态、计划与前置条件；不得以空文件冒充完成。
 5. 文档移动需用户批准（当前迁移冻结；见 `FILE_MAP.md` §4）。
+6. **研究/评估/外部资料审查**必须登记 `docs/research/README.md`（索引 + 状态 + 关键词），否则视为未完成。
 
 ## 3. 权威层级（与 `AGENTS.md` / Master Plan §3 一致）
 

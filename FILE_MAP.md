@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**263 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 270）
+## 2. 当前实际存在的文件登记（**264 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 271）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -317,7 +317,8 @@
 | 261 | `webui/vendor/LICENSE-novel-graph-lab.txt` | novel-graph-lab MIT 许可 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `9080B226E3ADCBF9C2CA8A4BA5AD39AA269D4E906FC8689D7AC3018376EB2D3A`（1148 B / 24 行） |
 | 262 | `webui/vendor/graph-utils.js` | vendored MIT 力导向图布局 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `94C92D870E107FB4C8DFBB21639FFF9E1DA5957DB53EDE691A3A2C159777B7D6`（3485 B / 36 行） |
 | 263 | `docs/research/OLD_WIKI_COMPILER_VALUE.md` | 旧概念/维基编译项目参考价值评估 | `docs/research/` | 同 | **已落地（研究参考；2026-11-22）** | 只读参考，不构成采纳决定；SHA256 `B8B84B6CF6E6D153A883A33354E413737AA8A4834BC11B864A243C39C8FD5798`（6619 B / 95 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **263**；磁盘 **270** = 登记 263 + 7 份未登记 TECH-AUDIT 材料。
+| 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `04E02ACB89C8359A508C559A17CFFE1275F3DBED99F1665EE8FD0CD853972CFF`（8228 B / 65 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **264**；磁盘 **271** = 登记 264 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -419,3 +420,4 @@
 | 2026-11-21 | **P-01 展示页**：新增 #239 stats.json、#240 index.html、#241 probe_dashboard.py、#242 单测；离线单文件/无外部请求/标注非 demo；规划/TASKS/状态登记；提交 | 用户指令（2026-11-21） |
 | 2026-11-21 | **多书库 Web 浏览器**：stdlib 服务 + 静态前端（书架/实体/断言/图谱/章节/搜索/短引文）；基于 novel-graph-lab（MIT）图布局改造；新增 books/ 书库与 build_book 转换器；登记 262；提交 | 用户指令（2026-11-21） |
 | 2026-11-22 | **旧 Wiki 编译项目参考评估**：`docs/research/OLD_WIKI_COMPILER_VALUE.md`（只读审查；A/D 低风险建议、B 中低、C 别名关联需决策、E 可选；不复制/不采用） | 用户指令（2026-11-22） |
+| 2026-11-22 | **研究/技术积累索引建立**：`docs/research/README.md`（R-001…R-014、关键词→文档、外部参考/许可、维护规则）；`docs/README.md` 增目录/规则；登记 264；提交 | 用户指正：缺索引会遗忘 |
