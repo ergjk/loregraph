@@ -147,6 +147,8 @@
 | T-122 | **抽取→书库转换器**（断言短引文定位，≤200 字；多书目录） | `DONE`（`build_book.py`；样本书 82/82 条引文） | T-119 | `src/loregraph/build_book.py`；`books/mojiaoxueyuan/` |
 | T-123 | **旧 Wiki 编译项目参考评估**（只读审查；输出价值/风险/决策分级文档；不复制代码、不改基线） | `DONE`（2026-11-22） | T-119 | `docs/research/OLD_WIKI_COMPILER_VALUE.md` |
 | T-124 | **研究/技术积累索引**（`docs/research/README.md`：R-001…R-014、关键词检索、外部参考/许可、维护规则；docs README 同步） | `DONE`（2026-11-22；登记 264） | T-123 | `docs/research/README.md` |
+| T-125 | **产品方向决策记录**（DB-first 知识库 + AI 接口；四层版本/增量重跑/纠错申请/契约优先；读者优先冻结可选） | `DONE`（2026-11-30；用户确认） | T-124 | `docs/decisions/DB_KB_DIRECTION_20261130.md` |
+| T-126 | **DB-first 路线图**（P0 契约与版本 → P1 更新/纠错 → P2 AI 接口 → P3 质量 → P4 可选读者视图） | `DONE`（草案；待用户确认后进入 P0） | T-125 | `docs/plans/DB_FIRST_KB_ROADMAP.md` |
 
 ## 3. 新任务登记格式
 

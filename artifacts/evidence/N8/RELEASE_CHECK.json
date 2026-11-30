@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M docs/README.md\n?? docs/research/README.md",
+  "git_status": "M DECISIONS.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M docs/research/README.md\n?? docs/decisions/DB_KB_DIRECTION_20261130.md\n?? docs/plans/DB_FIRST_KB_ROADMAP.md",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "a52e1dc docs(research): add long-term research/tech-accumulation index (R-001..R-014)",
     "1b8560e docs(research): value assessment of prior wiki-compiler project (reference only)",
     "ac30c3d feat(web): local multi-book browser and library builder (P-01 accumulation, MIT graph layout)",
     "812b9bc feat(probe): offline P-01 technical-accumulation dashboard (single-file, no deps)",
     "5e7f5b8 feat(probe): P-01 full-book technical accumulation run (non-demo), evidence and report",
     "450e67f docs(research): v1.2 external code learning supplement (NovelCanon/StoryWeave/lore-weave)",
     "2ceae21 chore(n10): avoid evidence churn in precommit; refresh release-check evidence",
-    "68fa6f9 feat(n10): finalize autonomous hardening - variance evidence, release v0.3.0, status closeout",
-    "116f72c feat(n10): perf indexes/bench50k, docs, changelog and release 0.3.0 (E/F/G/H)"
+    "68fa6f9 feat(n10): finalize autonomous hardening - variance evidence, release v0.3.0, status closeout"
   ],
-  "tracked_files": 270,
+  "tracked_files": 271,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

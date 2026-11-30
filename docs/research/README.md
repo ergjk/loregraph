@@ -24,6 +24,8 @@
 | R-012 | 等待输入 | `docs/plans/STAGING_READINESS.md`、`EVAL_DATASET_INTAKE.md` | 2026-11-17 | `WAITING`（凭据/数据） | staging 接入清单、正式评测数据接入清单 | staging、评测集、金标准、问题集 |
 | R-013 | 外部资料 | `D:\Downloads\mon\1`（工作区外，**未复制**） | 2026-11-22 | `REFERENCE`（仅只读审查，详见 R-003） | 旧项目：615 篇 Obsidian 笔记、概念配置、ledger、gap 报告；同书另一路线 | 旧项目、Obsidian、维基、概念抽取、ledger |
 | R-014 | 外部代码/项目 | 见 §3 外部参考表 | 2026-11-21 | `REFERENCE` | NovelCanon/StoryWeave/lore-weave/novel-graph-lab/Quartz/Obsidian 的可用性与许可 | 开源、许可、代码参考、novel-graph-lab |
+| R-015 | 产品方向决策 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 2026-11-30 | `DECIDED`（用户确认方向；N1/ADR 修订待提案） | 目标改为**数据库优先的长文本知识库 + AI 接口**；四层版本、增量+版本重跑+纠错申请、先定数据契约；读者优先冻结为可选 | 产品目标、数据库优先、版本、更新、AI 接口、RKS 冻结 |
+| R-016 | 路线图 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | 2026-11-30 | `PENDING`（路线待用户确认/批准） | P0 契约与版本 → P1 更新/纠错 → P2 AI 接口 → P3 质量/归一 → P4 可选读者视图 | 路线图、DB-first、契约、变更集、纠错 |
 
 ## 2. 关键词 → 先看哪里
 
