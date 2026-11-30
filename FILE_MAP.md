@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**266 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 273）
+## 2. 当前实际存在的文件登记（**273 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 280）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -320,7 +320,14 @@
 | 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `04E02ACB89C8359A508C559A17CFFE1275F3DBED99F1665EE8FD0CD853972CFF`（8228 B / 65 行） |
 | 265 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 产品方向决策记录（DB-first 知识库） | `docs\decisions/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `914D14594D21E2889E4405A07C60A8EC7320EA15A851852F908F7A6458DAC7CD`（5426 B / 91 行） |
 | 266 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | DB-first 路线图（P0–P4） | `docs\plans/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `4BB85C686E45DCC18F9B20C014E58584686086C57C52DB15B97539AA7A1CEAFB`（5275 B / 93 行） |
-> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **266**；磁盘 **273** = 登记 266 + 7 份未登记 TECH-AUDIT 材料。
+| 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v0 | `docs\contracts/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `5E964B12A1F46A4D8B4AAF9BC6AAF218864087042C2E1593A5C7860D5FA58803`（7596 B / 138 行） |
+| 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3912 B / 75 行） |
+| 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `3F9AB8C13DE9726DE325DDB44ABE7D3E1BA8E9FECDFFF91F7EDC73C4BB04F784`（3416 B / 58 行） |
+| 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3107 B / 53 行） |
+| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `60D1636C0F4937CAC521CB84F952CF265A9EDC09BA1BFF50FDBAB69A31FE8B4D`（2438 B / 53 行） |
+| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `93AC5226AC4C735074423F84E4510CD932E120A8814CD0526742034A7F58C28B`（2764 B / 45 行） |
+| 273 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | Prior art 调研 | `docs\research/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `0352D51327583825A3020D60B03FF59369C419EB171938BEAC2E0857EFD768D6`（4503 B / 67 行） |
+> 统计时点：2026-11-17 N3 骨架落地后实测。登记 **273**；磁盘 **280** = 登记 273 + 7 份未登记 TECH-AUDIT 材料。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -424,3 +431,4 @@
 | 2026-11-22 | **旧 Wiki 编译项目参考评估**：`docs/research/OLD_WIKI_COMPILER_VALUE.md`（只读审查；A/D 低风险建议、B 中低、C 别名关联需决策、E 可选；不复制/不采用） | 用户指令（2026-11-22） |
 | 2026-11-22 | **研究/技术积累索引建立**：`docs/research/README.md`（R-001…R-014、关键词→文档、外部参考/许可、维护规则）；`docs/README.md` 增目录/规则；登记 264；提交 | 用户指正：缺索引会遗忘 |
 | 2026-11-30 | **产品方向记录**：DB-first 长文本知识库 + AI 接口；四层版本/增量重跑/纠错申请/契约优先；读者优先冻结可选；路线 P0–P4 落文档；登记 266 | 用户确认（2026-11-30） |
+| 2026-11-30 | **前期工作包登记**：新增 #267 契约、#268 版本/变更模型、#269 迁移计划、#270 UI 规格、#271 验收、#272 门禁、#273 prior art；登记 273 | 用户指令（2026-11-30） |

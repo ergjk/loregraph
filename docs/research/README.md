@@ -26,6 +26,9 @@
 | R-014 | 外部代码/项目 | 见 §3 外部参考表 | 2026-11-21 | `REFERENCE` | NovelCanon/StoryWeave/lore-weave/novel-graph-lab/Quartz/Obsidian 的可用性与许可 | 开源、许可、代码参考、novel-graph-lab |
 | R-015 | 产品方向决策 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 2026-11-30 | `DECIDED`（用户确认方向；N1/ADR 修订待提案） | 目标改为**数据库优先的长文本知识库 + AI 接口**；四层版本、增量+版本重跑+纠错申请、先定数据契约；读者优先冻结为可选 | 产品目标、数据库优先、版本、更新、AI 接口、RKS 冻结 |
 | R-016 | 路线图 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | 2026-11-30 | `PENDING`（路线待用户确认/批准） | P0 契约与版本 → P1 更新/纠错 → P2 AI 接口 → P3 质量/归一 → P4 可选读者视图 | 路线图、DB-first、契约、变更集、纠错 |
+| R-017 | 外部 prior art | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | 2026-11-30 | `REFERENCE`（只读调研） | Wiki/证据锚定/古籍/类 Git/自托管 KB 的可复用点与缺口；无完整开箱实现；不复制代码/不引入依赖 | prior art、Wikisource、Wikidata、Nanopublication、ORKG、Dolt、CollateX、Git |
+| R-018 | 契约/版本/迁移设计 | `docs/contracts/KNOWLEDGE_CONTRACT.md`、`docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md`、`docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 2026-11-30 | `DRAFT`（未评审/未实现） | 对象/ID/证据/四层版本/ChangeRequest/ChangeSet/游标；迁移批次 M1–M6 待 AP-07 | 数据契约、版本、变更集、迁移、证据 |
+| R-019 | UI/验收/门禁 | `docs/plans/KB_UI_SPEC.md`、`KB_ACCEPTANCE_PLAN.md`、`DB_FIRST_GATES.md` | 2026-11-30 | `DRAFT` | 数据工作台 UI（修改走申请-审核-变更集）；P0–P2 验收场景；G-01…G-12 批准门 | UI、验收、门禁、权限、多用户 issue |
 
 ## 2. 关键词 → 先看哪里
 

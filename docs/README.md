@@ -15,6 +15,7 @@
 | `docs/decisions/` | ADR 正文（`ADR/`） | 模板与索引已建；正文待 N2 起 |
 | `docs/plans/` | 主计划、路线图、Harness 方案索引 | 索引已建；正文暂在根（迁移冻结） |
 | `docs/operations/` | 代理操作规范、交接、协议变更、门禁 | 索引 + 交接模板 + 协议变更已建 |
+| `docs/contracts/` | 知识库数据契约（对象/ID/证据/版本/变更集/游标） | **已建**：`KNOWLEDGE_CONTRACT.md`（v0 草案） |
 | `docs/research/` | **研究/技术积累索引**（外部审计、调研参考、实验结论、外部代码参考） | **已建**：`docs/research/README.md`（长期储备入口） |
 
 ## 2. 放置规则

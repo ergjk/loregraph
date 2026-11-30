@@ -149,6 +149,13 @@
 | T-124 | **研究/技术积累索引**（`docs/research/README.md`：R-001…R-014、关键词检索、外部参考/许可、维护规则；docs README 同步） | `DONE`（2026-11-22；登记 264） | T-123 | `docs/research/README.md` |
 | T-125 | **产品方向决策记录**（DB-first 知识库 + AI 接口；四层版本/增量重跑/纠错申请/契约优先；读者优先冻结可选） | `DONE`（2026-11-30；用户确认） | T-124 | `docs/decisions/DB_KB_DIRECTION_20261130.md` |
 | T-126 | **DB-first 路线图**（P0 契约与版本 → P1 更新/纠错 → P2 AI 接口 → P3 质量 → P4 可选读者视图） | `DONE`（草案；待用户确认后进入 P0） | T-125 | `docs/plans/DB_FIRST_KB_ROADMAP.md` |
+| T-127 | **知识契约 v0**（对象/ID/证据/版本/变更集/游标；DRAFT） | `DONE`（2026-11-30；待评审） | T-125 | `docs/contracts/KNOWLEDGE_CONTRACT.md` |
+| T-128 | **版本与变更模型**（四层/对齐/ChangeRequest/ChangeSet） | `DONE`（DRAFT） | T-127 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` |
+| T-129 | **迁移计划（M1–M6，未执行）** | `DONE`（草案；AP-07 未申请） | T-128 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` |
+| T-130 | **知识库 UI 规格**（工作台/审核/变更/版本） | `DONE`（草案） | T-128 | `docs/plans/KB_UI_SPEC.md` |
+| T-131 | **验收计划（P0–P2/T1–T8）** | `DONE`（草案） | T-130 | `docs/plans/KB_ACCEPTANCE_PLAN.md` |
+| T-132 | **前期门禁清单 G-01…G-12** | `DONE`（草案） | T-131 | `docs/plans/DB_FIRST_GATES.md` |
+| T-133 | **Prior art 调研**（Wiki/证据/古籍/类 Git/自托管 KB） | `DONE`（REFERENCE；不复制/不引入） | T-132 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` |
 
 ## 3. 新任务登记格式
 
