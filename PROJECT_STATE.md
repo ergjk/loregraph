@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-02（DB-first M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；内容提交待生成）
+**最后更新：** 2026-12-02（DB-first M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；内容提交 `024c799` 已推送；生产/staging 未连接）
 **更新依据：** 用户 2026-12-02 授权（“需要决定的，在你全面研究后进行决定；完成所有任务” + “需要授权的，你研究后可以直接执行”）+ 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；**M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证**；无生产/staging 连接 |
 | 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；上一轮内容提交 `7205005` 已推送 `origin/main`；M2–M6 内容待提交 |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；内容提交 `024c799` 已推送 `origin/main`；状态收尾改动待提交 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；**质量、回滚、并发、独立 QA 未验收** |
 | 当前门禁 | M1–M6 仅本机隔离已执行；生产/新批次仍需批准；G-09 独立 QA 仍缺；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | 上一轮内容提交 `7205005`（已推送；当前 M2–M6 内容尚未提交，最终值以 `git rev-parse` 为准） | `git rev-parse --short HEAD` |
-| 工作区 | 本轮 M2–M6 待提交；登记 **306 个受管文件**，磁盘 **313** = 306 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-02 待复跑） |
+| HEAD | 内容提交 `024c799`（已推送 `origin/main`）；其后仅状态收尾提交，最终值以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | M2–M6 内容已提交；状态收尾改动待提交；登记 **306 个受管文件**，磁盘 **313** = 306 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-02 PASS） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -280,7 +280,7 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 端到端未完成 |
-| 最近完成 | **2026-12-02**：D-C01…D-C05 裁定；N1 v0.4.0；ADR-010；契约 v1.0.0 + 21 tests；M1/013；M2–M6/014–018（M2–M6 六项 `*_ACCEPTANCE_OK`，全新库 001–018 `MIGRATIONS_OK`）；全量 52 tests PASS；证据 `artifacts/evidence/DB_FIRST/M1_013_ACCEPTANCE_20261202.md`、`M2_M6_ACCEPTANCE_20261202.md` |
+| 最近完成 | **2026-12-02**：D-C01…D-C05 裁定；N1 v0.4.0；ADR-010；契约 v1.0.0 + 21 tests；M1/013；M2–M6/014–018（六项 `*_ACCEPTANCE_OK`，全新库 001–018 `MIGRATIONS_OK`）；全量 52 tests PASS；证据 `M1_013_ACCEPTANCE_20261202.md`、`M2_M6_ACCEPTANCE_20261202.md`；内容提交 `024c799` 已推送 |
 | ready-set | 补 BL-027（M1–M6 回滚/并发/跨文档父链/独立 QA）；补 BL-028（P1 端到端导入/纠错/重跑）；外部项 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 独立 QA 缺失；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
 | 下一步 | 完成 M2–M6 文档/证据/Git 收盘；然后按 BL-027/BL-028 做隔离验证与 P1 端到端；不连接生产/staging |
@@ -352,4 +352,4 @@
 | 2026-12-02 | **DB-first 决策落笔与契约冻结（G-01…G-04）**：D-C01=C、D-C02=A、D-C03=A、D-C04=A（提交可见序）、D-C05=A；N1 v0.4.0 应用（v0.3 归档）；ADR-010 Accepted（替代 ADR-008、修订 ADR-007）；契约 v1.0.0 FROZEN + 21 tests；同步 DECISIONS/门禁/路线图/验收；**无 DDL/依赖/生产连接；未提交** | 用户 m02460（全面研究后决定并完成） |
 | 2026-12-02 | **M1/013 实现与隔离验证**：新增 `migrations/013_work_document_version.sql`、`tests/pg/M1-01.sql`、`M1-02_legacy_*`；本机隔离 PG 18.6 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；全量 52 tests PASS；precommit PASS（295/302）；证据 `M1_013_ACCEPTANCE_20261202.md`；**M2–M6 未执行、生产/staging 未连接、无独立 QA；未提交** | AP-07-M1（用户 2026-12-02 授权） |
 | 2026-12-02 | **DB-first 决策/契约/M1 收尾提交**：内容提交 `d178b06`（35 files，+2,486/−413）：N1 v0.4.0、ADR-010、契约 v1.0.0、契约工具/M1/013、pg 测试、证据与台账；收尾提交 `3159931`；两者已推送 `origin/main`；`precommit` PASS（295/302）；**M2–M6 仍需新 AP-07；G-09 独立 QA 仍缺** | 用户 m02460；G-01…G-05 |
-| 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：版本对齐（M2）、CR/review/apply/rollback（M3）、共享 seq/游标（M4）、引文逐字校验（M5）、抽取运行版本（M6）；六项 `*_ACCEPTANCE_OK`；全新库 001–018 `MIGRATIONS_OK`；全量 52 tests、契约 21 tests；证据 `M2_M6_ACCEPTANCE_20261202.md`；**仅本机隔离，无回滚/并发/独立 QA，未提交** | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
+| 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：版本对齐（M2）、CR/review/apply/rollback（M3）、共享 seq/游标（M4）、引文逐字校验（M5）、抽取运行版本（M6）；六项 `*_ACCEPTANCE_OK`；全新库 001–018 `MIGRATIONS_OK`；全量 52 tests、契约 21 tests；证据 `M2_M6_ACCEPTANCE_20261202.md`；仅本机隔离，无回滚/并发/独立 QA；内容提交 `024c799` 已推送 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
