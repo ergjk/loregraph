@@ -62,13 +62,13 @@
 ## 5. 执行记录
 
 - 开始时间：2026-12-02 21:20（Asia/Shanghai）
-- 基线 HEAD：`ec58dec`
+- 基线 HEAD：`ec58dec`；完成提交：`aa26b0f`（已推送 origin/main，工作区 clean）
 - 契约加固：`contract.py` 增加 `validate_jsonl`、`schema_integrity_errors`、CLI `check-schema`/`--jsonl`；契约测试 13 → 18。
 - P0.2：`DB_FIRST_M1_DDL_DRAFT.md` 完成（对象映射、DDL 示意、回填/回滚/M1-V1…V8/AP-07 前置）；未执行、未改 `migrations/`。
 - 验收：`KB_ACCEPTANCE_PLAN.md` 增 P0.2 与 T1–T8 状态映射（T6 工具层 VERIFIED，T4/T7 PARTIAL，其余 NOT_RUN）。
 - 验证：`py_compile` exit 0；`check-schema` `{"ok": true}`；有效 JSONL 2 行 `checked=2`；契约 18 tests、全量 49 tests OK；`precommit_check.ps1` PASS。
 - 台账：TASKS T-138/T-139、BACKLOG BL-026、GATES P0.2、PROJECT_STATE/FILE_MAP/README/FILE_MAP 日志同步；登记 287、磁盘 294。
-- Git：本轮提交并推送私有仓库；完成后以 `git log -1` / `git status` 复核。
+- Git：提交 `aa26b0f`（`docs(db-first): P0.2 M1 DDL draft and contract hardening`）已推送私有仓库；`origin/main` 与 HEAD 一致，工作区 clean。
 - 边界：未执行 DDL/迁移、未申请 AP-07、未连生产/staging、未安装依赖、未冻结契约。
 
 **状态：** DONE（2026-12-02）。
