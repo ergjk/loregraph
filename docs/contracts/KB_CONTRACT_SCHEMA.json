@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loregraph.local/contracts/kb-contract-0.1.1.json",
+  "title": "LoreGraph Knowledge Base Contract v0.1.1 (P0 draft)",
+  "description": "P0 工作假设下的契约形状。权威在 PostgreSQL；JSON 仅用于导入/导出/校验。DRAFT，待用户冻结。",
+  "$ref": "#/$defs/Envelope",
+  "$defs": {
+    "ID": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128,
+      "pattern": "^(wrk|doc|ver|chp|spn|evd|ent|asr|evt|col|aln|int|chg|crq|run|cur)_[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "Language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "Span": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "EntityRef": {
+      "type": "object",
+      "required": ["kind", "entity_id"],
+      "properties": {
+        "kind": {"const": "entity"},
+        "entity_id": {"$ref": "#/$defs/ID"}
+      },
+      "additionalProperties": false
+    },
+    "LiteralRef": {
+      "type": "object",
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": {"const": "literal"},
+        "value": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "Work": {
+      "type": "object",
+      "required": ["id", "title", "recorded_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "title": {"type": "string", "minLength": 1},
+        "author": {"type": "string"},
+        "language": {"$ref": "#/$defs/Language"},
+        "work_date": {"type": "string"},
+        "recorded_at": {"$ref": "#/$defs/Timestamp"}
+      },
+      "additionalProperties": false
+    },
+    "Collection": {
+      "type": "object",
+      "required": ["id", "title", "work_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "title": {"type": "string", "minLength": 1},
+        "work_ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ID"}},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "Document": {
+      "type": "object",
+      "required": ["id", "work_id", "source_type"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "work_id": {"$ref": "#/$defs/ID"},
+        "source_type": {"enum": ["original_txt", "ebook", "scan", "ocr", "tei", "other"]},
+        "edition_label": {"type": "string"},
+        "provenance": {"type": "string"},
+        "license": {"type": "string"},
+        "language": {"$ref": "#/$defs/Language"}
+      },
+      "additionalProperties": false
+    },
+    "SourceVersion": {
+      "type": "object",
+      "required": ["id", "document_id", "content_hash", "normalization_version", "char_count", "status", "created_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "document_id": {"$ref": "#/$defs/ID"},
+        "parent_version_id": {"$ref": "#/$defs/ID"},
+        "content_hash": {"$ref": "#/$defs/Hash"},
+        "raw_ref": {"type": "string"},
+        "normalization_version": {"type": "string", "minLength": 1},
+        "char_count": {"type": "integer", "minimum": 0},
+        "status": {"enum": ["active", "superseded", "draft"]},
+        "change_reason": {"type": "string"},
+        "created_at": {"$ref": "#/$defs/Timestamp"},
+        "created_by": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "Chapter": {
+      "type": "object",
+      "required": ["id", "version_id", "ordinal", "title", "start", "end"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "version_id": {"$ref": "#/$defs/ID"},
+        "ordinal": {"type": "integer", "minimum": 0},
+        "title": {"type": "string"},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "SpanRecord": {
+      "type": "object",
+      "required": ["id", "version_id", "start", "end", "fingerprint"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "version_id": {"$ref": "#/$defs/ID"},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "fingerprint": {"$ref": "#/$defs/Hash"}
+      },
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "required": ["id", "version_id", "span_id", "span", "quote", "quote_hash"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "version_id": {"$ref": "#/$defs/ID"},
+        "span_id": {"$ref": "#/$defs/ID"},
+        "span": {"$ref": "#/$defs/Span"},
+        "quote": {"type": "string", "minLength": 1},
+        "quote_hash": {"$ref": "#/$defs/Hash"},
+        "created_by": {"type": "string"},
+        "created_at": {"$ref": "#/$defs/Timestamp"}
+      },
+      "additionalProperties": false
+    },
+    "Entity": {
+      "type": "object",
+      "required": ["id", "work_id", "type", "canonical_name", "status", "revision"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "work_id": {"$ref": "#/$defs/ID"},
+        "type": {"enum": ["person", "place", "org", "item", "event", "concept", "work", "other"]},
+        "canonical_name": {"type": "string", "minLength": 1},
+        "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "status": {"enum": ["candidate", "approved", "deprecated"]},
+        "revision": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "Assertion": {
+      "type": "object",
+      "required": ["id", "work_id", "subject", "predicate", "object", "modality", "truth_status", "evidence_ids", "evidence_status", "status", "revision"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "work_id": {"$ref": "#/$defs/ID"},
+        "subject": {"$ref": "#/$defs/EntityRef"},
+        "predicate": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "object": {"oneOf": [{"$ref": "#/$defs/EntityRef"}, {"$ref": "#/$defs/LiteralRef"}]},
+        "modality": {"enum": ["world_fact", "character_belief", "hypothesis", "reader_claim"]},
+        "truth_status": {"enum": ["TRUE", "FALSE", "UNDECIDED", "SUSPECTED"]},
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "evidence_status": {"enum": ["valid", "pending", "invalid"]},
+        "status": {"enum": ["candidate", "accepted", "superseded"]},
+        "edition_scope": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "revision": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "required": ["id", "work_id", "label", "participants", "evidence_ids", "status", "revision"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "work_id": {"$ref": "#/$defs/ID"},
+        "event_type": {"type": "string"},
+        "label": {"type": "string", "minLength": 1},
+        "participants": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "time_ref": {"type": "string"},
+        "narrative_order": {"type": "integer"},
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "status": {"enum": ["candidate", "accepted", "superseded"]},
+        "revision": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "Interpretation": {
+      "type": "object",
+      "required": ["id", "work_id", "claim", "about_refs", "evidence_ids", "confidence", "provenance", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "work_id": {"$ref": "#/$defs/ID"},
+        "claim": {"type": "string", "minLength": 1},
+        "about_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^(asr|evt|ver|int|ent)_[A-Za-z0-9][A-Za-z0-9_-]*$"}
+        },
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "provenance": {"enum": ["human", "model", "scholar"]},
+        "status": {"enum": ["candidate", "accepted", "rejected", "superseded"]}
+      },
+      "additionalProperties": false
+    },
+    "Alignment": {
+      "type": "object",
+      "required": ["id", "from_version", "to_version", "kind", "mapping", "created_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "from_version": {"$ref": "#/$defs/ID"},
+        "to_version": {"$ref": "#/$defs/ID"},
+        "kind": {"enum": ["chapter", "span", "tokens"]},
+        "mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "status"],
+            "properties": {
+              "from": {"$ref": "#/$defs/Span"},
+              "to": {"$ref": "#/$defs/Span"},
+              "status": {"enum": ["mapped", "unmapped", "conflict"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "created_at": {"$ref": "#/$defs/Timestamp"}
+      },
+      "additionalProperties": false
+    },
+    "ChangeRequest": {
+      "type": "object",
+      "required": ["id", "target_kind", "target_refs", "kind", "proposed", "reason", "evidence_ids", "submitted_by", "status", "created_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "target_kind": {"enum": ["assertion", "event", "entity", "interpretation", "alignment"]},
+        "target_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ID"}},
+        "kind": {"enum": ["correct", "merge", "split", "add", "remove"]},
+        "proposed": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["op", "field", "value"],
+              "properties": {
+                "op": {"const": "replace_field"},
+                "field": {"type": "string", "minLength": 1},
+                "value": {}
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["op", "field", "value"],
+              "properties": {
+                "op": {"const": "add"},
+                "field": {"type": "string", "minLength": 1},
+                "value": {}
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["op", "field"],
+              "properties": {
+                "op": {"const": "remove"},
+                "field": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "reason": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/ID"}},
+        "submitted_by": {"type": "string", "minLength": 1},
+        "status": {"enum": ["open", "accepted", "rejected", "needs_more"]},
+        "created_at": {"$ref": "#/$defs/Timestamp"},
+        "reviewed_by": {"type": "string"},
+        "review_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "ChangeSet": {
+      "type": "object",
+      "required": ["id", "target_kind", "seq", "applied_at", "applied_by", "before", "after", "revision", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "change_request_id": {"$ref": "#/$defs/ID"},
+        "target_kind": {"enum": ["assertion", "event", "entity", "interpretation", "alignment", "source_version"]},
+        "seq": {"type": "integer", "minimum": 1},
+        "applied_at": {"$ref": "#/$defs/Timestamp"},
+        "applied_by": {"type": "string", "minLength": 1},
+        "before": {"type": "object"},
+        "after": {"type": "object"},
+        "revision": {"type": "integer", "minimum": 1},
+        "rollback_of": {"$ref": "#/$defs/ID"},
+        "status": {"enum": ["applied", "rolled_back"]}
+      },
+      "additionalProperties": false
+    },
+    "ExtractionRun": {
+      "type": "object",
+      "required": ["id", "version_id", "model", "prompt_hash", "schema_version", "params", "token_usage", "status", "failures", "started_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ID"},
+        "version_id": {"$ref": "#/$defs/ID"},
+        "model": {"type": "string", "minLength": 1},
+        "prompt_hash": {"$ref": "#/$defs/Hash"},
+        "schema_version": {"type": "string", "minLength": 1},
+        "params": {"type": "object"},
+        "token_usage": {"type": "object"},
+        "status": {"enum": ["running", "done", "failed", "blocked"]},
+        "failures": {"type": "array", "items": {"type": "object"}},
+        "started_at": {"$ref": "#/$defs/Timestamp"},
+        "finished_at": {"$ref": "#/$defs/Timestamp"}
+      },
+      "additionalProperties": false
+    },
+    "ChangeCursor": {
+      "type": "object",
+      "required": ["cursor", "changes", "next_cursor"],
+      "properties": {
+        "cursor": {"type": "integer", "minimum": 0},
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["seq", "kind", "id"],
+            "properties": {
+              "seq": {"type": "integer", "minimum": 1},
+              "kind": {"enum": ["changeset", "source_version"]},
+              "id": {"$ref": "#/$defs/ID"},
+              "revision": {"type": "integer", "minimum": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "next_cursor": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "Envelope": {
+      "type": "object",
+      "required": ["contract_version", "object_type", "object"],
+      "properties": {
+        "contract_version": {"const": "0.1.1"},
+        "object_type": {
+          "enum": [
+            "Work", "Collection", "Document", "SourceVersion", "Chapter", "Span",
+            "Evidence", "Entity", "Assertion", "Event", "Interpretation",
+            "Alignment", "ChangeRequest", "ChangeSet", "ExtractionRun", "ChangeCursor"
+          ]
+        },
+        "object": {
+          "oneOf": [
+            {"$ref": "#/$defs/Work"},
+            {"$ref": "#/$defs/Collection"},
+            {"$ref": "#/$defs/Document"},
+            {"$ref": "#/$defs/SourceVersion"},
+            {"$ref": "#/$defs/Chapter"},
+            {"$ref": "#/$defs/SpanRecord"},
+            {"$ref": "#/$defs/Evidence"},
+            {"$ref": "#/$defs/Entity"},
+            {"$ref": "#/$defs/Assertion"},
+            {"$ref": "#/$defs/Event"},
+            {"$ref": "#/$defs/Interpretation"},
+            {"$ref": "#/$defs/Alignment"},
+            {"$ref": "#/$defs/ChangeRequest"},
+            {"$ref": "#/$defs/ChangeSet"},
+            {"$ref": "#/$defs/ExtractionRun"},
+            {"$ref": "#/$defs/ChangeCursor"}
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

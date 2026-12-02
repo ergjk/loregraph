@@ -4,8 +4,8 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-10-31（Harness 轨道登记；AP-01 已批准并应用，2026-10-31）
-**更新依据：** N0 审计实测证据 + Harness 协议载体与继承验证证据（见 `EVIDENCE_AGENTS_MD_INHERITANCE.md`、`artifacts/evidence/AP-04/EVIDENCE_V2_TEAM_INHERITANCE.md`）
+**最后更新：** 2026-12-02（DB-first 基线提案与契约评审 DRAFT；见 §9.1/§10）
+**更新依据：** 用户 2026-11-30 方向确认 + 2026-12-02 提案/评审产出；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
 > **生命周期：** `DESIGNED` 设计完成 · `IMPLEMENTED` 代码完成 · `UNIT_TESTED` 单元测试通过 · `INTEGRATION_TESTED` 集成测试通过 · `DB_ACCEPTED` 真实数据库验收通过 · `ACCEPTED` 正式验收 · `NOT_RUN` 未执行 · `BLOCKED` 有未解除阻塞
@@ -18,12 +18,12 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **N1 — 产品定义与领域模型（2026-10-31 经 AD-07 启动；需求评审 + 修订草案完成）** |
-| 任务 ID | N1 需求评审/修订（T-021/T-032/T-033/T-036/T-039/T-040）；N0-A…N0-E（历史交付） |
-| N0 交付物 | 已交付；用户未明确签收，但 **AD-07 已批准启动 N1** |
-| Harness 工程轨道 | **进展中（不改变 N0→N1 门禁）**：协议载体 `AGENTS.md` 已建立（AP-17，v1.0.1）；核心继承验证 VERIFIED（V0/V1/V2/V3–V7/V9）；结构基线 S1 + **S2 治理结构骨架**已建立；**N1/N2 准备已启动（草案待评审；不等同 AD-07 批准）**；**V8 未执行**；**协议继承整体尚未完成验证** |
-| 状态 | **N1 出口验收已通过（T-037 v2.1-r2：PASS 7/8 + #1 用户已接受残余；M3/M3b 复核 P1 关闭）**；N1 基线 v0.3 已批准应用；D-01…D-05/D-A/D-B 已登记；**N2 已启动（用户 2026-11-16"继续 N2 主体"授权，仅设计与文档）** |
-| 是否可进入 N2 | **否。** 需完成 N1 修订、P0 决策与 N1 出口验收，并经用户批准 |
+| 阶段 | **DB-first P0（数据契约与版本模型）**：P0.1 契约 Schema/校验器已实现（18 项测试 PASS）；P0.2 M1 DDL 设计草案已起草（未执行）；G-01…G-04 待用户批准/确认；**未进入 schema 迁移/DDL** |
+| 任务 ID | T-134（基线修订提案 G-01/G-02/G-03）、T-135（契约 v0 评审 G-04）、T-136（长期计划深度研究）、T-137（P0.1 Schema/校验器）、T-138（契约加固）、T-139（M1 DDL 草案）；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；`origin` 已同步至 `ec58dec`（本批改动未提交） |
+| 状态 | N1 出口验收已 PASS（历史）；N4–N9 收口；2026-11-30 用户确认方向调整为 DB-first 长文本知识库 + AI 接口；契约 DRAFT v0.1.1；P0.1/P0.2 工具与设计 DONE |
+| 当前门禁 | **等待用户批准 G-01…G-03、确认 G-04 的 D-C01…D-C05、批准长期路线图**；未获批准不得修改已批准基线/ADR/契约或做 DDL |
 
 ---
 
@@ -33,10 +33,10 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | **无提交**（unborn branch） | `git rev-parse HEAD` → `fatal: ambiguous argument 'HEAD'`，exit 128 |
-| 工作区 | **161 个受管文件**（Git 本地已提交 7 次；无远程；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 168） | `git status --porcelain` + `Get-ChildItem -Recurse`（168 文件；登记 161） |
+| HEAD | **本轮 P0.2 提交**（main；以 `git log -1` 为准；此前 `ec58dec`） | `git rev-parse --short HEAD` |
+| 工作区 | **287 个受管文件**；磁盘 294 = 287 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `Select-String FILE_MAP` + `Get-ChildItem`（precommit_check） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
-| 文件策略 | workspace-write（仅限本目录） | 运行时上下文 |
+| 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
 **已批准的写操作记录（累计）**
 1. `tar -xf` 解压启动包，得到 4 份项目书。
@@ -278,13 +278,12 @@
 > 每个新会话/阶段开工时由 Lead 先填本表（5 行），再开始执行；只写差异，不重做已完成。
 
 | 项 | 内容 |
-| 项 | 内容 |
 |---|---|
-| 当前阶段 | **N4–N9 收口 + 私有仓库发布**；**下一任务群 T-078 全部执行完成（批次 1–7）**；待用户裁决 6 项（D-04/D-10/N1/staging/评测集/CI scope） |
-| 最近完成 | **N10 自主加固完成（2026-11-21）**：验证基础设施/约束/审计/数据质量/Wiki/CLI/抽取加固/方差/性能/文档/发布 v0.3.0；本地验证+提交，push 重试至 remote 同步。**下一任务群完成（2026-11-17）**：4 复核 + 26 任务（批次 1–7）：CI 设计/模板、发布包 v0.2.0、CLI/API、质量评测、迁移台账/基准/dq、SECURITY/RUNBOOK/README v2、5 份决策提案；全部提交+push。**批次 3 应用层完成（2026-11-17）**：CLI/DB API/E2E/配置脱敏/契约；CLI_TEST_PASS。**批次 2 工程化完成（2026-11-17）**：CI 设计+workflow、离线发布包（zip+SHA256）、预提交检查；提交+push。**批次 1 复核完成（2026-11-17）**：TASKS 恢复/重建（77 行）、PROJECT_STATE §9.1 重建、release_check 远程策略修正；n5/n6/n7/n8 全部 exit 0；报告 `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md`；Git 提交+push |
-| ready-set | **方向调整（2026-11-30 用户确认）：数据库优先长文本知识库 + AI 接口**；读者优先/RKS 冻结为可选；下一步 P0 数据契约与版本模型（见 `docs/plans/DB_FIRST_KB_ROADMAP.md`）；N1/ADR 修订待提案 |
-| 阻塞与待裁决 | 用户输入项：staging 凭据（issue #3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、N1 v0.3.1（#5） |
-| 下一步 | 按 `docs/plans/NEXT_TASK_GROUP_26.md` 批次 2→7；每批验证+提交+push；不替代用户决策 |
+| 当前阶段 | **DB-first P0.1（契约工具）与 P0.2（M1 DDL 设计草案）已完成**；G-01/G-02/G-03 提案待用户批准、G-04 契约评审待用户确认、长期路线图待批准；**未进入 schema 迁移/DDL** |
+| 最近完成 | **2026-12-02**：契约加固（JSONL、Schema 自检、18 tests PASS）；P0.2 `DB_FIRST_M1_DDL_DRAFT.md`（映射/约束/回填/回滚/验收，未执行）；今日计划 `TODAY_PLAN_20261202.md`；此前：长期计划深度研究、P0.1 Schema/validator、G-04 评审包、契约 v0.1.1、G-01…G-03 提案。 |
+| ready-set | 用户批准 G-01…G-03 → 确认 G-04 的 D-C01…D-C05 → 批准长期路线图 P0 → 契约冻结 v1.0.0 → 申请 G-05/AP-07 后再做迁移；M1 执行前需 active 版本预清理清单。 |
+| 阻塞与待裁决 | 用户输入项：N1/ADR 提案批准、契约 5 项开放决策、长期路线图批准、M1/AP-07、staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、CI workflow scope（#10）；G-09 独立 QA 缺失。 |
+| 下一步 | 等待用户批准/确认；可做 P0.2/M1 评审与 AP-07 申请材料（仍不执行 DDL）；**不启动 DDL、不安装依赖、不连生产/staging**；未获批准前契约保持 DRAFT。 |
 ### 立即（等待用户）
 1. **[已完成 2026-10-31]** AD-07：批准启动 N1（N1 已开始，见 §1）。
 2. **[已完成]** AP-01 状态同步；AP-04 V2 验证（V2 `VERIFIED`、V8 `NOT_RUN`）。
@@ -357,3 +356,6 @@
 | 2026-11-22 | **研究/技术积累索引建立**：`docs/research/README.md`（R-001…R-014、关键词检索、外部参考/许可、7 条维护规则）；`docs/README.md` 增 `docs/research/` 目录与登记规则；解决"做过但想不起来"的长期储备缺口 | 用户指正（2026-11-22） |
 | 2026-11-30 | **产品方向调整（用户确认）**：目标=可维护更新、可记录版本的长文本知识库 + AI 使用接口；四层版本、增量+版本重跑+历史错误修改申请、契约优先；读者优先冻结可选（实现保留）；新增 `DB_KB_DIRECTION_20261130.md` 与 `DB_FIRST_KB_ROADMAP.md`；未改 N1/ADR 正文 | 用户确认（2026-11-30） |
 | 2026-11-30 | **DB-first 前期工作包完成**：知识契约 v0、版本/变更模型、迁移计划 M1–M6、UI 规格、验收计划、门禁 G-01…G-12、prior art；**未改 schema/代码/迁移**；待契约评审与批准 | 用户指令（2026-11-30；"今天不开始，把前期所有要做的都做"） |
+| 2026-12-02 | **G-01…G-04 提案/评审包产出（DRAFT，待用户批准）**：新建 `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md`（N1 v0.4.0 编辑清单 N1-1…N1-11 + ADR-010 草案）、`docs/contracts/CONTRACT_V0_REVIEW.md`（自审 P0=0/P1=7/P2=8、开放决策 D-C01…D-C05）；`docs/contracts/KNOWLEDGE_CONTRACT.md` 修订为 v0.1.1 DRAFT；门禁/TASKS/BACKLOG 同步；**未改 N1 基线、ADR-007/008 正文、schema/迁移；未提交 Git** | 用户 B（继续 LoreGraph）；G-01…G-04 |
+| 2026-12-02 | **长期计划深度研究 + P0.1 契约工具**：新增 `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md`（Q1–Q6、A-01…A-14、P0–P5、容量/质量/指标/风险）；新增 `KB_CONTRACT_SCHEMA.json`（16 类对象）、`src/loregraph/contract.py`（标准库校验器）、13 项契约测试（PASS）、证据 `P0_CONTRACT_SCHEMA_20261202.md`；更新 TASKS T-136/T-137、BACKLOG BL-025、门禁 G-04 备注；**无 DDL/迁移/依赖/生产连接；未提交 Git** | 用户 m01773“做好长期计划的深度研究，并启动计划” |
+| 2026-12-02 | **P0.1 加固 + P0.2 M1 DDL 设计（今日计划）**：契约新增 JSONL 批校验/`check-schema`/Schema 结构自检，18 tests PASS；新增 `DB_FIRST_M1_DDL_DRAFT.md`（Work/Document/Version/Chapter/Span/Evidence/CR/ChangeSet/Interpretation 映射、回填/回滚/验收矩阵；**未执行、未改 migrations、未申请 AP-07**）；新增 `TODAY_PLAN_20261202.md`；TASKS T-138/T-139、BACKLOG BL-026、验收/门禁/状态同步；**无 DDL/迁移/依赖/生产连接；待 Git 提交** | 用户 m02064“明确今日计划并全部完成” |

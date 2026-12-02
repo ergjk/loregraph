@@ -32,13 +32,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 
 ---
 
-## 1. 当前目录包含什么（实测：**273 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`）
+## 1. 当前目录包含什么（实测：**287 个受管文件**；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
 
 ### 1.1 状态、导航与代理契约（9）
 
 | 文件 | 作用 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | **代理契约（唯一协议载体）**：Part A 最高约束 + Part B 协议 v1.1 原文 + Part C 项目落地层；v1.0.2；由 Harness 自动注入所有本项目 Agent |
+| [AGENTS.md](AGENTS.md) | **代理契约（唯一协议载体）**：Part A 最高约束 + Part B 协议 v1.1 原文 + Part C 项目落地层；v1.0.4；由 Harness 自动注入所有本项目 Agent |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | **唯一状态权威**：阶段、环境、已批准决策、阻塞、测试状态、下一步 |
 | [README.md](README.md) | 本文件：导航、权威层级、硬约束 |
 | [FILE_MAP.md](FILE_MAP.md) | 文件 → 目标结构的路径映射与迁移登记 |
@@ -46,7 +46,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 | [AGENTS_MD_PROPOSAL.md](AGENTS_MD_PROPOSAL.md) | `AGENTS.md` 创建方案、内容草案与继承验证方案（已执行） |
 | [EVIDENCE_AGENTS_MD_INHERITANCE.md](EVIDENCE_AGENTS_MD_INHERITANCE.md) | 协议继承验证证据报告（V0/V1/V3–V7/V9 `VERIFIED`；其中 V2/V8 `NOT_RUN` 为 **AP-04 前历史状态**；当前以 `PROJECT_STATE.md` §7.1 为准） |
 | [PROJECT_STATE_UPDATE_DRAFT.md](PROJECT_STATE_UPDATE_DRAFT.md) | 状态同步草案（**AP-01 已批准并应用；待归档 `archive/superseded/`**） |
-| `.gitignore` | Git 忽略规则（当前仓库尚无任何提交） |
+| `.gitignore` | Git 忽略规则（本地 HANDOFF/.bak 等不入库） |
 
 ### 1.2 项目书（5）
 

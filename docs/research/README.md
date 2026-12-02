@@ -29,6 +29,7 @@
 | R-017 | 外部 prior art | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | 2026-11-30 | `REFERENCE`（只读调研） | Wiki/证据锚定/古籍/类 Git/自托管 KB 的可复用点与缺口；无完整开箱实现；不复制代码/不引入依赖 | prior art、Wikisource、Wikidata、Nanopublication、ORKG、Dolt、CollateX、Git |
 | R-018 | 契约/版本/迁移设计 | `docs/contracts/KNOWLEDGE_CONTRACT.md`、`docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md`、`docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 2026-11-30 | `DRAFT`（未评审/未实现） | 对象/ID/证据/四层版本/ChangeRequest/ChangeSet/游标；迁移批次 M1–M6 待 AP-07 | 数据契约、版本、变更集、迁移、证据 |
 | R-019 | UI/验收/门禁 | `docs/plans/KB_UI_SPEC.md`、`KB_ACCEPTANCE_PLAN.md`、`DB_FIRST_GATES.md` | 2026-11-30 | `DRAFT` | 数据工作台 UI（修改走申请-审核-变更集）；P0–P2 验收场景；G-01…G-12 批准门 | UI、验收、门禁、权限、多用户 issue |
+| R-020 | DB-first 长期研究 + P0.1 契约工具 | `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md`、`docs/contracts/KB_CONTRACT_SCHEMA.json`、`src/loregraph/contract.py`、`artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` | 2026-12-02 | `DRAFT` + `IMPLEMENTED`（13 tests PASS） | Q1–Q6、A-01…A-14 裁决、P0–P5 路线/容量/质量/治理；JSON Schema 2020-12 + 标准库校验器；契约仍 DRAFT 待 G-04 | 长期路线、容量、双时态、PROV、版本、契约、Schema、校验器、测试 |
 
 ## 2. 关键词 → 先看哪里
 
@@ -46,6 +47,7 @@
 | CI / GitHub Actions | R-010 |
 | 自动通过 / 技术栈 / N1 修订 | R-011 |
 | staging / 正式评测集 | R-012 |
+| 长期路线 / 容量 / 双时态 / 契约 Schema | R-020、R-018 |
 
 ## 3. 外部参考表（代码/项目；不复制、不引入依赖）
 

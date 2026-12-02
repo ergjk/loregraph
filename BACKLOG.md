@@ -34,14 +34,16 @@
 | BL-EXP-02 | checkpoint/幂等键扩展（学习 NovelCanon 复合键思想）：把 pipeline/prompt/schema 版本加入幂等判定，避免"仅 content_hash"导致跨版本误复用 | P2 | `OPEN` | TECH-AUDIT v1.2 §17.2 N-4 | 用户批准；涉 runtime 迁移需 AP-07 | 设计键字段与失效规则；补幂等测试 | 重跑不重复、版本变更正确失效 |
 | BL-EXP-03 | RKS 泄漏评测格式升级（学习 StoryWeave fence CSV）：N7-01 输出逐条泄漏记录 + 负向注入金丝雀，验证检测器可抓到注入泄漏 | P2 | `OPEN` | TECH-AUDIT v1.2 §17.3 S-2 | N7-01 现存夹具 | 扩展 SQL/脚本输出 CSV 列与 canary | 0 泄漏且注入 canary 被检出；报告落证据 |
 | BL-EXP-04 | 抽取质量对照实验（强模型 vs GLiNER/GLiREL floor）：仅在用户批准依赖安装/模型下载与预算后执行，比较 P/R/成本/中文长篇表现 | P3 | `PENDING` | TECH-AUDIT v1.2 §17.3/§17.4 | 用户批准（AP-10 依赖/模型下载）+ 正式金标准 | 小样本对照实验与报告 | 有可复核的 P/R/成本报告；不升级为基线 |
-| BL-017 | **N1 产品基线修订提案**：目标改为可维护/可版本长文本知识库 + AI 接口；读者优先降为可选 | P1 | `PENDING` | G-01 / 用户方向（2026-11-30） | 用户批准 | 起草 N1 修订提案（不直接改基线） | 提案评审通过并登记 DECISIONS |
-| BL-018 | **ADR-008 修订/替代提案**（读者优先/RKS 降级可选） | P1 | `PENDING` | G-02 | 用户批准；N1 修订 | 按 ADR 模板起草 | 批准并更新 ADR 索引 |
-| BL-019 | **ADR-007 修订提案**（PG 从候选权威→唯一权威） | P1 | `PENDING` | G-03 | 用户批准 | 起草修订 | 与数据契约一致 |
-| BL-020 | **契约 v0 评审与冻结**（对象/ID/证据/版本/变更集/游标） | P1 | `PENDING` | G-04 / R-018 | 用户/Lead 评审 | 评审会议记录/意见 | 契约冻结后进入迁移设计 |
+| BL-017 | **N1 产品基线修订提案**：目标改为可维护/可版本长文本知识库 + AI 接口；读者优先降为可选 | P1 | `PENDING` | G-01 / 用户方向（2026-11-30） | 用户批准 | **提案已提交**（`docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` §2）；待用户批准 | 提案评审通过并登记 DECISIONS |
+| BL-018 | **ADR-008 修订/替代提案**（读者优先/RKS 降级可选） | P1 | `PENDING` | G-02 | 用户批准；N1 修订 | **ADR-010 草案已提交**（提案 §3）；待 G-01/G-02 批准 | 批准并更新 ADR 索引 |
+| BL-019 | **ADR-007 修订提案**（PG 从候选权威→唯一权威） | P1 | `PENDING` | G-03 | 用户批准 | **ADR-010 草案已提交**（提案 §3）；待 G-03 批准 | 与数据契约一致 |
+| BL-020 | **契约 v0 评审与冻结**（对象/ID/证据/版本/变更集/游标） | P1 | `PENDING` | G-04 / R-018 | 用户/Lead 评审 | **评审包已提交**（`docs/contracts/CONTRACT_V0_REVIEW.md`；契约 v0.1.1 修订）；待用户确认 D-C01…D-C05 + 独立复核 | 契约冻结后进入迁移设计 |
 | BL-021 | **AP-07 迁移批次批准**（M1–M6：work/document/version/alignment/change/contract/evidence/run） | P1 | `BLOCKED` | G-05 / R-018 | 契约冻结 + 用户批准 | 提交迁移申请 | 批准后才可写 DDL |
 | BL-022 | **复用组件评估**（Dolt/Wikibase/CollateX/Recogito 等；默认不引入） | P2 | `PENDING` | G-07 / R-017 | 用户决定是否评估 | 只读对比/许可证/离线约束 | 评估报告 + 决定记录 |
 | BL-023 | **多人协同维护**（角色/权限/冲突/通知/审计） | P3 | `OPEN`（留 issue） | G-11 / R-019 | 单用户版本稳定后 | 拆分为 issue | 设计文档 + issue 跟踪 |
 | BL-024 | **契约测试与验收脚本清单**（T1–T8 场景） | P2 | `OPEN` | R-019 | 契约冻结 | 编写只读验收脚本计划 | 场景/命令/证据要求成文 |
+| BL-025 | **契约校验器加固**：JSON Schema 元 schema 校验、Unicode 码点/grapheme 口径、与 DB 约束一致性（SQL 层复验） | P1 | `OPEN` | P0.1 证据 `artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` §4 | G-04 用户确认；AP-07 后做 DB 层 | 补元 schema 校验、Unicode 用例、DB 约束映射 | 无第三方依赖；与 DB 行为一致；证据落库 |
+| BL-026 | **M1 DDL 尚未执行**：P0.2 设计草案已完成；转正式 `migrations/013_*.sql` 前需 AP-07、G-04 结论、active 版本预清理清单确认 | P1 | `BLOCKED` | T-139 / `DB_FIRST_M1_DDL_DRAFT.md` | 用户批准 AP-07；契约冻结；隔离库/回滚演练 | 先提交 AP-07 申请与迁移评审，不直接写库 | 迁移在隔离库通过 V1–V8；无生产连接 |
 
 ## 2. 使用规则
 

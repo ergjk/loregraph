@@ -1,0 +1,17 @@
+{
+  "contract_version": "0.1.1",
+  "object_type": "Assertion",
+  "object": {
+    "id": "asr_0001",
+    "work_id": "wrk_mojiao",
+    "subject": {"kind": "entity", "entity_id": "ent_0001"},
+    "predicate": "knows",
+    "object": {"kind": "entity", "entity_id": "ent_0002"},
+    "modality": "world_fact",
+    "truth_status": "TRUE",
+    "evidence_ids": ["evd_0001"],
+    "evidence_status": "valid",
+    "status": "accepted",
+    "revision": 1
+  }
+}

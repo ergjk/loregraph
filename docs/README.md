@@ -11,11 +11,11 @@
 | 目录 | 用途 | 当前状态 |
 |---|---|---|
 | `docs/product/` | 产品章程、需求、术语、场景 | **N1 交付**（当前仅索引） |
-| `docs/architecture/` | 系统架构、领域模型、数据架构、架构索引 | 索引已建；正文：既有草案在根，基线待 N2 |
-| `docs/decisions/` | ADR 正文（`ADR/`） | 模板与索引已建；正文待 N2 起 |
-| `docs/plans/` | 主计划、路线图、Harness 方案索引 | 索引已建；正文暂在根（迁移冻结） |
+| `docs/architecture/` | 系统架构、领域模型、数据架构、架构索引 | 索引已建；N2 基线文档 `Accepted`；DB-first 版本/变更模型 `DRAFT` |
+| `docs/decisions/` | ADR 正文（`ADR/`） | ADR-001…009 `Accepted`；DB-first 方向记录 + N1/ADR 修订提案（待批） |
+| `docs/plans/` | 主计划、路线图、Harness 方案索引 | 索引已建；正文暂在根（迁移冻结）；DB-first 路线/迁移/门禁/验收/长期研究均 DRAFT |
 | `docs/operations/` | 代理操作规范、交接、协议变更、门禁 | 索引 + 交接模板 + 协议变更已建 |
-| `docs/contracts/` | 知识库数据契约（对象/ID/证据/版本/变更集/游标） | **已建**：`KNOWLEDGE_CONTRACT.md`（v0 草案） |
+| `docs/contracts/` | 知识库数据契约（对象/ID/证据/版本/变更集/游标） | **已建**：`KNOWLEDGE_CONTRACT.md`（v0.1.1 DRAFT）、`KB_CONTRACT_SCHEMA.json`、`CONTRACT_V0_REVIEW.md`（G-04 待确认；P0.1 Schema/校验器 + P0.2 M1 DDL 草案已交付，DDL 未执行） |
 | `docs/research/` | **研究/技术积累索引**（外部审计、调研参考、实验结论、外部代码参考） | **已建**：`docs/research/README.md`（长期储备入口） |
 
 ## 2. 放置规则
@@ -33,7 +33,7 @@
 2. `AGENTS.md`（Part A/B/C）
 3. `PROJECT_STATE.md`（状态事实）
 4. `LOREGRAPH_NEXT_MASTER_PLAN.md`（产品与治理）
-5. 已批准 ADR/架构基线（当前尚无，待 N2）
+5. 已批准 ADR/架构基线（ADR-001…009 `Accepted`；ADR-007/008 待 DB-first 修订提案批准）
 6. 草案/提案/执行安排
 7. Legacy 只读资料
 
