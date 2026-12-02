@@ -144,6 +144,7 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\010_audit_triggers.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\011_wiki_detail.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\012_perf_indexes.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\013_work_document_version.sql')
   Write-Host "APPLY_OK"
 }
 

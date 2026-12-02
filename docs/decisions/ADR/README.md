@@ -2,7 +2,7 @@
 
 | 项 | 值 |
 |---|---|
-| 状态 | 目录与模板已建（S2）；**N2-10 产出 9 份 `Proposed` ADR**（ADR-001…009；待 N2-11/G2 与用户 N2-12 批准；仅 `Accepted` 才是基线） |
+| 状态 | 目录与模板已建（S2）；**N2-10 产出 9 份 ADR（001…009）**；**2026-12-02 新增 ADR-010**；仅 `Accepted` 才是基线（007 Amended、008 Superseded） |
 | 命名 | `ADR-NNN-<kebab-title>.md`（NNN 三位递增，不复用） |
 | 模板 | [ADR-000-template.md](ADR-000-template.md) |
 
@@ -16,9 +16,10 @@
 | [ADR-004](ADR-004-layered-candidate-canonical-governance.md) | 分层候选/权威治理 | `Accepted` | 2026-11-17 | N2-01/06；D-04 |
 | [ADR-005](ADR-005-reimplement-runtime-pg-acceptance.md) | 重实现运行状态机与真实 PG 验收 | `Accepted` | 2026-11-17 | N2-09；D-05；D1–D14 |
 | [ADR-006](ADR-006-modular-monolith-boundaries.md) | 模块化单体与模块边界 | `Accepted` | 2026-11-17 | N2-05；R-07 |
-| [ADR-007](ADR-007-hybrid-route-pg-candidate.md) | 技术路线 B 与 PG 候选权威存储 | `Accepted` | 2026-11-17 | D-A；N2-08 |
-| [ADR-008](ADR-008-reader-first-rks-spoiler-semantics.md) | 读者优先与 RKS/防剧透领域语义 | `Accepted` | 2026-11-17 | D-B；N2-04 |
+| [ADR-007](ADR-007-hybrid-route-pg-candidate.md) | 技术路线 B 与 PG 候选权威存储 | `Accepted`；**Amended by ADR-010** | 2026-11-17 | D-A；N2-08 |
+| [ADR-008](ADR-008-reader-first-rks-spoiler-semantics.md) | 读者优先与 RKS/防剧透领域语义 | `Superseded by ADR-010` | 2026-11-17 | D-B；N2-04 |
 | [ADR-009](ADR-009-blueprint-layering-version-governance.md) | Blueprint 分层与版本治理 | `Accepted` | 2026-11-17 | D-01；N2-02/08 |
+| [ADR-010](ADR-010-db-first-authoritative-kb.md) | DB-first 唯一权威知识库与可选读者视图 | `Accepted` | 2026-12-02 | 用户 2026-12-02；N1 v0.4.0 |
 
 ## 2. 状态词
 

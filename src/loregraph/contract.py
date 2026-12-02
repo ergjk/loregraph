@@ -27,7 +27,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA_PATH = ROOT / "docs" / "contracts" / "KB_CONTRACT_SCHEMA.json"
-CONTRACT_VERSION = "0.1.1"
+CONTRACT_VERSION = "1.0.0"
 
 PREFIX_BY_TYPE = {
     "Work": "wrk_",
@@ -235,6 +235,14 @@ def _check_envelope(doc: Any, text: str | None, errors: list[str]) -> None:
 
     _check_spans(obj, errors)
     _check_timestamps(obj, errors)
+
+    if object_type == "SourceVersion":
+        policy = obj.get("content_policy", "ref_only")
+        content = obj.get("content")
+        if policy == "stored_authorized" and not (isinstance(content, str) and content):
+            errors.append("[domain] stored_authorized SourceVersion requires non-empty content")
+        if content is not None and policy != "stored_authorized":
+            errors.append("[domain] SourceVersion.content is only allowed when content_policy=stored_authorized")
 
     if object_type == "Evidence":
         quote = obj.get("quote")

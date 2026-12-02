@@ -1,20 +1,22 @@
-# DB-first 知识库验收计划（草案）
+# DB-first 知识库验收计划（P0/M1 已执行，P1–P2 未执行）
 
-> AI 生成声明 / AI-Generated Notice：验收计划草案；未执行。所有"通过"须附命令/退出码/证据路径。
+> AI 生成声明 / AI-Generated Notice：验收计划；未执行项保持 `NOT_RUN`。所有"通过"须附命令/退出码/证据路径。
 
 ## 1. 阶段验收
 
 ### P0 数据契约与版本模型
-- [ ] 契约 v0（对象/ID/证据/版本/变更集/游标）评审通过；
-- [ ] 契约一致性检查：字段必填/枚举/证据引用格式（JSON Schema + 校验器已实现，仍待 G-04 确认）；
+- [x] 契约 v1.0.0 冻结（对象/ID/证据/版本/变更集/游标；D-C01…D-C05 已裁定，2026-12-02）；
+- [x] 契约一致性检查：JSON Schema + 标准库校验器（21 tests PASS）；
 - [x] 四层版本定义与现有对象映射表评审（`VERSIONING_AND_CHANGESET_MODEL.md`；M1 映射见 `DB_FIRST_M1_DDL_DRAFT.md`）；
-- [x] 未改数据库 schema/迁移（本阶段只文档 + Schema + 标准库校验器）。
+- [x] 未破坏既有 001–012；M1 新增 013（隔离库验证）。
 
-### P0.2 M1 迁移设计（2026-12-02）
-- [x] M1 DDL 草案：`DB_FIRST_M1_DDL_DRAFT.md`（未执行、未改 `migrations/`、未申请 AP-07）；
-- [x] 契约对象到关系映射（Work/Document/SourceVersion/Chapter/Span/Evidence/CR/ChangeSet/Interpretation）；
-- [x] 回填顺序、active 唯一性预清理、回滚、验收矩阵；
-- [ ] 用户批准 AP-07 后转正式迁移（未开始）。
+### P0.2 M1 迁移（2026-12-02）
+- [x] `migrations/013_work_document_version.sql` 已实现并应用于本机隔离集群；
+- [x] 契约对象到关系映射（Work/Document/SourceVersion/ChapterVersion/Span/Evidence/CR/ChangeSet/Interpretation）；
+- [x] 回填、active 唯一性预清理、旧 evidence pending、5 个只读视图；
+- [x] 幂等重跑、旧库夹具回填、seq 触发器、跨作品同哈希、ref_only 内容拒绝；
+- [ ] M1 回滚演练（删新增对象后跑 001–012 回归）未做；
+- [ ] 独立 QA 复核（G-09 缺失）。
 
 ### P1 更新与纠错闭环
 - [ ] 多版本导入：v1→v2 新建版本、父链正确、active 切换；
@@ -47,14 +49,14 @@
 
 | ID | 状态 | 现有证据/缺口 |
 |---|---|---|
-| T1 | `NOT_RUN` | 需 M1 建表 + 双版本样本；当前只有 P0 契约/校验器 |
+| T1 | `PARTIAL` | M1 已有 `document_id/parent_version_id/active` 唯一与视图；尚无 v1→v2 端到端导入/证据按版本查询测试 |
 | T2 | `NOT_RUN` | 需 T1 + 证据失效标记；`evidence.invalidation_record` 已有，未接契约 |
-| T3 | `NOT_RUN` | 需 M3 `change_request/change_set`；当前只有 M1 DDL 草案 |
+| T3 | `PARTIAL` | M1 已有 `change_request/change_set` 表与 seq 触发器；审核/应用/回滚路径未接 |
 | T4 | `PARTIAL` | `N4-02` 有重跑/状态机基础；未按契约 token 记账/幂等验收 |
 | T5 | `NOT_RUN` | 无正式多 Work 样本；`version_span_map` 已有但无章级契约视图 |
-| T6 | `VERIFIED` | 契约单测：quote_hash 不匹配、非逐字切片、反向 span 均被拒（`tests/unit/test_contract.py`） |
-| T7 | `PARTIAL` | Schema+validator+JSONL CLI 可用；未做 DB 导出视图/外部脚本回读 |
-| T8 | `NOT_RUN` | 无并发写入路径；M1/V4 只覆盖 active 唯一，不覆盖 revision 冲突 |
+| T6 | `VERIFIED` | 契约单测：quote_hash 不匹配、非逐字切片、反向 span 均被拒；DB 写入侧仍仅 `validation_status` 字段，无自动逐字校验 |
+| T7 | `PARTIAL` | Schema+validator+JSONL CLI + `contract.v_*` 只读视图；未做 DB JSONL 导出函数/外部脚本回读 |
+| T8 | `NOT_RUN` | M1 只有 `revision` 字段与 active 唯一；无并发写入/乐观锁测试 |
 
 > T6 的 VERIFIED 仅指“校验器能拒绝坏引文”，不等于“数据库写入路径已强制”；后者需 M1/M5 落地后再验。
 
@@ -71,4 +73,4 @@
 - 不做多用户并发协作验收（留 issue）；
 - 不做生产部署验收。
 
-**状态：** DRAFT；P0.1 契约工具已实现；P0.2 M1 DDL 只到设计草案；T1–T8 中仅 T6 工具层 VERIFIED，其余未运行或部分。
+**状态：** P0.1/P0.2 已执行并隔离验证；M1 实现 `VERIFIED`（命令/退出码见 `DB_FIRST_M1_DDL_DRAFT.md` §9）；T1/T3/T4/T7 仅 PARTIAL，T2/T5/T8 NOT_RUN；无独立 QA、无生产/staging 验收。

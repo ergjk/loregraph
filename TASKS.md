@@ -159,9 +159,11 @@
 | T-134 | **DB-first 基线修订提案包（G-01/G-02/G-03）**：N1 v0.4.0 编辑清单、ADR-010（替代 ADR-008、修订 ADR-007 为 PG 唯一权威） | `DONE`（2026-12-02；草案；**待用户批准**，未改基线/ADR 正文） | T-132 | `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` |
 | T-135 | **知识契约 v0 评审（G-04）**：自审 P1=7/P2=8、修订契约 v0.1.1、开放决策 D-C01…D-C05 | `DONE`（2026-12-02；评审包；**待用户确认**；非独立评审） | T-134 | `docs/contracts/CONTRACT_V0_REVIEW.md`；`docs/contracts/KNOWLEDGE_CONTRACT.md` |
 | T-136 | **DB-first 长期计划深度研究**：现有材料+外部 prior art 核验、A-01…A-14 设计裁决、P0–P5 路线图/容量/质量/治理 | `DONE`（2026-12-02；DRAFT；**待用户批准**） | T-135 | `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md` |
-| T-137 | **P0.1 契约 Schema 与校验器**：JSON Schema 2020-12 + 标准库 validator + 18 项契约测试 + JSONL/Schema 自检 | `DONE`（2026-12-02；18 tests PASS；无 DDL/依赖） | T-136 | `docs/contracts/KB_CONTRACT_SCHEMA.json`；`src/loregraph/contract.py`；`tests/unit/test_contract.py`；`artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` |
-| T-138 | **P0.1 契约工程化加固**：JSONL 批校验、Schema `$ref`/对象类型覆盖自检、CLI `check-schema`、负例扩充 | `DONE`（2026-12-02；契约 18 tests PASS；无 DDL） | T-137 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`docs/contracts/KNOWLEDGE_CONTRACT.md` §5.2 |
-| T-139 | **P0.2 M1 DDL 设计草案**：对象映射、表/约束/索引、回填顺序、active 唯一性、回滚、验收矩阵、AP-07 前置 | `DONE`（2026-12-02；**仅设计草案**；未改 `migrations/`、未执行、未申请 AP-07） | T-138 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md`；`docs/plans/KB_ACCEPTANCE_PLAN.md` |
+| T-137 | **P0.1 契约 Schema 与校验器**：JSON Schema 2020-12 + 标准库 validator + 21 项契约测试 + JSONL/Schema 自检 | `DONE`（2026-12-02；21 tests PASS；无依赖） | T-136 | `docs/contracts/KB_CONTRACT_SCHEMA.json`；`src/loregraph/contract.py`；`tests/unit/test_contract.py`；`artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` |
+| T-138 | **P0.1 契约工程化加固**：JSONL 批校验、Schema `$ref`/对象类型覆盖自检、CLI `check-schema`、负例扩充 | `DONE`（2026-12-02；契约 21 tests PASS；无 DDL） | T-137 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`docs/contracts/KNOWLEDGE_CONTRACT.md` §5.2 |
+| T-139 | **P0.2 M1 DDL 设计草案**：对象映射、表/约束/索引、回填顺序、active 唯一性、回滚、验收矩阵、AP-07 前置 | `DONE`（设计；后被 T-141 实现） | T-138 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md`；`docs/plans/KB_ACCEPTANCE_PLAN.md` |
+| T-140 | **DB-first 决策落笔与基线修订**：D-C01…D-C05 裁定、N1 v0.4.0、ADR-010（替代 ADR-008/修订 ADR-007）、契约冻结 v1.0.0、G-01…G-04 | `DONE`（2026-12-02；用户授权 Lead 决策；契约 FROZEN；无 DDL） | T-136 | `docs/decisions/DB_KB_DECISIONS_20261202.md`；`docs/product/N1_PRODUCT_REQUIREMENTS.md`；`docs/decisions/ADR/ADR-010-db-first-authoritative-kb.md`；`docs/contracts/KNOWLEDGE_CONTRACT.md` |
+| T-141 | **M1/013 实现与隔离验证**：document/chapter_version/CR/ChangeSet/Interpretation、content policy、提交可见 seq、回填/幂等/负例测试 | `DONE`（2026-12-02；仅本机隔离库；`MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 未执行） | T-140 | `migrations/013_work_document_version.sql`；`tests/pg/M1-01.sql`；`tests/pg/M1-02_*.sql`；`docs/plans/DB_FIRST_M1_DDL_DRAFT.md` |
 
 ## 3. 新任务登记格式
 

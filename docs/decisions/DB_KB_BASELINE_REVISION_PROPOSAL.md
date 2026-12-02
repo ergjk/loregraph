@@ -1,10 +1,10 @@
 # DB-first 基线修订提案包（G-01 / G-02 / G-03，2026-12-02）
 
-> AI 生成声明 / AI-Generated Notice：本文件由 AI 代理（DeepSeek Harness）起草，**不是已批准决策**，不修改任何已批准基线或 ADR 正文。批准后由首席工程代理按 §5 落笔；状态事实以 `PROJECT_STATE.md` 为准。
+> AI 生成声明 / AI-Generated Notice：本文件是 2026-12-02 的提案包，**已由用户授权 Lead 决策并执行**（G-01/G-02/G-03 全部通过）；保留作历史提案记录。落笔结果见 `docs/decisions/DB_KB_DECISIONS_20261202.md`、N1 v0.4.0 与 ADR-010。
 
 | 项 | 值 |
 |---|---|
-| 提案状态 | **`PENDING USER APPROVAL`**（G-01/G-02/G-03 待用户逐项批准） |
+| 提案状态 | **`APPROVED & APPLIED`（2026-12-02）**；G-01/G-02/G-03 已通过，N1 v0.4.0 已应用、ADR-010 已 `Accepted` |
 | 依据 | 用户 2026-11-30 确认的方向（`docs/decisions/DB_KB_DIRECTION_20261130.md`）；`docs/plans/DB_FIRST_KB_ROADMAP.md`；`docs/plans/DB_FIRST_GATES.md` G-01…G-03 |
 | 范围 | 仅产品/架构基线修订提案；**不含** schema/迁移/DDL/依赖/代码/生产连接 |
 | 关联 | N1 v0.3（`docs/product/N1_PRODUCT_REQUIREMENTS.md`）；ADR-007；ADR-008；T-103（N1 v0.3.1 草案） |

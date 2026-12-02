@@ -1,6 +1,6 @@
-# DB-first 长文本知识库路线图（2026-11-30 用户确认方向）
+# DB-first 长文本知识库路线图（P0 已完成，2026-12-02）
 
-> AI 生成声明 / AI-Generated Notice：本文为路线草案，不是已批准基线；依赖用户对 N1/ADR 修订的正式批准。所有阶段以"数据契约 → 版本 → 更新/纠错 → AI 接口"为序。
+> AI 生成声明 / AI-Generated Notice：本文为路线图基线（2026-12-02 用户授权 Lead 决策后更新）。P0 契约/版本已冻结并完成 M1；P1 更新/纠错仍在设计阶段（尚未批准 DDL）。
 
 ## 0. 原则
 
@@ -13,14 +13,15 @@
 
 ## 1. 阶段划分
 
-### P0 数据契约与版本模型（最高优先）
+### P0 数据契约与版本模型（已完成 2026-12-02）
 
 | 项 | 内容 |
 |---|---|
-| 交付 | `docs/contracts/KNOWLEDGE_CONTRACT.md` + JSON Schema（Book/Document/Chapter/Entity/Assertion/Evidence/Event/Version/ChangeSet/ChangeRequest）；四层版本对象定义；稳定 ID/证据引用/游标规则 |
-| 数据库 | 迁移设计（edition/revision/changeset/change_request/版本查询视图）——**需 AP-07 批准**，不直接改 schema |
-| 验收 | 契约样例通过校验；同一断言可回答"当前版/历史版/before-after"；契约向后兼容规则写入文档 |
-| 不做 | 不先做 UI/API 形态；不重写现有表 |
+| 状态 | **DONE（契约冻结 v1.0.0；M1/013 已实现并隔离验证）** |
+| 交付 | `docs/contracts/KNOWLEDGE_CONTRACT.md` v1.0.0 + `KB_CONTRACT_SCHEMA.json` + validator；四层版本对象定义；稳定 ID/证据引用/游标规则 |
+| 数据库 | M1/013：document/source_version/chapter_version/CR/ChangeSet/Interpretation/5 视图；`contract_sequence` 提交可见 seq |
+| 验收 | 21 契约测试、49+ 全量测试；`MIGRATIONS_OK`、`M1_ACCEPTANCE_OK`、`M1_LEGACY_OK`；证据见 `artifacts/evidence/DB_FIRST/` |
+| 不做 | 不先做 UI/API 形态；不重写现有表；M2–M6 未执行 |
 
 ### P1 更新与纠错闭环
 
@@ -67,11 +68,12 @@
 
 ## 3. 依赖与批准点
 
-1. **N1 修订**（写入新目标）——需用户批准；
-2. **ADR-008 修订/替代**、**ADR-007 "PG 唯一权威"修订**——需用户批准；
-3. **schema 迁移/变更**——AP-07；
-4. **自动通过边界（D-04）**——影响纠错流程；
-5. **正式评测数据**——质量阶段前置（issue #1/#2）。
+1. **N1 修订**——已于 2026-12-02 批准并应用 v0.4.0；
+2. **ADR-008 修订/替代**、**ADR-007 "PG 唯一权威"修订**——已由 ADR-010 完成；
+3. **schema 迁移/变更**——AP-07；**仅 M1/013 已批准执行，M2–M6 仍需单独批准**；
+4. **自动通过边界（D-04）**——影响纠错流程，未决；
+5. **正式评测数据**——质量阶段前置（issue #1/#2）；
+6. **独立 QA（G-09）**——缺失，当前结论均为 Lead 复核。
 
 ## 4. 风险
 
@@ -90,4 +92,4 @@
 - 不做公网服务/多租户；
 - 不复制外部项目代码（引用/许可见 `docs/research/README.md`）。
 
-**下一步：** 用户确认本路线后，先做 **P0 数据契约 v0**（文档 + JSON Schema，不改 schema），再申请 AP-07 做迁移设计。
+**下一步：** P1 的增量导入/重跑幂等/纠错链路先做设计（M2/M3 DDL 需新的 AP-07 批准）；同时补 M1 回滚演练、并发 seq 实测与 G-09 独立复核；不启动 P2 接口。

@@ -1,6 +1,6 @@
-# P0.2 M1 DDL 设计草案（未执行）
+# P0.2 M1 DDL 设计与实现记录（已实现，仅隔离验证）
 
-> AI 生成声明 / AI-Generated Notice：本文由 AI 编写，是迁移 **M1 的设计草案**，不是可执行迁移、不是 AP-07 申请、不是 schema 变更。任何 DDL 必须在隔离 PostgreSQL、备份/回滚演练和用户 AP-07 批准后，另建 `migrations/013_*.sql` 执行。当前 `migrations/` 未改动。
+> AI 生成声明 / AI-Generated Notice：本文最初是 M1 设计草案；2026-12-02 经用户 AP-07-M1 批准，已实现为 `migrations/013_work_document_version.sql` 并在本机隔离集群验证（`D:\loregraph-pg-acceptance`，127.0.0.1:55432）。**未连接生产/staging，未执行 M2–M6**。设计示意（§3）与最终 DDL 的差异见 §9。
 
 ## 1. 目标与边界
 
@@ -23,7 +23,7 @@
 - 不做全文检索/向量索引；
 - 不做多用户协作、权限系统；
 - 不改 `migrations/001–012`；
-- 不执行任何 SQL。
+- 设计阶段不执行 SQL；2026-12-02 仅按 AP-07-M1 在隔离库执行 `013_work_document_version.sql`。
 
 **与既有事实的冲突处理：** `source.chapter` 是“作品内稳定章节身份”，没有版本维度；契约 Chapter 需要 `version_id`。因此 M1 新增 `source.chapter_version`，不把 `version_id` 硬塞进既有 `source.chapter`。
 
@@ -302,20 +302,50 @@ SELECT contract_id,
 | M1-V7 | ChangeRequest→ChangeSet | 一条请求最多一条 applied；回滚留 before/after | T3 |
 | M1-V8 | 旧数据回归 | N4/N5/N6 测试不破坏 | RKS 冻结 |
 
-## 7. AP-07 申请前置（尚未申请）
+## 7. AP-07 申请前置（已按 AP-07-M1 满足）
 
-- [ ] 用户批准 N1/ADR 修订（G-01/G-02/G-03）或明确并行；
-- [ ] G-04 契约评审结论确认（D-C01…D-C05 至少定稿）；
-- [ ] 本草案评审通过，转成 `migrations/013_*.sql` + 回滚脚本；
-- [ ] 隔离集群路径/端口/备份位置确认；
-- [ ] 迁移前快照、回滚演练、验收命令与证据路径确认；
-- [ ] 明确 QA 限制（当前无独立 QA，只能写 Lead 复核）。
+- [x] 用户批准 N1/ADR 修订（G-01/G-02/G-03；2026-12-02）；
+- [x] G-04 契约冻结 v1.0.0（D-C01…D-C05 已裁定）；
+- [x] 本草案评审并转成 `migrations/013_work_document_version.sql`；
+- [x] 隔离集群路径/端口确认：`D:\loregraph-pg-acceptance\data`，127.0.0.1:55432；
+- [x] 迁移前快照/回滚演练：本轮为新建空集群，无生产数据；回滚以删新增对象为准（§5）；
+- [x] 明确 QA 限制：无独立 QA，结论为 Lead 复核（G-09 缺失）。
 
-## 8. 未决项（影响 DDL）
+## 8. 已裁定项（原未决）
 
-- D-C01 全文入库：决定 `document`/`source_version` 是否存全文，还是仅 `raw_ref`；
-- D-C03 对齐粒度：决定 `chapter_version` 是否再加段落/token 表；
-- D-C05 传输：决定视图/JSONL 导出函数形态；
-- 现有 `source.source_version.content_hash UNIQUE` 是否保留（跨作品同文会冲突）——M1 评估后再决定，不在本草案中删除。
+- D-C01=C：`source_version` 增 `content`/`content_policy`；默认 `ref_only`，授权文本 `stored_authorized`；
+- D-C03=A：`chapter_version` 仅章级；不建 token/段表；
+- D-C05=A：JSONL 先行；M1 视图仅作只读适配；
+- `source.source_version.content_hash` 全局 UNIQUE **已删除**，改为非唯一 `(document_id, content_hash)` 索引；跨作品同文不再冲突。
 
-**状态：** DRAFT；未执行；未修改 `migrations/`；未申请 AP-07。
+## 9. 实现记录（2026-12-02）
+
+**文件：** `migrations/013_work_document_version.sql`（单文件、`BEGIN/COMMIT`、可重复执行；未改 001–012）。
+
+**实现与 §3 示意的关键差异：**
+
+1. `change_set.seq` 不用 identity，改为 `governance.change_sequence` 单行 + `next_change_seq()` 行锁；`BEFORE INSERT` 触发器统一赋值，保证分配顺序=提交可见顺序（D-C04）；
+2. `source_version` 增加 `char_count/content/content_policy` 与内容授权 CHECK；
+3. 增加 `contract.v_document`、`v_source_version`、`v_chapter_version`、`v_evidence`（不只 `v_work`）；
+4. active 唯一性预清理按 `created_at DESC, version_id DESC` 保留最新；迁移不删除任何行；
+5. `contract.make_id` 对原始键做短 slug + md5 后缀，避免仅清洗后碰撞。
+
+**执行（隔离库，命令可复现）：**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acceptance.ps1 -Action init
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acceptance.ps1 -Action start
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\apply_migrations.ps1 -Database postgres
+$env:PGPASSWORD=(Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
+& 'C:\Program Files\PostgreSQL\18\bin\psql.exe' -h 127.0.0.1 -p 55432 -U loregraph -d postgres -w -v ON_ERROR_STOP=1 -f tests\pg\M1-01.sql
+```
+
+**结果：**
+
+- `apply_migrations.ps1`：APPLY 001…013，`MIGRATIONS_OK`（VERIFIED，exit 0）；
+- `tests/pg/M1-01.sql`：`M1_ACCEPTANCE_OK`；works=2/documents=2/versions=2/evidence=1/sequence_last=2；覆盖默认 Document、contract_id、跨作品同哈希、active 唯一、`ref_only` 内容拒绝、seq 连续、视图；
+- 重复执行 013：exit 0（幂等，VERIFIED）；
+- 旧库夹具 `M1-02_legacy_setup.sql` → 013 → `M1-02_verify.sql`：`M1_LEGACY_OK`（默认 Document、重复 active 预清理、旧 evidence 保持 quote NULL/pending）；
+- 未验证：并发 ChangeSet 提交顺序（单会话仅验证 seq 连续/触发器和结构）、跨 Document 父链拒绝（仅有自指 CHECK）、M2–M6、生产/staging、独立 QA。
+
+**状态：** IMPLEMENTED + 隔离 DB 验证（VERIFIED 范围内的命令/退出码见上）；**未提交，未推送**。

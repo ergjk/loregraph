@@ -1,6 +1,6 @@
-# DB-first 迁移计划（草案，未执行）
+# DB-first 迁移计划（M1 已实现，M2–M6 未执行）
 
-> AI 生成声明 / AI-Generated Notice：本文为迁移**设计草案**；任何 schema/迁移执行前必须 **AP-07 批准** 并登记 `PROJECT_STATE`/`TASKS`。当前不改任何迁移文件。
+> AI 生成声明 / AI-Generated Notice：本文为迁移计划；schema/迁移执行前必须 **AP-07 批准**。**M1/013 已按 AP-07-M1 于 2026-12-02 在本机隔离集群实现并验证；M2–M6 仍未执行。**
 
 ## 1. 原则
 
@@ -15,7 +15,7 @@
 
 | 批次 | 迁移 | 内容 | 依赖 | 回滚/验收 |
 |---|---|---|---|---|
-| M1 | `013_work_document_version.sql` | `source.work/document`；`source_version` 增 `document_id/parent_version_id/raw_ref/normalization_version/status/change_reason/created_by`；章节表关联 version | M0 契约批准 | 回滚删新增对象；验收：多版本链/父版本/active 唯一 |
+| M1 | `013_work_document_version.sql`（**已实现**） | `source.document`；`source_version` 增 `document_id/parent_version_id/contract_id/raw_ref/normalization_version/change_reason/created_by/char_count/content/content_policy`；`chapter_version`；`span/evidence` contract_id；CR/ChangeSet/Interpretation；契约视图 | 契约 v1.0.0 冻结 | 已做：迁移/幂等/旧库回填/active 唯一/seq 触发器/5 视图验收；未做：并发提交序、跨 Document 父链拒绝 |
 | M2 | `014_version_alignment.sql` | `source.version_alignment`（章/段级映射、状态） | M1 | 回滚删表；验收：对齐映射、未映射标记 |
 | M3 | `015_correction_workflow.sql` | `governance.change_request/change_set/review 扩展`；审计关联 | M1 | 回滚删表；验收：CR→审核→变更→回滚路径 |
 | M4 | `016_contract_views.sql` | 对外契约视图/函数（版本、证据、变更集、游标）；JSON 导出函数 | M1–M3 | 回滚删视图/函数；验收：契约字段一致性 |
@@ -49,10 +49,11 @@
 
 ## 6. 批准前置
 
-- [ ] 契约 v0 评审通过
-- [ ] 用户批准 AP-07 schema 变更批次
-- [ ] N1/ADR 修订完成（或明确并行）
-- [ ] 隔离环境与回滚演练计划
-- [ ] QA 复核（当前无独立 QA，需明确"Lead 复核"限制）
+- [x] 契约 v1.0.0 冻结（G-04，2026-12-02）
+- [x] 用户批准 AP-07 schema 变更批次（仅 AP-07-M1）
+- [x] N1/ADR 修订完成（G-01…G-03，2026-12-02）
+- [x] 隔离环境已初始化/迁移/验收（本机，非生产）
+- [ ] 回滚演练（M1 为新增对象，尚未做“删对象后回归”演练）
+- [ ] QA 复核（当前无独立 QA，结论均为 Lead 复核）
 
-**状态：** DRAFT；未执行；未修改任何迁移文件。
+**状态：** M1 IMPLEMENTED + 隔离 DB 验证；M2–M6 DRAFT/未执行；未连接生产/staging。

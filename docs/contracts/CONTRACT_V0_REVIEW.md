@@ -1,14 +1,14 @@
 # 知识契约 v0 评审包（G-04，2026-12-02）
 
-> AI 生成声明 / AI-Generated Notice：本文件由 AI 代理（DeepSeek Harness）自审生成，**不是独立评审**；G-09 独立 QA 角色仍缺失。评审对象为 `docs/contracts/KNOWLEDGE_CONTRACT.md` v0.1.0（DRAFT），**未实现、未迁移、未获批准**。
+> AI 生成声明 / AI-Generated Notice：本文件由 AI 代理（DeepSeek Harness）自审生成，**不是独立评审**；G-09 独立 QA 角色仍缺失。评审对象为 `docs/contracts/KNOWLEDGE_CONTRACT.md` v0.1.0（DRAFT）；2026-12-02 已由 Lead 依据用户授权完成决策并冻结 v1.0.0（独立复核仍待 G-09）。
 
 | 项 | 值 |
 |---|---|
 | 门禁 | G-04 契约 v0 评审（`docs/plans/DB_FIRST_GATES.md`） |
 | 评审对象 | `docs/contracts/KNOWLEDGE_CONTRACT.md` v0.1.0（138 行，SHA256 `5E964B12…`） |
 | 评审方式 | Lead 逐条自审；无独立 QA（G-09 缺失，不得称“独立验证”） |
-| 结论 | **PASS WITH ISSUES**（P0=0；P1=7；P2=5）；修正 P1 后可冻结 v0.1.1，用户确认开放决策后升 v1.0.0 |
-| 状态 | **待用户/评审确认**；未冻结，不进入迁移设计 |
+| 结论 | **PASS WITH ISSUES**（P0=0；P1=7；P2=5）；P1 已在 v0.1.1 修正；D-C01…D-C05 已由 Lead 裁定，契约于 2026-12-02 冻结 v1.0.0 |
+| 状态 | **FROZEN v1.0.0**（用户授权决策；G-09 独立复核仍缺）；DDL 仅 M1/013 本机隔离范围获批 |
 | 关联 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md`；`docs/plans/DB_FIRST_MIGRATION_PLAN.md`；`docs/plans/KB_ACCEPTANCE_PLAN.md` |
 
 ---
@@ -65,17 +65,17 @@
 
 ---
 
-## 4. 待用户确认的开放决策
+## 4. 已裁定决策（2026-12-02）
 
-| ID | 问题 | 选项 | 推荐 | 影响 |
+| ID | 问题 | 选项 | 裁定 | 影响 |
 |---|---|---|---|---|
-| D-C01 | 原文全文是否入库 | A 只存 `raw_ref` + 哈希（全文在工作区外）；B 全文入库（bytea/大对象）；C 混合：授权文本入库、其余外置 | **C（默认 A，按许可/配置白名单入库）** | 版权/备份/证据可校验性 |
-| D-C02 | `Interpretation` 是否一等对象 | A 是一等对象（独立表/ID/证据）；B 只作为 Assertion 的元数据 | **A** | 解释与事实分离；避免污染权威事实 |
-| D-C03 | 多 Work 对齐最低粒度 | A 章级（P0）；B 段/span 级；C token 级 | **A（P0 章级，P1 span 级，C 不做）** | 迁移 M4 复杂度、跨来源比较 |
-| D-C04 | 增量游标语义 | A 单调 `seq` + revision（推荐）；B 时间戳 + revision；C changeset id 集合 | **A** | 不重/不丢/可重放 |
-| D-C05 | 传输形态优先 | A JSONL 导出先行；B 本地 HTTP 只读先行；C CLI 先行；D 暂不定 | **A/P2 再定**（P0 只冻结数据形状） | P2 接口范围 |
+| D-C01 | 原文全文是否入库 | A 只存 `raw_ref` + 哈希；B 全文入库；C 混合 | **C**：默认 A，授权文本 `stored_authorized` 可入库 | 版权/备份/证据可校验性 |
+| D-C02 | `Interpretation` 是否一等对象 | A 一等；B Assertion 元数据 | **A** | 解释与事实分离 |
+| D-C03 | 多 Work 对齐最低粒度 | A 章级；B span；C token | **A**：P0 章级、P1 span、token 不做 | M4 复杂度 |
+| D-C04 | 增量游标语义 | A `seq`；B 时间戳；C id 集合 | **A + 提交可见序**：`governance.change_sequence` 行锁分配，禁止裸 identity | 不重/不丢/可重放 |
+| D-C05 | 传输形态优先 | A JSONL；B HTTP；C CLI；D 暂不定 | **A**：JSONL 先行，P2 再映射 HTTP/MCP | P2 接口范围 |
 
-> 这些是产品/架构决策，Lead 不自行裁决；未确认前契约保持 DRAFT。
+> 决策依据：W3C Web Annotation 引文+位置双选择器、PostgreSQL sequence 提交乱序风险、现有证据/版本模型与最小迁移成本。完整记录见 `docs/decisions/DB_KB_DECISIONS_20261202.md`。**这些决策由用户 2026-12-02 授权 Lead 作出，不是 Lead 自授权。**
 
 ---
 
@@ -96,19 +96,19 @@
 
 - `docs/contracts/KB_CONTRACT_SCHEMA.json`：16 类对象 + `Envelope`，覆盖 C-01…C-15 的字段/枚举/引用/区间约束；
 - `src/loregraph/contract.py`：标准库最小校验器，覆盖 Schema 关键字 + 领域规则（ID 前缀、证据逐字、accepted 证据、`seq`/`next_cursor`）；
-- `tests/fixtures/contracts/` 与 `tests/unit/test_contract.py`：13 项正向/负向测试，`python -m unittest tests.unit.test_contract -v` 全部 PASS；
-- 限制：未做 JSON Schema 元 schema 校验；Unicode 列按 Python 码点而非 grapheme；无 DB 约束/并发写入；独立复核（G-09）与用户 D-C 确认仍未完成。
+- `tests/fixtures/contracts/` 与 `tests/unit/test_contract.py`：21 项正向/负向测试，`python -m unittest tests.unit.test_contract -v` 全部 PASS；
+- 限制：未做 JSON Schema 元 schema 校验；Unicode 列按 Python 码点而非 grapheme；无 DB 约束/并发写入；独立复核（G-09）仍未完成。
 
 ---
 
 ## 6. 冻结（v1.0.0）验收条件
 
-- [ ] C-01…C-15 全部复核通过（本轮已自审并在 v0.1.1/Schema 落地，需独立复核）；
-- [ ] 用户确认 D-C01…D-C05；
-- [x] 生成 JSON Schema（对象必填/枚举/引用）并通过样例校验（标准库校验器 `src/loregraph/contract.py`，2026-12-02）；
-- [x] 契约测试用例 ≥10 个（13 项，`tests/unit/test_contract.py`，2026-12-02 PASS）；
-- [ ] 与 `VERSIONING_AND_CHANGESET_MODEL.md`、`DB_FIRST_MIGRATION_PLAN.md` 交叉引用一致；
-- [ ] 独立 Reviewer 复核（G-09 建立后）；在此之前不得称“独立验证”。
+- [x] C-01…C-15 已在 v0.1.1/Schema 落地（Lead 自审；独立复核仍待 G-09，不称“独立验证”）；
+- [x] D-C01…D-C05 已裁定并写入契约 §6（用户 2026-12-02 授权）；
+- [x] 生成 JSON Schema（对象必填/枚举/引用）并通过样例校验（`src/loregraph/contract.py`，2026-12-02）；
+- [x] 契约测试用例 ≥10 个（21 项，`tests/unit/test_contract.py`，2026-12-02 PASS）；
+- [x] 与 `VERSIONING_AND_CHANGESET_MODEL.md`、`DB_FIRST_MIGRATION_PLAN.md` 交叉引用一致（2026-12-02 同步）；
+- [ ] 独立 Reviewer 复核（G-09 建立后）；**这是冻结后遗留项，不阻塞 P0 工具，但阻塞“产品级”宣称**。
 
 ---
 
@@ -123,7 +123,7 @@
 
 ## 8. 下一步
 
-1. 用户确认 §4 的 5 项决策；
-2. 独立复核 v0.1.1（若 QA 仍缺失，明确标注 Lead 自审）；
-3. 生成 JSON Schema 骨架与样例（仍只是文件，不改 DB）；
-4. 更新 G-04 状态为 `APPROVED` 后才进入 G-05/AP-07 迁移申请。
+1. ~~用户确认 §4 的 5 项决策~~（已完成，2026-12-02）；
+2. 在 G-09 建立后安排独立复核；在此之前所有结论标注 Lead 自审；
+3. 以 v1.0.0 为输入实现 M1/013（仅本机隔离 PG，AP-07-M1 已批准）；
+4. M1 验证通过后更新 G-04/G-05 状态，再讨论 M2–M6。

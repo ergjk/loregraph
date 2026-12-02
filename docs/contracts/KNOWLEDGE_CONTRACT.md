@@ -1,6 +1,6 @@
-# 知识库数据契约 v0.1.1（KB Contract v0.1.1 DRAFT，2026-12-02）
+# 知识库数据契约 v1.0.0（KB Contract v1.0.0 FROZEN，2026-12-02）
 
-> AI 生成声明 / AI-Generated Notice：本契约为设计草案（`contract_version: 0.1.1`），**未实现、未迁移、未经用户批准**；批准前不得据此改 schema/代码。状态事实以 `PROJECT_STATE.md` 为准。v0.1.1 为 G-04 自审后的修订草案，评审记录见 `docs/contracts/CONTRACT_V0_REVIEW.md`。
+> AI 生成声明 / AI-Generated Notice：本契约为已冻结的 P0 数据契约（`contract_version: 1.0.0`），对应决策见 `docs/decisions/DB_KB_DECISIONS_20261202.md`。冻结不等于已实现/已迁移；状态事实以 `PROJECT_STATE.md` 为准。v0.1.1 自审记录见 `docs/contracts/CONTRACT_V0_REVIEW.md`。
 
 ## 1. 范围与原则
 
@@ -34,7 +34,9 @@ Collection  { "id":"col_x", "title":str, "work_ids":[wrk], "note":str? }        
 Document    { "id":"doc_x", "work_id":wrk, "source_type":enum, "edition_label":str?,
               "provenance":str?, "license":str?, "language":str? }
 SourceVersion { "id":"ver_x", "document_id":doc, "parent_version_id":ver?,
-              "content_hash":"sha256:…", "raw_ref":str?, "normalization_version":str,
+              "content_hash":"sha256:…", "raw_ref":str?,
+              "content":str?, "content_policy":"ref_only"|"stored_authorized",
+              "normalization_version":str,
               "char_count":int, "status":enum(active|superseded|draft),
               "change_reason":str?, "created_at":ts, "created_by":str? }
 Chapter     { "id":"chp_x", "version_id":ver, "ordinal":int, "title":str,
@@ -44,7 +46,8 @@ Span        { "id":"spn_x", "version_id":ver, "start":int, "end":int,
 ```
 
 - **Version 不可变**；修改原文 = 新建 Version（`parent_version_id` 指向前一版）；
-- `raw_ref` 可为工作区外路径或对象存储引用；**原文全文不强制入库**，但必须有可校验哈希；
+- `raw_ref` 可为工作区外路径或对象存储引用；**默认只存引用与哈希，不强制全文入库**；
+- `content_policy=stored_authorized` 时才允许 `content` 保存全文；仅限用户/许可明确授权的书目或章节，`content` 必须非空且与 `content_hash` 一致；`ref_only` 禁止 `content`；
 - `normalization_version` 区分"原始导入"与"规范化文本"，证据坐标指向规范化版本；
 - `work_date` 是作品时间（自由字符串，如"约公元前5世纪"）；`recorded_at` 是入库时间，二者不得混用。
 
@@ -133,11 +136,11 @@ ChangeCursor  { "cursor":int64,
 
 **规则：**
 
-- 游标只使用单调 `seq`；禁止仅用时间戳做游标；
-- 同一 `seq` 不得重复分配；`next_cursor` 为已返回的最大 `seq` + 1；
-- 消费方可按 `since_cursor` 重放；服务端必须保证不重/不丢（在保留窗口内）。
+- 游标只使用 `seq`；禁止仅用时间戳做游标；`seq` 必须来自 `governance.change_sequence` 行锁分配（分配顺序 = 提交可见顺序），不得直接用 identity/`nextval()`；
+- 消费方按 `seq` 递增读取**已提交可见**的 ChangeSet；同一 `seq` 不得重复分配，`next_cursor` 为已返回的最大 `seq` + 1；
+- 消费方可按 `since_cursor` 重放；服务端必须保证不重/不丢（在保留窗口内），并允许重复投递（幂等消费）；
 
-## 4. 受控词表（v0.1.1；扩展需提案+版本）
+## 4. 受控词表（v1.0.0；扩展需提案+版本）
 
 | 词表 | 值（v0.1.1 示例） |
 |---|---|
@@ -158,7 +161,7 @@ ChangeCursor  { "cursor":int64,
 所有契约导出必须包封：
 
 ```json
-{ "contract_version":"0.1.1", "object_type":"Assertion", "object":{...} }
+{ "contract_version":"1.0.0", "object_type":"Assertion", "object":{...} }
 ```
 
 JSONL 每行一个 envelope；HTTP/CLI 的响应使用同一 envelope 结构。禁止裸对象跨边界。
@@ -178,7 +181,7 @@ python src\loregraph\contract.py check-schema
 python -m unittest tests.unit.test_contract -v
 ```
 
-样例在 `tests/fixtures/contracts/`；**18 项测试通过（VERIFIED，2026-12-02）**。这是 P0 工具，不替代 DB 约束、独立复核与 G-04 用户确认。
+样例在 `tests/fixtures/contracts/`；**21 项测试通过（VERIFIED，2026-12-02）**。这是 P0 工具，不替代 DB 约束与独立复核（G-09 未建立）。
 
 ### 5.3 兼容
 
@@ -186,17 +189,15 @@ python -m unittest tests.unit.test_contract -v
 - 契约变更需更新本节 CHANGELOG 并重新评审；**契约评审通过前不得进入迁移实现**；
 - 服务端与客户端必须带 `contract_version` 握手；不兼容时拒绝写入/读取并给明确错误。
 
-## 6. 未决/待评审（G-04 决策项）
+## 6. 已裁定决策（G-04，2026-12-02）
 
-> 2026-12-02 启动 P0 时采用以下**工作假设**，用于 Schema/校验器实现；不是最终批准，冻结前可改。
+> 用户授权 Lead 在全面研究后决定；以下为**已生效**决策，记录于 `docs/decisions/DB_KB_DECISIONS_20261202.md`。改变任一项需新提案并升 major。
 
-1. **D-C01 原文全文是否入库**：A 只存 `raw_ref`+哈希；B 全文入库；C 混合白名单。工作假设 **C（默认 A，经批准的书目/章节可全文入库）**。
-2. **D-C02 `Interpretation` 是否一等对象**：工作假设 **是**（当前 v0.1.1 已按一等对象列出）。
-3. **D-C03 多 Work 对齐最低粒度**：工作假设 **P0 章级、P1 span 级、token 级不做**。
-4. **D-C04 游标语义**：工作假设 **单调 `seq`**（v0.1.1 已采用）。
-5. **D-C05 传输映射**：P2 再做；工作假设 **JSONL 先行**。
-
-> 工作假设不改变 DRAFT 状态；最终冻结需用户确认与独立复核。未冻结前不得据此改 schema/代码（P0 校验器/测试除外）。
+1. **D-C01 原文全文（C 混合）**：默认 `content_policy=ref_only`，只存 `raw_ref`+`content_hash`；经授权书目/章节可 `stored_authorized` 并存 `content`。禁止未授权全文入库。
+2. **D-C02 `Interpretation` 一等对象（A）**：有独立 ID、状态、证据；不得与 Assertion/Event 混写。
+3. **D-C03 对齐粒度（A）**：P0 章级 `chapter`，P1 扩展 `span`；**token 级不做**，Schema 不接受 `tokens`。
+4. **D-C04 游标（A + 提交可见序）**：`seq` 单调且由 `governance.change_sequence` 行锁分配；消费者只读已提交可见行，允许重放、要求幂等。不得把裸 identity/`nextval()` 当安全游标。
+5. **D-C05 传输（A）**：JSONL 先行（CLI/批处理）；HTTP/MCP 在 P2 映射，不改变对象语义。
 
 ## 7. 变更日志
 
@@ -204,5 +205,6 @@ python -m unittest tests.unit.test_contract -v
 |---|---|---|
 | 0.1.0 | 2026-11-30 | 初稿：对象/ID/证据/版本/变更/游标 |
 | 0.1.1 | 2026-12-02 | G-04 自审修订：证据引用统一、`span` 校验、`evidence_status`、Event/Interpretation 状态完整、ID 补 `int_`、ChangeRequest 最小操作集、ChangeSet/Cursor `seq`、envelope、错误码、半开区间、`work_date/recorded_at`、词表版本 |
+| 1.0.0 | 2026-12-02 | **冻结**：D-C01…D-C05 裁定；SourceVersion `content/content_policy`；Alignment 移除 token 级；ChangeSet/Cursor 提交可见序约束；Schema/validator 升 1.0.0（21 tests） |
 
-**状态：** DRAFT v0.1.1；待用户确认 D-C01…D-C05 与独立复核；未实现、未迁移。
+**状态：** FROZEN v1.0.0；已由用户授权决策；G-09 独立复核尚未建立；DDL 仅在 M1/013 本机隔离范围获批。

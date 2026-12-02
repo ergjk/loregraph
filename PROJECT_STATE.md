@@ -4,8 +4,8 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-02（DB-first P0.1/P0.2 完成；G-01…G-04 待用户批准；见 §9.1/§10）
-**更新依据：** 用户 2026-11-30 方向确认 + 2026-12-02 提案/评审产出；历史 N0–N10 证据不变
+**最后更新：** 2026-12-02（DB-first 决策落笔、N1 v0.4.0、ADR-010、契约 v1.0.0 冻结、M1/013 实现并隔离验证；改动待提交）
+**更新依据：** 用户 2026-12-02 授权（“需要决定的，在你全面研究后进行决定；完成所有任务”）+ 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
 > **生命周期：** `DESIGNED` 设计完成 · `IMPLEMENTED` 代码完成 · `UNIT_TESTED` 单元测试通过 · `INTEGRATION_TESTED` 集成测试通过 · `DB_ACCEPTED` 真实数据库验收通过 · `ACCEPTED` 正式验收 · `NOT_RUN` 未执行 · `BLOCKED` 有未解除阻塞
@@ -18,12 +18,12 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **DB-first P0（数据契约与版本模型）**：P0.1 契约 Schema/校验器已实现（18 项测试 PASS）；P0.2 M1 DDL 设计草案已起草（未执行）；G-01…G-04 待用户批准/确认；**未进入 schema 迁移/DDL** |
-| 任务 ID | T-134（基线修订提案 G-01/G-02/G-03）、T-135（契约 v0 评审 G-04）、T-136（长期计划深度研究）、T-137（P0.1 Schema/校验器）、T-138（契约加固）、T-139（M1 DDL 草案）；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 阶段 | **DB-first P0 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；**M1/013 已实现并在本机隔离 PostgreSQL 验证**；M2–M6 未执行；无生产/staging 连接 |
+| 任务 ID | T-140（决策落笔/基线修订/契约冻结）、T-141（M1/013 实现与隔离验证）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；`origin` 已同步（本轮 P0.2 主提交 `aa26b0f`，收尾提交以 `git log -1` 为准；工作区 clean） |
-| 状态 | N1 出口验收已 PASS（历史）；N4–N9 收口；2026-11-30 用户确认方向调整为 DB-first 长文本知识库 + AI 接口；契约 DRAFT v0.1.1；P0.1/P0.2 工具与设计 DONE |
-| 当前门禁 | **等待用户批准 G-01…G-03、确认 G-04 的 D-C01…D-C05、批准长期路线图**；未获批准不得修改已批准基线/ADR/契约或做 DDL |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `9e97183`；本轮 013/M1 与决策文档**尚未提交**；origin 上次同步为 `9e97183` |
+| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1 已落笔；**质量与 M2–M6 未验收** |
+| 当前门禁 | **M2–M6 需新的 AP-07 批准**；G-09 独立 QA 仍缺；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | **本轮收尾提交**（main；P0.2 主提交 `aa26b0f`；当前以 `git log -1` 为准；此前 `ec58dec`） | `git rev-parse --short HEAD` |
-| 工作区 | **287 个受管文件**；磁盘 294 = 287 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `Select-String FILE_MAP` + `Get-ChildItem`（precommit_check） |
+| HEAD | `9e97183`（main；本轮 013/M1、决策与台账改动尚未提交） | `git rev-parse --short HEAD` |
+| 工作区 | **本轮新增/修改待提交**；当前应登记 **295 个受管文件**，磁盘 **302** = 295 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-02 PASS） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -52,7 +52,7 @@
 11. **AD-07 批准 + N1 需求评审材料（2026-10-31）**：用户批准启动 N1；新增 `docs/decisions/D01-D05_DECISION_SHEET.md`（5 项 P0 决策单，未裁决）、`docs/plans/N1_5_CONCEPT_STRESS_TEST.md`（N1.5 准备，未执行）、`agents/reports/N1-01/REVIEW_PACK.md` + `INDEPENDENT_REVIEW.md`（独立评审 `PASS WITH ISSUES`）。未修 N1 基线、未实例化 T-030、未启动 N2、无代码/DB/Git。
 12. **N1 需求修订草案（2026-10-31）**：新增 `docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md`（REV-DRAFT-3，Patch 形式，**未应用**）；三轮独立复审报告（`REVISION_REVIEW.md`、`REVISION_REVIEW_ROUND2.md`、`REVISION_REVIEW_ROUND3.md`）；关闭 IR-P0-02 与 I-02/03/04/05/07/08/09；**基线未修改**、未裁决 D 项、未启动 N2/N1.5/T-030、无代码/DB/Git。
 
-**从未执行**：`git add`、`git commit`、`git push`、`git reset`、Legacy 任何写操作、任何数据库连接。
+**从未执行**：生产/staging 数据库连接/写入、Legacy 任何写操作、`git reset`/强推、未经批准安装依赖。**唯一例外**：本机隔离 PostgreSQL 与 `013` 迁移已按 AP-07-M1 授权执行（127.0.0.1:55432，仅本机测试库）。
 
 ---
 
@@ -261,7 +261,7 @@
 | N2-12-D5 | 真实 PostgreSQL 验收环境 | P1 → **已决定：原生 PG 18.6 隔离实例（`DECISIONS.md` §1.5）**；Docker 可选 |
 | N2-12-D6 | N3 启动批准 | P1 → **已批准（`DECISIONS.md` §1.6）** |
 | N2-12-D7 | 残留 P2 处理 | 部分已在 N3 前记录；剩余随 N3 迭代处理 |
-| Q-01 | 目标用户优先级 | P1 → **方向已确认（读者优先，D-B）；扩展用户顺序待细化（见 §1.3）** |
+| Q-01 | 目标用户优先级 | P1 → **2026-12-02 已更新：读者优先冻结为可选（P4）；首要用户=知识库维护者；AI=契约消费者；扩展顺序待细化（N1 v0.4.0 §7）** |
 | 阈值 | N1 §3 验收指标阈值 | P1 → **已用户确认（见 §1.3）** |
 | AD-08 | 首次提交的文件范围与时机 | P1 |
 | V8 | 变更传播测试（临时 `AGENTS.local.md`） | P2 |
@@ -279,33 +279,23 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0.1（契约工具）与 P0.2（M1 DDL 设计草案）已完成**；G-01/G-02/G-03 提案待用户批准、G-04 契约评审待用户确认、长期路线图待批准；**未进入 schema 迁移/DDL** |
-| 最近完成 | **2026-12-02**：契约加固（JSONL、Schema 自检、18 tests PASS）；P0.2 `DB_FIRST_M1_DDL_DRAFT.md`（映射/约束/回填/回滚/验收，未执行）；今日计划 `TODAY_PLAN_20261202.md`；提交 `aa26b0f` 已推送，工作区 clean；此前：长期计划深度研究、P0.1 Schema/validator、G-04 评审包、契约 v0.1.1、G-01…G-03 提案。 |
-| ready-set | 用户批准 G-01…G-03 → 确认 G-04 的 D-C01…D-C05 → 批准长期路线图 P0 → 契约冻结 v1.0.0 → 申请 G-05/AP-07 后再做迁移；M1 执行前需 active 版本预清理清单。 |
-| 阻塞与待裁决 | 用户输入项：N1/ADR 提案批准、契约 5 项开放决策、长期路线图批准、M1/AP-07、staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、D-10（#7）、CI workflow scope（#10）；G-09 独立 QA 缺失。 |
-| 下一步 | 等待用户批准/确认；可做 P0.2/M1 评审与 AP-07 申请材料（仍不执行 DDL）；**不启动 DDL、不安装依赖、不连生产/staging**；未获批准前契约保持 DRAFT。 |
-### 立即（等待用户）
-1. **[已完成 2026-10-31]** AD-07：批准启动 N1（N1 已开始，见 §1）。
-2. **[已完成]** AP-01 状态同步；AP-04 V2 验证（V2 `VERIFIED`、V8 `NOT_RUN`）。
-3. **N1 需求基线 v0.2 已应用**：`docs/product/N1_PRODUCT_REQUIREMENTS.md`（v0.2，SHA256 `81557E8B…`）；v0.1 保留于 `N1_PRODUCT_REQUIREMENTS_v0.1.md`；应用记录见 v0.2 §10/§11 与 `APPLICATION_VERIFICATION.md`。
-4. **[已完成 2026-10-31]** **D-01…D-05 正式工程裁定**（项目总控 ChatGPT；见 `DECISIONS.md` §1.1/§4）。**[已完成 2026-11-16] Q-01 方向确认**（读者优先；扩展顺序待细化，见 §1.3）。
-5. **[已完成 2026-11-16] D-09/Q-10 决定**：**不执行 N1.5**；Q-10 不适用；用户书面接受验证力风险（见 `DECISIONS.md` §1.3）。
-6. 用户决定首次提交范围与时机构（AD-08；当前 **72 个受管文件全部未跟踪**，DS-D-06 未批准）。
-7. 可选：批准 V8 变更传播测试；批准 T-030 持久 Agent 实例化。
-8. N1 基线 v0.3 已应用；出口前置决策已全部确认（§1.3）；**正在重跑 T-037（v2）并做 fresh 独立复核**；经你批准后再申请进入 N2（**当前不启动 N2**）。
-9. **长期规划与恢复方案待审**：`docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md`（方案 A 原生增强，提案未批；T-048 待批准落地，T-049 Phase F）；**不安装插件、不改配置**。
+| 当前阶段 | **DB-first P0 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1/013 已实现并在本机隔离库验证；M2–M6 未执行 |
+| 最近完成 | **2026-12-02**：D-C01…D-C05 裁定；N1 v0.4.0；ADR-010（替代 ADR-008、修订 ADR-007）；契约 v1.0.0 + 21 tests；M1/013（`MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`）；全量 52 tests PASS；precommit PASS；证据 `artifacts/evidence/DB_FIRST/M1_013_ACCEPTANCE_20261202.md` |
+| ready-set | 提交/推送本轮改动 → 补 M1 回滚演练/并发 seq/跨文档父链（BL-027）→ 设计 M2/M3 并另行申请 AP-07；外部项 staging/金标准/CI scope/G-09 并行 |
+| 阻塞与待裁决 | M2–M6 需新 AP-07；G-09 独立 QA 缺失；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
+| 下一步 | 完成 Git 提交/推送与收盘报告；**不启动 M2–M6**；不连接生产/staging；不把隔离验收表述为生产/质量验收 |
 
-### N1 阶段（已启动）
-- 按用户裁决修订 N1 基线（I 项与 IR-P0-02 概念闭合），关闭独立评审 P0/P1 阻断项。
-- 完成 D-01…D-05 决策记录（`DECISIONS.md`）；**N1.5 经用户决定不执行（风险已书面接受，§1.3）**。
-- 提交 N1 出口验收报告 → 用户批准 → 才可申请进入 N2。
+### 立即（当前）
+1. 提交并推送本轮决策/契约/M1/台账改动；核对 `git status` 与 `origin/main`。
+2. 补 BL-027：M1 回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝；无独立 QA 时只写 Lead 复核。
+3. M2–M6 仅做设计/申请材料；未获新 AP-07 前不写 DDL。
+4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
 
-### 明确不做（本阶段）
-- 不进入 N2（需 N1 出口验收 + 用户明确批准）。
-- 不自行裁决 D-01…D-05 或 Q-01（用户权力）。
-- **不执行 N1.5（已由用户决定不执行；风险书面接受，见 §1.3）**。
-- 不实例化 T-030 持久 Agent（本次批准不含）。
-- 不编写业务代码、不建数据库表、不连接数据库、不修改 Legacy、不执行 Git 写操作。
+### 明确不做（当前）
+- 不连接生产/staging；不写 Legacy。
+- 不执行 M2–M6；不安装依赖；不引入新服务。
+- 不宣称质量达标/生产可用；不把 52 项单测等同产品验收。
+- 不修改已批准的 N1 v0.4.0/ADR-010/契约 v1.0.0 正文（变更需新提案/ADR）。
 
 ---
 
@@ -359,3 +349,5 @@
 | 2026-12-02 | **G-01…G-04 提案/评审包产出（DRAFT，待用户批准）**：新建 `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md`（N1 v0.4.0 编辑清单 N1-1…N1-11 + ADR-010 草案）、`docs/contracts/CONTRACT_V0_REVIEW.md`（自审 P0=0/P1=7/P2=8、开放决策 D-C01…D-C05）；`docs/contracts/KNOWLEDGE_CONTRACT.md` 修订为 v0.1.1 DRAFT；门禁/TASKS/BACKLOG 同步；**未改 N1 基线、ADR-007/008 正文、schema/迁移；未提交 Git** | 用户 B（继续 LoreGraph）；G-01…G-04 |
 | 2026-12-02 | **长期计划深度研究 + P0.1 契约工具**：新增 `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md`（Q1–Q6、A-01…A-14、P0–P5、容量/质量/指标/风险）；新增 `KB_CONTRACT_SCHEMA.json`（16 类对象）、`src/loregraph/contract.py`（标准库校验器）、13 项契约测试（PASS）、证据 `P0_CONTRACT_SCHEMA_20261202.md`；更新 TASKS T-136/T-137、BACKLOG BL-025、门禁 G-04 备注；**无 DDL/迁移/依赖/生产连接；未提交 Git** | 用户 m01773“做好长期计划的深度研究，并启动计划” |
 | 2026-12-02 | **P0.1 加固 + P0.2 M1 DDL 设计（今日计划）**：契约新增 JSONL 批校验/`check-schema`/Schema 结构自检，18 tests PASS；新增 `DB_FIRST_M1_DDL_DRAFT.md`（Work/Document/Version/Chapter/Span/Evidence/CR/ChangeSet/Interpretation 映射、回填/回滚/验收矩阵；**未执行、未改 migrations、未申请 AP-07**）；新增 `TODAY_PLAN_20261202.md`；TASKS T-138/T-139、BACKLOG BL-026、验收/门禁/状态同步；**无 DDL/迁移/依赖/生产连接；提交 `aa26b0f` 已推送** | 用户 m02064“明确今日计划并全部完成” |
+| 2026-12-02 | **DB-first 决策落笔与契约冻结（G-01…G-04）**：D-C01=C、D-C02=A、D-C03=A、D-C04=A（提交可见序）、D-C05=A；N1 v0.4.0 应用（v0.3 归档）；ADR-010 Accepted（替代 ADR-008、修订 ADR-007）；契约 v1.0.0 FROZEN + 21 tests；同步 DECISIONS/门禁/路线图/验收；**无 DDL/依赖/生产连接；未提交** | 用户 m02460（全面研究后决定并完成） |
+| 2026-12-02 | **M1/013 实现与隔离验证**：新增 `migrations/013_work_document_version.sql`、`tests/pg/M1-01.sql`、`M1-02_legacy_*`；本机隔离 PG 18.6 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；全量 52 tests PASS；precommit PASS（295/302）；证据 `M1_013_ACCEPTANCE_20261202.md`；**M2–M6 未执行、生产/staging 未连接、无独立 QA；未提交** | AP-07-M1（用户 2026-12-02 授权） |

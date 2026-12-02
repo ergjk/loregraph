@@ -156,6 +156,44 @@ class TestContract(unittest.TestCase):
         fixture = os.path.join(FIXTURES, "valid_evidence.json")
         self.assertEqual(contract.main(["validate", fixture, "--jsonl", "--text", fixture]), 2)
 
+    def test_contract_version_is_frozen(self):
+        schema = contract.load_schema()
+        self.assertEqual(contract.CONTRACT_VERSION, "1.0.0")
+        self.assertEqual(
+            schema["$defs"]["Envelope"]["properties"]["contract_version"]["const"], "1.0.0"
+        )
+
+    def test_source_version_content_policy(self):
+        base = {
+            "id": "ver_0001",
+            "document_id": "doc_0001",
+            "content_hash": "sha256:" + "a" * 64,
+            "normalization_version": "raw-v1",
+            "char_count": 3,
+            "status": "active",
+            "created_at": "2026-12-02T00:00:00Z",
+            "content_policy": "stored_authorized",
+            "content": "abc",
+        }
+        self.assertEqual(contract.validate_document(contract.make_envelope("SourceVersion", base)), [])
+        base["content"] = ""
+        errors = contract.validate_document(contract.make_envelope("SourceVersion", base))
+        self.assertTrue(any("requires non-empty content" in error for error in errors))
+
+    def test_source_version_content_requires_authorized_policy(self):
+        doc = {
+            "id": "ver_0001",
+            "document_id": "doc_0001",
+            "content_hash": "sha256:" + "a" * 64,
+            "normalization_version": "raw-v1",
+            "char_count": 3,
+            "status": "active",
+            "created_at": "2026-12-02T00:00:00Z",
+            "content": "abc",
+        }
+        errors = contract.validate_document(contract.make_envelope("SourceVersion", doc))
+        self.assertTrue(any("only allowed when content_policy" in error for error in errors))
+
     def test_cli_check_schema(self):
         self.assertEqual(contract.main(["check-schema"]), 0)
 
