@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M .gitignore\n M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/README.md\n M docs/contracts/KNOWLEDGE_CONTRACT.md\n M docs/plans/DB_FIRST_GATES.md\n M docs/plans/KB_ACCEPTANCE_PLAN.md\n M docs/research/README.md\n M scripts/harness/precommit_check.ps1\n?? artifacts/evidence/DB_FIRST/\n?? docs/contracts/CONTRACT_V0_REVIEW.md\n?? docs/contracts/KB_CONTRACT_SCHEMA.json\n?? docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md\n?? docs/plans/DB_FIRST_M1_DDL_DRAFT.md\n?? docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md\n?? docs/plans/TODAY_PLAN_20261202.md\n?? src/loregraph/contract.py\n?? tests/fixtures/\n?? tests/unit/test_contract.py",
+  "git_status": "M PROJECT_STATE.md\n M docs/plans/TODAY_PLAN_20261202.md",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "aa26b0f docs(db-first): P0.2 M1 DDL draft and contract hardening",
     "ec58dec docs(prep): DB-first contract, versioning model, migration/UI/acceptance plans, gates and prior art",
     "ec939ee docs(direction): DB-first long-text knowledge base + AI interface contract (user-confirmed 2026-11-30)",
     "a52e1dc docs(research): add long-term research/tech-accumulation index (R-001..R-014)",
     "1b8560e docs(research): value assessment of prior wiki-compiler project (reference only)",
     "ac30c3d feat(web): local multi-book browser and library builder (P-01 accumulation, MIT graph layout)",
     "812b9bc feat(probe): offline P-01 technical-accumulation dashboard (single-file, no deps)",
-    "5e7f5b8 feat(probe): P-01 full-book technical accumulation run (non-demo), evidence and report",
-    "450e67f docs(research): v1.2 external code learning supplement (NovelCanon/StoryWeave/lore-weave)"
+    "5e7f5b8 feat(probe): P-01 full-book technical accumulation run (non-demo), evidence and report"
   ],
-  "tracked_files": 280,
+  "tracked_files": 294,
   "secret_hits": [],
   "external_dirs": {
     "data": true,
