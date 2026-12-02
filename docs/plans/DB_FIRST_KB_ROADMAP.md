@@ -1,6 +1,6 @@
-# DB-first 长文本知识库路线图（P0 已完成，2026-12-02）
+# DB-first 长文本知识库路线图（P0 与 M2–M6 已完成，2026-12-02）
 
-> AI 生成声明 / AI-Generated Notice：本文为路线图基线（2026-12-02 用户授权 Lead 决策后更新）。P0 契约/版本已冻结并完成 M1；P1 更新/纠错仍在设计阶段（尚未批准 DDL）。
+> AI 生成声明 / AI-Generated Notice：本文为路线图基线（2026-12-02 用户授权 Lead 决策后更新）。P0 契约/版本已冻结；M1–M6 已实现并隔离验证；P1 端到端更新/纠错仍未完成。
 
 ## 0. 原则
 
@@ -17,11 +17,19 @@
 
 | 项 | 内容 |
 |---|---|
-| 状态 | **DONE（契约冻结 v1.0.0；M1/013 已实现并隔离验证）** |
+| 状态 | **DONE（契约冻结 v1.0.0；M1–M6 已实现并隔离验证）** |
 | 交付 | `docs/contracts/KNOWLEDGE_CONTRACT.md` v1.0.0 + `KB_CONTRACT_SCHEMA.json` + validator；四层版本对象定义；稳定 ID/证据引用/游标规则 |
-| 数据库 | M1/013：document/source_version/chapter_version/CR/ChangeSet/Interpretation/5 视图；`contract_sequence` 提交可见 seq |
-| 验收 | 21 契约测试、49+ 全量测试；`MIGRATIONS_OK`、`M1_ACCEPTANCE_OK`、`M1_LEGACY_OK`；证据见 `artifacts/evidence/DB_FIRST/` |
-| 不做 | 不先做 UI/API 形态；不重写现有表；M2–M6 未执行 |
+| 数据库 | M1–M6/013–018：document/source_version/chapter_version/CR/ChangeSet/Interpretation/alignment/evidence quote/extraction run/契约视图；提交可见 seq |
+| 验收 | 21 契约测试、52 全量测试；`MIGRATIONS_OK`、M1–M6 六项 `*_ACCEPTANCE_OK`、全新库 001–018 安装；证据见 `artifacts/evidence/DB_FIRST/` |
+| 不做 | 不先做 UI/API 形态；不重写现有表；无生产/staging、无独立 QA |
+
+### P0.3 数据库扩展（已完成 2026-12-02，替代原“M2–M6 未执行”）
+
+| 项 | 内容 |
+|---|---|
+| 状态 | **DONE（仅本机隔离）**：M2 对齐、M3 纠错函数、M4 游标、M5 引文校验、M6 抽取运行版本 |
+| 验收 | `M2_ACCEPTANCE_OK`…`M6_ACCEPTANCE_OK` 全部 exit 0；全新库 001–018 `MIGRATIONS_OK` |
+| 不做 | 无回滚演练、无并发/真实端到端、无独立 QA |
 
 ### P1 更新与纠错闭环
 
@@ -30,6 +38,8 @@
 | 交付 | 增量导入/重抽取（按版本键幂等）；旧版保留；ChangeRequest/ChangeSet 工作流；检测工具（缺失证据、冲突、重复、覆盖率异常） |
 | 验收 | 同一章重复导入不重复计费/不重复写；模型/prompt 升级产生新版本且可对比；对 1 个已知历史错误走完"检测→申请→审核→变更→回滚"演示 |
 | 不做 | 不删除旧数据；不静默修复 |
+
+> 2026-12-02 现状：M2/M3/M4 已提供对齐、ChangeRequest/ChangeSet/review/apply/rollback 与变更游标的数据库原语；**尚无端到端导入、真实错误演练、UI/API**。P1 整体不标 DONE。
 
 ### P2 AI 接口契约与实现
 
@@ -70,7 +80,7 @@
 
 1. **N1 修订**——已于 2026-12-02 批准并应用 v0.4.0；
 2. **ADR-008 修订/替代**、**ADR-007 "PG 唯一权威"修订**——已由 ADR-010 完成；
-3. **schema 迁移/变更**——AP-07；**仅 M1/013 已批准执行，M2–M6 仍需单独批准**；
+3. **schema 迁移/变更**——AP-07；M1–M6 已按用户 2026-12-02 授权在本机隔离执行；**生产/新批次仍需单独批准**；
 4. **自动通过边界（D-04）**——影响纠错流程，未决；
 5. **正式评测数据**——质量阶段前置（issue #1/#2）；
 6. **独立 QA（G-09）**——缺失，当前结论均为 Lead 复核。
@@ -92,4 +102,4 @@
 - 不做公网服务/多租户；
 - 不复制外部项目代码（引用/许可见 `docs/research/README.md`）。
 
-**下一步：** P1 的增量导入/重跑幂等/纠错链路先做设计（M2/M3 DDL 需新的 AP-07 批准）；同时补 M1 回滚演练、并发 seq 实测与 G-09 独立复核；不启动 P2 接口。
+**下一步：** P1 的 v1→v2 导入、真实重跑幂等、真实历史错误纠错演示仍未做；补 M1–M6 回滚演练、并发 seq 实测与 G-09 独立复核；不启动 P2 接口、不连接生产/staging。

@@ -1,6 +1,6 @@
 # P0.2 M1 DDL 设计与实现记录（已实现，仅隔离验证）
 
-> AI 生成声明 / AI-Generated Notice：本文最初是 M1 设计草案；2026-12-02 经用户 AP-07-M1 批准，已实现为 `migrations/013_work_document_version.sql` 并在本机隔离集群验证（`D:\loregraph-pg-acceptance`，127.0.0.1:55432）。**未连接生产/staging，未执行 M2–M6**。设计示意（§3）与最终 DDL 的差异见 §9。
+> AI 生成声明 / AI-Generated Notice：本文最初是 M1 设计草案；2026-12-02 经用户 AP-07-M1 批准，已实现为 `migrations/013_work_document_version.sql` 并在本机隔离集群验证（`D:\loregraph-pg-acceptance`，127.0.0.1:55432）。M2–M6 后续已实现为 `014`–`018`（见 `M2_M6_ACCEPTANCE_20261202.md`）；本文只记录 M1。**未连接生产/staging**。设计示意（§3）与最终 DDL 的差异见 §9。
 
 ## 1. 目标与边界
 
@@ -346,6 +346,6 @@ $env:PGPASSWORD=(Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
 - `tests/pg/M1-01.sql`：`M1_ACCEPTANCE_OK`；works=2/documents=2/versions=2/evidence=1/sequence_last=2；覆盖默认 Document、contract_id、跨作品同哈希、active 唯一、`ref_only` 内容拒绝、seq 连续、视图；
 - 重复执行 013：exit 0（幂等，VERIFIED）；
 - 旧库夹具 `M1-02_legacy_setup.sql` → 013 → `M1-02_verify.sql`：`M1_LEGACY_OK`（默认 Document、重复 active 预清理、旧 evidence 保持 quote NULL/pending）；
-- 未验证：并发 ChangeSet 提交顺序（单会话仅验证 seq 连续/触发器和结构）、跨 Document 父链拒绝（仅有自指 CHECK）、M2–M6、生产/staging、独立 QA。
+- 未验证：并发 ChangeSet 提交顺序（单会话仅验证 seq 连续/触发器和结构）、跨 Document 父链拒绝（仅有自指 CHECK）、M2–M6（已由 `014`–`018` 单独实现/验证）、生产/staging、独立 QA。
 
 **状态：** IMPLEMENTED + 隔离 DB 验证（VERIFIED 范围内的命令/退出码见上）；**未提交，未推送**。

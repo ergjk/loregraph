@@ -1,6 +1,6 @@
-# DB-first 迁移计划（M1 已实现，M2–M6 未执行）
+# DB-first 迁移计划（M1–M6 已实现并隔离验证）
 
-> AI 生成声明 / AI-Generated Notice：本文为迁移计划；schema/迁移执行前必须 **AP-07 批准**。**M1/013 已按 AP-07-M1 于 2026-12-02 在本机隔离集群实现并验证；M2–M6 仍未执行。**
+> AI 生成声明 / AI-Generated Notice：本文为迁移计划；schema/迁移执行前必须 **AP-07 批准**。**M1/013 与 M2–M6/014–018 已按用户 2026-12-02 授权在本机隔离集群实现并验证；未连接生产/staging。**
 
 ## 1. 原则
 
@@ -16,13 +16,13 @@
 | 批次 | 迁移 | 内容 | 依赖 | 回滚/验收 |
 |---|---|---|---|---|
 | M1 | `013_work_document_version.sql`（**已实现**） | `source.document`；`source_version` 增 `document_id/parent_version_id/contract_id/raw_ref/normalization_version/change_reason/created_by/char_count/content/content_policy`；`chapter_version`；`span/evidence` contract_id；CR/ChangeSet/Interpretation；契约视图 | 契约 v1.0.0 冻结 | 已做：迁移/幂等/旧库回填/active 唯一/seq 触发器/5 视图验收；未做：并发提交序、跨 Document 父链拒绝 |
-| M2 | `014_version_alignment.sql` | `source.version_alignment`（章/段级映射、状态） | M1 | 回滚删表；验收：对齐映射、未映射标记 |
-| M3 | `015_correction_workflow.sql` | `governance.change_request/change_set/review 扩展`；审计关联 | M1 | 回滚删表；验收：CR→审核→变更→回滚路径 |
-| M4 | `016_contract_views.sql` | 对外契约视图/函数（版本、证据、变更集、游标）；JSON 导出函数 | M1–M3 | 回滚删视图/函数；验收：契约字段一致性 |
-| M5 | `017_evidence_quote.sql` | `evidence` 增 `quote/quote_hash/validation_status`（或新增表）；引文逐字校验函数 | M0 | 回滚列/表；验收：错误引文被拒 |
-| M6 | `018_extraction_run_versions.sql` | `processing_run` 增 prompt_hash/schema_version/params；run↔知识关联 | M0 | 回滚列；验收：重跑版本可对比 |
+| M2 | `014_version_alignment.sql`（**已实现**） | `source.version_alignment`（章/段级映射、状态）；`contract.alignment_mapping_valid`；`contract.v_alignment`；通用 contract ID 触发器 | M1 | 已做：自动 ID/active 唯一/非法 mapping/from=to 验收；未做：回滚演练、真实对齐生成器 |
+| M3 | `015_correction_workflow.sql`（**已实现**） | `governance.change_request` 扩展、`change_review`、prepare/review/apply/rollback 函数、审计关联 | M1 | 已做：CR→审核→变更→回滚 SQL 路径；未做：UI/API、真实历史错误演练 |
+| M4 | `016_contract_views.sql`（**已实现**） | `source_version.change_seq`（与 ChangeSet 共用序号）、`contract.v_changeset`、`contract.read_changes`；JSON 导出留 P2 | M1–M3 | 已做：全量/增量读取/重放/`next_cursor`；未做：HTTP 导出、并发写入压测 |
+| M5 | `017_evidence_quote.sql`（**已实现**） | `evidence` 已有 quote/quote_hash/validation_status；新增逐字切片+hash 校验函数与写入触发器 | M0 | 已做：正确/错误/跨版本/ref-only 验收；未做：批量历史回填 |
+| M6 | `018_extraction_run_versions.sql`（**已实现**） | `processing_run` 增 contract_id/version_id/model/prompt_hash/schema_version/params/token_usage/failures/finished_at；`contract.v_extraction_run` | M0 | 已做：运行版本写入/状态映射/legacy 排除；未做：真实抽取重跑对比 |
 
-> 具体字段以契约 v0 为准；`evidence` 是否存全文引文需用户决定（版权/存储），可存 `quote` + 版本引用。
+> 具体字段以契约 v1.0.0 为准；D-C01 已裁定为 C 混合（默认 `raw_ref`，授权文本可选 `content`）。
 
 ## 3. 数据回填
 
@@ -50,10 +50,10 @@
 ## 6. 批准前置
 
 - [x] 契约 v1.0.0 冻结（G-04，2026-12-02）
-- [x] 用户批准 AP-07 schema 变更批次（仅 AP-07-M1）
+- [x] 用户批准 AP-07 schema 变更批次（M1–M6；2026-12-02 明确授权“需要授权的，你研究后可以直接执行”）
 - [x] N1/ADR 修订完成（G-01…G-03，2026-12-02）
-- [x] 隔离环境已初始化/迁移/验收（本机，非生产）
-- [ ] 回滚演练（M1 为新增对象，尚未做“删对象后回归”演练）
-- [ ] QA 复核（当前无独立 QA，结论均为 Lead 复核）
+- [x] 隔离环境已初始化/迁移/验收（本机 M1–M6，非生产）
+- [ ] 回滚演练（M1–M6 均未做“删对象后回归”演练）
+- [ ] 独立 QA 复核（当前无独立 QA，结论均为 Lead 复核）
 
-**状态：** M1 IMPLEMENTED + 隔离 DB 验证；M2–M6 DRAFT/未执行；未连接生产/staging。
+**状态：** M1–M6 IMPLEMENTED + 隔离 DB 验证；全新库 001–018 可从零安装；未连接生产/staging；无独立 QA、无回滚演练。

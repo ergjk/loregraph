@@ -163,7 +163,8 @@
 | T-138 | **P0.1 契约工程化加固**：JSONL 批校验、Schema `$ref`/对象类型覆盖自检、CLI `check-schema`、负例扩充 | `DONE`（2026-12-02；契约 21 tests PASS；无 DDL） | T-137 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`docs/contracts/KNOWLEDGE_CONTRACT.md` §5.2 |
 | T-139 | **P0.2 M1 DDL 设计草案**：对象映射、表/约束/索引、回填顺序、active 唯一性、回滚、验收矩阵、AP-07 前置 | `DONE`（设计；后被 T-141 实现） | T-138 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md`；`docs/plans/KB_ACCEPTANCE_PLAN.md` |
 | T-140 | **DB-first 决策落笔与基线修订**：D-C01…D-C05 裁定、N1 v0.4.0、ADR-010（替代 ADR-008/修订 ADR-007）、契约冻结 v1.0.0、G-01…G-04 | `DONE`（2026-12-02；用户授权 Lead 决策；契约 FROZEN；无 DDL） | T-136 | `docs/decisions/DB_KB_DECISIONS_20261202.md`；`docs/product/N1_PRODUCT_REQUIREMENTS.md`；`docs/decisions/ADR/ADR-010-db-first-authoritative-kb.md`；`docs/contracts/KNOWLEDGE_CONTRACT.md` |
-| T-141 | **M1/013 实现与隔离验证**：document/chapter_version/CR/ChangeSet/Interpretation、content policy、提交可见 seq、回填/幂等/负例测试 | `DONE`（2026-12-02；仅本机隔离库；`MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 未执行） | T-140 | `migrations/013_work_document_version.sql`；`tests/pg/M1-01.sql`；`tests/pg/M1-02_*.sql`；`docs/plans/DB_FIRST_M1_DDL_DRAFT.md` |
+| T-141 | **M1/013 实现与隔离验证**：document/chapter_version/CR/ChangeSet/Interpretation、content policy、提交可见 seq、回填/幂等/负例测试 | `DONE`（2026-12-02；仅本机隔离库；`MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 由 T-142 完成） | T-140 | `migrations/013_work_document_version.sql`；`tests/pg/M1-01.sql`；`tests/pg/M1-02_*.sql`；`docs/plans/DB_FIRST_M1_DDL_DRAFT.md` |
+| T-142 | **M2–M6/014–018 实现与隔离验收**：版本对齐、CR/review/apply/rollback、变更游标、引文校验、抽取运行版本；全新库安装与六项 SQL 验收 | `DONE`（2026-12-02；仅本机隔离；六项 `*_ACCEPTANCE_OK`；全新库 001–018 `MIGRATIONS_OK`；无回滚/并发/独立 QA） | T-141 | `migrations/014`–`018`；`tests/pg/M2-01`–`M6-01`；`artifacts/evidence/DB_FIRST/M2_M6_ACCEPTANCE_20261202.md` |
 
 ## 3. 新任务登记格式
 

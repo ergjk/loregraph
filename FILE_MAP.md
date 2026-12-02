@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**295 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 302）
+## 2. 当前实际存在的文件登记（**306 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 313）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `089CF3F94AB0D948215CA0F943B1ADDEFDA470817EB8C591775F64A450C793C3`（48,488 B / 355 行，2026-12-02 DB-first M1 收尾；历史 `DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
+| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `44E8B94781D109E19AEFF5C75B1695D90D9F84BB763AB677946222A7A765508B`（49,135 B / 355 行，2026-12-02 DB-first M1–M6 收尾；历史 `DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -320,15 +320,15 @@
 | 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `04E02ACB89C8359A508C559A17CFFE1275F3DBED99F1665EE8FD0CD853972CFF`（8228 B / 65 行） |
 | 265 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 产品方向决策记录（DB-first 知识库） | `docs\decisions/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `914D14594D21E2889E4405A07C60A8EC7320EA15A851852F908F7A6458DAC7CD`（5426 B / 91 行） |
 | 266 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | DB-first 路线图（P0–P4） | `docs\plans/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `4BB85C686E45DCC18F9B20C014E58584686086C57C52DB15B97539AA7A1CEAFB`（5275 B / 93 行） |
-| 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v1.0.0（FROZEN） | `docs\contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定）** | DB-first P0；SHA256 `AB87017A2F4F9390EA230176A820C5E6DE686BB42A616EC50EF375B7349A52D3`（13,006 B / 210 行） |
+| 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v1.0.0（FROZEN） | `docs\contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定）** | DB-first P0；SHA256 `545B44B6B1512E2777BE2117787B623DE6270EEF54EC0C5E6D4E928E91C24391`（13,195 B / 212 行） |
 | 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3912 B / 75 行） |
 | 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `3F9AB8C13DE9726DE325DDB44ABE7D3E1BA8E9FECDFFF91F7EDC73C4BB04F784`（3416 B / 58 行） |
 | 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3107 B / 53 行） |
-| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-02；M1 已执行，T1–T8 状态映射）** | DB-first P0/P0.2；SHA256 `047839A5E5E81484EA50A8C21461A6D3F37A46231DA68A377A19D1D559C71BBB`（4,579 B / 76 行） |
-| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-02；G-01…G-04 批准/冻结，AP-07 仅 M1）** | DB-first P0.2；SHA256 `1369CE3061117E6491F0F389DE39D348374047045D202FFF57780150760DFA42`（3,709 B / 48 行） |
+| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-02；M1–M6 已执行，T1–T8 状态映射）** | DB-first P0/P0.2/P0.3；SHA256 `315E480EB35B453ECD70FE05050FBBF10236D71F58895FA97ACEEE2DD0C42BCD`（5,484 B / 85 行） |
+| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-02；G-01…G-04 批准/冻结，AP-07 M1–M6 已隔离执行）** | DB-first P0.2；SHA256 `2AFEF167FA7CC97EBE3995A7F160A897CABAFF1E7F8F1C999063CD2C99C95238`（4,070 B / 49 行） |
 | 273 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | Prior art 调研 | `docs\research/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `0352D51327583825A3020D60B03FF59369C419EB171938BEAC2E0857EFD768D6`（4503 B / 67 行） |
 | 274 | `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` | G-01/G-02/G-03 基线修订提案（已批准并应用；历史记录） | `docs/decisions/` | 同 | **APPROVED & APPLIED（2026-12-02；N1 v0.4.0 + ADR-010 已落笔）** | DB-first P0；SHA256 `1A958E6E46E0D231F046BEB6D58547DA7DC0190352EAE9655E6AB9FC58836181`（10,990 B / 158 行） |
-| 275 | `docs/contracts/CONTRACT_V0_REVIEW.md` | G-04 知识契约 v0 评审包（自审，非独立） | `docs/contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定；G-09 独立复核仍缺）** | DB-first P0；SHA256 `E792D7152F4ECE90DA2E329F72E2B13DCF261ADF3AA8B237695C37C0BB8DD1DD`（10,860 B / 129 行） |
+| 275 | `docs/contracts/CONTRACT_V0_REVIEW.md` | G-04 知识契约 v0 评审包（自审，非独立） | `docs/contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定；G-09 独立复核仍缺）** | DB-first P0；SHA256 `B3DFB6F495CEEDC1AE4A353773AC52E3ABDD5E27B342579ED431F40D08C3F8B0`（10,967 B / 129 行） |
 | 276 | `artifacts/evidence/DB_FIRST/DB_KB_PROPOSAL_VERIFY_20261202.md` | G-01…G-04 提案/评审验证证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02）** | DB-first P0；SHA256 `FBD62FCF771B9F785E5E601A659B84DD4A3735AA09982DFD2E95FB8AD10EFB24`（3,151 B / 47 行） |
 | 277 | `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md` | DB-first 长期计划深度研究 | `docs/plans/` | 同 | **DRAFT（2026-12-02；待用户批准）** | DB-first P0；SHA256 `1BEC39843F039C5D33ED118F0374FADF643DD69E11CE98ED1555D009BA5BC53C`（22,695 B / 247 行） |
 | 278 | `docs/contracts/KB_CONTRACT_SCHEMA.json` | 知识契约 JSON Schema 2020-12 | `docs\contracts/` | 同 | **FROZEN（2026-12-02；contract_version=1.0.0）** | DB-first P0.1；SHA256 `A8A3D4D3FAE9751F...`（23,942 B / 1,066 行） |
@@ -339,10 +339,10 @@
 | 283 | `tests/fixtures/contracts/valid_evidence.json` | 契约正例：Evidence + 原文切片 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `870FC476D784FC86A30F0427296C753E5CC75BE001B1625A84CA3F3D7D6E14A8`（356 B / 13 行） |
 | 284 | `artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` | P0.1 Schema/校验器验证证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；契约 13 tests PASS）** | DB-first P0.1；SHA256 `91A4C68BE2843CF1FD9272CE30EC56EDF0CB199BE1E6559943D9597BBE8EF0B2`（3,119 B / 56 行） |
 | 285 | `docs/plans/TODAY_PLAN_20261202.md` | 2026-12-02 今日计划与执行记录 | `docs/plans/` | 同 | **已落地（2026-12-02；DONE）** | 今日范围/完成标准/结果；SHA256 `A67BC8419C663E24463146183B2F1BFCDE8744DA8F290EA32B1322CF239B9338`（4,445 B / 74 行） |
-| 286 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md` | M1 DDL 实现记录与差异（已实现，仅隔离验证） | `docs\plans/` | 同 | **IMPLEMENTED（2026-12-02；M1/013 已执行；M2–M6 未执行）** | DB-first P0.2；SHA256 `ECA275347550694ED7BACBE61EC44F9ED3DAEF58298EE38F6A955A80EF07C0AF`（17,817 B / 351 行） |
+| 286 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md` | M1 DDL 实现记录与差异（已实现，仅隔离验证） | `docs\plans/` | 同 | **IMPLEMENTED（2026-12-02；M1/013 已执行；M2–M6 见 014–018）** | DB-first P0.2；SHA256 `BED00BB387E2B1491AED82517AF8A28B21A55F7507474247CFCCF713D3ADA90D`（17,947 B / 351 行） |
 | 287 | `artifacts/evidence/DB_FIRST/P0_2_M1_DDL_DRAFT_20261202.md` | P0.2 契约加固/M1 草案验证证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；49 tests PASS）** | DB-first P0.2；SHA256 `C49C406CD8561B1304EECEB3995E68AE2775CBAA6FC1BA878086936CDD9911D0`（3,370 B / 89 行） |
 
-| 288 | `docs/decisions/DB_KB_DECISIONS_20261202.md` | DB-first 决策记录 D-C01…D-C05 + G-01…G-04 + AP-07-M1 | `docs/decisions/` | 同 | **APPROVED（2026-12-02；Lead 按用户授权裁定）** | DB-first P0；SHA256 `9E0DD785156302A7BD804244BF9A4C367DAD254DCA2C809D93A0321B166387D1`（10,848 B / 177 行） |
+| 288 | `docs/decisions/DB_KB_DECISIONS_20261202.md` | DB-first 决策记录 D-C01…D-C05 + G-01…G-04 + AP-07-M1 | `docs/decisions/` | 同 | **APPROVED（2026-12-02；Lead 按用户授权裁定）** | DB-first P0；SHA256 `2F69D31FBDCFA0868FA52394C965BA4DB1B52ACDA26E62ACAC6D001A8CCA2883`（11,704 B / 188 行） |
 | 289 | `docs/decisions/ADR/ADR-010-db-first-authoritative-kb.md` | ADR-010：PG 唯一权威/契约优先/四层版本 | `docs/decisions/ADR/` | 同 | **Accepted（2026-12-02；替代 ADR-008、修订 ADR-007）** | DB-first P0；SHA256 `D7019A8826750EE61056D0471A6CC4C811BD07095E7F588B857F8B4CD4D87FAB`（5,199 B / 104 行） |
 | 290 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.3_applied.md` | N1 v0.3 已应用版归档（修订前基线） | `docs/product/` | 同 | **已归档（只读；2026-12-02）** | 历史基线；SHA256 `229CB4F7E7A3CE101E89FBC59CEB33748FBCC1FEDB7705EBF82F67937F813A03`（31,121 B / 306 行） |
 | 291 | `migrations/013_work_document_version.sql` | M1：document/version/chapter_version/CR/ChangeSet/Interpretation/契约视图 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用于本机隔离库）** | DB-first M1；SHA256 `2F6E916E862F8B3D6F47C205DBE7192B343E3017F3B4BAE1D3ABBCA80381F211`（14,632 B / 355 行） |
@@ -350,8 +350,19 @@
 | 293 | `tests/pg/M1-02_legacy_setup.sql` | 旧库 013 前夹具（重复 active/无 quote） | `tests/pg/` | 同 | **已落地（2026-12-02）** | M1 回填；SHA256 `9F647026452490CE475E4EA1A28A84F203B22D8D837443BBE3596F240DF33B51`（1,243 B / 27 行） |
 | 294 | `tests/pg/M1-02_verify.sql` | 旧库回填/预清理验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M1_LEGACY_OK`）** | M1 回填；SHA256 `1EBD27C23078877F75AB7B717DAAE67C08E711FC6C6FC88061DD303EA348D462`（1,670 B / 40 行） |
 | 295 | `artifacts/evidence/DB_FIRST/M1_013_ACCEPTANCE_20261202.md` | M1/013 隔离验收证据（命令/输出/限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；VERIFIED 限定范围）** | DB-first M1；SHA256 `9704EA7E8313FFF1E5621AD6EA7D3B15D239A83915B1412D07BA6BB5B5BAEEDF`（5,596 B / 125 行） |
+| 296 | `migrations/014_version_alignment.sql` | M2：版本对齐表/校验/视图/通用 contract_id 触发器 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用于本机隔离库）** | DB-first M2；SHA256 `E0EAA910D0BF70CCA0C777ED50B9233981F573CDDD444AE7A0E53761149E6F62`（5,563 B / 132 行） |
+| 297 | `migrations/015_correction_workflow.sql` | M3：ChangeRequest/review/apply/rollback | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用）** | DB-first M3；SHA256 `E681CF7274CCE98F4F958FE8F6FFC55C93F4615C497F3E220D9B637D3C17D496`（8,272 B / 234 行） |
+| 298 | `migrations/016_contract_views.sql` | M4：ChangeSet/源版本共享 seq、read_changes 游标、视图 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用）** | DB-first M4；SHA256 `0AF0CB9A6E090F60E2A1C2A72FC33923A275C75779F8CB052AA7E01E78E30C29`（3,471 B / 101 行） |
+| 299 | `migrations/017_evidence_quote.sql` | M5：证据逐字校验/quote_hash/触发器 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用）** | DB-first M5；SHA256 `078E51461408AA34B07D9A8CD2C0DFAC6E4F59B72A4A4E59E2BF9E25EDE2E11E`（2,504 B / 81 行） |
+| 300 | `migrations/018_extraction_run_versions.sql` | M6：抽取运行版本账/视图/状态函数 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用）** | DB-first M6；SHA256 `FFEC27D22861B2DD0480600DB1544A1FC9C4C903E92A38963F94BFAF061C2699`（2,484 B / 67 行） |
+| 301 | `tests/pg/M2-01.sql` | M2 版本对齐验收（自动 ID/非法映射/active 唯一） | `tests/pg/` | 同 | **已落地（2026-12-02；`M2_ACCEPTANCE_OK`）** | M2 验收；SHA256 `AE74BA047B080FA223B072C216625D627046F73D7D4F55807452A55993E71FF3`（3,315 B / 86 行） |
+| 302 | `tests/pg/M3-01.sql` | M3 CR→审核→应用→回滚验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M3_ACCEPTANCE_OK`）** | M3 验收；SHA256 `915C000418AC3D32513F9C73C173E00D5A58CBA576DFEB8EEE4372385E123E22`（3,658 B / 100 行） |
+| 303 | `tests/pg/M4-01.sql` | M4 变更游标/增量/重放验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M4_ACCEPTANCE_OK`）** | M4 验收；SHA256 `2103F04CC2E75E92A6EAC0D6627D7EE5AC7D2A51BF175DE3F3E37E70744E0200`（3,895 B / 103 行） |
+| 304 | `tests/pg/M5-01.sql` | M5 引文逐字校验正反例验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M5_ACCEPTANCE_OK`）** | M5 验收；SHA256 `502C944150BE12AD458D5024C8422740FAF048E6A0D8ABE8F675DC8C00DC5DC7`（3,517 B / 103 行） |
+| 305 | `tests/pg/M6-01.sql` | M6 抽取运行状态/视图验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M6_ACCEPTANCE_OK`）** | M6 验收；SHA256 `49370FDCF2C9A94BD7024C6F24F567910284E750F68DE44660E54A23DA7416D6`（2,436 B / 68 行） |
+| 306 | `artifacts/evidence/DB_FIRST/M2_M6_ACCEPTANCE_20261202.md` | M2–M6 隔离验收证据（命令/输出/限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；VERIFIED 限定范围）** | DB-first M2–M6；SHA256 `96FF85A141F2A63D6CDEFA87997A086C59E7717AC980183C2A4778BF51686B69`（4,625 B / 89 行） |
 
-> 统计时点：2026-12-02。登记 **295**；磁盘 **302** = 登记 295 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-02。登记 **306**；磁盘 **313** = 登记 306 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -460,3 +471,4 @@
 | 2026-12-02 | **长期研究 + P0.1 契约工具**：新增 #277 长期研究、#278 Schema、#279 校验器、#280 契约测试、#281–#283 夹具、#284 P0.1 证据；登记 284、磁盘 291；13 项测试 PASS；未提交 | 用户 m01773“做好长期计划的深度研究，并启动计划” |
 | 2026-12-02 | **P0.1 加固 + P0.2 M1 DDL 草案（今日计划）**：新增 #285 今日计划、#286 M1 DDL 草案、#287 P0.2 证据；#1/#267/#271/#272/#279/#280 更新；契约 18 tests、全量 49 tests PASS；登记 287、磁盘 294；未执行 DDL/未改 migrations/未申请 AP-07；完成 Git 后提交 | 用户 m02064“明确今日计划并全部完成” |
 | 2026-12-02 | **DB-first 决策落笔 + M1/013 实现验证**：新增 #288 决策、#289 ADR-010、#290 N1 v0.3 归档、#291 迁移 013、#292–#294 M1 测试、#295 M1 证据；#267/#271/#272/#275/#278–#280/#286 更新；契约 21 tests、全量 52 tests PASS；登记 295、磁盘 302；仅本机隔离库；M2–M6 未执行 | 用户 m02460（全面研究后决定并完成） |
+| 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：新增 #296–#300 迁移 014–018、#301–#305 M2–M6 验收、#306 M2–M6 证据；#1/#267/#271/#272/#275/#286/#288 更新；六项 `*_ACCEPTANCE_OK`、全新库 001–018 `MIGRATIONS_OK`、全量 52 tests；登记 306、磁盘 313；未回滚/并发/独立 QA、未提交 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |

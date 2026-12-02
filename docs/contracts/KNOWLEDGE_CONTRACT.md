@@ -84,7 +84,7 @@ Event    { "id":"evt_x", "work_id":wrk, "event_type":enum(event_type)?,
            "label":str, "participants":[ent], "time_ref":str?, "narrative_order":int?,
            "evidence_ids":[evd], "status":enum(candidate|accepted|superseded),
            "revision":int }
-Alignment{ "id":"aln_x", "from_version":ver, "to_version":ver, "kind":enum(chapter|span|tokens),
+Alignment{ "id":"aln_x", "from_version":ver, "to_version":ver, "kind":enum(chapter|span),
            "mapping":[{"from":{"start","end"},"to":{"start","end"},"status":enum(mapped|unmapped|conflict)}],
            "created_at":ts }
 Interpretation { "id":"int_x", "work_id":wrk, "claim":str, "about_refs":[asr|evt|ver],
@@ -207,4 +207,6 @@ python -m unittest tests.unit.test_contract -v
 | 0.1.1 | 2026-12-02 | G-04 自审修订：证据引用统一、`span` 校验、`evidence_status`、Event/Interpretation 状态完整、ID 补 `int_`、ChangeRequest 最小操作集、ChangeSet/Cursor `seq`、envelope、错误码、半开区间、`work_date/recorded_at`、词表版本 |
 | 1.0.0 | 2026-12-02 | **冻结**：D-C01…D-C05 裁定；SourceVersion `content/content_policy`；Alignment 移除 token 级；ChangeSet/Cursor 提交可见序约束；Schema/validator 升 1.0.0（21 tests） |
 
-**状态：** FROZEN v1.0.0；已由用户授权决策；G-09 独立复核尚未建立；DDL 仅在 M1/013 本机隔离范围获批。
+**状态：** FROZEN v1.0.0；已由用户授权决策；G-09 独立复核尚未建立；DDL 已在 M1–M6 本机隔离范围执行并验证。
+
+> 文档勘误（2026-12-02）：§3 `Alignment.kind` 曾残留 `tokens` 笔误；冻结 Schema 与 D-C03 一直是 `chapter|span`。本处已同步，不改变契约语义或版本。
