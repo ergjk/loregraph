@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0（数据契约与版本模型）**：P0.1 契约 Schema/校验器已实现（18 项测试 PASS）；P0.2 M1 DDL 设计草案已起草（未执行）；G-01…G-04 待用户批准/确认；**未进入 schema 迁移/DDL** |
 | 任务 ID | T-134（基线修订提案 G-01/G-02/G-03）、T-135（契约 v0 评审 G-04）、T-136（长期计划深度研究）、T-137（P0.1 Schema/校验器）、T-138（契约加固）、T-139（M1 DDL 草案）；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；`origin` 已同步至 `aa26b0f`（本轮 P0.2 提交，工作区 clean） |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；`origin` 已同步（本轮 P0.2 主提交 `aa26b0f`，收尾提交以 `git log -1` 为准；工作区 clean） |
 | 状态 | N1 出口验收已 PASS（历史）；N4–N9 收口；2026-11-30 用户确认方向调整为 DB-first 长文本知识库 + AI 接口；契约 DRAFT v0.1.1；P0.1/P0.2 工具与设计 DONE |
 | 当前门禁 | **等待用户批准 G-01…G-03、确认 G-04 的 D-C01…D-C05、批准长期路线图**；未获批准不得修改已批准基线/ADR/契约或做 DDL |
 
@@ -33,7 +33,7 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | **`aa26b0f`**（main；2026-12-02 P0.2 提交，已推送；此前 `ec58dec`） | `git rev-parse --short HEAD` |
+| HEAD | **本轮收尾提交**（main；P0.2 主提交 `aa26b0f`；当前以 `git log -1` 为准；此前 `ec58dec`） | `git rev-parse --short HEAD` |
 | 工作区 | **287 个受管文件**；磁盘 294 = 287 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `Select-String FILE_MAP` + `Get-ChildItem`（precommit_check） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
