@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M DECISIONS.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/README.md\n M docs/contracts/CONTRACT_V0_REVIEW.md\n M docs/contracts/KB_CONTRACT_SCHEMA.json\n M docs/contracts/KNOWLEDGE_CONTRACT.md\n M docs/decisions/ADR/ADR-007-hybrid-route-pg-candidate.md\n M docs/decisions/ADR/ADR-008-reader-first-rks-spoiler-semantics.md\n M docs/decisions/ADR/README.md\n M docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md\n M docs/plans/DB_FIRST_GATES.md\n M docs/plans/DB_FIRST_KB_ROADMAP.md\n M docs/plans/DB_FIRST_M1_DDL_DRAFT.md\n M docs/plans/DB_FIRST_MIGRATION_PLAN.md\n M docs/plans/KB_ACCEPTANCE_PLAN.md\n M docs/product/N1_PRODUCT_REQUIREMENTS.md\n M scripts/harness/pg_local_acceptance.ps1\n M src/loregraph/contract.py\n M tests/fixtures/contracts/invalid_accepted_pending.json\n M tests/fixtures/contracts/valid_assertion.json\n M tests/fixtures/contracts/valid_evidence.json\n M tests/unit/test_contract.py\n?? artifacts/evidence/DB_FIRST/M1_013_ACCEPTANCE_20261202.md\n?? docs/decisions/ADR/ADR-010-db-first-authoritative-kb.md\n?? docs/decisions/DB_KB_DECISIONS_20261202.md\n?? docs/product/N1_PRODUCT_REQUIREMENTS_v0.3_applied.md\n?? migrations/013_work_document_version.sql\n?? tests/pg/M1-01.sql\n?? tests/pg/M1-02_legacy_setup.sql\n?? tests/pg/M1-02_verify.sql",
+  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "d178b06 feat(db-first): freeze contract v1.0.0 and verify M1/013",
     "9e97183 docs(state): finalize P0.2 closure",
     "1af3c11 chore(evidence): refresh release check output",
     "667095f docs(state): record P0.2 commit aa26b0f",
     "aa26b0f docs(db-first): P0.2 M1 DDL draft and contract hardening",
     "ec58dec docs(prep): DB-first contract, versioning model, migration/UI/acceptance plans, gates and prior art",
     "ec939ee docs(direction): DB-first long-text knowledge base + AI interface contract (user-confirmed 2026-11-30)",
-    "a52e1dc docs(research): add long-term research/tech-accumulation index (R-001..R-014)",
-    "1b8560e docs(research): value assessment of prior wiki-compiler project (reference only)"
+    "a52e1dc docs(research): add long-term research/tech-accumulation index (R-001..R-014)"
   ],
-  "tracked_files": 294,
+  "tracked_files": 302,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

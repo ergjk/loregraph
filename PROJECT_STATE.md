@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；**M1/013 已实现并在本机隔离 PostgreSQL 验证**；M2–M6 未执行；无生产/staging 连接 |
 | 任务 ID | T-140（决策落笔/基线修订/契约冻结）、T-141（M1/013 实现与隔离验证）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `9e97183`；本轮 013/M1 与决策文档**尚未提交**；origin 上次同步为 `9e97183` |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；内容提交 `d178b06`；本轮 013/M1 与决策文档已提交；收尾状态提交紧随 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1 已落笔；**质量与 M2–M6 未验收** |
 | 当前门禁 | **M2–M6 需新的 AP-07 批准**；G-09 独立 QA 仍缺；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `9e97183`（main；本轮 013/M1、决策与台账改动尚未提交） | `git rev-parse --short HEAD` |
-| 工作区 | **本轮新增/修改待提交**；当前应登记 **295 个受管文件**，磁盘 **302** = 295 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-02 PASS） |
+| HEAD | 内容提交 `d178b06`（main；其后为收尾状态提交） | `git rev-parse --short HEAD` |
+| 工作区 | 本轮内容已提交 `d178b06`；登记 **295 个受管文件**，磁盘 **302** = 295 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-02 PASS） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -281,12 +281,12 @@
 |---|---|
 | 当前阶段 | **DB-first P0 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1/013 已实现并在本机隔离库验证；M2–M6 未执行 |
 | 最近完成 | **2026-12-02**：D-C01…D-C05 裁定；N1 v0.4.0；ADR-010（替代 ADR-008、修订 ADR-007）；契约 v1.0.0 + 21 tests；M1/013（`MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`）；全量 52 tests PASS；precommit PASS；证据 `artifacts/evidence/DB_FIRST/M1_013_ACCEPTANCE_20261202.md` |
-| ready-set | 提交/推送本轮改动 → 补 M1 回滚演练/并发 seq/跨文档父链（BL-027）→ 设计 M2/M3 并另行申请 AP-07；外部项 staging/金标准/CI scope/G-09 并行 |
+| ready-set | 补 BL-027：M1 回滚演练/并发 seq/跨文档父链 → 设计 M2/M3 并另行申请 AP-07；外部项 staging/金标准/CI scope/G-09 并行 |
 | 阻塞与待裁决 | M2–M6 需新 AP-07；G-09 独立 QA 缺失；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
 | 下一步 | 完成 Git 提交/推送与收盘报告；**不启动 M2–M6**；不连接生产/staging；不把隔离验收表述为生产/质量验收 |
 
 ### 立即（当前）
-1. 提交并推送本轮决策/契约/M1/台账改动；核对 `git status` 与 `origin/main`。
+1. 核对 `origin/main` 与内容提交 `d178b06` 一致；工作区 clean。
 2. 补 BL-027：M1 回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝；无独立 QA 时只写 Lead 复核。
 3. M2–M6 仅做设计/申请材料；未获新 AP-07 前不写 DDL。
 4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
@@ -351,3 +351,4 @@
 | 2026-12-02 | **P0.1 加固 + P0.2 M1 DDL 设计（今日计划）**：契约新增 JSONL 批校验/`check-schema`/Schema 结构自检，18 tests PASS；新增 `DB_FIRST_M1_DDL_DRAFT.md`（Work/Document/Version/Chapter/Span/Evidence/CR/ChangeSet/Interpretation 映射、回填/回滚/验收矩阵；**未执行、未改 migrations、未申请 AP-07**）；新增 `TODAY_PLAN_20261202.md`；TASKS T-138/T-139、BACKLOG BL-026、验收/门禁/状态同步；**无 DDL/迁移/依赖/生产连接；提交 `aa26b0f` 已推送** | 用户 m02064“明确今日计划并全部完成” |
 | 2026-12-02 | **DB-first 决策落笔与契约冻结（G-01…G-04）**：D-C01=C、D-C02=A、D-C03=A、D-C04=A（提交可见序）、D-C05=A；N1 v0.4.0 应用（v0.3 归档）；ADR-010 Accepted（替代 ADR-008、修订 ADR-007）；契约 v1.0.0 FROZEN + 21 tests；同步 DECISIONS/门禁/路线图/验收；**无 DDL/依赖/生产连接；未提交** | 用户 m02460（全面研究后决定并完成） |
 | 2026-12-02 | **M1/013 实现与隔离验证**：新增 `migrations/013_work_document_version.sql`、`tests/pg/M1-01.sql`、`M1-02_legacy_*`；本机隔离 PG 18.6 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；全量 52 tests PASS；precommit PASS（295/302）；证据 `M1_013_ACCEPTANCE_20261202.md`；**M2–M6 未执行、生产/staging 未连接、无独立 QA；未提交** | AP-07-M1（用户 2026-12-02 授权） |
+| 2026-12-02 | **DB-first 决策/契约/M1 收尾提交**：内容提交 `d178b06`（35 files，+2,486/−413）：N1 v0.4.0、ADR-010、契约 v1.0.0、契约工具/M1/013、pg 测试、证据与台账；`precommit` PASS（295/302）；工作区 clean；**M2–M6 仍需新 AP-07；G-09 独立 QA 仍缺** | 用户 m02460；G-01…G-05 |
