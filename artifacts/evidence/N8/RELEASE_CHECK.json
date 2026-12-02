@@ -17,14 +17,14 @@
     "n9-done"
   ],
   "git_log": [
+    "0e10ccf docs(state): record M2-M6 isolated acceptance",
     "024c799 feat(db-first): implement M2-M6 migrations and isolated acceptance",
     "7205005 docs(state): finalize DB-first HEAD references",
     "3159931 docs(state): record DB-first M1 closure",
     "d178b06 feat(db-first): freeze contract v1.0.0 and verify M1/013",
     "9e97183 docs(state): finalize P0.2 closure",
     "1af3c11 chore(evidence): refresh release check output",
-    "667095f docs(state): record P0.2 commit aa26b0f",
-    "aa26b0f docs(db-first): P0.2 M1 DDL draft and contract hardening"
+    "667095f docs(state): record P0.2 commit aa26b0f"
   ],
   "tracked_files": 313,
   "secret_hits": [],
