@@ -173,6 +173,7 @@
 | T-148 | **BL-027e 物理 PITR 演练**：独立临时集群开启 WAL 归档，`pg_basebackup` 后记录目标时间、插入标记、切 WAL，恢复到目标时间并验证后置标记被排除；清理临时集群 | `DONE`（2026-12-03；`PITR_VERIFIED`；恢复库仅 `before`，`count=1/max_id=1`；仅本机隔离，不含跨机/RTO/生产） | T-147 | `artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md` |
 | T-149 | **BL-027f 019 down-path**：新增 `migrations/rollback/019_parent_document_guard_down.sql` 与临时库测试脚本；安装 001–019 → down → 跨 Document 允许 → 重装 019 → guard 恢复 | `DONE`（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`；仅 019，不含 013–018 down/数据逆向；临时库已清理） | T-148 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` |
 | T-150 | **P2 只读契约导出切片**：`src/loregraph/contract_export.py` 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 为契约 v1.0.0 JSONL，并由 `loregraph.contract` 逐行校验；新增单测与 `P2-01_export.ps1` | `DONE`（2026-12-03；`P2_EXPORT_OK objects=17`；`lg_p1_align`；Assertion 未导出；无分页/鉴权/HTTP/生产） | T-149 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` |
+| T-151 | **P2 本机只读契约 HTTP API**：`src/loregraph/contract_api.py` 提供 `/health`、`/objects` 分页、`/objects/<id>`、`/changes`；复用导出器与契约校验；新增 6 单测与 `P2-02_api.ps1` | `DONE`（2026-12-03；`P2_API_OK objects=8 pages=3 changes=2`；仅 loopback、无鉴权、无生产） | T-150 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` |
 
 ## 3. 新任务登记格式
 

@@ -49,7 +49,7 @@
 | 验收 | 外部脚本可按契约读取实体/断言/证据/版本/变更；证据可追溯到原文版本+字符区间+引文；契约测试通过 |
 | 不做 | 不做公网/多租户；不在接口层重定义语义 |
 
-> 2026-12-03 现状：只读 JSONL 导出器 `src/loregraph/contract_export.py` 已实现，导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet，17 个对象逐行通过契约校验（`P2_EXPORT_OK`）；Assertion/Event/Interpretation/ExtractionRun、分页/游标、鉴权、HTTP 未做，Assertion 缺 contract_id/work_id。P2 标 `PARTIAL`（只读导出 DONE）。
+> 2026-12-03 现状：只读 JSONL 导出器 `src/loregraph/contract_export.py` 已实现，导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet，17 个对象逐行通过契约校验（`P2_EXPORT_OK`）；Assertion/Event/Interpretation/ExtractionRun、分页/游标、鉴权、HTTP 未做，Assertion 缺 contract_id/work_id。P2 标 `PARTIAL`（只读导出 + 本机只读 HTTP API DONE；无鉴权/生产化，Assertion 等未导出）。
 
 ### P3 质量与实体归一（支撑"可维护"）
 

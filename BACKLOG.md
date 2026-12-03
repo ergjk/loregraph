@@ -46,7 +46,7 @@
 | BL-026 | **M1/013 已实现并隔离验证** | P1 | `DONE`（2026-12-02；仅本机隔离） | T-141 / `DB_FIRST_M1_DDL_DRAFT.md` | AP-07-M1；契约 v1.0.0 | 已执行 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 另批 | 迁移在隔离库通过；无生产连接 |
 | BL-027 | **M1–M6 残留验证**：回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝、独立 QA（G-09） | P1 | `PARTIAL`（2026-12-03：并发探针 PASS；fresh QA 完成 `PASS WITH ISSUES`，F1/F2 已修；逻辑备份/恢复演练 PASS；019 跨 Document/自父/父缺失 DB 约束 PASS；物理 PITR 时间点恢复 PASS；019 down-path PASS；013–018 down/完整 G-09 仍缺） | T-141/T-142/T-143/T-144/T-145/T-146/T-147/T-148/T-149 | 无（可只读/隔离） | 013–018 down 评估/G-09；不扩大 DDL 除非批准 | 剩余项均有命令/退出码或明确 BLOCKED |
 | BL-028 | **P1 端到端闭环**：真实 v1→v2 导入与章级自动对齐已做；剩余同版本真实重跑/计费、真实历史错误 UI/API、原文不可变负例、完整审计链 | P1 | `PARTIAL`（2026-12-03：导入/幂等/CR/自动章级对齐/QA 修复 DONE） | 路线图 P1 / 验收 T1/T2/T4/T5 | M2–M4 原语与 P1 导入已具备；真实重跑/UI/API 未做 | 先补真实重跑；不新增 schema 除非批准 | 验收计划 T2/T4/T5 至少各一项端到端证据；T8 并发冲突 |
-| BL-029 | **P2 只读契约导出**：JSONL 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 已做；Assertion/Event/Interpretation/ExtractionRun 映射、分页/游标、稳定排序、鉴权、HTTP、错误码未做 | P2 | `PARTIAL`（2026-12-03：只读导出 DONE） | 路线图 P2 / T-150 | `contract_export.py` + 17 对象校验通过 | 先补 Assertion 契约映射与游标分页；不新增 schema 除非批准 | 外部脚本可稳定读取全部契约对象并过负例；不暴露公网 |
+| BL-029 | **P2 只读契约导出/API**：JSONL 导出与 loopback HTTP API（分页/cursor/changes）已做；Assertion/Event/Interpretation/ExtractionRun 映射、鉴权、HTTP 生产化、错误码/限流未做 | P2 | `PARTIAL`（2026-12-03：导出 + 本机 API DONE） | 路线图 P2 / T-150/T-151 | 17 对象校验 + `P2_EXPORT_OK`/`P2_API_OK` | 先补 Assertion 契约映射；不新增 schema 除非批准 | 外部脚本可稳定读取全部契约对象并过负例；不暴露公网 |
 
 ## 2. 使用规则
 

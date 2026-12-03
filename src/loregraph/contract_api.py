@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Local read-only HTTP API for the LoreGraph contract v1.0.0 objects.
+
+This is a P2 vertical slice.  It serves only localhost, performs only SELECTs,
+and reuses the same queries and contract validation as ``contract_export``.
+It is not an authentication boundary and is not safe to expose publicly.
+
+Endpoints:
+    GET /health
+    GET /objects?type=Work&limit=50&cursor=...
+    GET /objects/<contract-id>
+    GET /changes?since=0&limit=50
+
+Usage:
+    python src/loregraph/contract_api.py --database lg_p1_align
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+_SRC = Path(__file__).resolve().parents[1]
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+from loregraph.contract_export import (
+    CONTRACT_VERSION,
+    ExportError,
+    _psql_json,
+    export,
+    validate_envelopes,
+)
+
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 8791
+DEFAULT_LIMIT = 50
+MAX_LIMIT = 200
+
+
+def encode_cursor(object_type: str, object_id: str) -> str:
+    raw = f"{object_type}\0{object_id}".encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+
+
+def decode_cursor(cursor: str) -> tuple[str, str]:
+    if not cursor or len(cursor) > 512:
+        raise ValueError("invalid cursor")
+    padded = cursor + "=" * (-len(cursor) % 4)
+    try:
+        raw = base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8")
+    except Exception as exc:  # binascii/Unicode errors are all client errors
+        raise ValueError("invalid cursor") from exc
+    if "\0" not in raw:
+        raise ValueError("invalid cursor")
+    object_type, object_id = raw.split("\0", 1)
+    if not object_type or not object_id:
+        raise ValueError("invalid cursor")
+    return object_type, object_id
+
+
+def page_objects(
+    envelopes: list[dict[str, Any]],
+    object_type: str | None = None,
+    limit: int = DEFAULT_LIMIT,
+    cursor: str | None = None,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Return one stable page and an opaque continuation cursor.
+
+    Ordering is by (object_type, object_id); the cursor contains that pair so
+    callers can resume even when object types are interleaved.
+    """
+    if limit < 1 or limit > MAX_LIMIT:
+        raise ValueError(f"limit must be between 1 and {MAX_LIMIT}")
+    rows = [
+        env for env in envelopes
+        if object_type is None or env.get("object_type") == object_type
+    ]
+    rows.sort(key=lambda env: (env["object_type"], env["object"]["id"]))
+    after = decode_cursor(cursor) if cursor else None
+    if after is not None:
+        rows = [
+            env for env in rows
+            if (env["object_type"], env["object"]["id"]) > after
+        ]
+    page = rows[:limit]
+    next_cursor = None
+    if len(rows) > limit and page:
+        last = page[-1]
+        next_cursor = encode_cursor(last["object_type"], last["object"]["id"])
+    return page, next_cursor
+
+
+def find_object(envelopes: list[dict[str, Any]], object_id: str) -> dict[str, Any] | None:
+    for env in envelopes:
+        if env["object"]["id"] == object_id:
+            return env
+    return None
+
+
+def load_envelopes(*, psql: str, host: str, port: int, user: str, database: str) -> list[dict[str, Any]]:
+    envelopes = export(
+        psql=psql, host=host, port=port, user=user, database=database,
+    )
+    errors = validate_envelopes(envelopes)
+    if errors:
+        raise ExportError(f"contract validation failed: {errors[:3]}")
+    return envelopes
+
+
+class ContractHandler(BaseHTTPRequestHandler):
+    server_version = "LoreGraphContract/1.0"
+    db_config: dict[str, Any] = {}
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        # Keep stdout clean for tests; use stderr only.
+        print(f"{self.address_string()} {fmt % args}", file=sys.stderr)
+
+    def _send(self, status: int, payload: dict[str, Any]) -> None:
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _error(self, status: int, message: str) -> None:
+        self._send(status, {"ok": False, "error": message})
+
+    def do_GET(self) -> None:  # noqa: N802 (BaseHTTPRequestHandler API)
+        parsed = urlparse(self.path)
+        query = parse_qs(parsed.query)
+        try:
+            if parsed.path == "/health":
+                self._health()
+            elif parsed.path == "/objects":
+                self._objects(query)
+            elif parsed.path.startswith("/objects/"):
+                self._object(parsed.path[len("/objects/"):])
+            elif parsed.path == "/changes":
+                self._changes(query)
+            elif parsed.path == "/":
+                self._send(200, {
+                    "ok": True,
+                    "contract_version": CONTRACT_VERSION,
+                    "endpoints": ["/health", "/objects", "/objects/<id>", "/changes"],
+                })
+            else:
+                self._error(404, "not found")
+        except ValueError as exc:
+            self._error(400, str(exc))
+        except ExportError as exc:
+            self._error(503, str(exc)[:500])
+        except Exception as exc:  # keep the local server alive; never leak a traceback
+            self._error(500, f"internal error: {type(exc).__name__}")
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._error(405, "read-only API")
+
+    do_PUT = do_POST
+    do_PATCH = do_POST
+    do_DELETE = do_POST
+
+    def _health(self) -> None:
+        rows = _psql_json(
+            **self.db_config,
+            sql="SELECT json_build_array(json_build_object('db', current_database(), 'now', now())) AS x",
+        )
+        db = rows[0].get("db") if rows else None
+        self._send(200, {
+            "ok": True,
+            "contract_version": CONTRACT_VERSION,
+            "database": db,
+            "read_only": True,
+        })
+
+    def _objects(self, query: dict[str, list[str]]) -> None:
+        object_type = (query.get("type") or [None])[0]
+        if object_type == "":
+            object_type = None
+        limit = int((query.get("limit") or [str(DEFAULT_LIMIT)])[0])
+        cursor = (query.get("cursor") or [None])[0]
+        envelopes = load_envelopes(**self.db_config)
+        page, next_cursor = page_objects(envelopes, object_type, limit, cursor)
+        self._send(200, {
+            "ok": True,
+            "contract_version": CONTRACT_VERSION,
+            "object_type": object_type,
+            "items": page,
+            "next_cursor": next_cursor,
+        })
+
+    def _object(self, object_id: str) -> None:
+        if not object_id or "/" in object_id or len(object_id) > 200:
+            raise ValueError("invalid object id")
+        envelopes = load_envelopes(**self.db_config)
+        found = find_object(envelopes, object_id)
+        if found is None:
+            self._error(404, "object not found")
+            return
+        self._send(200, {"ok": True, "contract_version": CONTRACT_VERSION, "item": found})
+
+    def _changes(self, query: dict[str, list[str]]) -> None:
+        since = int((query.get("since") or ["0"])[0])
+        limit = int((query.get("limit") or [str(DEFAULT_LIMIT)])[0])
+        if since < 0 or limit < 1 or limit > 1000:
+            raise ValueError("since must be >= 0 and limit must be 1..1000")
+        rows = _psql_json(
+            **self.db_config,
+            sql=f"SELECT jsonb_build_array(contract.read_changes({since}, {limit})) AS x",
+        )
+        payload = rows[0] if rows else {"cursor": since, "changes": [], "next_cursor": since}
+        self._send(200, {"ok": True, "contract_version": CONTRACT_VERSION, **payload})
+
+
+def serve(
+    *, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT,
+    psql: str = "psql", db_host: str = "127.0.0.1", db_port: int = 55432,
+    user: str = "loregraph", database: str = "postgres",
+) -> None:
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise SystemExit("refusing non-loopback bind; this API has no authentication")
+    ContractHandler.db_config = {
+        "psql": psql, "host": db_host, "port": db_port, "user": user, "database": database,
+    }
+    httpd = ThreadingHTTPServer((host, port), ContractHandler)
+    print(f"contract-api listening on http://{host}:{port} db={database}", file=sys.stderr)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default=DEFAULT_HOST)
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--psql", default="psql")
+    parser.add_argument("--db-host", default="127.0.0.1")
+    parser.add_argument("--db-port", type=int, default=55432)
+    parser.add_argument("--user", default="loregraph")
+    parser.add_argument("--database", default="postgres")
+    args = parser.parse_args(argv)
+    serve(
+        host=args.host, port=args.port, psql=args.psql,
+        db_host=args.db_host, db_port=args.db_port,
+        user=args.user, database=args.database,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

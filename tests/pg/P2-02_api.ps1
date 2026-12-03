@@ -1,0 +1,68 @@
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+Set-Location $repo
+$python = (Get-Command python).Source
+$log = Join-Path $env:TEMP 'loregraph-contract-api.log'
+$proc = $null
+
+function Get-Json([string]$Path) {
+    return Invoke-RestMethod -Uri "http://127.0.0.1:8791$Path" -TimeoutSec 10
+}
+function Get-Status([string]$Path, [string]$Method = 'GET') {
+    try {
+        Invoke-WebRequest -Uri "http://127.0.0.1:8791$Path" -Method $Method -TimeoutSec 10 | Out-Null
+        return 200
+    } catch {
+        return [int]$_.Exception.Response.StatusCode
+    }
+}
+
+try {
+    $proc = Start-Process -FilePath $python -ArgumentList 'src\loregraph\contract_api.py','--database','lg_p1_align' `
+        -PassThru -RedirectStandardError $log -RedirectStandardOutput ($log + '.out')
+    $ready = $false
+    for ($i = 0; $i -lt 30; $i++) {
+        Start-Sleep -Milliseconds 300
+        try { $health = Get-Json '/health'; $ready = $true; break } catch { }
+    }
+    if (-not $ready) { throw "API did not start: $(Get-Content $log -Tail 5 -ErrorAction SilentlyContinue)" }
+    if ($health.contract_version -ne '1.0.0') { throw "unexpected contract version: $($health.contract_version)" }
+
+    $work = Get-Json '/objects?type=Work'
+    if ($work.items.Count -ne 1 -or $work.next_cursor -ne $null) { throw "Work filter failed" }
+
+    $seen = @()
+    $cursor = $null
+    $pages = 0
+    do {
+        $path = '/objects?type=Evidence&limit=3'
+        if ($cursor) { $path += '&cursor=' + [uri]::EscapeDataString($cursor) }
+        $page = Get-Json $path
+        $seen += @($page.items | ForEach-Object { $_.object.id })
+        $cursor = $page.next_cursor
+        $pages++
+        if ($pages -gt 5) { throw "pagination did not terminate" }
+    } while ($cursor)
+    if ($pages -ne 3 -or $seen.Count -ne 8) { throw "pagination count pages=$pages objects=$($seen.Count)" }
+    if (($seen | Sort-Object -Unique).Count -ne 8) { throw "duplicate object across pages" }
+
+    $one = Get-Json ('/objects/' + [uri]::EscapeDataString($seen[0]))
+    if ($one.item.object.id -ne $seen[0]) { throw "object lookup mismatch" }
+    if ((Get-Status '/objects/evd_missing') -ne 404) { throw "missing object should be 404" }
+    if ((Get-Status '/objects?limit=0') -ne 400) { throw "limit=0 should be 400" }
+    if ((Get-Status '/objects?cursor=!!!') -ne 400) { throw "bad cursor should be 400" }
+    if ((Get-Status '/objects' 'POST') -ne 405) { throw "POST should be 405" }
+
+    $changes = Get-Json '/changes?since=0&limit=5'
+    if ($changes.changes.Count -ne 2) { throw "expected 2 changes, got $($changes.changes.Count)" }
+
+    Write-Output ("P2_API_OK objects=8 pages=3 changes=2 contract={0}" -f $health.contract_version)
+    exit 0
+} catch {
+    Write-Output "P2_API_FAIL: $($_.Exception.Message)"
+    if (Test-Path $log) { Get-Content $log -Tail 20 }
+    exit 1
+} finally {
+    if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+    Remove-Item $log, ($log + '.out') -Force -ErrorAction SilentlyContinue
+}

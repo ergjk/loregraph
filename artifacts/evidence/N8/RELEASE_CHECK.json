@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/README.md\n M docs/plans/DB_FIRST_KB_ROADMAP.md\n?? artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md\n?? docs/operations/CONTRACT_EXPORT.md\n?? src/loregraph/contract_export.py\n?? tests/pg/P2-01_export.ps1\n?? tests/unit/test_contract_export.py",
+  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M docs/README.md\n M docs/plans/DB_FIRST_KB_ROADMAP.md\n?? artifacts/evidence/DB_FIRST/P2_API_20261203.md\n?? docs/operations/CONTRACT_API.md\n?? src/loregraph/contract_api.py\n?? tests/pg/P2-02_api.ps1\n?? tests/unit/test_contract_api.py",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "55de8bc feat(p2): read-only contract export with 17-object validation",
     "bf8601a feat(db): verify PITR and 019 down-path",
     "abb2b35 feat(db): enforce parent document integrity",
     "6985507 test(db-first): strengthen restore drill with content checksums",
     "f861b04 test(db-first): add logical restore drill and QA addendum",
     "72d0f19 docs(state): record P1 QA closure",
     "71a07d0 fix(p1): align auto mapping and reject cross-document parents",
-    "193db61 feat(p1): add automatic chapter alignment and concurrency probe",
-    "80c465e docs(state): record P1 import slice closure"
+    "193db61 feat(p1): add automatic chapter alignment and concurrency probe"
   ],
-  "tracked_files": 334,
+  "tracked_files": 339,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

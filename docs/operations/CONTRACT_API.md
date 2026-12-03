@@ -1,0 +1,47 @@
+# P2 只读契约 API（本地）
+
+`src/loregraph/contract_api.py` 是 P2 的最小只读 HTTP 切片：把 P1 已导入的 Work / Document / SourceVersion / Chapter / Evidence / Alignment / ChangeSet 以契约 v1.0.0 envelope 暴露给本机调用方。它复用 `contract_export.py` 的查询与 `loregraph.contract` 校验，不写库、不新增依赖。
+
+## 启动
+
+```powershell
+$env:PGPASSWORD = '<local-password>'
+python src\loregraph\contract_api.py --database lg_p1_align
+# http://127.0.0.1:8791
+```
+
+参数：`--host` 仅允许 `127.0.0.1/localhost/::1`；`--port` 默认 8791；`--db-host/--db-port/--user/--database/--psql` 同导出器。
+
+## 端点
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/` | 端点列表 |
+| GET | `/health` | 数据库、契约版本、`read_only=true` |
+| GET | `/objects?type=Work&limit=50&cursor=...` | 稳定排序的分页对象；`type` 可选，`limit` 1–200 |
+| GET | `/objects/<id>` | 按稳定 ID 取单个 envelope；未知 404 |
+| GET | `/changes?since=0&limit=50` | 复用 `contract.read_changes` 的提交可见变更页 |
+
+`cursor` 是 base64url 的 `(object_type, object_id)`；排序键为 `(object_type, object_id)`，跨类型翻页不会重复或跳过。响应：
+
+```json
+{"ok":true,"contract_version":"1.0.0","object_type":"Evidence",
+ "items":[{"contract_version":"1.0.0","object_type":"Evidence","object":{}}],
+ "next_cursor":"..."}
+```
+
+## 验证
+
+```powershell
+python -m unittest tests.unit.test_contract_api -v
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-02_api.ps1
+# P2_API_OK objects=8 pages=3 changes=2 contract=1.0.0
+```
+
+## 边界（明确未做）
+
+- 仅本机、无鉴权/限流/TLS；不是公网服务。
+- 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
+- Assertion / Event / Interpretation / ExtractionRun 未导出；Assertion 缺 `contract_id/work_id`。
+- 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。
+- 不连接生产/staging；不构成生产接口验收。
