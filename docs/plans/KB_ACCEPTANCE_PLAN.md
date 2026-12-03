@@ -15,7 +15,7 @@
 - [x] 契约对象到关系映射（Work/Document/SourceVersion/ChapterVersion/Span/Evidence/CR/ChangeSet/Interpretation）；
 - [x] 回填、active 唯一性预清理、旧 evidence pending、5 个只读视图；
 - [x] 幂等重跑、旧库夹具回填、seq 触发器、跨作品同哈希、ref_only 内容拒绝；
-- [ ] M1 回滚演练（删新增对象后跑 001–012 回归）未做；
+- [x] M1–M6 破坏性 down/重装演练（013–018，空白隔离库；`BL027_DOWN_FULL_OK`；不保全数据）；
 - [ ] 独立 QA 复核（G-09 缺失）。
 
 ### P0.3 M2–M6 迁移（2026-12-02，仅本机隔离）
@@ -30,7 +30,7 @@
 ### P0.4 恢复/回滚补充（2026-12-03，仅本机隔离）
 - [x] 物理 PITR：独立临时集群 `pg_basebackup` + WAL 归档，恢复到目标时间后仅保留 `before` 标记（`BL_027E_PITR_20261203.md`）；不含跨机/RTO/生产；
 - [x] 019 down-path：临时库安装 001–019 → down → 跨 Document 写入被允许 → 重装 019 → `P1_PARENT_GUARD_OK`（`BL_027F_DOWN_20261203.md`）；
-- [ ] 013–018 down/数据逆向：未设计、未演练；不得由 019 down 推导为完整迁移回滚；
+- [x] 013–018 破坏性 down/重装：空白隔离库安装 001–019 → down → `DOWN_VERIFY_OK` → 重装 013–019 → `UP_VERIFY_OK`（`BL_027G_DOWN_013_018_20261203.md`）；不保全数据，未做数据逆向；
 - [ ] PITR 与 down/双写/备份保留组合：未验。
 
 ### P1 更新与纠错闭环（2026-12-03 导入切片）
@@ -91,4 +91,4 @@
 - 不做多用户并发协作验收（留 issue）；
 - 不做生产部署验收。
 
-**状态：** P0.1/P0.2/P0.3/P0.4 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片、自动章级对齐、019 父链约束、序号探针、逻辑恢复、物理 PITR、019 down-path 已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实抽取重跑、013–018 down、完整 G-09 QA、生产验收。
+**状态：** P0.1/P0.2/P0.3/P0.4 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片、自动章级对齐、019 父链约束、序号探针、逻辑恢复、物理 PITR、019 down-path、013–018 破坏性 down/重装已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实抽取重跑、完整 G-09 QA、生产验收。

@@ -175,6 +175,7 @@
 | T-150 | **P2 只读契约导出切片**：`src/loregraph/contract_export.py` 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 为契约 v1.0.0 JSONL，并由 `loregraph.contract` 逐行校验；新增单测与 `P2-01_export.ps1` | `DONE`（2026-12-03；`P2_EXPORT_OK objects=17`；`lg_p1_align`；Assertion 未导出；无分页/鉴权/HTTP/生产） | T-149 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` |
 | T-151 | **P2 本机只读契约 HTTP API**：`src/loregraph/contract_api.py` 提供 `/health`、`/objects` 分页、`/objects/<id>`、`/changes`；复用导出器与契约校验；新增 6 单测与 `P2-02_api.ps1` | `DONE`（2026-12-03；`P2_API_OK objects=8 pages=3 changes=2`；仅 loopback、无鉴权、无生产） | T-150 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` |
 | T-152 | **P3 结构质量扫描**：`src/loregraph/quality_scan.py` 只读检查活动版本/契约 ID/证据状态/对齐/孤儿断言与证据；新增 2 单测与 `P3-01_quality.ps1` | `DONE`（2026-12-03；`P3_QUALITY_OK assertions=81 orphans=77 warnings=2`；非精度评测；无生产） | T-151 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` |
+| T-153 | **BL-027g 013–018 down/重装**：新增整体破坏性 down 脚本与临时库测试；验证删除契约层/恢复旧唯一约束/重装 013–019 | `DONE`（2026-12-03；`BL027_DOWN_FULL_OK`；`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；仅空白隔离库；数据不保全） | T-149 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` |
 
 ## 3. 新任务登记格式
 
