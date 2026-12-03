@@ -43,18 +43,39 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-01_export.ps1
 
 ```powershell
 python -m unittest discover -s tests\unit
-# Ran 66 tests in 0.873s
+# Ran 75 tests in ~0.9s
 # OK
 ```
 退出码：测试进程 0；PowerShell 管道 `Select-String` 因匹配行状态显示 1，不是测试失败。
 
-## 5. 覆盖与限制
+## 5. 覆盖清单（2026-12-03 补强）
+2026-12-03 晚补强：新增 `coverage()`、`--coverage-out`、`--require-full`，避免“只导 7 类却称完整”。
+
+```powershell
+python src\loregraph\contract_export.py export --database lg_p1_align `
+  --out artifacts\tmp\export-coverage.jsonl `
+  --coverage-out artifacts\tmp\export-coverage.json
+# {"ok": true, "objects": 17, ... "unsupported": ["Assertion", "ChangeCursor",
+#   "ChangeRequest", "Collection", "Entity", "Event", "ExtractionRun",
+#   "Interpretation", "Span"]}
+# exit 0
+
+python src\loregraph\contract_export.py export --database lg_p1_align `
+  --out artifacts\tmp\export-require-full.jsonl --require-full
+# EXPORT_INCOMPLETE unsupported=Assertion,ChangeCursor,ChangeRequest,Collection,
+#   Entity,Event,ExtractionRun,Interpretation,Span
+# exit 3
+```
+
+覆盖清单明确 9 类未导出及原因；`--require-full` 作为发布门禁，当前会失败，符合“未完成不得称完整”的约束。
+
+## 6. 覆盖与限制
 - 覆盖：稳定契约 ID、父版本、章级区间、证据 span/quote/hash、自动对齐、状态字段；输出逐行通过 Schema + 领域校验。
 - 未覆盖：Assertion/Event/Interpretation/ExtractionRun 导出；跨库排序稳定性；分页/游标；鉴权/限流；公共 API；生产/staging。
 - `Chapter` 的 `ordinal` 由库内 `order_index-1` 生成，未回写数据库。
 - 输出文件是临时验证产物，不提交；`artifacts/tmp/contract-export.jsonl` 仅本地存在。
 
-## 6. 结论
+## 7. 结论
 - 状态：`IMPLEMENTED` + `UNIT_TESTED` + `DB_ACCEPTED`（仅 `lg_p1_align` 只读导出）。
 - 结论：契约 v1.0.0 可由隔离库导出并通过独立校验；这是 P2 的只读最小切片，不是完整 AI 接口，也不是生产验收。
-- 后续：BL-028 的 Assertion 映射/回填、分页/游标、稳定排序、错误码与鉴权。
+- 后续：Assertion/Entity/Event/Interpretation/ChangeRequest/ExtractionRun 导出、分页/游标、稳定排序、错误码与鉴权。

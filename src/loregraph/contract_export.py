@@ -182,6 +182,32 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("ChangeSet", _query_changesets),
 )
 
+# Types that exist in the frozen contract but cannot be exported from the
+# current schema without inventing identifiers or semantics.  This is an
+# explicit coverage boundary, not a silent omission: the CLI reports it and
+# ``--require-full`` can turn it into a hard failure for release gates.
+UNSUPPORTED_TYPES: dict[str, str] = {
+    "Collection": "no persisted collection binding in the current schema",
+    "Span": "spans are embedded in Evidence; no standalone Span envelope is emitted",
+    "Entity": "knowledge.entity is empty and entity resolution is not implemented",
+    "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
+    "Event": "knowledge.event has no contract_id/work_id/description/participants",
+    "Interpretation": "knowledge.interpretation rows are not yet emitted; about_refs/provenance need a reviewed mapping",
+    "ChangeRequest": "governance.change_request rows are not yet emitted; target_refs must be validated contract IDs",
+    "ExtractionRun": "runtime.extraction_run is not yet emitted; require a non-null prompt_hash and finished timestamps",
+    "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",
+}
+
+
+def coverage() -> dict[str, Any]:
+    """Describe what the export guarantees, including known gaps."""
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "supported": [name for name, _ in _QUERIES],
+        "unsupported": dict(UNSUPPORTED_TYPES),
+    }
+
+
 
 def _strip_none(value: Any) -> Any:
     if isinstance(value, dict):
@@ -242,6 +268,10 @@ def main(argv: list[str] | None = None) -> int:
     exp.add_argument("--user", default="loregraph")
     exp.add_argument("--psql", default=DEFAULT_PSQL)
     exp.add_argument("--out", required=True)
+    exp.add_argument("--coverage-out", default=None,
+                     help="write the coverage manifest (supported/unsupported types) as JSON")
+    exp.add_argument("--require-full", action="store_true",
+                     help="exit 3 if any contract type is not exported")
     exp.add_argument("--validate", dest="validate", action="store_true", default=True)
     exp.add_argument("--no-validate", dest="validate", action="store_false")
     exp.add_argument("--quiet", action="store_true")
@@ -265,6 +295,16 @@ def main(argv: list[str] | None = None) -> int:
         for envelope in envelopes:
             handle.write(json.dumps(envelope, ensure_ascii=False, sort_keys=True) + "\n")
 
+    cov = coverage()
+    if args.coverage_out:
+        cov_path = Path(args.coverage_out)
+        cov_path.parent.mkdir(parents=True, exist_ok=True)
+        cov_path.write_text(json.dumps(cov, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if args.require_full and cov["unsupported"]:
+        print(f"EXPORT_INCOMPLETE unsupported={','.join(sorted(cov['unsupported']))}", file=sys.stderr)
+        return 3
+
     errors = validate_envelopes(envelopes) if args.validate else []
     if errors:
         for error in errors:
@@ -278,7 +318,8 @@ def main(argv: list[str] | None = None) -> int:
             counts[envelope["object_type"]] = counts.get(envelope["object_type"], 0) + 1
         print(json.dumps({
             "ok": True, "contract_version": CONTRACT_VERSION,
-            "objects": len(envelopes), "by_type": counts, "file": str(out),
+            "objects": len(envelopes), "by_type": counts,
+            "unsupported": sorted(cov["unsupported"]), "file": str(out),
         }, ensure_ascii=False))
     return 0
 

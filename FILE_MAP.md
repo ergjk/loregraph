@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA/P3/down 收尾）** | DB-first P1；SHA256 `7FC49EA29750B9D2DF0A0F2134F8ED429642C1FDF237D0BD9346A2343E3747D2`（56,881 B / 368 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单）** | DB-first P1/P2；SHA256 `1E1DA299429AC0A7DF5836491ACF51751CF3F89653B8AB53E4773F7555EBEF5A`（57,568 B / 370 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -385,11 +385,11 @@
 | 325 | `tests/pg/P1-02_down.sql` | 019 down 后跨 Document 夹具 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_OK`）** | T-149；SHA256 `6261475F53149DF96F46754CDFC06781FB3526DDA993D9EA6555C64AD67372A9`（1,423 B / 45 行） |
 | 326 | `tests/pg/BL-027_down.ps1` | 019 down/重装临时库脚本 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`）** | T-149；SHA256 `4452FF8E2E0849D751EAC7CA99C3781D58A8BB7118973EC010C22978E95A4E03`（2,029 B / 43 行） |
 | 327 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` | 019 down-path 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅 019）** | T-149；SHA256 `EF2BF9EE38363A4E23287236C0B4BA74671A8AF638832D05029AB82EEA2CD6B0`（1,830 B / 49 行） |
-| 328 | `src/loregraph/contract_export.py` | P2 只读契约 JSONL 导出器 | `src\loregraph/` | 同 | **已落地（2026-12-03；17 对象校验通过）** | P2/T-150；SHA256 `3B08A7CA7C27CE15CB1142D65EE0BCDD703B37EF53F7058AC73D7FCD8B6EAD59`（10,674 B / 287 行） |
-| 329 | `tests/unit/test_contract_export.py` | 契约导出单测 | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests）** | P2/T-150；SHA256 `06859BFAF19498AC73608D6C749E3E5334ACAC4BDD683D96424E598E4B5EEC3C`（2,628 B / 54 行） |
+| 328 | `src/loregraph/contract_export.py` | P2 只读契约 JSONL 导出器 | `src\loregraph/` | 同 | **已落地（2026-12-03；17 对象校验通过）** | P2/T-150/T-154；SHA256 `A4639EFE02A00D0C403AEDE29CE3ACE783898B816F4096A9FEA798405679556A`（13,017 B / 329 行） |
+| 329 | `tests/unit/test_contract_export.py` | 契约导出单测 | `tests\unit/` | 同 | **已落地（2026-12-03；4 tests）** | P2/T-150/T-154；SHA256 `54A9CEF02499F78A87C6E8F7DCBA69F487BCF281F9A0A2318A25BCDE93872549`（3,052 B / 63 行） |
 | 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=17）** | P2/T-150；SHA256 `37B697F18972A7E0548D2A0BDB9C2D0CF92FB5EA0CC1E220FE08E8CBCEF02E34`（1,844 B / 42 行） |
-| 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含限制）** | P2/T-150；SHA256 `761BA249F13DA86A55E99FB0AE10CF3EB240BE5FF06DA98340A6AF5F10E785DC`（2,577 B / 47 行） |
-| 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读）** | P2/T-150；SHA256 `9A7EA5344A8C57F3222C20F7C22E8AFAF7892AD6ECFDDA4DAB3801D94C69F13C`（3,235 B / 60 行） |
+| 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖清单/限制）** | P2/T-150/T-154；SHA256 `397592F87392E005E55CF2B227F780C5548497625D638F6128DB45F48118898F`（3,390 B / 60 行） |
+| 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154；SHA256 `CBE1E5D3E0C41B2EB8C3BA315EA889CC8B46DF530BF3628B19E44CE3BB1A1BC8`（4,245 B / 82 行） |
 | 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权）** | P2/T-151；SHA256 `AB867C97B8B29F92914E8C3D239BCA6B48CD3584C73D2E005FBA1F27463B3FEF`（9,826 B / 261 行） |
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `63C6C5D5771BF7E6C6FBFD4B846DB5BA32A6F29460B57DB39C20B03BCDB1B84E`（2,571 B / 80 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK objects=8）** | P2/T-151；SHA256 `6C50EF814EB472C6A05D60BA07FAA51EBB842767B2B071F92FF0C81C2C1F140E`（3,075 B / 68 行） |
@@ -529,5 +529,6 @@
 
 | 2026-12-03 | **BL-027g 013–018 down/重装**：新增 #343–#347（破坏性 down、临时库脚本、down/up 校验、证据）；`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；登记 347、磁盘 354；仅空白隔离库，不保全数据 | 用户 m03771 + m04264；T-153 |
 | 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复**：新增 #348 QA 报告；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器删除、约束守卫；`DOWN_RERUN_OK`；登记 348、磁盘 355 | 用户 m03771 + m04264；T-153 |
+| 2026-12-03 | **P2 导出覆盖清单**：`contract_export.py` 增 9 类未导出声明/`coverage()`/`--coverage-out`/`--require-full`；#328/#329/#331/#332 哈希/状态更新；补充单测 4、全量 75 tests；登记数不变（348/355） | 用户 m03771 + m06322；T-154 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

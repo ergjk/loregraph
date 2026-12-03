@@ -8,10 +8,18 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.contract_export import _normalise, build_envelopes, validate_envelopes
+from loregraph.contract_export import _normalise, build_envelopes, coverage, validate_envelopes
 
 
 class ContractExportTests(unittest.TestCase):
+    def test_coverage_declares_supported_and_unsupported_types(self):
+        cov = coverage()
+        self.assertEqual(cov["contract_version"], "1.0.0")
+        self.assertIn("Work", cov["supported"])
+        self.assertIn("Evidence", cov["supported"])
+        self.assertIn("Assertion", cov["unsupported"])
+        self.assertIn("Entity", cov["unsupported"])
+        self.assertNotIn("Work", cov["unsupported"])
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
             "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
