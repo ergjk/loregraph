@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**327 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 334）
+## 2. 当前实际存在的文件登记（**332 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 339）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -385,8 +385,13 @@
 | 325 | `tests/pg/P1-02_down.sql` | 019 down 后跨 Document 夹具 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_OK`）** | T-149；SHA256 `6261475F53149DF96F46754CDFC06781FB3526DDA993D9EA6555C64AD67372A9`（1,423 B / 45 行） |
 | 326 | `tests/pg/BL-027_down.ps1` | 019 down/重装临时库脚本 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`）** | T-149；SHA256 `4452FF8E2E0849D751EAC7CA99C3781D58A8BB7118973EC010C22978E95A4E03`（2,029 B / 43 行） |
 | 327 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` | 019 down-path 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅 019）** | T-149；SHA256 `EF2BF9EE38363A4E23287236C0B4BA74671A8AF638832D05029AB82EEA2CD6B0`（1,830 B / 49 行） |
+| 328 | `src/loregraph/contract_export.py` | P2 只读契约 JSONL 导出器 | `src\loregraph/` | 同 | **已落地（2026-12-03；17 对象校验通过）** | P2/T-150；SHA256 `3B08A7CA7C27CE15CB1142D65EE0BCDD703B37EF53F7058AC73D7FCD8B6EAD59`（10,674 B / 287 行） |
+| 329 | `tests/unit/test_contract_export.py` | 契约导出单测 | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests）** | P2/T-150；SHA256 `06859BFAF19498AC73608D6C749E3E5334ACAC4BDD683D96424E598E4B5EEC3C`（2,628 B / 54 行） |
+| 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=17）** | P2/T-150；SHA256 `37B697F18972A7E0548D2A0BDB9C2D0CF92FB5EA0CC1E220FE08E8CBCEF02E34`（1,844 B / 42 行） |
+| 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含限制）** | P2/T-150；SHA256 `761BA249F13DA86A55E99FB0AE10CF3EB240BE5FF06DA98340A6AF5F10E785DC`（2,577 B / 47 行） |
+| 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读）** | P2/T-150；SHA256 `9A7EA5344A8C57F3222C20F7C22E8AFAF7892AD6ECFDDA4DAB3801D94C69F13C`（3,235 B / 60 行） |
 
-> 统计时点：2026-12-03。登记 **327**；磁盘 **334** = 登记 327 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **332**；磁盘 **339** = 登记 332 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -501,4 +506,5 @@
 
 | 2026-12-03 | **BL-027d 父链 DB 约束 + 恢复 checksum 补强**：新增 #320 迁移 019、#321 `P1-02`、#322 证据；#1/#271/#272/#319 更新；三库 `P1_PARENT_GUARD_OK`、`P1_ACCEPTANCE_OK`、63 tests；登记 322、磁盘 329；down/PITR/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-147 |
 
+| 2026-12-03 | **P2 只读契约导出**：新增 #328 导出器、#329 单测、#330 隔离库脚本、#331 操作文档、#332 证据；`P2_EXPORT_OK objects=17`、全量 66 tests；Assertion 未导出；登记 332、磁盘 339 | 用户 m03771 + m04264；T-150 |
 | 2026-12-03 | **BL-027e/f PITR + 019 down-path**：新增 #323 PITR 证据、#324 rollback、#325 down 夹具、#326 down 脚本、#327 证据；#271/#272 更新；PITR 恢复到目标时间仅 `before`；019 down 后跨 Document 可写、重装 guard 恢复；登记 327、磁盘 334；013–018 down/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-148/T-149 |

@@ -1,0 +1,47 @@
+# 契约 JSONL 导出（P2 只读切片）
+
+**状态：** 已实现并在本机隔离库验证（2026-12-03）。只读，不写数据库，不连接生产/staging。
+
+## 用途
+把隔离库中的契约对象导出为 **contract v1.0.0 JSONL**，每行一个 envelope：
+`{"contract_version":"1.0.0","object_type":"...","object":{...}}`。
+用于外部脚本/AI 接口读取稳定 ID、版本、证据与对齐；输出可用
+`python -m loregraph.contract validate <file> --jsonl` 独立复验。
+
+## 命令
+```powershell
+$env:PGPASSWORD = (Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
+$env:PYTHONPATH = 'D:\loregraph-next\src'
+python src\loregraph\contract_export.py export `
+  --database lg_p1_align `
+  --out artifacts\tmp\contract-export.jsonl
+```
+
+参数：`--host`（默认 127.0.0.1）、`--port`（默认 55432）、`--user`（默认 loregraph）、
+`--psql`、`--out`（必填）、`--no-validate`、`--quiet`。
+
+## 导出范围
+| object_type | 来源 | 说明 |
+|---|---|---|
+| Work | `source.novel` | `contract_id`、标题、作者/语言（metadata 可选）、`recorded_at` |
+| Document | `source.document` | `work_id` 映射为 Work 的 `wrk_`，`source_type=original_txt` |
+| SourceVersion | `source.source_version` | 父版本、hash、状态、字符数、内容策略；`content` 仅授权文本 |
+| Chapter | `source.chapter_version` | `ordinal` 从 0 起；char 区间 |
+| Evidence | `evidence.evidence` + `source.span` | `span` 与 `quote`、`quote_hash`；写入时已由 017 校验 |
+| Alignment | `source.version_alignment` | 章/段映射，自动或手工生成 |
+| ChangeSet | `governance.change_set` | 已应用/回滚变更；seq 来自共享行锁序列 |
+
+**不导出 Assertion：** 现有 `knowledge.assertion` 无 `contract_id`、无 `work_id`，subject/object 仍是 legacy 文本；按契约伪造 `asr_` 或 work 绑定会违反证据优先原则。该缺口登记在 BL-028，待 M7/回填或专门映射器。
+
+## 验证
+```powershell
+python -m loregraph.contract validate artifacts\tmp\contract-export.jsonl --jsonl
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-01_export.ps1
+```
+P2-01 对 `lg_p1_align` 期望 17 个对象：Work 1、Document 1、SourceVersion 2、Chapter 4、Evidence 8、Alignment 1。
+
+## 限制
+- 仅本机隔离库；DSN/密码由环境提供，不写入文件。
+- 只导出当前可映射对象；Assertion/Event/Interpretation/ExtractionRun 未导出。
+- 不保证跨库稳定排序；按查询顺序输出。
+- 不是公共 API，无鉴权/限流；不要暴露到网络。

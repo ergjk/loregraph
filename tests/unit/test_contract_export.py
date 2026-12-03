@@ -1,0 +1,54 @@
+"""Unit tests for contract_export (P2 read-only export)."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[2] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from loregraph.contract_export import _normalise, build_envelopes, validate_envelopes
+
+
+class ContractExportTests(unittest.TestCase):
+    def test_build_envelopes_drops_none_and_orders(self):
+        rows = {
+            "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
+            "Document": [{"id": "doc_demo", "work_id": "wrk_demo", "source_type": "original_txt", "language": "zh"}],
+            "SourceVersion": [{
+                "id": "ver_demo", "document_id": "doc_demo", "content_hash": "sha256:" + "a" * 64,
+                "normalization_version": "v1", "char_count": 2, "status": "active",
+                "created_at": "2026-01-01T00:00:00Z", "content": "ab", "content_policy": "stored_authorized",
+            }],
+            "Chapter": [{"id": "chp_demo", "version_id": "ver_demo", "ordinal": 0, "title": "c", "start": 0, "end": 2}],
+            "Evidence": [{
+                "id": "evd_demo", "version_id": "ver_demo", "span_id": "spn_demo",
+                "span": {"start": 0, "end": 2}, "quote": "ab",
+                "quote_hash": "sha256:fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603",
+            }],
+            "Alignment": [{
+                "id": "aln_demo", "from_version": "ver_demo", "to_version": "ver_demo",
+                "kind": "chapter", "mapping": [{"from": {"start": 0, "end": 2}, "to": {"start": 0, "end": 2}, "status": "mapped"}],
+                "created_at": "2026-01-01T00:00:00Z",
+            }],
+            "ChangeSet": [],
+        }
+        envelopes = build_envelopes(rows)
+        self.assertEqual([e["object_type"] for e in envelopes], ["Work", "Document", "SourceVersion", "Chapter", "Evidence", "Alignment"])
+        self.assertNotIn("author", envelopes[0]["object"])
+        self.assertEqual(validate_envelopes(envelopes), [])
+
+    def test_normalise_keeps_false_and_zero(self):
+        row = {"a": 0, "b": False, "c": None, "d": [{"e": None, "f": 1}]}
+        self.assertEqual(_normalise(row), {"a": 0, "b": False, "d": [{"f": 1}]})
+
+    def test_invalid_envelope_reports_error(self):
+        rows = {"Work": [{"id": "bad_id", "title": "T", "recorded_at": "2026-01-01T00:00:00Z"}]}
+        errors = validate_envelopes(build_envelopes(rows))
+        self.assertTrue(errors)
+        self.assertIn("line 0", errors[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

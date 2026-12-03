@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1 导入切片已验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已完成；提交 `abb2b35` 已推送，PITR/down 收尾待提交；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1 已完成；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交 `bf8601a`；P2 只读契约导出已实现并验证 17 对象；66 单测；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -18,11 +18,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；fresh QA 复核 `PASS WITH ISSUES`，F1/F2 已修；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR、019 down-path 通过；013–018 down 与完整 G-09 未做；无生产/staging 连接 |
-| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 阶段 | **DB-first P0 已完成；P1 导入切片已验；P2 只读导出已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR、019 down-path 通过；P2 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 17 对象并逐行校验；Assertion 未导出；013–018 down 与完整 G-09 未做；无生产/staging 连接 |
+| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `6985507`；生产/staging 未连接 |
-| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修，019 父链约束与逻辑恢复演练通过；**真实重跑、013–018 down、G-09 完整独立 QA 未完成** |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `bf8601a`；生产/staging 未连接 |
+| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修，019 父链约束/逻辑恢复/PITR/019 down 通过，P2 只读导出已验；**真实重跑、013–018 down、G-09 完整独立 QA、Assertion 契约导出未完成** |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `abb2b35`（019 父链约束，已推送；PITR/down 收尾待提交）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | PITR/down 证据与台账待提交；登记 **327 个受管文件**，磁盘 **334** = 327 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
+| HEAD | `bf8601a`（PITR/019 down 收尾，已推送；P2 导出待提交）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | P2 导出/文档待提交；登记 **332 个受管文件**，磁盘 **339** = 332 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -279,16 +279,17 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父链、逻辑恢复、物理 PITR、019 down-path 通过；真实重跑、013–018 down、G-09 完整 QA 未完成 |
-| 最近完成 | **2026-12-03**：物理 PITR（临时集群 `pg_basebackup`+WAL 归档，恢复到目标时间仅 `before`）与 019 down-path（down 后跨 Document 可写、重装 guard 恢复）；证据 `BL_027E_PITR_20261203.md`、`BL_027F_DOWN_20261203.md`；此前 019 guard、逻辑恢复 checksum 已完成 |
-| ready-set | BL-027 剩余（013–018 down/G-09 完整 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；外部 staging/金标准/CI scope 并行 |
+| 当前阶段 | **DB-first P0/P1 已完成；P2 只读导出已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父链、逻辑恢复、物理 PITR、019 down-path 通过；P2 导出 17 对象并逐行校验；真实重跑、013–018 down、G-09 完整 QA 未完成 |
+| 最近完成 | **2026-12-03**：P2 只读契约导出（`P2_EXPORT_OK objects=17`，`lg_p1_align`，66 tests）；物理 PITR（恢复到目标时间仅 `before`）与 019 down-path（down 后跨 Document 可写、重装 guard 恢复）；证据 `P2_CONTRACT_EXPORT_20261203.md`、`BL_027E_PITR_20261203.md`、`BL_027F_DOWN_20261203.md` |
+| ready-set | BL-027 剩余（013–018 down/G-09 完整 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation/ExtractionRun 导出、分页/鉴权/HTTP）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 未设计；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 提交/推送 PITR/019 down 收尾；继续 BL-028 真实重跑/审计导出；保持 6 小时工作记录；不连接生产/staging |
+| 下一步 | 提交/推送 P2 导出收尾；继续 BL-029 Assertion 契约映射/分页与 BL-028 可隔离项；保持 6 小时工作记录；不连接生产/staging |
 
 ### 立即（当前）
-1. 完成 PITR/019 down 证据的台账、precommit 与提交/推送。
-2. BL-027 剩余：013–018 down（需设计/批准）、G-09 完整 QA；019 down 不等同 013–018 down。
-3. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做；不新增 schema 除非另行批准。
+1. 完成 P2 导出的台账、precommit 与提交/推送。
+2. BL-029 剩余：Assertion/Event/Interpretation/ExtractionRun 契约映射、分页/游标、鉴权/HTTP；不新增 schema 除非另行批准。
+3. BL-027 剩余：013–018 down（需设计/批准）、G-09 完整 QA；019 down 不等同 013–018 down。
+4. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做。
 4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
 
 ### 明确不做（当前）
@@ -360,3 +361,4 @@
 | 2026-12-03 | **BL-027c 逻辑备份/恢复演练**：`pg_dump -Fc` `lg_p1_align` → 新库 `pg_restore`；7 类计数（document/version/span/evidence/assertion/alignment/change_set）与源库一致；恢复库/dump 已清理；证据 `BL_027C_RESTORE_DRILL_20261203.md`；**仅逻辑恢复，不含迁移 down/PITR/RTO/跨机/并发；不构成生产备份验收**；登记 319/326 | 用户 m03771 + m04264；T-146 |
 | 2026-12-03 | **BL-027d 父 Document DB 约束 + 恢复 checksum 补强**：新增 `migrations/019_parent_document_guard.sql`（跨 Document/自父/父缺失拒绝）、`tests/pg/P1-02_parent_guard.sql`；`lg_p1_align`/`lg_p1_20261203`/全新 `lg_p1_guard_fresh` 均 `P1_PARENT_GUARD_OK`，P1-01 与 63 tests 回归；恢复演练补充 13 表内容哈希/序列/约束触发器比对（两库一致）；证据 `BL_027D_PARENT_GUARD_20261203.md`；登记 322/329；**down/PITR/完整 G-09/生产未做；push 待网络** | 用户 m03771 + m04264；T-147 |
 | 2026-12-03 | **BL-027e/f PITR + 019 down-path**：独立临时集群 `pg_basebackup`+WAL 归档，恢复到 `2026-12-03 20:29:15.898498+08` 前，库内仅 `before` 标记；019 down 脚本在临时库卸载 guard，跨 Document 写入恢复，重装后 `P1_PARENT_GUARD_OK`；证据 `BL_027E_PITR_20261203.md`、`BL_027F_DOWN_20261203.md`；登记 327/334；**013–018 down/完整 G-09/生产未做** | 用户 m03771 + m04264；T-148/T-149 |
+| 2026-12-03 | **P2 只读契约导出**：新增 `src/loregraph/contract_export.py`、单测、`P2-01_export.ps1`、操作文档/证据；`lg_p1_align` 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 共 17 对象，逐行契约校验 `P2_EXPORT_OK`；全量 66 tests；Assertion/Event/Interpretation/ExtractionRun、分页/鉴权/HTTP 未做；登记 332/339 | 用户 m03771 + m04264；T-150 |

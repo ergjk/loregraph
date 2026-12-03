@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Export the isolated LoreGraph database as contract v1.0.0 JSONL.
+
+This is a read-only P2 vertical slice: Work, Document, SourceVersion, Chapter,
+Evidence, Alignment and ChangeSet objects are emitted as envelope records and
+validated with :mod:`loregraph.contract`.  It deliberately does not export
+Assertion rows: the legacy table has no contract ID/work binding yet and
+fabricating one would violate the frozen contract.  That gap is recorded in
+the evidence file and ticket BL-028.
+
+Usage:
+    python src/loregraph/contract_export.py export --database lg_p1_align \
+        --out artifacts/tmp/contract-export.jsonl
+
+No third-party dependencies; psql is used only as a transport.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+_SRC = Path(__file__).resolve().parents[1]
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+from loregraph.contract import load_schema, make_envelope, validate_document
+
+CONTRACT_VERSION = "1.0.0"
+DEFAULT_PSQL = "psql"
+
+
+class ExportError(RuntimeError):
+    pass
+
+
+def _psql_json(*, psql: str, host: str, port: int, user: str, database: str, sql: str) -> list[dict[str, Any]]:
+    cmd = [psql, "-h", host, "-p", str(port), "-U", user, "-d", database,
+           "-X", "-q", "-A", "-t", "-w", "-v", "ON_ERROR_STOP=1", "-c", sql]
+    env = dict(os.environ)
+    env["PGCLIENTENCODING"] = "UTF8"
+    # The caller supplies PGPASSWORD through the environment; never put it in argv.
+    run = subprocess.run(cmd, text=True, encoding="utf-8", errors="replace",
+                         capture_output=True, env=env)
+    if run.returncode != 0:
+        raise ExportError(f"psql failed ({run.returncode}): {run.stderr.strip()[:500]}")
+    raw = run.stdout.strip()
+    if not raw:
+        return []
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ExportError(f"psql returned non-JSON: {raw[:200]}") from exc
+    if not isinstance(data, list):
+        raise ExportError(f"psql returned {type(data).__name__}, expected list")
+    return data
+
+
+def _ts_sql(column: str) -> str:
+    return f"to_char({column} AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')"
+
+
+def _query_works() -> str:
+    return f"""
+    WITH data AS (
+      SELECT contract_id AS id, title,
+             NULLIF(metadata->>'author', '') AS author,
+             NULLIF(metadata->>'language', '') AS language,
+             {_ts_sql('created_at')} AS recorded_at
+      FROM source.novel
+      WHERE contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_documents() -> str:
+    return f"""
+    WITH data AS (
+      SELECT d.contract_id AS id, n.contract_id AS work_id,
+             'original_txt'::text AS source_type,
+             d.title AS edition_label,
+             COALESCE(NULLIF(d.language, ''), 'zh') AS language
+      FROM source.document d
+      JOIN source.novel n ON n.novel_id = d.work_id
+      WHERE d.contract_id IS NOT NULL AND n.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_versions() -> str:
+    return f"""
+    WITH data AS (
+      SELECT v.contract_id AS id, d.contract_id AS document_id,
+             p.contract_id AS parent_version_id,
+             v.content_hash, COALESCE(NULLIF(v.normalization_version, ''), 'unknown') AS normalization_version,
+             COALESCE(v.char_count, length(v.content), 0) AS char_count,
+             v.status, v.change_reason, v.created_by,
+             {_ts_sql('v.created_at')} AS created_at,
+             v.content, v.content_policy
+      FROM source.source_version v
+      JOIN source.document d ON d.document_id = v.document_id
+      LEFT JOIN source.source_version p ON p.version_id = v.parent_version_id
+      WHERE v.contract_id IS NOT NULL AND d.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_chapters() -> str:
+    return f"""
+    WITH data AS (
+      SELECT cv.contract_id AS id, v.contract_id AS version_id,
+             (cv.order_index - 1) AS ordinal, cv.title,
+             cv.char_start AS start, cv.char_end AS end
+      FROM source.chapter_version cv
+      JOIN source.source_version v ON v.version_id = cv.version_id
+      WHERE cv.contract_id IS NOT NULL AND v.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_evidence() -> str:
+    return f"""
+    WITH data AS (
+      SELECT e.contract_id AS id, v.contract_id AS version_id,
+             s.contract_id AS span_id,
+             json_build_object('start', s.start_offset, 'end', s.end_offset) AS span,
+             e.quote, e.quote_hash, e.created_by,
+             {_ts_sql('e.created_at')} AS created_at
+      FROM evidence.evidence e
+      JOIN source.source_version v ON v.version_id = e.version_id
+      JOIN source.span s ON s.span_id = e.span_id
+      WHERE e.contract_id IS NOT NULL AND v.contract_id IS NOT NULL AND s.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_alignments() -> str:
+    return f"""
+    WITH data AS (
+      SELECT a.contract_id AS id, fv.contract_id AS from_version, tv.contract_id AS to_version,
+             a.kind, a.mapping, {_ts_sql('a.created_at')} AS created_at
+      FROM source.version_alignment a
+      JOIN source.source_version fv ON fv.version_id = a.from_version_id
+      JOIN source.source_version tv ON tv.version_id = a.to_version_id
+      WHERE a.contract_id IS NOT NULL AND fv.contract_id IS NOT NULL AND tv.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+def _query_changesets() -> str:
+    return f"""
+    WITH data AS (
+      SELECT c.contract_id AS id, r.contract_id AS change_request_id,
+             c.target_kind, c.seq, c.applied_by,
+             {_ts_sql('c.applied_at')} AS applied_at,
+             c.before, c.after, c.revision, c.rollback_of, c.status
+      FROM governance.change_set c
+      LEFT JOIN governance.change_request r ON r.request_id = c.request_id
+      WHERE c.contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
+_QUERIES: tuple[tuple[str, str], ...] = (
+    ("Work", _query_works),
+    ("Document", _query_documents),
+    ("SourceVersion", _query_versions),
+    ("Chapter", _query_chapters),
+    ("Evidence", _query_evidence),
+    ("Alignment", _query_alignments),
+    ("ChangeSet", _query_changesets),
+)
+
+
+def _strip_none(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _strip_none(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_strip_none(v) for v in value]
+    return value
+
+
+def _normalise(obj: dict[str, Any]) -> dict[str, Any]:
+    """Drop NULL optional fields so additionalProperties=false stays satisfied."""
+    return _strip_none(obj)
+
+
+def build_envelopes(rows_by_type: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    envelopes: list[dict[str, Any]] = []
+    for object_type, _ in _QUERIES:
+        for row in rows_by_type.get(object_type, []):
+            envelopes.append(make_envelope(object_type, _normalise(row)))
+    return envelopes
+
+
+def export(
+    *,
+    psql: str,
+    host: str,
+    port: int,
+    user: str,
+    database: str,
+) -> list[dict[str, Any]]:
+    rows_by_type: dict[str, list[dict[str, Any]]] = {}
+    for object_type, query in _QUERIES:
+        rows_by_type[object_type] = _psql_json(
+            psql=psql, host=host, port=port, user=user, database=database, sql=query()
+        )
+    return build_envelopes(rows_by_type)
+
+
+def validate_envelopes(envelopes: Iterable[dict[str, Any]], schema: dict[str, Any] | None = None) -> list[str]:
+    if schema is None:
+        schema = load_schema()
+    errors: list[str] = []
+    for index, envelope in enumerate(envelopes):
+        result = validate_document(envelope, schema=schema)
+        for error in result:
+            errors.append(f"line {index}: {error}")
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Contract v1.0.0 JSONL export")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    exp = sub.add_parser("export", help="write envelope JSONL")
+    exp.add_argument("--database", required=True)
+    exp.add_argument("--host", default="127.0.0.1")
+    exp.add_argument("--port", type=int, default=55432)
+    exp.add_argument("--user", default="loregraph")
+    exp.add_argument("--psql", default=DEFAULT_PSQL)
+    exp.add_argument("--out", required=True)
+    exp.add_argument("--validate", dest="validate", action="store_true", default=True)
+    exp.add_argument("--no-validate", dest="validate", action="store_false")
+    exp.add_argument("--quiet", action="store_true")
+
+    args = parser.parse_args(argv)
+    if args.command != "export":
+        return 2
+
+    try:
+        envelopes = export(
+            psql=args.psql, host=args.host, port=args.port,
+            user=args.user, database=args.database,
+        )
+    except ExportError as exc:
+        print(f"EXPORT_ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="\n") as handle:
+        for envelope in envelopes:
+            handle.write(json.dumps(envelope, ensure_ascii=False, sort_keys=True) + "\n")
+
+    errors = validate_envelopes(envelopes) if args.validate else []
+    if errors:
+        for error in errors:
+            print(f"INVALID: {error}", file=sys.stderr)
+        print(f"EXPORT_INVALID objects={len(envelopes)} errors={len(errors)} file={out}", file=sys.stderr)
+        return 1
+
+    if not args.quiet:
+        counts: dict[str, int] = {}
+        for envelope in envelopes:
+            counts[envelope["object_type"]] = counts.get(envelope["object_type"], 0) + 1
+        print(json.dumps({
+            "ok": True, "contract_version": CONTRACT_VERSION,
+            "objects": len(envelopes), "by_type": counts, "file": str(out),
+        }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

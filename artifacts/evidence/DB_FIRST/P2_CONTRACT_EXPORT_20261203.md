@@ -1,0 +1,60 @@
+# P2 契约 JSONL 导出验证（2026-12-03）
+
+**AI 生成声明：** 本文件由 AI 代理在用户授权下生成；仅记录本机隔离环境实测，不构成生产/接口承诺。
+
+## 1. 目标与授权
+- 目标：为 DB-first P2（AI 可读接口）提供最小只读切片，验证冻结契约 v1.0.0 能由现有隔离库稳定导出并自校验。
+- 授权：用户 m03771（今晚 6 小时任务）+ m04264（继续完成剩余任务）；仅本机隔离 PostgreSQL，不连接生产/staging。
+- 不新增依赖、不新增迁移、不写数据库。
+
+## 2. 环境
+| 项 | 值 |
+|---|---|
+| 工作目录 | `D:\loregraph-next` |
+| HEAD | `bf8601a`（导出实现前；本次改动未提交） |
+| Python | 3.14.7 |
+| PostgreSQL | 18.6，127.0.0.1:55432，用户 `loregraph` |
+| 数据库 | `lg_p1_align`（P1 mini v1/v2 + 自动章级对齐） |
+
+## 3. 实现
+- `src/loregraph/contract_export.py`：psql 只读查询 → 构造 envelope → `loregraph.contract` 校验；CLI `export`。
+- 导出类型：Work / Document / SourceVersion / Chapter / Evidence / Alignment / ChangeSet。
+- Assertion 未导出：`knowledge.assertion` 无 `contract_id`/`work_id`，subject/object 仍为 legacy 文本；不伪造 ID。
+- `tests/unit/test_contract_export.py`：3 项单元测试。
+- `tests/pg/P2-01_export.ps1`：对 `lg_p1_align` 导出并断言 17 个对象、逐行契约校验。
+
+## 4. 命令与结果
+```powershell
+$env:PGPASSWORD=(Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
+python src\loregraph\contract_export.py export --database lg_p1_align --out artifacts\tmp\contract-export.jsonl
+# {"ok": true, "contract_version": "1.0.0", "objects": 17,
+#  "by_type": {"Work": 1, "Document": 1, "SourceVersion": 2, "Chapter": 4,
+#              "Evidence": 8, "Alignment": 1}, "file": "artifacts\\tmp\\contract-export.jsonl"}
+# exit 0
+```
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-01_export.ps1
+# {"ok": true, "checked": 17, "errors": []}
+# P2_EXPORT_OK objects=17 by_type={"Alignment": 1, "Chapter": 4, "Document": 1,
+#   "Evidence": 8, "SourceVersion": 2, "Work": 1}
+# exit 0
+```
+
+```powershell
+python -m unittest discover -s tests\unit
+# Ran 66 tests in 0.873s
+# OK
+```
+退出码：测试进程 0；PowerShell 管道 `Select-String` 因匹配行状态显示 1，不是测试失败。
+
+## 5. 覆盖与限制
+- 覆盖：稳定契约 ID、父版本、章级区间、证据 span/quote/hash、自动对齐、状态字段；输出逐行通过 Schema + 领域校验。
+- 未覆盖：Assertion/Event/Interpretation/ExtractionRun 导出；跨库排序稳定性；分页/游标；鉴权/限流；公共 API；生产/staging。
+- `Chapter` 的 `ordinal` 由库内 `order_index-1` 生成，未回写数据库。
+- 输出文件是临时验证产物，不提交；`artifacts/tmp/contract-export.jsonl` 仅本地存在。
+
+## 6. 结论
+- 状态：`IMPLEMENTED` + `UNIT_TESTED` + `DB_ACCEPTED`（仅 `lg_p1_align` 只读导出）。
+- 结论：契约 v1.0.0 可由隔离库导出并通过独立校验；这是 P2 的只读最小切片，不是完整 AI 接口，也不是生产验收。
+- 后续：BL-028 的 Assertion 映射/回填、分页/游标、稳定排序、错误码与鉴权。

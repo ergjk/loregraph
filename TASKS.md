@@ -172,6 +172,7 @@
 | T-147 | **BL-027d 父 Document 数据库约束**：新增 019 触发器，拒绝跨 Document 父链/自父/父缺失；在 `lg_p1_align`、`lg_p1_20261203`、全新 `lg_p1_guard_fresh` 验证；回归 P1-01 与 63 项单测 | `DONE`（2026-12-03；`MIGRATIONS_OK`；`P1_PARENT_GUARD_OK`；`P1_ACCEPTANCE_OK`；`63 tests OK`；仅隔离库，无 down/并发/生产） | T-146 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` |
 | T-148 | **BL-027e 物理 PITR 演练**：独立临时集群开启 WAL 归档，`pg_basebackup` 后记录目标时间、插入标记、切 WAL，恢复到目标时间并验证后置标记被排除；清理临时集群 | `DONE`（2026-12-03；`PITR_VERIFIED`；恢复库仅 `before`，`count=1/max_id=1`；仅本机隔离，不含跨机/RTO/生产） | T-147 | `artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md` |
 | T-149 | **BL-027f 019 down-path**：新增 `migrations/rollback/019_parent_document_guard_down.sql` 与临时库测试脚本；安装 001–019 → down → 跨 Document 允许 → 重装 019 → guard 恢复 | `DONE`（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`；仅 019，不含 013–018 down/数据逆向；临时库已清理） | T-148 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` |
+| T-150 | **P2 只读契约导出切片**：`src/loregraph/contract_export.py` 导出 Work/Document/SourceVersion/Chapter/Evidence/Alignment/ChangeSet 为契约 v1.0.0 JSONL，并由 `loregraph.contract` 逐行校验；新增单测与 `P2-01_export.ps1` | `DONE`（2026-12-03；`P2_EXPORT_OK objects=17`；`lg_p1_align`；Assertion 未导出；无分页/鉴权/HTTP/生产） | T-149 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` |
 
 ## 3. 新任务登记格式
 
