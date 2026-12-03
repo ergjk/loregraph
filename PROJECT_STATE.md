@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1 导入切片已实现并在本机隔离 PostgreSQL 验证；HEAD `7f943e1`，P1 内容待提交；工作区有未提交改动；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1 导入切片已实现并在本机隔离 PostgreSQL 验证；内容提交 `0e32070` 已推送；工作区 clean；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `7f943e1`（M2–M6 收尾，已推送）；P1 内容待提交；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | 有未提交改动（P1 导入切片 + 台账/文档）；登记 **316 个受管文件**，磁盘 **323** = 316 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（P1 变更前 2026-12-03 PASS；提交前复跑） |
+| HEAD | `0e32070`（P1 导入切片，已推送）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | clean；登记 **316 个受管文件**，磁盘 **323** = 316 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 PASS，`PRECOMMIT_OK`） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -354,4 +354,4 @@
 | 2026-12-02 | **DB-first 决策/契约/M1 收尾提交**：内容提交 `d178b06`（35 files，+2,486/−413）：N1 v0.4.0、ADR-010、契约 v1.0.0、契约工具/M1/013、pg 测试、证据与台账；收尾提交 `3159931`；两者已推送 `origin/main`；`precommit` PASS（295/302）；**M2–M6 仍需新 AP-07；G-09 独立 QA 仍缺** | 用户 m02460；G-01…G-05 |
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：版本对齐（M2）、CR/review/apply/rollback（M3）、共享 seq/游标（M4）、引文逐字校验（M5）、抽取运行版本（M6）；六项 `*_ACCEPTANCE_OK`；全新库 001–018 `MIGRATIONS_OK`；全量 52 tests、契约 21 tests；证据 `M2_M6_ACCEPTANCE_20261202.md`；仅本机隔离，无回滚/并发/独立 QA；内容提交 `024c799` 已推送 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
 | 2026-12-02 | **M2–M6 状态收尾**：更新 `PROJECT_STATE.md`/`FILE_MAP.md`/`README.md`/`docs/README.md`；登记 306 受管/313 磁盘；`precommit` PASS；状态收尾提交 `0e10ccf` 已推送；工作区 clean | 用户 m03151；T-142 |
-| 2026-12-03 | **P1 真实导入切片**：新增 `src/loregraph/p1_import.py`（v1→v2/父链/active/逐字证据/重复导入幂等）、`tests/unit/test_p1_import.py`（6 tests）、`tests/pg/P1-01_correction_alignment.sql`、`tests/fixtures/p1_mini/`、`docs/operations/P1_IMPORT.md`、证据 `P1_IMPORT_20261203.md`；隔离库 `lg_p1_20261203` 实测 v1/v2/幂等/CR/回滚/手工对齐；全量 58 tests PASS；`P1_ACCEPTANCE_OK`；登记 316/323；**自动对齐/真实重跑/独立 QA/生产未做；P1 内容待提交** | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
+| 2026-12-03 | **P1 真实导入切片**：新增 `src/loregraph/p1_import.py`（v1→v2/父链/active/逐字证据/重复导入幂等）、`tests/unit/test_p1_import.py`（6 tests）、`tests/pg/P1-01_correction_alignment.sql`、`tests/fixtures/p1_mini/`、`docs/operations/P1_IMPORT.md`、证据 `P1_IMPORT_20261203.md`；隔离库 `lg_p1_20261203` 实测 v1/v2/幂等/CR/回滚/手工对齐；全量 58 tests PASS；`P1_ACCEPTANCE_OK`；登记 316/323；内容提交 `0e32070` 已推送；**自动对齐/真实重跑/独立 QA/生产未做** | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
