@@ -127,3 +127,16 @@ exit 0
 ```
 
 支持类型 9 类，未导出 7 类；`--require-full` 仍因 7 类未导出而 exit 3。范围：只补运行账导出，不代表 Assertion/Entity/Event/Interpretation/ChangeRequest 映射完成，也不代表真实模型运行已发生。
+
+## 10. 补 ChangeSet 导出（2026-12-03 晚）
+
+此前的 `P2-01` 导出 ChangeSet 类型但计数为 0，未验证真实 CR→review→apply 后的对象。新增 `tests/pg/P2-04_changeset_export.py`：在隔离库创建一个 `correct` CR，经 `review_change_request`/`apply_change_request` 形成真实 ChangeSet，调用正常 JSONL 导出器，断言 ChangeSet 的 `before/after` 与 `seq`，随后 `rollback_change_set` 并删除探针行（校验清理后 request/change_set 计数均为 0）。
+
+```text
+python tests\pg\P2-04_changeset_export.py lg_final_e2e
+# P2_04_CHANGESET_EXPORT_OK id=chg_5d430ebe-96aa-4bc2-82ad-_1f5c615f seq=5
+# exit 0
+# 复跑：P2_04_CHANGESET_EXPORT_OK id=chg_18c97a92-23d8-4dd4-8532-_8a3ca983 seq=7，exit 0
+```
+
+范围：只验证 ChangeSet 对象可导出/可校验及清理；同日 P2-01 的 26 对象计数未包含此探针，不改变 P1-03 的并发不变量结论，也不代表 ChangeRequest 已导出（仍为 7 类未导出之一）。

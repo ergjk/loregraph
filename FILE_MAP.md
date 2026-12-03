@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**358 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 365）
+## 2. 当前实际存在的文件登记（**360 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 367）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；最终回归/fresh e2e/P2-03 收尾）** | DB-first P1/P2/P3；SHA256 `56B540257B00AF9C6137B5FCEE4F00D1E7B03F8FF583A3EA4D3368582C0791AC`（63,108 B / 380 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；最终回归/fresh e2e/P2-03 收尾）** | DB-first P1/P2/P3；SHA256 `C9C055623C9AB9FB46F1DFB651B5EBD1D644FBE65281885AF47C3A42DF4E1A5B`（63,108 B / 380 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -389,7 +389,7 @@
 | 329 | `tests/unit/test_contract_export.py` | 契约导出单测（含 Span/ExtractionRun/覆盖） | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-150/T-154/T-161/T-162；SHA256 `1E0069711BA57E368411EAF4C4D886E9DE27D6E26B5F3966D874AA4BC4E8BF6F`（4,403 B / 89 行） |
 | 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本（26 对象） | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=26）** | P2/T-150/T-161/T-162；SHA256 `09B8FF555FF6A6B7F95E4CB39C1746EFEDDC4CAFFB7243F2BD491507D188FC4C`（2,991 B / 57 行） |
 | 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明（9 类/26 对象） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖清单/限制）** | P2/T-150/T-154/T-162；SHA256 `AECDCD05897BEEB8DB90774919AB292E9D328B0A1EA1E1C77EDFE3FF2B8847B2`（3,702 B / 65 行） |
-| 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154/T-162；SHA256 `E78968F27C17291403DA82655319C559EA6950D7916366381912BF6AB27FFD7B`（6,802 B / 129 行） |
+| 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154/T-162；SHA256 `8007A832A1FCF2FD47D6652CFCDECD991F4FFC62EF18E97E2A49F9EC4DE4F4E7`（6,802 B / 129 行） |
 | 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `5F6B6AFD4121193602AFDAD9620A4D8BEE45EDFBE5A680403ABF35D704C5BD1B`（10,273 B / 275 行） |
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `63C6C5D5771BF7E6C6FBFD4B846DB5BA32A6F29460B57DB39C20B03BCDB1B84E`（2,571 B / 80 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `D35637F5F1544865F01A5E8F8A446AA6CF9461FA07652153B498D654B349BE9F`（3,524 B / 75 行） |
@@ -417,6 +417,7 @@
 | 357 | `artifacts/evidence/DB_FIRST/QA_RELEASE_2_20261203.md` | 第二轮独立 QA 复核（10d20ef） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | T-159；SHA256 `F138F4E628A343128951F4203F84721B0641991976F9C4F5DE1A68D46E52B793`（17,235 B / 253 行） |
 | 358 | `tests/pg/P2-03_api_concurrency.py` | API 8 线程并发只读 smoke | `tests/pg/` | `tests/pg/P2-02_api.ps1` | **已落地（2026-12-03；P2_API_CONCURRENCY_OK）** | T-160/BL-029；SHA256 `D2E771FBCC60B3F4F18CE001BFC74E4C70577DCB47EC83FE0B9C00015F4FBC7D`（3,178 B / 95 行） |
 | 359 | `artifacts/evidence/DB_FIRST/FINAL_REGRESSION_20261203.md` | P1/P2/P3 最终整体回归 + fresh 001–019/mini 导入/P2-03 复验 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库/Lead 自测）** | T-163；SHA256 `D74DB754A51078B464DD3479DA278E4C9D9B07319429FF1B78634B0CEDBB0994`（4,128 B / 60 行） |
+| 360 | `tests/pg/P2-04_changeset_export.py` | P2 ChangeSet 导出探针（真实 CR→review→apply→导出→回滚/清理） | `tests/pg/` | 同 | **已落地（2026-12-03；`P2_04_CHANGESET_EXPORT_OK`）** | T-164/BL-029；SHA256 `2F1598F1B8447DC33D0292AF8252D6573E04DF01DBA4981AD9C36529987BD13A`（3,644 B / 97 行） |
 
 > 统计时点：2026-12-03。登记 **359**；磁盘 **366** = 登记 358 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
@@ -551,3 +552,5 @@
 | 2026-12-03 | **第二轮独立 QA（10d20ef）**：新增 #357 `QA_RELEASE_2_20261203.md`；F1–F6 FIXED；I-1 PROJECT_STATE HEAD 陈旧、I-2 #1 大小注释陈旧、I-3 CRLF 依赖；登记 357、磁盘 364 | 用户 m03771 + m06322；T-159 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
+
+| 2026-12-03 | **P2 ChangeSet 导出探针**：新增 #360 `P2-04_changeset_export.py`；真实 CR→review→apply 后导出 `chg_` 并校验 before/after，随后 rollback/清理；`P2_04_CHANGESET_EXPORT_OK`；登记 360、磁盘 367 | 用户 m03771 + m06322；T-164/BL-029 |
