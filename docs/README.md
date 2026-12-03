@@ -14,7 +14,7 @@
 | `docs/architecture/` | 系统架构、领域模型、数据架构、架构索引 | 索引已建；N2 基线文档 `Accepted`；DB-first 版本/变更模型 `DRAFT`（M1–M6 已验证） |
 | `docs/decisions/` | ADR 正文（`ADR/`） | ADR-001…009 `Accepted`（007/008 已修订/替代）；**ADR-010 `Accepted`**；DB-first 决策 `DB_KB_DECISIONS_20261202.md` |
 | `docs/plans/` | 主计划、路线图、Harness 方案索引 | 索引已建；正文暂在根（迁移冻结）；DB-first 路线/迁移/门禁/验收/长期研究已更新；M1–M6 已实现；P1 导入/自动章级对齐/并发探针已验 |
-| `docs/operations/` | 代理操作规范、交接、协议变更、门禁、P1 导入、契约导出 | 索引 + 交接模板 + 协议变更 + `P1_IMPORT.md`（自动对齐/已知缺口）+ `CONTRACT_EXPORT.md`（P2 只读导出）+ `CONTRACT_API.md`（P2 loopback API） |
+| `docs/operations/` | 代理操作规范、交接、协议变更、门禁、P1 导入、契约导出 | 索引 + 交接模板 + 协议变更 + `P1_IMPORT.md`（自动对齐/已知缺口）+ `CONTRACT_EXPORT.md`（P2 只读导出）+ `CONTRACT_API.md`（P2 loopback API）+ `QUALITY_SCAN.md`（P3 结构门禁） |
 | `docs/contracts/` | 知识库数据契约（对象/ID/证据/版本/变更集/游标） | **v1.0.0 FROZEN（2026-12-02）**：`KNOWLEDGE_CONTRACT.md`、`KB_CONTRACT_SCHEMA.json`、`CONTRACT_V0_REVIEW.md`；契约 21 tests、M1–M6/013–018 已隔离验证 |
 | `docs/research/` | **研究/技术积累索引**（外部审计、调研参考、实验结论、外部代码参考） | **已建**：`docs/research/README.md`（长期储备入口） |
 
