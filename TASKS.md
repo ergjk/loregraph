@@ -177,6 +177,7 @@
 | T-152 | **P3 结构质量扫描**：`src/loregraph/quality_scan.py` 只读检查活动版本/契约 ID/证据状态/对齐/孤儿断言与证据/实体引用/重复实体；新增 2 单测与 `P3-01_quality.ps1` | `DONE`（2026-12-03；`P3_QUALITY_OK assertions=81 orphans=77 warnings=4`；`lg_p1_align` 4 主语/2 实体宾语未解析，实体表为空；非精度评测；无生产） | T-151 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` |
 | T-153 | **BL-027g 013–018 down/重装**：新增整体破坏性 down 脚本与临时库测试；验证删除契约层/恢复旧唯一约束/重装 013–019 | `DONE`（2026-12-03；`BL027_DOWN_FULL_OK`；`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；仅空白隔离库；数据不保全） | T-149 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` |
 | T-154 | **P2 导出覆盖清单**：`contract_export.py` 显式声明 9 类未导出对象及原因，新增 `--coverage-out`、`--require-full`；JSON 输出 `unsupported`；补 1 单测 | `DONE`（2026-12-03；`--require-full` exit 3；17 对象导出不受影响；75 tests OK；仅隔离库） | T-150 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` §5 |
+| T-155 | **P2 API 覆盖端点和 501**：`/coverage` 暴露 supported/unsupported；`/objects?type=<未导出>` 返回 501 及原因；`P2-02_api.ps1` 增断言 | `DONE`（2026-12-03；`P2_API_OK`；`/coverage` 9 类；Assertion 501；仅 loopback） | T-151/T-154 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` §2/§4 |
 
 ## 3. 新任务登记格式
 

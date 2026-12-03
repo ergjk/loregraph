@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单）** | DB-first P1/P2；SHA256 `1E1DA299429AC0A7DF5836491ACF51751CF3F89653B8AB53E4773F7555EBEF5A`（57,568 B / 370 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `EF80DC6A1886015126B918A0A129DE31F55D9B208ADB8C06878967512CCFFD1E`（57,952 B / 371 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -390,11 +390,11 @@
 | 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=17）** | P2/T-150；SHA256 `37B697F18972A7E0548D2A0BDB9C2D0CF92FB5EA0CC1E220FE08E8CBCEF02E34`（1,844 B / 42 行） |
 | 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖清单/限制）** | P2/T-150/T-154；SHA256 `397592F87392E005E55CF2B227F780C5548497625D638F6128DB45F48118898F`（3,390 B / 60 行） |
 | 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154；SHA256 `CBE1E5D3E0C41B2EB8C3BA315EA889CC8B46DF530BF3628B19E44CE3BB1A1BC8`（4,245 B / 82 行） |
-| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权）** | P2/T-151；SHA256 `AB867C97B8B29F92914E8C3D239BCA6B48CD3584C73D2E005FBA1F27463B3FEF`（9,826 B / 261 行） |
+| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `5F6B6AFD4121193602AFDAD9620A4D8BEE45EDFBE5A680403ABF35D704C5BD1B`（10,273 B / 275 行） |
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `63C6C5D5771BF7E6C6FBFD4B846DB5BA32A6F29460B57DB39C20B03BCDB1B84E`（2,571 B / 80 行） |
-| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK objects=8）** | P2/T-151；SHA256 `6C50EF814EB472C6A05D60BA07FAA51EBB842767B2B071F92FF0C81C2C1F140E`（3,075 B / 68 行） |
-| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含限制）** | P2/T-151；SHA256 `02B870D79E069FA78826F2B9D6CA8CE146F082040085CDD774D5E2DB969A8898`（2,094 B / 47 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离）** | P2/T-151；SHA256 `D50CCA9D0ABAF132B57C39FFCB0466C91A271529B8916D3B18E387A5B56D80AD`（2,670 B / 50 行） |
+| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `D35637F5F1544865F01A5E8F8A446AA6CF9461FA07652153B498D654B349BE9F`（3,524 B / 75 行） |
+| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `B09F5DE3186BB59FB1FBB8F67FA22995BC776A824AD717F2A0BE49898C2550B7`（2,286 B / 49 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `76112C4FD4279AC03925A0416FAF4D0944A47AA645F089A8F251EAEE99488E3C`（3,279 B / 60 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 | `src\loregraph/` | 同 | **已落地（2026-12-03；含实体引用/重复实体检查；非精度评测）** | P3/T-152；SHA256 `61F890C36749A649D91542555F5B8829BB82DA59D844CDC5D9A68C3778056886`（10,501 B / 191 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests，实体告警覆盖）** | P3/T-152；SHA256 `6A520D868F60DFF79792824EF155174DF9EF441CB35DC7E3148A3D528057DB64`（1,686 B / 49 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |

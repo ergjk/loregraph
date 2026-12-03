@@ -32,7 +32,9 @@ if str(_SRC) not in sys.path:
 from loregraph.contract_export import (
     CONTRACT_VERSION,
     ExportError,
+    UNSUPPORTED_TYPES,
     _psql_json,
+    coverage,
     export,
     validate_envelopes,
 )
@@ -139,6 +141,8 @@ class ContractHandler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/health":
                 self._health()
+            elif parsed.path == "/coverage":
+                self._coverage()
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -149,7 +153,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -180,10 +184,19 @@ class ContractHandler(BaseHTTPRequestHandler):
             "read_only": True,
         })
 
+    def _coverage(self) -> None:
+        self._send(200, {"ok": True, **coverage()})
+
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]
         if object_type == "":
             object_type = None
+        if object_type in UNSUPPORTED_TYPES:
+            self._error(
+                501,
+                f"object type {object_type} is not exported: {UNSUPPORTED_TYPES[object_type]}",
+            )
+            return
         limit = int((query.get("limit") or [str(DEFAULT_LIMIT)])[0])
         cursor = (query.get("cursor") or [None])[0]
         envelopes = load_envelopes(**self.db_config)

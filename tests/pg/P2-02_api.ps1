@@ -28,6 +28,12 @@ try {
     if (-not $ready) { throw "API did not start: $(Get-Content $log -Tail 5 -ErrorAction SilentlyContinue)" }
     if ($health.contract_version -ne '1.0.0') { throw "unexpected contract version: $($health.contract_version)" }
 
+    $coverage = Get-Json '/coverage'
+    if (-not $coverage.supported -or -not $coverage.unsupported) { throw "coverage manifest missing" }
+    if (-not $coverage.unsupported.Assertion) { throw "Assertion must be declared unsupported" }
+    if ((Get-Status '/objects?type=Assertion') -ne 501) { throw "supported type Assertion must be 501" }
+    if ((Get-Status '/objects?type=NoSuchType') -ne 200) { throw "unknown type should page empty (200)" }
+
     $work = Get-Json '/objects?type=Work'
     if ($work.items.Count -ne 1 -or $work.next_cursor -ne $null) { throw "Work filter failed" }
 
