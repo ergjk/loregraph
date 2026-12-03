@@ -18,6 +18,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 ```
 `-Action n7` 需 `D:\loregraph-secrets\model.env`（真实模型）；生产库禁止连接。
 
+### 源码模式运行（不安装包）
+
+本仓库是“源码 + 标准库 + psql”模式，没有必须的 `pip install`。直接运行 Python 入口前，把 `src` 加入模块路径：
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+python -m loregraph.contract check-schema
+python -m unittest discover -s tests\unit -q
+```
+
+冷克隆验证：84 项单测通过；未设 `PYTHONPATH` 时 `python -m loregraph.contract` 会报 `No module named 'loregraph'`，这是预期行为；`check-schema` 在设路径后返回 `{"ok": true}`。
+
 ## 仓库地图
 
 - `docs/product/` 需求基线；`docs/architecture/` 架构基线与设计；`docs/decisions/ADR/` 决策
