@@ -162,7 +162,7 @@
 
 - 仅本机隔离集群，不连接生产/staging/Legacy；
 - 不安装依赖、不改迁移 001–012、不删除历史数据；
-- 回滚演练、并发实测、独立 QA 仍为未完成项（见 `BACKLOG.md` BL-027）；
+- 回滚演练、跨 Document 父链 DB 约束、独立 QA 仍为未完成项（见 `BACKLOG.md` BL-027）；变更序号并发已有两事务探针（`BL027_CONCURRENCY_OK`）；
 - 任何生产/新批次变更仍需用户单独批准。
 
 ---
@@ -175,8 +175,8 @@
 | 正式金标准/问题集/阈值（issues #1/#2） | `WAITING` | 需用户提供数据与授权 |
 | CI workflow scope（issue #10） | `BLOCKED` | GitHub token 缺 `workflow`；不在本轮改 token |
 | G-09 独立 QA | `BLOCKED` | 无独立 QA 角色；本轮仅 Lead 复核 |
-| P1 端到端闭环 | `PARTIAL` | 2026-12-03：v1→v2 导入、幂等、逐字证据、CR→回滚、手工章级对齐已验；自动对齐/真实重跑/真实错误/UI/API 未做 |
-| M1–M6 回滚/并发/QA | `NOT_RUN` | 无回滚脚本演练、无并发提交序实测、无 G-09 独立 QA |
+| P1 端到端闭环 | `PARTIAL` | 2026-12-03：v1→v2 导入、幂等、逐字证据、CR→回滚、自动章级对齐已验；真实重跑/真实错误/UI/API 未做 |
+| M1–M6 回滚/并发/QA | `PARTIAL` | 并发序号两事务探针 PASS；回滚演练、跨 Document DB 约束、G-09 独立 QA 未完成 |
 | P2–P5 路线图执行 | `NOT_STARTED` | 需 P1 端到端验收与阶段预算批准 |
 
 ---

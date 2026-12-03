@@ -78,6 +78,22 @@ class TestP1Import(unittest.TestCase):
         self.assertNotIn(":'span_id'", sql)
         self.assertIn("contract.make_id('ver'", sql)
 
+    def test_parent_version_adds_chapter_alignment(self):
+        plan = p1_import.build_plan(self.book, os.path.join(FIXTURES, "text"), False)
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": {"contract_id": "doc_x"}}
+        args = SimpleNamespace(change_reason="a reason")
+        sql = p1_import._version_sql(args, self.book, plan, state, "ver_parent", {})
+        self.assertIn("source.version_alignment", sql)
+        self.assertIn("chapter-order-v1", sql)
+        self.assertIn("n.order_index = p.order_index", sql)
+
+    def test_root_version_has_no_alignment(self):
+        plan = p1_import.build_plan(self.book, os.path.join(FIXTURES, "text"), False)
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": {"contract_id": "doc_x"}}
+        args = SimpleNamespace(change_reason="a reason")
+        sql = p1_import._version_sql(args, self.book, plan, state, None, {})
+        self.assertNotIn("source.version_alignment", sql)
+
 
 if __name__ == "__main__":
     unittest.main()

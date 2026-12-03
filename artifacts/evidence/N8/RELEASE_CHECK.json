@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M FILE_MAP.md\n M PROJECT_STATE.md",
+  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/README.md\n M docs/decisions/DB_KB_DECISIONS_20261202.md\n M docs/operations/P1_IMPORT.md\n M docs/plans/DB_FIRST_GATES.md\n M docs/plans/DB_FIRST_KB_ROADMAP.md\n M docs/plans/KB_ACCEPTANCE_PLAN.md\n M src/loregraph/p1_import.py\n M tests/unit/test_p1_import.py\n?? tests/pg/BL-027_concurrency.ps1",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,14 +17,14 @@
     "n9-done"
   ],
   "git_log": [
+    "80c465e docs(state): record P1 import slice closure",
     "0e32070 feat(db-first): add P1 versioned book import slice",
     "7f943e1 docs(state): finalize M2-M6 closure references",
     "0e10ccf docs(state): record M2-M6 isolated acceptance",
     "024c799 feat(db-first): implement M2-M6 migrations and isolated acceptance",
     "7205005 docs(state): finalize DB-first HEAD references",
     "3159931 docs(state): record DB-first M1 closure",
-    "d178b06 feat(db-first): freeze contract v1.0.0 and verify M1/013",
-    "9e97183 docs(state): finalize P0.2 closure"
+    "d178b06 feat(db-first): freeze contract v1.0.0 and verify M1/013"
   ],
   "tracked_files": 323,
   "secret_hits": [],

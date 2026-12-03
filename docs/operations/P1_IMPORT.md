@@ -1,7 +1,7 @@
 # P1 导入与版本化（本地隔离）
 
 **状态：** IMPLEMENTED + 本机隔离 DB_ACCEPTED（2026-12-03）
-**范围：** `book.json` → Work/Document/SourceVersion/ChapterVersion/Span/Evidence/Assertion；不包含 AI 抽取、自动对齐、生产写入。
+**范围：** `book.json` → Work/Document/SourceVersion/ChapterVersion/Span/Evidence/Assertion；有父版本时自动生成章级 Alignment；不包含 AI 抽取、生产写入。
 
 ## 1. 入口
 
@@ -37,6 +37,9 @@ python src\loregraph\p1_import.py import `
 - 同一 Document 同一 content hash 且同一父版本（或当前 active 版本）再次导入：返回
   `already_imported`，不新增行。
 - 每个版本有稳定的 `contract_id`（`ver_...`）；父版本变更时不会覆盖旧版本内容。
+- 有父版本时，同一事务内按 `chapter_version.order_index` 自动生成一条章级
+  `source.version_alignment`（`algorithm_version=chapter-order-v1`）；映射元素为
+  `{from:{start,end},to:{start,end},status:"mapped"}`。已有同对 active 映射时跳过。
 - `chapter_version` 记录章级 char 区间；`span` 用半开区间 `[start,end)`；`evidence.quote_hash`
   是逐字 quote 的 sha256，`quote` 由 M5 触发器校验；测试库中 8 条证据均为 `valid`。
 
@@ -47,18 +50,20 @@ python src\loregraph\p1_import.py import `
 1. `source.novel`（Work 适配）与 `source.document`；
 2. `source.source_version`（内容、policy、parent、change_reason）；
 3. `source.chapter` 与 `source.chapter_version`；
-4. `source.span`、`evidence.evidence`（逐字引文）；
-5. `knowledge.assertion`（候选态；不自动接受）；
-6. `knowledge.evidence_assertion_link`。
+4. `source.version_alignment`（仅在有父版本时，章级映射）；
+5. `source.span`、`evidence.evidence`（逐字引文）；
+6. `knowledge.assertion`（候选态；不自动接受）；
+7. `knowledge.evidence_assertion_link`。
 
-不写 canonical/review 表，不自动提升断言，不生成 Alignment/Interpretation。
+不写 canonical/review 表，不自动提升断言，不生成 Interpretation。
 
 ## 5. 已知限制
 
 - 不做 AI 抽取；只导入已有 book.json。
-- 不自动生成版本对齐；M2 只提供 `source.version_alignment` 与校验函数。
+- 自动对齐只到章级，按 `order_index` 1:1 建立；不做章内段落/句子对齐，也不做语义校验。
 - 不替代治理审核；纠错链路需显式 `governance.change_request`。
-- 仅在本机隔离 PostgreSQL 验证；未接 staging/生产，未做独立 QA、并发和回滚演练。
+- 仅在本机隔离 PostgreSQL 验证；未接 staging/生产；未做 M1–M6 回滚演练和独立 QA。
+- 跨 Document 父版本目前由 CLI 预检拒绝；数据库层尚未加约束（已知缺口）。
 - `content` 只应在文本授权明确时使用；默认优先 `ref_only`。
 
 ## 6. 验收证据
@@ -66,3 +71,4 @@ python src\loregraph\p1_import.py import `
 - `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md`
 - `tests/unit/test_p1_import.py`（纯标准库，无 DB）
 - `tests/pg/P1-01_correction_alignment.sql`（隔离库，事务内回滚）
+- `tests/pg/BL-027_concurrency.ps1`（隔离库，变更序号串行分配探针）

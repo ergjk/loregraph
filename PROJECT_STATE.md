@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1 导入切片已实现并在本机隔离 PostgreSQL 验证；内容提交 `0e32070` 已推送；工作区 clean；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1 导入切片已验证，并完成父版本自动章级对齐与变更序号并发探针；内容提交 `0e32070` 已推送；本轮自动对齐/并发改动待提交；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -18,11 +18,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/手工对齐已验；无生产/staging 连接 |
-| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；无生产/staging 连接 |
+| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `7f943e1`，P1 内容待提交；生产/staging 未连接 |
-| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验；**自动对齐、真实重跑、质量、回滚、并发、独立 QA 未验收** |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `80c465e`，自动对齐/并发探针改动待提交；生产/staging 未连接 |
+| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验；**真实重跑、跨 Document DB 约束、回滚演练、独立 QA 未完成** |
 | 当前门禁 | M1–M6 仅本机隔离已执行；P1 导入无新迁移；生产/新批次仍需批准；G-09 独立 QA 仍缺；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `0e32070`（P1 导入切片，已推送）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | clean；登记 **316 个受管文件**，磁盘 **323** = 316 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 PASS，`PRECOMMIT_OK`） |
+| HEAD | `80c465e`（P1 状态收尾，已推送）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | 自动对齐/并发探针待提交；登记 **317 个受管文件**，磁盘 **324** = 317 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -73,7 +73,7 @@
 | `docs/README.md` | `docs/` | 索引 | 文档区索引与放置规则 |
 | `agents/roles/architecture-agent.md` | `agents/roles/` | 角色契约 | Architecture Agent（设计者；未实例化） |
 | `agents/roles/architecture-reviewer-qa.md` | `agents/roles/` | 角色契约 | Architecture Reviewer/QA（独立评审；未实例化） |
-| `docs/product/N1_PRODUCT_REQUIREMENTS.md` | `docs/product/` | **N1 基线 v0.2** | 26,620 B / 293 行 / SHA256 `81557E8B23BF6C642F6AF2FF53DE3236F3CA9696C312ECE454CC0ADA2BA9B2E1`；已获用户批准应用 |
+| `docs/product/N1_PRODUCT_REQUIREMENTS.md` | `docs/product/` | **N1 基线 v0.4.0** | 34,106 B / 315 行 / SHA256 `0C15CC3F3AB3FDB0075FEFE5FE08FB8327577955469927601F66D3F30FE22FDF`；2026-12-02 用户授权后应用，旧版保留 |
 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md` | `docs/product/` | 历史基线 v0.1 | 原样保留；SHA256 `499FAA64…EFCD7`（11,640 B） |
 | `agents/reports/N1-01/APPLICATION_VERIFICATION.md` | `agents/reports/` | 应用后验证 | v0.2 应用后独立只读验证（见任务 T-043） |
 | `docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md` | `docs/plans/` | 长期规划评估 | 原生 vs 插件、最低复杂度方案 A、职责边界（`PROPOSED`，待批） |
@@ -279,16 +279,16 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/手工对齐已完成；自动对齐/真实重跑未完成 |
-| 最近完成 | **2026-12-03**：`src/loregraph/p1_import.py`（v1→v2、父链/active、逐字证据、重复导入幂等）；`tests/pg/P1-01_correction_alignment.sql`（版本/证据/CR/回滚/手工对齐）；全量 **58 tests PASS**；`P1_ACCEPTANCE_OK`；证据 `P1_IMPORT_20261203.md`；6 小时任务进行中 |
-| ready-set | BL-027（M1–M6 回滚/并发/跨文档父链/独立 QA）；BL-028（自动对齐/真实重跑/端到端）；外部项 staging/金标准/CI scope 并行 |
-| 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 独立 QA 缺失；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 完成 P1 文档/证据/Git 收盘；继续 BL-027/BL-028 隔离验证；保持 6 小时工作记录；不连接生产/staging |
+| 当前阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；真实重跑/回滚/QA 未完成 |
+| 最近完成 | **2026-12-03**：`p1_import.py` 父版本自动 `chapter-order-v1` Alignment；`tests/pg/BL-027_concurrency.ps1` 两事务实测 `seq_a=5→seq_b=6`、`BL027_CONCURRENCY_OK`；全量 **60 tests PASS**；隔离库 `lg_p1_align` 验证；证据 `P1_IMPORT_20261203.md` §11；6 小时任务进行中 |
+| ready-set | BL-027 剩余（回滚演练/跨 Document DB 约束/独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；外部 staging/金标准/CI scope 并行 |
+| 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 独立 QA 缺失；跨 Document 父链 DB 约束未加（CLI 已拒绝）；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
+| 下一步 | 完成自动对齐/并发探针的文档/证据/Git 收盘；继续 BL-027/BL-028 隔离验证；保持 6 小时工作记录；不连接生产/staging |
 
 ### 立即（当前）
-1. 完成 P1 文档/台账同步、全量测试与 precommit；提交并推送。
-2. 补 BL-027：M1–M6 回滚演练、并发 ChangeSet/导入实测、跨 Document 父链拒绝；无独立 QA 时只写 Lead 复核。
-3. BL-028 的自动对齐/真实重跑仅在隔离库/授权样本上做；不新增 schema 除非另行批准。
+1. 完成自动对齐/并发探针的文档/台账/全量测试与 precommit；提交并推送。
+2. BL-027 剩余：回滚演练、跨 Document 父链 DB 约束（需批准）、独立 QA；无 QA 时只写 Lead 复核。
+3. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做；不新增 schema 除非另行批准。
 4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
 
 ### 明确不做（当前）
@@ -355,3 +355,4 @@
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：版本对齐（M2）、CR/review/apply/rollback（M3）、共享 seq/游标（M4）、引文逐字校验（M5）、抽取运行版本（M6）；六项 `*_ACCEPTANCE_OK`；全新库 001–018 `MIGRATIONS_OK`；全量 52 tests、契约 21 tests；证据 `M2_M6_ACCEPTANCE_20261202.md`；仅本机隔离，无回滚/并发/独立 QA；内容提交 `024c799` 已推送 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
 | 2026-12-02 | **M2–M6 状态收尾**：更新 `PROJECT_STATE.md`/`FILE_MAP.md`/`README.md`/`docs/README.md`；登记 306 受管/313 磁盘；`precommit` PASS；状态收尾提交 `0e10ccf` 已推送；工作区 clean | 用户 m03151；T-142 |
 | 2026-12-03 | **P1 真实导入切片**：新增 `src/loregraph/p1_import.py`（v1→v2/父链/active/逐字证据/重复导入幂等）、`tests/unit/test_p1_import.py`（6 tests）、`tests/pg/P1-01_correction_alignment.sql`、`tests/fixtures/p1_mini/`、`docs/operations/P1_IMPORT.md`、证据 `P1_IMPORT_20261203.md`；隔离库 `lg_p1_20261203` 实测 v1/v2/幂等/CR/回滚/手工对齐；全量 58 tests PASS；`P1_ACCEPTANCE_OK`；登记 316/323；内容提交 `0e32070` 已推送；**自动对齐/真实重跑/独立 QA/生产未做** | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
+| 2026-12-03 | **P1 自动章级对齐 + 序号并发探针**：`p1_import.py` 在父版本导入同事务生成 `chapter-order-v1` Alignment（`lg_p1_align` 实测 2 章映射）；新增 `tests/pg/BL-027_concurrency.ps1`，两事务实测 `seq_a=5→seq_b=6`、`BL027_CONCURRENCY_OK`；P1 单测 8、全量 60 tests PASS；证据 §11；登记 317/324；**跨 Document DB 约束/回滚/QA/生产未做** | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144 |

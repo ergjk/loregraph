@@ -1,4 +1,4 @@
-# DB-first 知识库验收计划（P0/M1–M6 已执行；P1 导入切片已验，端到端未完成）
+# DB-first 知识库验收计划（P0/M1–M6 已执行；P1 导入/自动对齐切片已验，端到端未完成）
 
 > AI 生成声明 / AI-Generated Notice：验收计划；未执行项保持 `NOT_RUN`。所有"通过"须附命令/退出码/证据路径。
 
@@ -30,7 +30,8 @@
 ### P1 更新与纠错闭环（2026-12-03 导入切片）
 - [x] 多版本导入：真实 `p1_mini` v1→v2，v2 parent=v1、v1 superseded、证据按版本可查（`P1_ACCEPTANCE_OK`）；
 - [x] 重复导入幂等：同 payload/parent 返回 `already_imported`，不新增版本/证据；
-- [ ] 对齐生成器：仅手工 SQL 章级映射验证；无自动生成器、无 unmapped 标注 UI；
+- [x] 自动章级对齐：父版本导入同事务生成 `chapter-order-v1` Alignment（`lg_p1_align` 实测 2 章映射）；仍无 unmapped 标注/段落级/UI；
+- [x] 变更序号并发探针：两事务 `seq_a=5→seq_b=6`、B 被行锁阻塞 `2578 ms`（`BL027_CONCURRENCY_OK`）；仅两事务/单机；
 - [ ] 重跑：未做同版本真实抽取重跑；M6 运行账/导入幂等已验，token 不重复计费未验；
 - [x] 纠错演练（数据库原语）：ChangeRequest → review → apply → ChangeSet → rollback（`P1_ACCEPTANCE_OK`）；真实历史错误/UI/API 未做；
 - [ ] 原文不可变：导入不改旧版本，但无不可变触发器/篡改负例；
@@ -63,7 +64,7 @@
 | T2 | `NOT_RUN` | 需 T1 + 证据失效标记；`evidence.invalidation_record` 已有，未接契约 |
 | T3 | `VERIFIED`（DB+CLI 原语） | `M3-01` + `P1_ACCEPTANCE_OK`：CR→review→apply→rollback；真实历史错误/UI/API 未做 |
 | T4 | `PARTIAL` | M6 运行账 + P1 导入幂等已验；同版本真实抽取重跑与“不重复计费/写入”未验 |
-| T5 | `PARTIAL` | M2 对齐表 + P1 手工章级 Alignment 已验；无跨 Work 真实样本、无生成器、解释/事实分层未验 |
+| T5 | `PARTIAL` | M2 对齐表 + P1 自动章级 Alignment 已验；无跨 Work 真实样本、段落级/语义对齐、解释/事实分层未验 |
 | T6 | `VERIFIED` | M5 触发器强制逐字切片+hash；P1 真实导入 8 条 valid 证据；未做批量历史回填 |
 | T7 | `PARTIAL` | Schema+validator+JSONL CLI + `contract.v_*`/`read_changes`；未做 DB→JSONL 导出函数/外部脚本回读 |
 | T8 | `NOT_RUN` | M1 只有 active/revision 字段；无并发写入/乐观锁测试 |
@@ -83,4 +84,4 @@
 - 不做多用户并发协作验收（留 issue）；
 - 不做生产部署验收。
 
-**状态：** P0.1/P0.2/P0.3 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无自动对齐/真实重跑/独立 QA/生产验收/回滚演练。
+**状态：** P0.1/P0.2/P0.3 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片与自动章级对齐已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实重跑/独立 QA/生产验收/回滚演练。

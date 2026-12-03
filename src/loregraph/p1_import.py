@@ -353,6 +353,30 @@ def _version_sql(args, book, plan, state, parent_contract, meta: dict):
                 "ON CONFLICT (version_id, chapter_id) DO NOTHING;" % (
                     chapter_no, _sql_lit(title)))
 
+    if parent_contract:
+        # Chapter-level alignment is derived from the chapter order. Both
+        # versions already carry char offsets, so this is deterministic and
+        # does not require a model or a second extraction pass.
+        lines.append(
+            "INSERT INTO source.version_alignment "
+            "(from_version_id, to_version_id, kind, mapping, algorithm_version, created_by) "
+            "SELECT :'parent_id', :'version_id', 'chapter', "
+            "jsonb_agg(jsonb_build_object("
+            "'from', jsonb_build_object('start', p.char_start, 'end', p.char_end),"
+            "'to', jsonb_build_object('start', n.char_start, 'end', n.char_end),"
+            "'status', 'mapped') ORDER BY p.order_index), "
+            "'chapter-order-v1', 'p1_import' "
+            "FROM source.chapter_version p "
+            "JOIN source.chapter_version n ON n.version_id = :'version_id' "
+            "AND n.order_index = p.order_index "
+            "WHERE p.version_id = :'parent_id' "
+            "AND p.char_start IS NOT NULL AND p.char_end IS NOT NULL "
+            "AND n.char_start IS NOT NULL AND n.char_end IS NOT NULL "
+            "AND NOT EXISTS (SELECT 1 FROM source.version_alignment a "
+            "WHERE a.from_version_id = :'parent_id' AND a.to_version_id = :'version_id' "
+            "AND a.kind = 'chapter' AND a.status = 'active') "
+            "HAVING count(*) > 0;")
+
     span_by_key = {s["span_key"]: s for s in plan["spans"]}
     for index, span in enumerate(plan["spans"], start=1):
         lines.append(

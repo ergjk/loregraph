@@ -32,7 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 
 ---
 
-## 1. 当前目录包含什么（实测：**316 个受管文件**，磁盘 323；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
+## 1. 当前目录包含什么（实测：**317 个受管文件**，磁盘 324；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -113,8 +113,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 | [docs/operations/CONTEXT_HANDOFF.md](docs/operations/CONTEXT_HANDOFF.md) | 交接与上下文连续性模板（协议 §11 十二字段） |
 | [docs/operations/PROTOCOL_CHANGELOG.md](docs/operations/PROTOCOL_CHANGELOG.md) | `AGENTS.md` 版本与变更记录 |
 | [docs/operations/SESSION_PHASES.md](docs/operations/SESSION_PHASES.md) | **会话阶段归属登记**（阶段预算唯一依据；跨阶段会话标 UNKNOWN） |
-| [docs/operations/P1_IMPORT.md](docs/operations/P1_IMPORT.md) | P1 导入/版本化 CLI：v1→v2、逐字证据、重复导入幂等、隔离库用法 |
-| [docs/product/N1_PRODUCT_REQUIREMENTS.md](docs/product/N1_PRODUCT_REQUIREMENTS.md) | **N1 需求基线 v0.3（当前批准）**：S1–S11、概念闭合、不变量 6a/6b、非目标、出口条件（`229CB4F7…`） |
+| [docs/operations/P1_IMPORT.md](docs/operations/P1_IMPORT.md) | P1 导入/版本化 CLI：v1→v2、逐字证据、自动章级对齐、重复导入幂等、隔离库用法 |
+| [docs/product/N1_PRODUCT_REQUIREMENTS.md](docs/product/N1_PRODUCT_REQUIREMENTS.md) | **N1 需求基线 v0.4.0（当前批准）**：DB-first 长文本知识库 + AI 接口，维护者/AI 消费者优先，读者可选（`0C15CC3F…`） |
 | [docs/product/N1_PRODUCT_REQUIREMENTS_v0.2.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.2.md) | **历史基线 v0.2**（原样保留；`81557E8B…`） |
 | [docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md) | **历史基线 v0.1**（原样保留；`499FAA64…`） |
 | [docs/plans/N2_ARCHITECTURE_TASK_PLAN.md](docs/plans/N2_ARCHITECTURE_TASK_PLAN.md) | **N2 架构设计任务计划（v0.2 `ACTIVE`）**：12 任务、依赖图、输出、G1/G2 验收；N2 已启动（仅设计与文档） |
@@ -122,7 +122,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 | [docs/decisions/D01-D05_DECISION_SHEET.md](docs/decisions/D01-D05_DECISION_SHEET.md) | **D-01…D-05 决策单**（推荐/影响/取舍；**已裁定**，见 `DECISIONS.md` §1.1） |
 | [docs/plans/N1_5_CONCEPT_STRESS_TEST.md](docs/plans/N1_5_CONCEPT_STRESS_TEST.md) | **N1.5 准备**：三段文本手工建模方案、材料来源与授权（Q-10；**未执行**） |
 | [docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md](docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md) | **N1 修订草案 REV-DRAFT-3**（Patch 来源；**已应用为 v0.2**，保留不修改） |
-| [docs/product/N1_PRODUCT_REQUIREMENTS_v0.3.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.3.md) | **v0.3 候选稿（应用来源）**（已应用为当前基线；`B350C582…`） |
+| [docs/product/N1_PRODUCT_REQUIREMENTS_v0.3.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.3.md) | **v0.3 候选稿（历史，已被 v0.4.0 取代）**（`B350C582…`） |
 | [docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md](docs/plans/LONG_HORIZON_PLANNING_AND_RECOVERY.md) | **长期规划与恢复能力评估**（原生 vs 插件、方案 A 最低复杂度、总控与职责边界；`PROPOSED`） |
 | [docs/architecture/DOMAIN_MODEL.md](docs/architecture/DOMAIN_MODEL.md) | **N2-01/02 领域模型定稿 v1.1**（对象/关系/写入契约/知识基座；待 G1；非基线） |
 | [docs/architecture/EVIDENCE_AND_PROVENANCE.md](docs/architecture/EVIDENCE_AND_PROVENANCE.md) | **N2-03 证据与溯源模型 v1.0**（版本/坐标/指纹/失效检测；待 G1；非基线） |
@@ -252,7 +252,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 2. [TASKS.md](TASKS.md) / [BACKLOG.md](BACKLOG.md) — 在做什么、还欠什么。
 3. [DECISIONS.md](DECISIONS.md) — 哪些决策已批准/待批。
 4. [docs/README.md](docs/README.md) — 文档区索引与放置规则。
-5. [docs/product/N1_PRODUCT_REQUIREMENTS.md](docs/product/N1_PRODUCT_REQUIREMENTS.md) — N1 需求基线 v0.3（当前；v0.2/v0.1 历史保留）。
+5. [docs/product/N1_PRODUCT_REQUIREMENTS.md](docs/product/N1_PRODUCT_REQUIREMENTS.md) — N1 需求基线 v0.4.0（当前；v0.3 归档、v0.2/v0.1 历史保留）。
 6. [docs/plans/N2_ARCHITECTURE_TASK_PLAN.md](docs/plans/N2_ARCHITECTURE_TASK_PLAN.md) — N2 任务与评审门（草案）。
 7. [agents/reports/N1-01/REVIEW_PACK.md](agents/reports/N1-01/REVIEW_PACK.md) — N1 评审材料（评审进行中）。
 8. [docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md](docs/product/N1_PRODUCT_REQUIREMENTS_REVISION_DRAFT.md) — N1 修订草案 REV-DRAFT-3（历史 Patch 来源）。
@@ -270,7 +270,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 - 新增文件/目录须同批登记 `FILE_MAP.md`，并在此补导航行。
 - 结构类变更需用户批准；本文件随阶段增量修订，不整体重写。
 - **文件身份登记：**
-  - PROJECT_STATE.md SHA256 = `F5D167D12D7C9B90CF843D9400089153A459A1AB736CA7F2BD59D84C5A39F248`（49,463 B / 356 行；2026-12-02 M2–M6 收尾，内容提交 `024c799`、收尾 `0e10ccf`）。
+  - PROJECT_STATE.md SHA256 = `C1A7D76C87A98346AE40ABAD484CE29C8EE79C7873957E1D497F28614CEEF1F4`（51,085 B / 358 行；2026-12-03 P1 自动对齐/并发探针状态）。
   - `AGENTS.md` SHA256 = `2B9BAA63A5A117C11E9FD1B5B5615445DEBFC6CEABC75E55614BD77CDF3A5B3F`（23,047 B / 450 行；v1.0.4，Part C 增加 C12 与阶段预算口径，Part A/B 未变）。
   - `docs/product/N1_PRODUCT_REQUIREMENTS.md`（N1 基线 v0.4.0，当前批准）SHA256 = `0C15CC3F3AB3FDB0075FEFE5FE08FB8327577955469927601F66D3F30FE22FDF`（34,106 B / 315 行；2026-12-02 应用）；v0.3 归档 `N1_PRODUCT_REQUIREMENTS_v0.3_applied.md`（31,121 B / 306 行，`229CB4F7…`）；v0.2/v0.1 原样保留。
   - `docs/contracts/KNOWLEDGE_CONTRACT.md`（契约 v1.0.0 FROZEN）SHA256 = `545B44B6B1512E2777BE2117787B623DE6270EEF54EC0C5E6D4E928E91C24391`（13,195 B / 212 行）。
