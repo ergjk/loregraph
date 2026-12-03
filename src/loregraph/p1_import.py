@@ -225,6 +225,13 @@ def _query_json(args, sql: str):
         raise P1Error("unexpected query output: %s" % exc)
 
 
+def _assert_parent_document(state: dict, parent: dict) -> None:
+    """A parent version must belong to the same Document as the target Work."""
+    doc = state.get("doc") or {}
+    if not doc or parent.get("document_id") != doc.get("document_id"):
+        raise P1Error("parent version belongs to a different document")
+
+
 def _preflight(args, book: dict, plan: dict, parent_contract: str | None):
     if not re.fullmatch(r"[A-Za-z0-9_.:-]+", book["book_id"]):
         raise P1Error("book_id contains unsupported characters")
@@ -271,8 +278,7 @@ SELECT json_build_object('version_id', version_id::text, 'document_id', document
 """ % _sql_lit(parent_contract))
         if not parent:
             raise P1Error("parent version not found: %s" % parent_contract)
-        if state.get("doc") and parent["document_id"] != state["doc"]["document_id"]:
-            raise P1Error("parent version belongs to a different document")
+        _assert_parent_document(state, parent)
     return state, "new"
 
 

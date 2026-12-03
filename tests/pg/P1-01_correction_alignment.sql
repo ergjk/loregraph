@@ -8,7 +8,9 @@ DECLARE
   v2 uuid;
   a uuid;
   aln uuid;
+  span_aln uuid;
   aln_contract text;
+  aln_mapping jsonb;
   req uuid;
   req_contract text;
   rev uuid;
@@ -52,19 +54,39 @@ BEGIN
    WHERE e.version_id IN (v1, v2);
   IF n <> 4 THEN RAISE EXCEPTION 'P1 expected 4 linked assertions, got %', n; END IF;
 
-  INSERT INTO source.version_alignment(
-    from_version_id, to_version_id, kind, mapping, created_by)
-  VALUES (
-    v1, v2, 'chapter',
-    '[{"from":{"start":0,"end":37},"to":{"start":0,"end":37},"status":"mapped"},'
-    '{"from":{"start":38,"end":72},"to":{"start":38,"end":80},"status":"mapped"}]'::jsonb,
-    'p1_test')
-  RETURNING alignment_id, contract_id INTO aln, aln_contract;
+  -- Accept the automatic chapter alignment when the importer already created it;
+  -- otherwise insert one manually (legacy database path).
+  SELECT alignment_id, contract_id, mapping INTO aln, aln_contract, aln_mapping
+    FROM source.version_alignment
+   WHERE from_version_id = v1 AND to_version_id = v2
+     AND kind = 'chapter' AND status = 'active';
+  IF aln IS NULL THEN
+    INSERT INTO source.version_alignment(
+      from_version_id, to_version_id, kind, mapping, created_by)
+    VALUES (
+      v1, v2, 'chapter',
+      '[{"from":{"start":0,"end":37},"to":{"start":0,"end":37},"status":"mapped"},'
+      '{"from":{"start":38,"end":72},"to":{"start":38,"end":80},"status":"mapped"}]'::jsonb,
+      'p1_test')
+    RETURNING alignment_id, contract_id, mapping INTO aln, aln_contract, aln_mapping;
+  END IF;
   IF aln_contract NOT LIKE 'aln_%' THEN
     RAISE EXCEPTION 'P1 alignment contract_id not auto-assigned: %', aln_contract;
   END IF;
+  IF jsonb_array_length(aln_mapping) <> 2 THEN
+    RAISE EXCEPTION 'P1 alignment expected 2 chapter mappings, got %', jsonb_array_length(aln_mapping);
+  END IF;
+
+  -- A span alignment exercises automatic IDs even when the chapter pair is taken.
+  INSERT INTO source.version_alignment(
+    from_version_id, to_version_id, kind, mapping, created_by)
+  VALUES (
+    v1, v2, 'span',
+    '[{"from":{"start":0,"end":10},"to":{"start":0,"end":10},"status":"mapped"}]'::jsonb,
+    'p1_test')
+  RETURNING alignment_id INTO span_aln;
   SELECT count(*) INTO n FROM contract.v_alignment WHERE status = 'active';
-  IF n < 1 THEN RAISE EXCEPTION 'P1 alignment view is empty'; END IF;
+  IF n < 2 THEN RAISE EXCEPTION 'P1 alignment view expected >=2 active rows, got %', n; END IF;
 
   SELECT assertion_id INTO a FROM knowledge.assertion
    WHERE subject_ref = '林舟' AND predicate_id = 'located_at'

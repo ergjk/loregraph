@@ -63,7 +63,7 @@ python src\loregraph\p1_import.py import `
 - 自动对齐只到章级，按 `order_index` 1:1 建立；不做章内段落/句子对齐，也不做语义校验。
 - 不替代治理审核；纠错链路需显式 `governance.change_request`。
 - 仅在本机隔离 PostgreSQL 验证；未接 staging/生产；未做 M1–M6 回滚演练和独立 QA。
-- 跨 Document 父版本目前由 CLI 预检拒绝；数据库层尚未加约束（已知缺口）。
+- 跨 Document 父版本目前由 CLI 预检拒绝（包括目标 Work 尚无 Document 的情况）；数据库层尚未加约束（已知缺口）。
 - `content` 只应在文本授权明确时使用；默认优先 `ref_only`。
 
 ## 6. 验收证据

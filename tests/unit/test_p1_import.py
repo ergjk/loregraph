@@ -94,6 +94,23 @@ class TestP1Import(unittest.TestCase):
         sql = p1_import._version_sql(args, self.book, plan, state, None, {})
         self.assertNotIn("source.version_alignment", sql)
 
+    def test_parent_document_check_rejects_missing_document(self):
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": None}
+        parent = {"document_id": "doc-a", "contract_id": "ver_a"}
+        with self.assertRaises(p1_import.P1Error):
+            p1_import._assert_parent_document(state, parent)
+
+    def test_parent_document_check_rejects_other_document(self):
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": {"document_id": "doc-a"}}
+        parent = {"document_id": "doc-b", "contract_id": "ver_b"}
+        with self.assertRaises(p1_import.P1Error):
+            p1_import._assert_parent_document(state, parent)
+
+    def test_parent_document_check_accepts_same_document(self):
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": {"document_id": "doc-a"}}
+        parent = {"document_id": "doc-a", "contract_id": "ver_a"}
+        p1_import._assert_parent_document(state, parent)
+
 
 if __name__ == "__main__":
     unittest.main()

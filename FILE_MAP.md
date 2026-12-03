@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**317 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 324）
+## 2. 当前实际存在的文件登记（**318 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 325）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `C1A7D76C87A98346AE40ABAD484CE29C8EE79C7873957E1D497F28614CEEF1F4`（51,085 B / 358 行，2026-12-03 自动对齐/并发探针；历史 `324A5C54…`、 `DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
+| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `54AE444CD611687516D571019CB85CD9ADEEE895A2EE1FA8A9D864F507622607`（52,058 B / 359 行，2026-12-03 QA F1/F2 修复；历史 `C1A7D76C…`、`324A5C54…`、 `DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -362,19 +362,20 @@
 | 305 | `tests/pg/M6-01.sql` | M6 抽取运行状态/视图验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M6_ACCEPTANCE_OK`）** | M6 验收；SHA256 `49370FDCF2C9A94BD7024C6F24F567910284E750F68DE44660E54A23DA7416D6`（2,436 B / 68 行） |
 | 306 | `artifacts/evidence/DB_FIRST/M2_M6_ACCEPTANCE_20261202.md` | M2–M6 隔离验收证据（命令/输出/限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；VERIFIED 限定范围）** | DB-first M2–M6；SHA256 `96FF85A141F2A63D6CDEFA87997A086C59E7717AC980183C2A4778BF51686B69`（4,625 B / 89 行） |
 
-| 307 | `src/loregraph/p1_import.py` | P1 导入 CLI（版本/证据/幂等） | `src/loregraph/` | 同 | **已落地（2026-12-03；隔离验证）** | P1 导入；SHA256 `BA0755D0B7B732EDD936FD26F10CBA33642C612F16E947F4089E364DB75E0E3B`（26,035 B / 548 行；含自动章级对齐） |
-| 308 | `tests/unit/test_p1_import.py` | P1 导入纯逻辑单测（无 DB；含自动对齐断言） | `tests/unit/` | 同 | **已落地（2026-12-03；8 tests）** | P1 导入；SHA256 `819442CAFF27A69D7C95229ED04794A31923554026E460A42531D26BF112FD4E`（4,812 B / 99 行） |
-| 309 | `tests/pg/P1-01_correction_alignment.sql` | P1 版本/对齐/纠错 SQL 验收 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_ACCEPTANCE_OK`）** | P1 验收；SHA256 `E1324E8EBB56AD3BEE5C89D795C643096697A8F88E7313B8378AA52C9155A3B6`（4,688 B / 111 行） |
+| 307 | `src/loregraph/p1_import.py` | P1 导入 CLI（版本/证据/幂等） | `src/loregraph/` | 同 | **已落地（2026-12-03；隔离验证；QA F2 已修）** | P1 导入；SHA256 `9B57087EA3701D2E06FD479E9430F4D86BCB9B101C956396C6F414D68838DDE4`（26,242 B / 554 行；含自动章级对齐与父 Document 校验） |
+| 308 | `tests/unit/test_p1_import.py` | P1 导入纯逻辑单测（无 DB；含父 Document 检查） | `tests/unit/` | 同 | **已落地（2026-12-03；11 tests）** | P1 导入；SHA256 `4CE1D7AAAB7B4CD0A619D20927B802E87F27BA926C7D20FB87504B4C66B33244`（5,725 B / 116 行） |
+| 309 | `tests/pg/P1-01_correction_alignment.sql` | P1 版本/自动对齐/纠错 SQL 验收 | `tests/pg/` | 同 | **已落地（2026-12-03；两库 `P1_ACCEPTANCE_OK`）** | P1 验收；SHA256 `543867492609AAB0C4E6F7290BF1E24FF9E93B7D1CC1501EB1F5F188A5C3DBBA`（5,703 B / 133 行） |
 | 310 | `tests/fixtures/p1_mini/book.json` | P1 两章四断言最小样书 | `tests/fixtures/p1_mini/` | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `D03D06CAEC503DA61CF5E7AB6A91A61C8C12D137F2D14F48A487B3BBB41BA25C`（1,837 B / 67 行） |
 | 311 | `tests/fixtures/p1_mini/text/1.txt` | P1 v1 第 1 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `63BCC9042FB629E37120D38AF725338A4C1C4910A2AFC6BCA531ED5F1050C79D`（112 B / 1 行） |
 | 312 | `tests/fixtures/p1_mini/text/2.txt` | P1 v1 第 2 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `478BE7EC2127EC617A3B5D365579EC6FEDFD8970532E6E178E89748AA009253E`（103 B / 1 行） |
 | 313 | `tests/fixtures/p1_mini/text_v2/1.txt` | P1 v2 第 1 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `63BCC9042FB629E37120D38AF725338A4C1C4910A2AFC6BCA531ED5F1050C79D`（112 B / 1 行） |
 | 314 | `tests/fixtures/p1_mini/text_v2/2.txt` | P1 v2 第 2 章文本（追加一句） | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `CF953C4C9D182E582850C397DF1566917888DE27E760F7A7158061DEA3C2C93A`（127 B / 1 行） |
-| 315 | `docs/operations/P1_IMPORT.md` | P1 导入/版本化/自动章级对齐说明 | `docs/operations/` | 同 | **已落地（2026-12-03；含自动对齐与已知缺口）** | P1；SHA256 `200D3A888DE04C47EB05D83138E714D419586083004884F26E0935E8A91FD6AD`（3,869 B / 74 行） |
-| 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入/自动对齐/并发隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `70E64B7FC21CF776CE5B4E64A06502B099924E4468BB9CB247A260DE52E5B590`（7,433 B / 178 行） |
+| 315 | `docs/operations/P1_IMPORT.md` | P1 导入/版本化/自动章级对齐说明 | `docs/operations/` | 同 | **已落地（2026-12-03；含自动对齐与已知缺口）** | P1；SHA256 `D17A69C77FF07DF5334A3C25581152CFF3CE11AF8229ACF2F44D21E0229AAF15`（3,918 B / 74 行） |
+| 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入/自动对齐/并发隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `9FE60CF2BCC5A2E33F197A9BA47C59AF8D2E747DCBA6A9D842F1D0234E483C72`（8,733 B / 190 行；含 QA 修复记录） |
 | 317 | `tests/pg/BL-027_concurrency.ps1` | 变更序号并发分配探针（两事务行锁） | `tests/pg/` | 同 | **已落地（2026-12-03；`BL027_CONCURRENCY_OK`）** | BL-027；SHA256 `D3B6CABD6373A05372407F936FB68E21B8B1178E5911810C1AE7215439A41875`（3,202 B / 80 行） |
+| 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `D416F1FE2FEF704FFA7B7CC49034EF62FED73DC0BBC102CDE279A0EB730069C2`（17,967 B / 236 行） |
 
-> 统计时点：2026-12-03。登记 **317**；磁盘 **324** = 登记 317 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **318**；磁盘 **325** = 登记 318 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -485,4 +486,4 @@
 | 2026-12-02 | **DB-first 决策落笔 + M1/013 实现验证**：新增 #288 决策、#289 ADR-010、#290 N1 v0.3 归档、#291 迁移 013、#292–#294 M1 测试、#295 M1 证据；#267/#271/#272/#275/#278–#280/#286 更新；契约 21 tests、全量 52 tests PASS；登记 295、磁盘 302；仅本机隔离库；M2–M6 未执行 | 用户 m02460（全面研究后决定并完成） |
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：新增 #296–#300 迁移 014–018、#301–#305 M2–M6 验收、#306 M2–M6 证据；#1/#267/#271/#272/#275/#286/#288 更新；六项 `*_ACCEPTANCE_OK`、全新库 001–018 `MIGRATIONS_OK`、全量 52 tests；登记 306、磁盘 313；未回滚/并发/独立 QA、未提交 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
 | 2026-12-03 | **P1 真实导入切片**：新增 #307–#316（导入 CLI、单测、SQL、fixtures、操作文档、证据）；#1/#267/#271/#272/#275/#286/#288 更新；隔离库 v1/v2/幂等/证据/CR/回滚/手工对齐通过；全量 58 tests、`P1_ACCEPTANCE_OK`；登记 316、磁盘 323；未自动对齐/真实重跑/独立 QA；提交 `0e32070`、状态 `80c465e` | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
-| 2026-12-03 | **P1 自动章级对齐 + 并发探针**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`；#1/#307/#308/#315/#316 更新；P1 8 tests、全量 60 tests、`BL027_CONCURRENCY_OK`；登记 317、磁盘 324；跨 Document DB 约束/回滚/QA/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144 |
+| 2026-12-03 | **P1 自动章级对齐 + 并发探针 + 独立 QA 修复**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`、#318 QA 复核报告；#1/#307/#308/#309/#315/#316 更新；P1 11 tests、全量 63 tests、两库 `P1_ACCEPTANCE_OK`、`BL027_CONCURRENCY_OK`；登记 318、磁盘 325；跨 Document DB 约束/回滚/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144/T-145 |
