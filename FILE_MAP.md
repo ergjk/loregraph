@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**356 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 363）
+## 2. 当前实际存在的文件登记（**357 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 364）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；独立 QA FAIL 修复中）** | DB-first P1/P2/P3；SHA256 `941FBE48046CE1F7650E6B1FD286E374AA5632535B452796801FFE5FBCC717D2`（60,674 B / 374 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；第二轮 QA 状态）** | DB-first P1/P2/P3；SHA256 `50AA184C9C65ECD6587585BECF06B03343648C09E5FF6A2A915F6EA62DC16040`（61,174 B / 375 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -411,11 +411,12 @@
 | 351 | `scripts/harness/check_file_hashes.py` | FILE_MAP 哈希审计/校准脚本 | `scripts\harness/` | 同 | **已落地（2026-12-03；`--check/--update`）** | T-157/BL-031；SHA256 `DDCA8F00A56F40C954B6F58F093A41FA452831E8B26EE97B8192F6416D16DBDD`（5,090 B / 142 行） |
 | 352 | `tests/unit/test_check_file_hashes.py` | 哈希审计脚本单测（3 tests） | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests OK）** | T-157/BL-031；SHA256 `47736BDDB0EDA47BDF34CBA1EBB944AD60E0F4D5F7F509231FB2E2F8A65A1CB6`（2,118 B / 49 行） |
 | 353 | `artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md` | FILE_MAP 哈希校准证据（50 行修复） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；校准后 0 不一致）** | T-157/BL-031；SHA256 `AA5768BA32A896DCDE468C4F82B79C301F0285886B54C83F2EFCF5B7A1701516`（5,415 B / 89 行） |
-| 354 | `docs/operations/RECOVERY_RUNBOOK.md` | 本机隔离恢复 runbook（逻辑/PITR/down） | `docs/operations/` | 同 | **已落地（2026-12-03；仅隔离已验证范围）** | T-158/BL-032；SHA256 `F6943C7BB304ECED0ED1A88CE5E87B5E933826DBD1D391E0B6604684EF86CD33`（6,336 B / 127 行） |
+| 354 | `docs/operations/RECOVERY_RUNBOOK.md` | 本机隔离恢复 runbook（逻辑/PITR/down） | `docs/operations/` | 同 | **已落地（2026-12-03；仅隔离已验证范围）** | T-158/BL-032；SHA256 `F6943C7BB304ECED0ED1A88CE5E87B5E933826DBD1D391E0B6604684EF86CD33`（6,818 B / 129 行） |
 | 355 | `artifacts/evidence/DB_FIRST/QA_RELEASE_20261203.md` | 独立 QA 对 1fcd1c5 的发布复核（FAIL） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；FAIL，F1–F7）** | T-159；SHA256 `146C8BE859261E5DD757CBA3705957B9F930F39B28E71963B3DF460A7492F7E5`（17,408 B / 177 行） |
 | 356 | `artifacts/evidence/DB_FIRST/QA_RELEASE_REMEDIATION_20261203.md` | QA FAIL 修复记录（F1–F5） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；待重审）** | T-159；SHA256 `FAFF7C271CDC0F00CB2F96C212466E17E1630135062AEC469A74036E24697E5D`（4,638 B / 97 行） |
+| 357 | `artifacts/evidence/DB_FIRST/QA_RELEASE_2_20261203.md` | 第二轮独立 QA 复核（10d20ef） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | T-159；SHA256 `F138F4E628A343128951F4203F84721B0641991976F9C4F5DE1A68D46E52B793`（17,235 B / 253 行） |
 
-> 统计时点：2026-12-03。登记 **356**；磁盘 **363** = 登记 356 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **357**；磁盘 **364** = 登记 357 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -543,5 +544,6 @@
 | 2026-12-03 | **恢复 runbook**：新增 #354 `docs/operations/RECOVERY_RUNBOOK.md`；汇总已验逻辑恢复/PITR（toy 单表）/019 down/013–018 down；PITR 范围按 QA F4 收紧；登记 354、磁盘 361 | 用户 m03771 + m06322；T-158/BL-032 |
 | 2026-12-03 | **独立 QA 发布复核 FAIL**：新增 #355 `QA_RELEASE_20261203.md`；F1 P1-03 假通过、F2 #1/#168 哈希陈旧、F3 precommit 弄脏、F4 runbook PITR 过强、F5 缺 `PGPASSWORD`；已修 #1/#168/#349/#350、release_check `--no-write`、runbook、P2/P3 证据；登记 355、磁盘 362；待重审 | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **QA FAIL 修复记录**：新增 #356 `QA_RELEASE_REMEDIATION_20261203.md`（F1–F5 修复/命令/限制；待重审）；登记 356、磁盘 363 | 用户 m03771 + m06322；T-159 |
+| 2026-12-03 | **第二轮独立 QA（10d20ef）**：新增 #357 `QA_RELEASE_2_20261203.md`；F1–F6 FIXED；I-1 PROJECT_STATE HEAD 陈旧、I-2 #1 大小注释陈旧、I-3 CRLF 依赖；登记 357、磁盘 364 | 用户 m03771 + m06322；T-159 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
