@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出 26 对象（含 Span/ExtractionRun）/覆盖清单/API `/coverage` 已补；P2 ChangeSet 导出探针通过；P1-03 并发评审/应用冲突测试修复后三次通过；三轮独立 QA 已复核（第二轮/第三轮 `PASS WITH ISSUES`；QA3 Medium P2-04 cleanup 已修为断言，Low 已修/记录）；FILE_MAP 哈希校准完成；本机隔离恢复 runbook 已新增；80 单测（最终回归）；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出 26 对象（含 Span/ExtractionRun/ChangeRequest）/覆盖清单/API `/coverage` 已补；P2 ChangeSet 导出探针通过；P1-03 并发评审/应用冲突测试修复后三次通过；三轮独立 QA 已复核（第二轮/第三轮 `PASS WITH ISSUES`；QA3 Medium P2-04 cleanup 已修为断言，Low 已修/记录）；FILE_MAP 哈希校准完成；本机隔离恢复 runbook 已新增；**81 单测**（最终回归）；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -21,8 +21,8 @@
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；P1-03 并发 review/apply 冲突修复后三次通过；fresh QA `PASS WITH ISSUES`，F1/F2 已修；第一轮独立 QA 复核 `FAIL`（`QA_RELEASE_20261203.md`）已修复并经第二轮 `PASS WITH ISSUES`（I-1/I-2 已修、I-3 记录）；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR（仅 toy 单表 marker）、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 26 对象（含 Span/ExtractionRun）并逐行校验，覆盖清单显式列出 6 类未导出对象，本机只读 HTTP API 分页/单对象/变更读取/`/coverage`/未导出类型 501 可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
 | 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）、T-159（独立 QA FAIL 修复）、T-160（P2 API 并发 smoke）、T-161（P2 Span 独立导出）、T-162（P2 ExtractionRun 导出）、T-163（最终整体回归）、T-164（ChangeSet 导出探针）、T-165（第三轮 QA 修复）、T-166（ChangeRequest 导出）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `6ab03b3`（QA3/P2-04 加固；origin 已同步；本状态文件提交会使 HEAD 再前进一格）；生产/staging 未连接 |
-| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验；第一轮独立 QA FAIL（P1-03 假通过/哈希 2 行/precommit 弄脏/runbook PITR 过强）已修复，第二轮 QA `PASS WITH ISSUES`（I-1/I-2 已修、I-3 记录）；019 父链约束/逻辑恢复/PITR（toy 单表）/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `1d93ba8`（feat(p2): export ChangeRequest with probe coverage；origin 已同步；本状态文件提交会使 HEAD 再前进一格）；生产/staging 未连接 |
+| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验；第一轮独立 QA FAIL（P1-03 假通过/哈希 2 行/precommit 弄脏/runbook PITR 过强）已修复，第二轮 QA `PASS WITH ISSUES`（I-1/I-2 已修、I-3 记录）；019 父链约束/逻辑恢复/PITR（toy 单表）/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；ChangeRequest 已纳入导出（10 类/26 对象，6 类未导出），P2-04 验证真实 CR；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -33,7 +33,7 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | 内容提交 `6ab03b3`（QA3/P2-04 加固）已提交并推送；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| HEAD | 内容提交 `1d93ba8`（ChangeRequest 导出/探针）已提交；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
 | 工作区 | clean；登记 **361 个受管文件**，磁盘 **368**（含三轮 QA 报告与 P2-04 测试） | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
@@ -280,7 +280,7 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2/F3/F4 已处理；第一轮独立 QA FAIL 已修复；第二/三轮 QA `PASS WITH ISSUES`；QA3 Medium P2-04 cleanup 已加固为断言 0/0，Low seq/ID/#1 size/#356 已修；I-3（无 `.gitattributes`，哈希依赖 CRLF）记录；019 父链、逻辑恢复、物理 PITR（仅 toy 单表 marker）、019 down-path、013–018 破坏性 down/重装通过；P2 导出 26 对象（含 Span/ExtractionRun/ChangeSet 探针）并逐行校验，本机只读 API、P2 API 32 请求并发 smoke 与 P3 结构门禁已验证；真实重跑、完整 G-09 独立 QA 未完成 |
-| 最近完成 | **2026-12-03**：ChangeRequest 只读导出（支持 10 类/导出 26 对象/未导出 6 类；`P2-04` 断言真实 CR 与 target）；P2 Span/ExtractionRun 独立导出（26 对象/7 类未导出）、API 32 请求并发 smoke、T-160/T-161/T-162；独立 QA 复核发现 F1–F5 并已修复——P1-03 改为 review/apply 后独立 sleep + 阻塞毫秒断言（三次 3121–3170/1772–1938ms 通过）；precommit 改 `release_check.py --no-write`；runbook 收紧 PITR 范围；P2/P3 证据补 `PGPASSWORD`；`TASKS.md` 增 T-159；本机隔离恢复 runbook；FILE_MAP 哈希校准；P2 覆盖清单/API `/coverage`；P1-03 原始测试；FILE_MAP 审计；80 tests；证据 `QA_RELEASE_20261203.md`、`P1_03_REVIEW_RACE_20261203.md`、`RECOVERY_RUNBOOK.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
+| 最近完成 | **2026-12-03**：ChangeRequest 只读导出（支持 10 类/导出 26 对象/未导出 6 类；`P2-04` 断言真实 CR 与 target；81 tests；提交 `1d93ba8`）；P2 Span/ExtractionRun 独立导出（26 对象/7 类未导出）、API 32 请求并发 smoke、T-160/T-161/T-162；独立 QA 复核发现 F1–F5 并已修复——P1-03 改为 review/apply 后独立 sleep + 阻塞毫秒断言（三次 3121–3170/1772–1938ms 通过）；precommit 改 `release_check.py --no-write`；runbook 收紧 PITR 范围；P2/P3 证据补 `PGPASSWORD`；`TASKS.md` 增 T-159；本机隔离恢复 runbook；FILE_MAP 哈希校准；P2 覆盖清单/API `/coverage`；P1-03 原始测试；FILE_MAP 审计；80 tests；证据 `QA_RELEASE_20261203.md`、`P1_03_REVIEW_RACE_20261203.md`、`RECOVERY_RUNBOOK.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
 | ready-set | 最终整体回归 PASS（8 SQL + 5 脚本）；第二轮 QA `PASS WITH ISSUES`；I-1/I-2 已修，I-3（CRLF 依赖）记录；BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 仅空白库验证、不保全数据；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
 | 下一步 | 继续 BL-029/BL-028 可隔离项；不连接生产/staging；6 小时任务持续到 01:32；push 已恢复（6ab03b3） |
@@ -388,4 +388,4 @@
 | 2026-12-03 | **第三轮独立 QA + P2-04 加固**：QA3 `PASS WITH ISSUES`（#361）；P2-04 增加 seq>0/ID 正则/清理 0/0 断言，失败 exit 1；两次 `P2_04_CHANGESET_EXPORT_OK` + `P2_04_CLEANUP_OK`（seq=15/17）；修 #1 size、#356 状态；登记 361/368；T-165 | 用户 m03771 + m06322；T-165 |
 
 | 2026-12-03 | **QA3/P2-04 推送**：`6ab03b3`（8 files，+430/−43）已推送；QA3 `PASS WITH ISSUES`，P2-04 加固后两次 `P2_04_CHANGESET_EXPORT_OK`+`P2_04_CLEANUP_OK`（seq=15/17）；361/368、80 tests、precommit PASS | 用户 m03771 + m06322；T-165 |
-| 2026-12-03 | **ChangeRequest 契约导出**：`contract_export` 新增只读 CR 查询，支持 10 类/未导出 6 类；`P2-04` 同时断言真实 CR 导出（target_kind=assertion、target_refs）；`lg_final_e2e` `P2_04_CHANGESET_EXPORT_OK ... request=crq_...`；81 tests；T-166；**未提交** | 用户 m03771 + m06322；T-166/BL-029 |
+| 2026-12-03 | **ChangeRequest 契约导出**：`contract_export` 新增只读 CR 查询，支持 10 类/未导出 6 类；`P2-04` 同时断言真实 CR 导出（target_kind=assertion、target_refs）；`lg_final_e2e` `P2_04_CHANGESET_EXPORT_OK ... request=crq_...`；81 tests；T-166；提交 `1d93ba8` 已推送 | 用户 m03771 + m06322；T-166/BL-029 |
