@@ -190,6 +190,7 @@
 | T-165 | **第三轮独立 QA（45a7cf7）**：QA3 `PASS WITH ISSUES`；Medium P2-04 cleanup 仅告警已修为断言 0/0/exit 1；Low seq/ID 断言、FILE_MAP #1 size、#356 状态已修 | `DONE`（2026-12-03；80 tests；P2-04 两次 `P2_04_CHANGESET_EXPORT_OK` + `P2_04_CLEANUP_OK`；QA3 报告 #361；仅隔离库） | T-164；BL-029 | `artifacts/evidence/DB_FIRST/QA_RELEASE_3_20261203.md`；`tests/pg/P2-04_changeset_export.py` |
 
 | T-166 | **ChangeRequest 契约导出**：`contract_export` 新增只读 CR 查询；`P2-04` 断言真实 CR 导出与 target；支持 10 类/未导出 6 类 | `DONE`（2026-12-03；81 tests；`P2_04_CHANGESET_EXPORT_OK ... request=crq_...`；独立 QA `PASS WITH ISSUES`，F1–F5 已修；仅隔离库） | T-165；BL-029 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` §11；`tests/unit/test_contract_export.py` |
+| T-167 | **全新库 6h 最终回归**：`lg_6h_final` 从零安装 001–019、导入 mini v1/v2、M1–M6/P1-01/02 全部 SQL 验收、导出 25 对象、质量扫描 | `DONE`（2026-12-04；`MIGRATIONS_OK`、2 versions/8 spans/8 valid evidence/4 assertions/1 alignment、8 SQL exit 0、`EXPORT=0`/`QUALITY=0`；仅本机隔离空白库） | T-163；BL-029/BL-030 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` |
 
 ## 3. 新任务登记格式
 
