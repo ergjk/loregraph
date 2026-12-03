@@ -2,7 +2,7 @@
 
 - **角色：** QA（fresh，只读；不接受作者自测）
 - **工作目录：** `D:\loregraph-next`
-- **复核对象：** `main` HEAD `4edf0cf3de042330dbd3d4c828a179116501b6bf`
+- **复核对象：** `main` HEAD `4edf0cf3de042330dbd3d4c828a179116501b6bf`（复核期间 Lead 于 00:57 提交 `8464bc4`，见 §10）
 - **复核时间：** 2026-12-04 00:49–00:55（Asia/Shanghai）
 - **权限边界：** 未修改代码、`PROJECT_STATE.md`、`TASKS.md`、`FILE_MAP.md`、`README.md`、`SESSION_6H_20261203.md`、已有 QA/恢复证据；未 commit/push；未连接生产/staging；未安装依赖。唯一新增文件为本报告。
 - **结论：** **PASS WITH ISSUES** — 0 Critical / 0 High / 0 Medium / **2 Low** / 4 Info。
@@ -24,6 +24,8 @@
 | 6 | `git rev-list --count HEAD` | 0 | `116` |
 | 7 | `git show --stat --oneline 4edf0cf` | 0 | 见下 |
 | 8 | `git diff --name-status 91a4dea..HEAD` | 0 | 与 4edf0cf 完全相同的 7 个文件 |
+
+以上命令均在 `4edf0cf` 上执行；复核结束时 HEAD 已被 Lead 的 `8464bc4` 前移一格（见 §10），本报告判定仍以 `4edf0cf` 为目标。
 
 `4edf0cf` 提交说明：`docs(qa): register final 6h QA and restore log`，时间 2026-12-04 00:49。
 
@@ -164,9 +166,9 @@ change_sets=0
 | `python scripts\harness\check_file_hashes.py --check` | **0** | `[OK] rows=297 mismatches=0 missing=0` |
 | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\harness\precommit_check.ps1` | **0** | `[OK] file-count checked: registered=368 disk=375`（delta 7 = 未登记 TECH-AUDIT）；`[OK] ai-declaration missing=`；secret/remote scan `release_check exit=0`；`compileall exit=0`；`[INFO] git dirty entries: 0`；`PRECOMMIT_OK` |
 
-门禁前后 `git status --porcelain=v1` 均为空；仅生成 ignored 的 `__pycache__`，无 tracked/untracked 残留。
+门禁前后 `git status --porcelain=v1` 均为空（报告创建前、`4edf0cf` 上）；仅生成 ignored 的 `__pycache__`，无 tracked/untracked 残留。`8464bc4` 登记 #369 后工作树出现本报告，门禁需按 §10 重跑。
 
-**判定：PASS。** `check_file_hashes` 与 `precommit` 均 0 退出、0 不匹配、0 dirty；368/375 与 README、PROJECT_STATE 一致。
+**判定：PASS（4edf0cf 时点）。** `check_file_hashes` 与 `precommit` 均 0 退出、0 不匹配、0 dirty；368/375 与 README、PROJECT_STATE 一致。
 
 ---
 
@@ -206,6 +208,7 @@ OK
 - 影响：`PROJECT_STATE.md` 是状态唯一权威；读者若按说明找提交会指向错误对象。哈希本身是“本文件提交前一格”的诚实快照，并有“再前进一格”提示，故不构成 H-1 级别的虚假完成声明。
 - 建议：改为 `git show -s --format=%s 91a4dea` 的实际文本，或删除括号说明，仅保留哈希。
 - 是否本轮引入：**是**（`4edf0cf` 的 `PROJECT_STATE.md` 编辑）。
+- post-target：`8464bc4` 已修正（24/36 行改为 `docs(session): correct elapsed time`，与 `91a4dea` 匹配）。
 
 ### Low-2 — 恢复证据可留存、但不可独立回放
 
@@ -219,11 +222,13 @@ OK
 - 前轮 QA 报告第 4 行写明“任务指定 HEAD `af2b2fd`；最终工作树 HEAD `91a4dea`”。
 - T-172 只写“复核 91a4dea”，不影响结论，但会让台账读者误以为指定目标就是 `91a4dea`。
 - 建议：写“复核 `af2b2fd`（最终树 `91a4dea`）”。
+- post-target：`8464bc4` 已修（T-172 改为“复核 `af2b2fd`（最终树 `91a4dea`）”）。
 
 ### Info-2 — 84 tests 与历史“80 tests”同段出现
 
 - `PROJECT_STATE.md` 第 283 行先写“84 tests”，后文历史叙事仍出现“80 tests”。
 - 当前实际为 84，且“80”处于历史叙述中；不构成当前计数矛盾，但可读性差。建议把历史计数改为“当时 80”。
+- post-target：`8464bc4` 已修（`PROJECT_STATE.md:283` 加“历史叙事中的 80 为当时计数”）。
 
 ### Info-3 — 行数口径差 1 属已知约定
 
@@ -235,6 +240,7 @@ OK
 - `PROJECT_STATE.md` 第 305/309/314 行出现三个 `| 日期 | 变更 |` 表头；`4edf0cf` 在插入“6h 末轮 QA/恢复日志”行后，又为“6h 会话报告”行补了一个表头，形成两个连续表格（原第 310 行表头顺移到 314）。
 - Markdown 渲染不受影响，属格式冗余，不是事实错误。
 - 建议：合并为一张表，删除第 309 行的重复表头。
+- post-target：`8464bc4` **未修**；305/309/314 仍为三个表头。`8464bc4` 正文自身又新增了一个“QA 会话”行，但未合并表头。
 
 ---
 
