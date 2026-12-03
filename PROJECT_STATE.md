@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | 内容提交 `640ca69`（ChangeRequest 导出/QA 报告待收尾）；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | 有未提交 QA CR 收尾；登记 **362 个受管文件**，磁盘 **369**（含四轮 QA 报告与 P2-04 测试） | `git status --short`、`precommit_check.ps1` |
+| HEAD | 内容提交 `fd4c382`（ChangeRequest 导出 + QA CR 报告）；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | clean；登记 **362 个受管文件**，磁盘 **369**（含四轮 QA 报告与 P2-04 测试）；push 待网络恢复 | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
