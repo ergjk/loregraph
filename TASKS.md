@@ -169,6 +169,7 @@
 | T-144 | **P1 自动章级对齐与序号并发探针**：父版本导入时生成 `chapter-order-v1` Alignment；两事务验证 `governance.change_sequence` 行锁串行；63 单测 | `DONE`（2026-12-03；隔离库 `lg_p1_align`；`BL027_CONCURRENCY_OK`；独立 QA `PASS WITH ISSUES`，F1/F2 已修；跨 Document DB 约束/回滚仍缺） | T-143 | `src/loregraph/p1_import.py`；`tests/unit/test_p1_import.py`；`tests/pg/BL-027_concurrency.ps1`；`artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` §11 |
 | T-145 | **P1 独立 QA 复核**：fresh QA 复核 commit `193db61`，报告 `PASS WITH ISSUES`；验证 63 tests、并发行锁、自动对齐 mapping；发现 P1-01 自动/手工对齐冲突与 `_preflight` 跨 Document 漏检 | `DONE`（2026-12-03；F1/F2 已修复并复测；报告入证据） | T-144 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md`；`tests/pg/P1-01_correction_alignment.sql`；`src/loregraph/p1_import.py` |
 | T-146 | **BL-027c 逻辑备份/恢复演练**：对 `lg_p1_align` 执行 `pg_dump -Fc` → 新库 `pg_restore`，比对 7 类计数，并补充 13 表逐行内容哈希/序列/约束触发器比对；清理恢复库与 dump | `DONE`（2026-12-03；`DUMP/RESTORE_EXIT=0`；计数一致；内容 `5b87232e…`、change_seq=12、constraints=263、triggers=16 两库一致；仅逻辑恢复，不含 down 迁移/PITR/RTO） | T-145 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` |
+| T-147 | **BL-027d 父 Document 数据库约束**：新增 019 触发器，拒绝跨 Document 父链/自父/父缺失；在 `lg_p1_align`、`lg_p1_20261203`、全新 `lg_p1_guard_fresh` 验证；回归 P1-01 与 63 项单测 | `DONE`（2026-12-03；`MIGRATIONS_OK`；`P1_PARENT_GUARD_OK`；`P1_ACCEPTANCE_OK`；`63 tests OK`；仅隔离库，无 down/并发/生产） | T-146 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` |
 
 ## 3. 新任务登记格式
 

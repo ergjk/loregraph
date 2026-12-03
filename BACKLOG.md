@@ -44,7 +44,7 @@
 | BL-024 | **契约测试与验收脚本清单**（T1–T8 场景） | P2 | `OPEN` | R-019 | 契约冻结 | 编写只读验收脚本计划 | 场景/命令/证据要求成文 |
 | BL-025 | **契约校验器加固**：JSON Schema 元 schema 校验、Unicode 码点/grapheme 口径、与 DB 约束一致性（SQL 层复验） | P1 | `OPEN` | P0.1 证据 `artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` §4 | G-04 用户确认；AP-07 后做 DB 层 | 补元 schema 校验、Unicode 用例、DB 约束映射 | 无第三方依赖；与 DB 行为一致；证据落库 |
 | BL-026 | **M1/013 已实现并隔离验证** | P1 | `DONE`（2026-12-02；仅本机隔离） | T-141 / `DB_FIRST_M1_DDL_DRAFT.md` | AP-07-M1；契约 v1.0.0 | 已执行 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 另批 | 迁移在隔离库通过；无生产连接 |
-| BL-027 | **M1–M6 残留验证**：回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝、独立 QA（G-09） | P1 | `PARTIAL`（2026-12-03：并发探针 PASS；fresh QA 完成 `PASS WITH ISSUES`，F1/F2 已修；逻辑备份/恢复演练 PASS；down 迁移/PITR/跨 Document DB 约束/G-09 完整范围仍缺） | T-141/T-142/T-143/T-144/T-145/T-146 | 无（可只读/隔离） | 补 down 迁移/PITR/父链 DB 约束/G-09；不扩大 DDL 除非批准 | 剩余项均有命令/退出码或明确 BLOCKED |
+| BL-027 | **M1–M6 残留验证**：回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝、独立 QA（G-09） | P1 | `PARTIAL`（2026-12-03：并发探针 PASS；fresh QA 完成 `PASS WITH ISSUES`，F1/F2 已修；逻辑备份/恢复演练 PASS；019 跨 Document/自父/父缺失 DB 约束 PASS；down 迁移/PITR/完整 G-09 仍缺） | T-141/T-142/T-143/T-144/T-145/T-146/T-147 | 无（可只读/隔离） | 补 down 迁移/PITR/G-09；不扩大 DDL 除非批准 | 剩余项均有命令/退出码或明确 BLOCKED |
 | BL-028 | **P1 端到端闭环**：真实 v1→v2 导入与章级自动对齐已做；剩余同版本真实重跑/计费、真实历史错误 UI/API、原文不可变负例、完整审计链 | P1 | `PARTIAL`（2026-12-03：导入/幂等/CR/自动章级对齐/QA 修复 DONE） | 路线图 P1 / 验收 T1/T2/T4/T5 | M2–M4 原语与 P1 导入已具备；真实重跑/UI/API 未做 | 先补真实重跑；不新增 schema 除非批准 | 验收计划 T2/T4/T5 至少各一项端到端证据；T8 并发冲突 |
 
 ## 2. 使用规则

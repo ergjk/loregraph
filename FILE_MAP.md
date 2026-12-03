@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**319 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 326）
+## 2. 当前实际存在的文件登记（**322 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 329）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `94761E05B5C4E237071CEEBD5F06314DA7E6DB2FC37923CAE2A9F9F60BB8F3D2`（51,981 B / 359 行，2026-12-03 QA 收尾；历史 `54AE444C…`、`C1A7D76C…`、`324A5C54…`、 `DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
+| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `2798E22D985DE292B8BA8FA7F61CDEFA8BED2BC8856DF768175995E71D23435C`（53,195 B / 361 行，2026-12-03 019 父链约束与恢复 checksum 收尾；历史 `94761E05…`、`54AE444C…`、`C1A7D76C…`、`324A5C54…`、`DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -324,8 +324,8 @@
 | 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3912 B / 75 行） |
 | 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `3F9AB8C13DE9726DE325DDB44ABE7D3E1BA8E9FECDFFF91F7EDC73C4BB04F784`（3416 B / 58 行） |
 | 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3107 B / 53 行） |
-| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-02；M1–M6 已执行，T1–T8 状态映射）** | DB-first P0/P0.2/P0.3；SHA256 `315E480EB35B453ECD70FE05050FBBF10236D71F58895FA97ACEEE2DD0C42BCD`（5,484 B / 85 行） |
-| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-02；G-01…G-04 批准/冻结，AP-07 M1–M6 已隔离执行）** | DB-first P0.2；SHA256 `2AFEF167FA7CC97EBE3995A7F160A897CABAFF1E7F8F1C999063CD2C99C95238`（4,070 B / 49 行） |
+| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-03；P0/P0.3 与 M1–M6/P1 状态映射）** | DB-first P0/P0.2/P0.3；SHA256 `2D638065DE090086DD98799F67A77C996DB3CE0366FEF7816CB97E32A737E467`（6,277 B / 88 行） |
+| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-03；G-05 019 父链、G-09 局部 QA）** | DB-first P0.2；SHA256 `C75265FDC0B5B9D623812AE152C2DB027717737ECAE5AB3F581881A269469935`（4,836 B / 50 行） |
 | 273 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | Prior art 调研 | `docs\research/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `0352D51327583825A3020D60B03FF59369C419EB171938BEAC2E0857EFD768D6`（4503 B / 67 行） |
 | 274 | `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` | G-01/G-02/G-03 基线修订提案（已批准并应用；历史记录） | `docs/decisions/` | 同 | **APPROVED & APPLIED（2026-12-02；N1 v0.4.0 + ADR-010 已落笔）** | DB-first P0；SHA256 `1A958E6E46E0D231F046BEB6D58547DA7DC0190352EAE9655E6AB9FC58836181`（10,990 B / 158 行） |
 | 275 | `docs/contracts/CONTRACT_V0_REVIEW.md` | G-04 知识契约 v0 评审包（自审，非独立） | `docs/contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定；G-09 独立复核仍缺）** | DB-first P0；SHA256 `B3DFB6F495CEEDC1AE4A353773AC52E3ABDD5E27B342579ED431F40D08C3F8B0`（10,967 B / 129 行） |
@@ -376,7 +376,11 @@
 | 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES；附录 A 恢复演练 PASS） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `981A96D85081A4C9C6F3A8742C96385589D7E5A121FE0C14352B5F47F4873E07`（22,288 B / 291 行） |
 | 319 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` | BL-027c 逻辑备份/恢复演练证据（计数+13 表内容哈希+约束/触发器） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；逻辑恢复 VERIFIED；QA 附录 A 复核 PASS；不含 down/PITR）** | BL-027/T-146；SHA256 `2B617035390F6DB500720A685950CF4045CAF36F587644D6365D737EB9CADC69`（5,823 B / 104 行） |
 
-> 统计时点：2026-12-03。登记 **319**；磁盘 **326** = 登记 319 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+| 320 | `migrations/019_parent_document_guard.sql` | 父 Document 一致性触发器 | `migrations/` | 同 | **已应用（2026-12-03；隔离库 001–019；跨 Document/自父/父缺失拒绝）** | T-147；SHA256 `731CE24DB4B57169740B813C28C858B76052FDB73A04A11278F1C04295FCD828`（1,455 B / 52 行） |
+| 321 | `tests/pg/P1-02_parent_guard.sql` | P1 父链 DB 约束验收（跨 Document/同 Document/自父/父缺失） | `tests/pg/` | 同 | **已落地（2026-12-03；三库 `P1_PARENT_GUARD_OK`）** | T-147；SHA256 `C48AA6C66C0B22EBA1DB9A2C3A24A7035512B622CD7BF04636B81D0AAFEE56E9`（2,912 B / 90 行） |
+| 322 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` | 019 父链约束实现与三库验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库，无 down/PITR）** | T-147；SHA256 `418475A05DC4F776E84FF7121F6B2F5CB838CDEE82C1C1AB6D5AB367E8ED967E`（3,186 B / 66 行） |
+
+> 统计时点：2026-12-03。登记 **322**；磁盘 **329** = 登记 322 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -488,3 +492,5 @@
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：新增 #296–#300 迁移 014–018、#301–#305 M2–M6 验收、#306 M2–M6 证据；#1/#267/#271/#272/#275/#286/#288 更新；六项 `*_ACCEPTANCE_OK`、全新库 001–018 `MIGRATIONS_OK`、全量 52 tests；登记 306、磁盘 313；未回滚/并发/独立 QA、未提交 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
 | 2026-12-03 | **P1 真实导入切片**：新增 #307–#316（导入 CLI、单测、SQL、fixtures、操作文档、证据）；#1/#267/#271/#272/#275/#286/#288 更新；隔离库 v1/v2/幂等/证据/CR/回滚/手工对齐通过；全量 58 tests、`P1_ACCEPTANCE_OK`；登记 316、磁盘 323；未自动对齐/真实重跑/独立 QA；提交 `0e32070`、状态 `80c465e` | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
 | 2026-12-03 | **P1 自动章级对齐 + 并发探针 + 独立 QA 修复 + 恢复演练**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`、#318 QA 复核报告、#319 恢复演练证据；#1/#307/#308/#309/#315/#316 更新；P1 11 tests、全量 63 tests、两库 `P1_ACCEPTANCE_OK`、`BL027_CONCURRENCY_OK`、逻辑 `pg_dump/pg_restore` 计数一致；登记 319、磁盘 326；跨 Document DB 约束/回滚 down/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144/T-145/T-146 |
+
+| 2026-12-03 | **BL-027d 父链 DB 约束 + 恢复 checksum 补强**：新增 #320 迁移 019、#321 `P1-02`、#322 证据；#1/#271/#272/#319 更新；三库 `P1_PARENT_GUARD_OK`、`P1_ACCEPTANCE_OK`、63 tests；登记 322、磁盘 329；down/PITR/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-147 |

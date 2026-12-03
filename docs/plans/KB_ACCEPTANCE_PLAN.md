@@ -25,12 +25,13 @@
 - [x] 重复 apply（已应用部分由 ledger 跳过）exit 0；
 - [ ] M2–M6 回滚脚本/演练未做；
 - [x] 真实 v1→v2 导入与 CR/对齐数据库路径已验（2026-12-03，`P1_ACCEPTANCE_OK`）；真实历史错误/UI 未做；
-- [ ] 独立 QA 未做。
+- [x] P1 局部独立 QA（`QA_REVIEW_20261203.md`，PASS WITH ISSUES；F1/F2 已修）；完整 G-09 仍未做。
 
 ### P1 更新与纠错闭环（2026-12-03 导入切片）
 - [x] 多版本导入：真实 `p1_mini` v1→v2，v2 parent=v1、v1 superseded、证据按版本可查（`P1_ACCEPTANCE_OK`）；
 - [x] 重复导入幂等：同 payload/parent 返回 `already_imported`，不新增版本/证据；
 - [x] 自动章级对齐：父版本导入同事务生成 `chapter-order-v1` Alignment（`lg_p1_align` 实测 2 章映射）；仍无 unmapped 标注/段落级/UI；
+- [x] 父 Document 数据库约束：019 触发器拒绝跨 Document/自父/父缺失；`P1-02_parent_guard.sql` 在现有库与全新库均 `P1_PARENT_GUARD_OK`；
 - [x] 变更序号并发探针：两事务 `seq_a=5→seq_b=6`、B 被行锁阻塞 `2578 ms`（`BL027_CONCURRENCY_OK`）；仅两事务/单机；
 - [ ] 重跑：未做同版本真实抽取重跑；M6 运行账/导入幂等已验，token 不重复计费未验；
 - [x] 纠错演练（数据库原语）：ChangeRequest → review → apply → ChangeSet → rollback（`P1_ACCEPTANCE_OK`）；真实历史错误/UI/API 未做；
@@ -60,7 +61,7 @@
 
 | ID | 状态 | 现有证据/缺口 |
 |---|---|---|
-| T1 | `VERIFIED`（隔离 DB+CLI） | `P1_ACCEPTANCE_OK`：真实 v1→v2、v1 保留/superseded、v2 parent=v1、证据按版本可查；幂等重复导入 |
+| T1 | `VERIFIED`（隔离 DB+CLI） | `P1_ACCEPTANCE_OK`：真实 v1→v2、v1 保留/superseded、v2 parent=v1、证据按版本可查；幂等重复导入；019 拒绝跨 Document 父链 |
 | T2 | `NOT_RUN` | 需 T1 + 证据失效标记；`evidence.invalidation_record` 已有，未接契约 |
 | T3 | `VERIFIED`（DB+CLI 原语） | `M3-01` + `P1_ACCEPTANCE_OK`：CR→review→apply→rollback；真实历史错误/UI/API 未做 |
 | T4 | `PARTIAL` | M6 运行账 + P1 导入幂等已验；同版本真实抽取重跑与“不重复计费/写入”未验 |
@@ -84,4 +85,4 @@
 - 不做多用户并发协作验收（留 issue）；
 - 不做生产部署验收。
 
-**状态：** P0.1/P0.2/P0.3 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片与自动章级对齐已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实重跑/独立 QA/生产验收/回滚演练。
+**状态：** P0.1/P0.2/P0.3 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片、自动章级对齐、019 父链约束、序号探针、逻辑恢复已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实抽取重跑、down 迁移/PITR、完整 G-09 QA、生产验收。
