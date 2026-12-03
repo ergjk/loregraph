@@ -1,6 +1,6 @@
-# DB-first 迁移计划（M1–M6 已实现并隔离验证）
+# DB-first 迁移计划（M1–M6 已实现并隔离验证；P1 导入切片已验）
 
-> AI 生成声明 / AI-Generated Notice：本文为迁移计划；schema/迁移执行前必须 **AP-07 批准**。**M1/013 与 M2–M6/014–018 已按用户 2026-12-02 授权在本机隔离集群实现并验证；未连接生产/staging。**
+> AI 生成声明 / AI-Generated Notice：本文为迁移计划；schema/迁移执行前必须 **AP-07 批准**。**M1/013 与 M2–M6/014–018 已按用户 2026-12-02 授权在本机隔离集群实现并验证；2026-12-03 的 P1 导入切片复用既有迁移，未新增 schema；未连接生产/staging。**
 
 ## 1. 原则
 
@@ -23,6 +23,13 @@
 | M6 | `018_extraction_run_versions.sql`（**已实现**） | `processing_run` 增 contract_id/version_id/model/prompt_hash/schema_version/params/token_usage/failures/finished_at；`contract.v_extraction_run` | M0 | 已做：运行版本写入/状态映射/legacy 排除；未做：真实抽取重跑对比 |
 
 > 具体字段以契约 v1.0.0 为准；D-C01 已裁定为 C 混合（默认 `raw_ref`，授权文本可选 `content`）。
+
+### P1 导入切片（2026-12-03，无新迁移）
+
+- 入口：`src/loregraph/p1_import.py`（标准库 + psql），复用 013–018 的 Work/Document/SourceVersion/ChapterVersion/Span/Evidence/Assertion、ChangeRequest/ChangeSet 与 Alignment 原语。
+- 已做（隔离库）：真实 v1→v2 导入、父链与 active 切换、重复导入幂等、逐字引文校验、候选断言写入、手工章级对齐与 CR→审核→应用→回滚。
+- 未做：自动对齐生成器、同版本真实抽取重跑、UI/API、并发导入竞争、M1–M6 回滚演练、独立 QA。
+- 证据：`artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md`；验收：`tests/pg/P1-01_correction_alignment.sql`。
 
 ## 3. 数据回填
 
@@ -55,5 +62,6 @@
 - [x] 隔离环境已初始化/迁移/验收（本机 M1–M6，非生产）
 - [ ] 回滚演练（M1–M6 均未做“删对象后回归”演练）
 - [ ] 独立 QA 复核（当前无独立 QA，结论均为 Lead 复核）
+- [x] P1 导入切片（2026-12-03；复用 013–018，无新迁移）
 
-**状态：** M1–M6 IMPLEMENTED + 隔离 DB 验证；全新库 001–018 可从零安装；未连接生产/staging；无独立 QA、无回滚演练。
+**状态：** M1–M6 IMPLEMENTED + 隔离 DB 验证；P1 导入切片已验（v1/v2/幂等/证据/纠错/手工对齐）；全新库 001–018 可从零安装；未连接生产/staging；无独立 QA、无回滚演练；自动对齐/真实重跑未做。

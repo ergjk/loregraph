@@ -362,7 +362,18 @@
 | 305 | `tests/pg/M6-01.sql` | M6 抽取运行状态/视图验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M6_ACCEPTANCE_OK`）** | M6 验收；SHA256 `49370FDCF2C9A94BD7024C6F24F567910284E750F68DE44660E54A23DA7416D6`（2,436 B / 68 行） |
 | 306 | `artifacts/evidence/DB_FIRST/M2_M6_ACCEPTANCE_20261202.md` | M2–M6 隔离验收证据（命令/输出/限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；VERIFIED 限定范围）** | DB-first M2–M6；SHA256 `96FF85A141F2A63D6CDEFA87997A086C59E7717AC980183C2A4778BF51686B69`（4,625 B / 89 行） |
 
-> 统计时点：2026-12-02。登记 **306**；磁盘 **313** = 登记 306 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+| 307 | `src/loregraph/p1_import.py` | P1 导入 CLI（版本/证据/幂等） | `src/loregraph/` | 同 | **已落地（2026-12-03；隔离验证）** | P1 导入；SHA256 `F8A541C506F40BEF9CD1CD3DA553D6CEEB3D8920A3C121A648DAA1F0A8180250`（24,626 B / 524 行） |
+| 308 | `tests/unit/test_p1_import.py` | P1 导入纯逻辑单测（无 DB） | `tests/unit/` | 同 | **已落地（2026-12-03；6 tests）** | P1 导入；SHA256 `F3FBCBE963054E148530376402C4389B08D760B1A8BEBC8E63738C157D1B0074`（3,864 B / 83 行） |
+| 309 | `tests/pg/P1-01_correction_alignment.sql` | P1 版本/对齐/纠错 SQL 验收 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_ACCEPTANCE_OK`）** | P1 验收；SHA256 `E1324E8EBB56AD3BEE5C89D795C643096697A8F88E7313B8378AA52C9155A3B6`（4,688 B / 111 行） |
+| 310 | `tests/fixtures/p1_mini/book.json` | P1 两章四断言最小样书 | `tests/fixtures/p1_mini/` | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `D03D06CAEC503DA61CF5E7AB6A91A61C8C12D137F2D14F48A487B3BBB41BA25C`（1,837 B / 67 行） |
+| 311 | `tests/fixtures/p1_mini/text/1.txt` | P1 v1 第 1 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `63BCC9042FB629E37120D38AF725338A4C1C4910A2AFC6BCA531ED5F1050C79D`（112 B / 1 行） |
+| 312 | `tests/fixtures/p1_mini/text/2.txt` | P1 v1 第 2 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `478BE7EC2127EC617A3B5D365579EC6FEDFD8970532E6E178E89748AA009253E`（103 B / 1 行） |
+| 313 | `tests/fixtures/p1_mini/text_v2/1.txt` | P1 v2 第 1 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `63BCC9042FB629E37120D38AF725338A4C1C4910A2AFC6BCA531ED5F1050C79D`（112 B / 1 行） |
+| 314 | `tests/fixtures/p1_mini/text_v2/2.txt` | P1 v2 第 2 章文本（追加一句） | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `CF953C4C9D182E582850C397DF1566917888DE27E760F7A7158061DEA3C2C93A`（127 B / 1 行） |
+| 315 | `docs/operations/P1_IMPORT.md` | P1 导入与版本化操作说明 | `docs/operations/` | 同 | **已落地（2026-12-03）** | P1；SHA256 `194E3814CD07011B4218C83E755B9D049DAF8B54734F775E1193F1032CBC0C05`（3,281 B / 68 行） |
+| 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入闭环隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `19A13803DC6EF6F4CDB2CEB6137D19357B8BB1F334C0BC23C4195DAF91BC0EF3`（5,470 B / 128 行） |
+
+> 统计时点：2026-12-03。登记 **316**；磁盘 **323** = 登记 316 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -472,3 +483,4 @@
 | 2026-12-02 | **P0.1 加固 + P0.2 M1 DDL 草案（今日计划）**：新增 #285 今日计划、#286 M1 DDL 草案、#287 P0.2 证据；#1/#267/#271/#272/#279/#280 更新；契约 18 tests、全量 49 tests PASS；登记 287、磁盘 294；未执行 DDL/未改 migrations/未申请 AP-07；完成 Git 后提交 | 用户 m02064“明确今日计划并全部完成” |
 | 2026-12-02 | **DB-first 决策落笔 + M1/013 实现验证**：新增 #288 决策、#289 ADR-010、#290 N1 v0.3 归档、#291 迁移 013、#292–#294 M1 测试、#295 M1 证据；#267/#271/#272/#275/#278–#280/#286 更新；契约 21 tests、全量 52 tests PASS；登记 295、磁盘 302；仅本机隔离库；M2–M6 未执行 | 用户 m02460（全面研究后决定并完成） |
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：新增 #296–#300 迁移 014–018、#301–#305 M2–M6 验收、#306 M2–M6 证据；#1/#267/#271/#272/#275/#286/#288 更新；六项 `*_ACCEPTANCE_OK`、全新库 001–018 `MIGRATIONS_OK`、全量 52 tests；登记 306、磁盘 313；未回滚/并发/独立 QA、未提交 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
+| 2026-12-03 | **P1 真实导入切片**：新增 #307–#316（导入 CLI、单测、SQL、fixtures、操作文档、证据）；#1/#267/#271/#272/#275/#286/#288 更新；隔离库 v1/v2/幂等/证据/CR/回滚/手工对齐通过；全量 58 tests、`P1_ACCEPTANCE_OK`；登记 316、磁盘 323；未自动对齐/真实重跑/独立 QA；待提交 | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |

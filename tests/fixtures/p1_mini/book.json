@@ -1,0 +1,67 @@
+{
+  "book_id": "p1_mini",
+  "title": "P1 小样本",
+  "chapters_total": 2,
+  "chapters": [
+    {
+      "no": 1,
+      "title": "旧书店",
+      "entities": [
+        {"name": "林舟", "type": "person"},
+        {"name": "旧书店", "type": "place"},
+        {"name": "信", "type": "item"}
+      ],
+      "events": [
+        {"summary": "林舟在旧书店找到一封没有署名的信", "participants": ["林舟"]}
+      ],
+      "assertions": [
+        {
+          "subject": "林舟",
+          "predicate": "located_at",
+          "object": "旧书店",
+          "modality": "world_fact",
+          "quote": "林舟在旧书店找到一封没有署名的信",
+          "chapter": 1
+        },
+        {
+          "subject": "信",
+          "predicate": "mentions",
+          "object": "北塔的钟声会在午夜响起",
+          "modality": "world_fact",
+          "quote": "信上只有一句话：北塔的钟声会在午夜响起",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "北塔",
+      "entities": [
+        {"name": "林舟", "type": "person"},
+        {"name": "北塔", "type": "place"},
+        {"name": "白发老人", "type": "person"}
+      ],
+      "events": [
+        {"summary": "林舟来到北塔并听到钟声", "participants": ["林舟"]}
+      ],
+      "assertions": [
+        {
+          "subject": "林舟",
+          "predicate": "located_at",
+          "object": "北塔",
+          "modality": "world_fact",
+          "quote": "林舟带着信来到北塔",
+          "chapter": 2
+        },
+        {
+          "subject": "白发老人",
+          "predicate": "located_at",
+          "object": "塔门内",
+          "modality": "world_fact",
+          "quote": "里面站着一位白发老人",
+          "chapter": 2
+        }
+      ]
+    }
+  ]
+}

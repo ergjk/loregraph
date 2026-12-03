@@ -175,7 +175,7 @@
 | 正式金标准/问题集/阈值（issues #1/#2） | `WAITING` | 需用户提供数据与授权 |
 | CI workflow scope（issue #10） | `BLOCKED` | GitHub token 缺 `workflow`；不在本轮改 token |
 | G-09 独立 QA | `BLOCKED` | 无独立 QA 角色；本轮仅 Lead 复核 |
-| P1 端到端闭环 | `PARTIAL` | M2–M4 数据库原语已实现；v1→v2 导入、真实重跑、真实错误演练、UI/API 未做 |
+| P1 端到端闭环 | `PARTIAL` | 2026-12-03：v1→v2 导入、幂等、逐字证据、CR→回滚、手工章级对齐已验；自动对齐/真实重跑/真实错误/UI/API 未做 |
 | M1–M6 回滚/并发/QA | `NOT_RUN` | 无回滚脚本演练、无并发提交序实测、无 G-09 独立 QA |
 | P2–P5 路线图执行 | `NOT_STARTED` | 需 P1 端到端验收与阶段预算批准 |
 
