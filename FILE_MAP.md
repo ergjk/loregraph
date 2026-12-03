@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**364 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 371）
+## 2. 当前实际存在的文件登记（**365 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 372）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `32FA2A05AAD53B5FC5E076A2FC4C7E27A7B64E8438D62181F97FCC6FD45B7744`（66,800 B / 398 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `CA8D76C5B8FA590F92C74DE4DC4DF8B7DA9F0AA3249564705FAB13327BDBF689`（66,800 B / 398 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -362,7 +362,7 @@
 | 305 | `tests/pg/M6-01.sql` | M6 抽取运行状态/视图验收 | `tests/pg/` | 同 | **已落地（2026-12-02；`M6_ACCEPTANCE_OK`）** | M6 验收；SHA256 `49370FDCF2C9A94BD7024C6F24F567910284E750F68DE44660E54A23DA7416D6`（2,436 B / 69 行） |
 | 306 | `artifacts/evidence/DB_FIRST/M2_M6_ACCEPTANCE_20261202.md` | M2–M6 隔离验收证据（命令/输出/限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；VERIFIED 限定范围）** | DB-first M2–M6；SHA256 `96FF85A141F2A63D6CDEFA87997A086C59E7717AC980183C2A4778BF51686B69`（4,625 B / 90 行） |
 
-| 307 | `src/loregraph/p1_import.py` | P1 导入 CLI（版本/证据/幂等） | `src/loregraph/` | 同 | **已落地（2026-12-03；隔离验证；QA F2 已修）** | P1 导入；SHA256 `C6D221084662BC235805D7919B4FD326E37A8D85429AAF3A17FA053EFEA00CA8`（27,205 B / 579 行） |
+| 307 | `src/loregraph/p1_import.py` | P1 导入 CLI（版本/证据/幂等） | `src/loregraph/` | 同 | **已落地（2026-12-03；隔离验证；QA F2 已修）** | P1 导入；SHA256 `1F2C44247EA5E57FD1FAF2D5A4AAF1A25EE46EBF656F9D98028B0554F386C27E`（27,195 B / 578 行） |
 | 308 | `tests/unit/test_p1_import.py` | P1 导入纯逻辑单测（无 DB；含父 Document 检查） | `tests/unit/` | 同 | **已落地（2026-12-03；11 tests）** | P1 导入；SHA256 `7B86241904EC4A92381D298E004ACC5155B3A3A92F945D128D9E272213CF468C`（6,707 B / 139 行） |
 | 309 | `tests/pg/P1-01_correction_alignment.sql` | P1 版本/自动对齐/纠错 SQL 验收 | `tests/pg/` | 同 | **已落地（2026-12-03；两库 `P1_ACCEPTANCE_OK`）** | P1 验收；SHA256 `543867492609AAB0C4E6F7290BF1E24FF9E93B7D1CC1501EB1F5F188A5C3DBBA`（5,703 B / 134 行） |
 | 310 | `tests/fixtures/p1_mini/book.json` | P1 两章四断言最小样书 | `tests/fixtures/p1_mini/` | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `D03D06CAEC503DA61CF5E7AB6A91A61C8C12D137F2D14F48A487B3BBB41BA25C`（1,837 B / 68 行） |
@@ -370,7 +370,7 @@
 | 312 | `tests/fixtures/p1_mini/text/2.txt` | P1 v1 第 2 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `478BE7EC2127EC617A3B5D365579EC6FEDFD8970532E6E178E89748AA009253E`（103 B / 2 行） |
 | 313 | `tests/fixtures/p1_mini/text_v2/1.txt` | P1 v2 第 1 章文本 | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `63BCC9042FB629E37120D38AF725338A4C1C4910A2AFC6BCA531ED5F1050C79D`（112 B / 2 行） |
 | 314 | `tests/fixtures/p1_mini/text_v2/2.txt` | P1 v2 第 2 章文本（追加一句） | 同 | 同 | **已落地（2026-12-03）** | P1 fixture；SHA256 `CF953C4C9D182E582850C397DF1566917888DE27E760F7A7158061DEA3C2C93A`（127 B / 2 行） |
-| 315 | `docs/operations/P1_IMPORT.md` | P1 导入/版本化/自动章级对齐说明 | `docs/operations/` | 同 | **已落地（2026-12-03；含自动对齐与已知缺口）** | P1；SHA256 `43DE44BA5D4D7863444ADB0B8FBC1F2A9BFA2D3504368527786844C350B69007`（4,020 B / 75 行） |
+| 315 | `docs/operations/P1_IMPORT.md` | P1 导入/版本化/自动章级对齐说明 | `docs/operations/` | 同 | **已落地（2026-12-03；含自动对齐与已知缺口）** | P1；SHA256 `1D054BA6DB2BB74BDBDF60E566018F68D6F4A572EEF6E88F5D833DC1A1C214EA`（4,049 B / 75 行） |
 | 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入/自动对齐/并发隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `7EC9C1865AEB03EEC6FC0839238CA181A5FB85472A18AF6EE6E6466B58D8EC46`（9,948 B / 220 行） |
 | 317 | `tests/pg/BL-027_concurrency.ps1` | 变更序号并发分配探针（两事务行锁） | `tests/pg/` | 同 | **已落地（2026-12-03；`BL027_CONCURRENCY_OK`）** | BL-027；SHA256 `D3B6CABD6373A05372407F936FB68E21B8B1178E5911810C1AE7215439A41875`（3,202 B / 81 行） |
 | 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES；附录 A 恢复演练 PASS） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `981A96D85081A4C9C6F3A8742C96385589D7E5A121FE0C14352B5F47F4873E07`（22,288 B / 292 行） |
@@ -422,8 +422,9 @@
 | 362 | `artifacts/evidence/DB_FIRST/QA_CR_20261203.md` | 第四轮独立 QA（ChangeRequest 导出，HEAD 640ca69）：PASS WITH ISSUES | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；F1–F5 文档/口径已修）** | T-166/BL-029；SHA256 `A205F0C63D0068B89302A154FAE3C5650712E0039A72C7AA173177541C386F27`（21,856 B / 306 行） |
 | 363 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` | 6h 最终全新库回归：001–019/P1 v1-v2/8 SQL/导出/质量 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；VERIFIED，仅隔离空白库）** | T-167；SHA256 `0A1F323FE04AB816672509ED03CAB36E43DD2EEECC74769EF964ADA76A125CA5`（3,200 B / 71 行） |
 | 364 | `artifacts/evidence/DB_FIRST/QA_FRESH_6H_20261203.md` | fresh 6h 独立 QA（HEAD 96d9d2c）：PASS WITH ISSUES，0C/0H/0M/3L | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；L1–L3 已修）** | T-168/BL-029；SHA256 `5867B101C86D91E5CC19E6FABAAB4A67C5648EDA98025506C8D387890930BB5D`（17,133 B / 304 行） |
+| 365 | `artifacts/evidence/DB_FIRST/QA_UUID_20261203.md` | UUID 父版本独立 QA（HEAD 77af573）：PASS WITH ISSUES 0C/0H/2M/4L | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；M/L 已修）** | T-170/BL-028；SHA256 `34DB3C26F8FBFB8299905ADAD83200A86A0DCF7BD5481F93024EE47A40621235`（21,636 B / 320 行） |
 
-> 统计时点：2026-12-03。登记 **364**；磁盘 **371** = 登记 364 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **365**；磁盘 **372** = 登记 365 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -432,6 +433,8 @@
 | 2026-12-03 | **ChangeRequest 导出 + QA CR 复核**：`contract_export` 支持 CR（10 类/6 类未导出）；`P2-04` 断言真实 CR 导出；新增 #362 QA CR 报告（PASS WITH ISSUES，F1–F5 文档口径已修）；登记 **362**、磁盘 **369**；导出经 Schema 校验 target_refs，legacy 业务 ID 会被拒绝 | 用户 m03771 + m06322；T-166/BL-029 |
 
 | 2026-12-04 | **fresh 6h 独立 QA**：新增 #364 QA 报告（PASS WITH ISSUES，0C/0H/0M/3L；L1–L3 已修）；`lg_6h_final` 001–019 + 25 对象复验；登记 **364**、磁盘 **371** | T-167/T-168/BL-029 |
+
+| 2026-12-04 | **UUID 父版本独立 QA**：新增 #365 QA 报告（PASS WITH ISSUES，2M/4L；M-1/M-2/L 已修）；84 tests；登记 **365**、磁盘 **372** | T-169/T-170/BL-028 |
 
 ## 3. 计划创建（当前不存在，勿误判为已完成）
 

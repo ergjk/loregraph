@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出 25 个持久对象 + 1 个临时 ExtractionRun；有效 CR 探针为 27 对象；Span/ExtractionRun/ChangeRequest 已支持/覆盖清单/API `/coverage` 已补；P2 ChangeSet 导出探针通过；`--parent-version` 已支持 contract_id/UUID 别名；ChangeRequest 导出经冻结 Schema 校验 target_refs，legacy ID 会拒绝；P1-03 并发评审/应用冲突测试修复后三次通过；三轮独立 QA 已复核（第二轮/第三轮 `PASS WITH ISSUES`；QA3 Medium P2-04 cleanup 已修为断言，Low 已修/记录）；FILE_MAP 哈希校准完成；本机隔离恢复 runbook 已新增；**81 单测**（最终回归）；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出 25 个持久对象 + 1 个临时 ExtractionRun；有效 CR 探针为 27 对象；Span/ExtractionRun/ChangeRequest 已支持/覆盖清单/API `/coverage` 已补；P2 ChangeSet 导出探针通过；`--parent-version` 已支持 contract_id/UUID 别名；ChangeRequest 导出经冻结 Schema 校验 target_refs，legacy ID 会拒绝；P1-03 并发评审/应用冲突测试修复后三次通过；三轮独立 QA 已复核（第二轮/第三轮 `PASS WITH ISSUES`；QA3 Medium P2-04 cleanup 已修为断言，Low 已修/记录）；FILE_MAP 哈希校准完成；本机隔离恢复 runbook 已新增；**84 单测**（最终回归）；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
