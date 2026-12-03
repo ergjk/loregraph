@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 Span/ExtractionRun/最终回归收尾）** | DB-first P1/P2/P3；SHA256 `4EE90FBADC551810FF0057767271BAD3596096C7A599E67920DC220CFF7D596F`（62,989 B / 380 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；最终回归/fresh e2e 收尾）** | DB-first P1/P2/P3；SHA256 `D9E8549824F2C923656582DDDA86D5B8B3ADA2854276EA2B3917BD5799191BCE`（63,083 B / 380 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -416,7 +416,7 @@
 | 356 | `artifacts/evidence/DB_FIRST/QA_RELEASE_REMEDIATION_20261203.md` | QA FAIL 修复记录（F1–F5） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；待重审）** | T-159；SHA256 `FAFF7C271CDC0F00CB2F96C212466E17E1630135062AEC469A74036E24697E5D`（4,638 B / 97 行） |
 | 357 | `artifacts/evidence/DB_FIRST/QA_RELEASE_2_20261203.md` | 第二轮独立 QA 复核（10d20ef） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | T-159；SHA256 `F138F4E628A343128951F4203F84721B0641991976F9C4F5DE1A68D46E52B793`（17,235 B / 253 行） |
 | 358 | `tests/pg/P2-03_api_concurrency.py` | API 8 线程并发只读 smoke | `tests/pg/` | `tests/pg/P2-02_api.ps1` | **已落地（2026-12-03；P2_API_CONCURRENCY_OK）** | T-160/BL-029；SHA256 `D2E771FBCC60B3F4F18CE001BFC74E4C70577DCB47EC83FE0B9C00015F4FBC7D`（3,178 B / 95 行） |
-| 359 | `artifacts/evidence/DB_FIRST/FINAL_REGRESSION_20261203.md` | P1/P2/P3 最终整体回归证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库/Lead 自测）** | T-163；SHA256 `E06BDF0F3C1F0E9A16875050DD69D9138B262A66C03BA8B2DF78AC1530240557`（3,187 B / 48 行） |
+| 359 | `artifacts/evidence/DB_FIRST/FINAL_REGRESSION_20261203.md` | P1/P2/P3 最终整体回归 + fresh 001–019/mini 导入复验 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库/Lead 自测）** | T-163；SHA256 `983193878C122BF7552D21BFFBD367AB9224B698FF2E815212AB44EFB4378F19`（4,102 B / 60 行） |
 
 > 统计时点：2026-12-03。登记 **359**；磁盘 **366** = 登记 358 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
