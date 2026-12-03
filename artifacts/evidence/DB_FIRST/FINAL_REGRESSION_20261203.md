@@ -56,5 +56,5 @@
 - `p1_import.py import --text-dir text_v2 --parent-version ver_p1_minisha25683357202a53_8966bf2d` → v2 imported（parent=v1，4/4/4，version_no=2）。
 - M1-01…M6-01、P1-01、P1-02 在 `lg_final_e2e` 全部 exit 0。
 - P2-01 → `P2_EXPORT_OK objects=26`；P2-02 → `P2_API_OK objects=8 pages=3 changes=2`；均 exit 0。
-- P2-03 脚本固定连接 `lg_p1_align`，未在 fresh 库运行；P3-01 期望 81 断言，不适用于 4 断言 mini fixture。
+- P2-03 → `P2_API_CONCURRENCY_OK requests=32 status=200`（显式传入 `lg_final_e2e`）；P3-01 期望 81 断言，不适用于 4 断言 mini fixture。
 - 该复验证明“空库安装 001–019 + CLI v1/v2 导入 + P1/P2 验收”可复现；未做 P3 精度/生产/staging。
