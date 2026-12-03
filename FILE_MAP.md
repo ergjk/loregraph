@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**350 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 357）
+## 2. 当前实际存在的文件登记（**353 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 360）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `EF80DC6A1886015126B918A0A129DE31F55D9B208ADB8C06878967512CCFFD1E`（57,952 B / 371 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `4BC86643BE806531DFC9786B947347B817A8D9769ED02330E3489D1111162AD4`（57,952 B / 371 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -67,7 +67,7 @@
 | 32 | `docs/product/README.md` | 产品索引 | `docs/product/` | 同 | **已落地（S2）** | 正文 N1 交付 |
 | 33 | `docs/architecture/README.md` | 架构索引 | `docs/architecture/` | 同 | **已落地（S2）** | 草案/提案现状；N2 基线待建 |
 | 34 | `docs/decisions/README.md` | ADR 索引 | `docs/decisions/` | 同 | **已落地（S2）** | 双层：根索引 + 正文 |
-| 35 | `docs/decisions/ADR/README.md` | ADR 正文索引 | `docs/decisions/ADR/` | 同 | **已落地（Accepted：9 份；2026-11-17）** | SHA256 `1471831D8649B04A3252134C588C5813F573C41739E44514A70ADAD1BF44A8C0`（2243 B / 31 行） |
+| 35 | `docs/decisions/ADR/README.md` | ADR 正文索引 | `docs/decisions/ADR/` | 同 | **已落地（Accepted：9 份；2026-11-17）** | SHA256 `FF6252BAE32679500BD96538EC65B5DE7F6D7776DC4EA1B00CAAAC10AFDCB59B`（2243 B / 31 行） |
 | 36 | `docs/decisions/ADR/ADR-000-template.md` | ADR 模板 | `docs/decisions/ADR/` | 同 | **已落地（S2）** | 命名 ADR-NNN |
 | 37 | `docs/plans/README.md` | 计划索引 | `docs/plans/` | 同 | **已落地（S2）** | 正文暂在根（迁移冻结） |
 | 38 | `docs/operations/README.md` | 操作索引 | `docs/operations/` | 同 | **已落地（S2）** | 门禁/权限矩阵/风险册待建/迁移 |
@@ -89,7 +89,7 @@
 |---|---|---|---|---|---|---|
 | 50 | `agents/roles/architecture-agent.md` | 角色契约 | `agents/roles/` | 同 | **已落地（2026-10-31）** | Architecture Agent；**会话成员未实例化**（需批准） |
 | 51 | `agents/roles/architecture-reviewer-qa.md` | 角色契约 | `agents/roles/` | 同 | **已落地（2026-10-31）** | Architecture Reviewer/QA；独立评审；未实例化 |
-| 52 | `docs/product/N1_PRODUCT_REQUIREMENTS.md` | **N1 基线 v0.3（当前批准）** | `docs/product/` | 同 | **已落地（v0.3，已批准应用 2026-11-16）** | SHA256 `229CB4F7E7A3CE101E89FBC59CEB33748FBCC1FEDB7705EBF82F67937F813A03`（31,121 B / 306 行）；v0.2 见 #74，v0.1 见 #62 |
+| 52 | `docs/product/N1_PRODUCT_REQUIREMENTS.md` | **N1 基线 v0.3（当前批准）** | `docs/product/` | 同 | **已落地（v0.3，已批准应用 2026-11-16）** | SHA256 `0C15CC3F3AB3FDB0075FEFE5FE08FB8327577955469927601F66D3F30FE22FDF`（31,121 B / 306 行）；v0.2 见 #74，v0.1 见 #62 |
 | 53 | `docs/plans/N2_ARCHITECTURE_TASK_PLAN.md` | N2 计划 | `docs/plans/` | 同 | **已落地（v0.2 `ACTIVE`，2026-11-16 状态更新）** | 12 任务、依赖、G1/G2 验收；SHA256 `0B803180B84EF…FC8C`（14,059 B / 190 行） |
 
 ### 2.4 AD-07 / N1 需求评审材料（4）
@@ -132,7 +132,7 @@
 | 77 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2.md` | T-037 N1 出口验收 v2 | `agents/reports/N1-01/` | 同 | **已落地（PASS 7/8 + #1 用户已接受残余）** | 不覆盖 v1.1；SHA256 `D1D2F63385E88AEE33A0C4146214AADD9A137C4E3BBEB7D0158B631FE7C6713C`（13,190 B / 133 行） |
 | 78 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2_REVIEW.md` | T-037 v2 独立复核 | `agents/reports/N1-01/` | 同 | **已落地（`PASS WITH ISSUES`，P0=0/P1=1/P2=4；P1-01 已关闭）** | SHA256 `DF8999C037F53DBEE23E97678E5200B1DCB7AD967A442C2C7543B134FDC3780A`（5,904 B / 44 行） |
 | 79 | `agents/reports/N1-01/N1_EXIT_ACCEPTANCE_v2_REVIEW_DELTA.md` | T-037 v2 delta 复核 | `agents/reports/N1-01/` | 同 | **已落地（delta `PASS WITH ISSUES`，P0=0/P1=0；P2-03/04/05 已响应）** | SHA256 `3B6EAE8DC7DC2D85D433AC7E042B2FBA341D7A845D2256F01774630C8FD9D723`（4,353 B / 41 行） |
-| 80 | `agents/reports/N2-00/CONSTRAINTS_CHECKLIST.md` | N2-00 约束清单 | `agents/reports/N2-00/` | 同 | **已落地（M6，2026-11-16）** | C-*/R-*/U-* 编号约束与评审清单；SHA256 `3C9C644DC1C69700CF56B5E86C29C96A67976F6D11E4738BD022078D3D9C353B`（10,783 B / 140 行） |
+| 80 | `agents/reports/N2-00/CONSTRAINTS_CHECKLIST.md` | N2-00 约束清单 | `agents/reports/N2-00/` | 同 | **已落地（M6，2026-11-16）** | C-*/R-*/U-* 编号约束与评审清单；SHA256 `DE28499B46E1DFD6FA77EB62F458D37FBE8DF87D308F09F96805C292A6947776`（10,783 B / 140 行） |
 | 81 | `docs/architecture/DOMAIN_MODEL.md` | N2-01/02 领域模型（Accepted v1.2） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | O-01…O-20、写入契约、知识基座 §13；SHA256 `347B471CD19D2E2FA710B80DC19A8C5CAC68270758DF4A971C37A807AD2CC54C`（23,681 B / 259 行） |
 | 82 | `agents/reports/N2-11/N2-00_01a_PRECHECK.md` | N2-00/01a 预评审 | `agents/reports/N2-11/` | 同 | **已落地（`PASS WITH ISSUES`，P0=0/P1=4/P2=7；P1 已按 M8b 修订）** | SHA256 `27AAB7C7DDC980CEED1592AA0F5464E3AE24C4681CAB4ED2DD34DDF4680EA326`（8,657 B / 59 行） |
 | 83 | `docs/architecture/EVIDENCE_AND_PROVENANCE.md` | N2-03 证据与溯源模型（Accepted v1.0） | `docs/architecture/` | 同 | **已落地（Accepted，2026-11-17；并入 N2-10 基线）** | 原文版本/坐标/指纹/失效检测/证据链；SHA256 `49FFB46EED21AB899E4A2BA02C222EDD280328E1C54BC16D0D23A9B587A1172A`（10,893 B / 164 行） |
@@ -148,20 +148,20 @@
 | 93 | `docs/decisions/ADR/ADR-004-layered-candidate-canonical-governance.md` | ADR-004 分层候选/权威治理 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `A76C5165F6A35B399BAC5E1D480E6BEDEEA822F4C826300EC7A052D30524F8CD`（2,334 B / 46 行） |
 | 94 | `docs/decisions/ADR/ADR-005-reimplement-runtime-pg-acceptance.md` | ADR-005 运行状态机/PG 验收 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `F732AAAF989B18B241B5C1B55923D9BD539715CF5A2FE2F44FA78D12F955AB63`（2,324 B / 45 行） |
 | 95 | `docs/decisions/ADR/ADR-006-modular-monolith-boundaries.md` | ADR-006 模块化单体/边界 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4F60025D7094377D4ECC1EE99F1C99AD9E94213A135127699A9F207468090B15`（2,103 B / 45 行） |
-| 96 | `docs/decisions/ADR/ADR-007-hybrid-route-pg-candidate.md` | ADR-007 技术路线 B/PG 候选 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `EED26489A72D8D8C224F2B16ED7442797678612939AD4E46E3637DE332C8C291`（2,358 B / 46 行） |
-| 97 | `docs/decisions/ADR/ADR-008-reader-first-rks-spoiler-semantics.md` | ADR-008 读者优先/RKS/防剧透 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `4CA1CFC3B341DA50A440152A448765B02253511AD35ADCCDEDCB374E9D6EEF0A`（2,339 B / 46 行） |
+| 96 | `docs/decisions/ADR/ADR-007-hybrid-route-pg-candidate.md` | ADR-007 技术路线 B/PG 候选 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `2A313990AC7C483F4A2C843186E98E53E73D0AE4D193E8A29C81B8480E8B1B1D`（2,358 B / 46 行） |
+| 97 | `docs/decisions/ADR/ADR-008-reader-first-rks-spoiler-semantics.md` | ADR-008 读者优先/RKS/防剧透 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `D253C67E067D14A3B79643FD239F0FFD293E60633ADD9C95E0A82BA7DB3274C5`（2,339 B / 46 行） |
 | 98 | `docs/decisions/ADR/ADR-009-blueprint-layering-version-governance.md` | ADR-009 Blueprint 分层/版本治理 | `docs/decisions/ADR/` | 同 | **`Accepted`（用户 N2-12 批准，2026-11-17）** | SHA256 `17C788157DA04BBCD889C04F31E5F7B05F64C2277D96C30A7F6FFFE67F50DA22`（2,527 B / 46 行） |
 | 99 | `agents/reports/N2-11/arch-review.md` | N2-11 独立架构评审 | `agents/reports/N2-11/` | 同 | **已落地（PASS WITH ISSUES；P0=0/P1=6/P2=10）** | SHA256 `F5DEC1B8742529561D8D165BC2D4A6FFC8D15C9C7CA7D694B7917C729524F2A9`（9,941 B / 92 行） |
 | 100 | `agents/reports/N2-11/arch-review-delta.md` | N2-11 delta 1 复核 | `agents/reports/N2-11/` | 同 | **已落地（P0=0/P1=2/P2=12）** | SHA256 `9DFAE4ABC9B248B9E868B0E372B018AAE3BE31F158924480682012BC7467FF0B`（6,792 B / 49 行） |
 | 101 | `agents/reports/N2-11/arch-review-delta2.md` | N2-11 delta 2 最终复核 | `agents/reports/N2-11/` | 同 | **已落地（P0=0/P1=0/P2=10；可条件进入 N2-12）** | SHA256 `28EDE3019D4610E7E1CCE2A6C0F362D609BF5C5315737B4B81CC873DAC6EE4C7`（7,319 B / 58 行） |
 | 102 | `agents/reports/N2-12/ARCH_REVIEW_PACKAGE.md` | N2-12 用户架构评审包 | `agents/reports/N2-12\` | 同 | **已提交；用户 2026-11-17 批准（N2-12-D1/D2/D6）** | 提交清单/评审结论/决策请求；SHA256 `4B3A6F801DDCE2F97EAB417D7ABFD0AAFE2AEE59CEEF4D8109143EC9EC6BB687`（7,913 B / 104 行） |
 | 103 | `agents/reports/N2-12/PG_NO_DOCKER_ADDENDUM.md` | 无 Docker 原生 PG 验收补充 | `agents/reports/N2-12\` | 同 | **已落地（P1 实测；N3-PG-ENV-01 已采纳）** | 原生 PG 18.6 隔离集群冒烟证据；SHA256 `CD06ADC1EBC2B3D4D494ADCA1284207F35EA0B641000BB29679FC54BAAFC881A`（4,513 B / 56 行） |
-| 104 | `docs/plans/N3_PG_ACCEPTANCE_PLAN.md` | N3 PG 验收执行方案（P3 设计稿） | `docs/plans/` | 同 | **已落地（设计稿；N3 已启动，PG-01…12 待执行）** | 原生 PG 环境/脚本接口/PG-01…12/证据/验收/风险；SHA256 `A139D703A292DF1581BB8ABBEF0FE984740BE551EA367F570C68B238F8CF67C1`（8,004 B / 97 行） |
-| 105 | `src/README.md` | N3 工程骨架说明 | `src/` | 同 | **已落地（N3 骨架；无依赖）** | 目录规划/状态机落地/边界；SHA256 `4F1A23E95FE37308AC12270416E022778329DAD788BFD1701963C6662830080E`（1,988 B / 33 行） |
+| 104 | `docs/plans/N3_PG_ACCEPTANCE_PLAN.md` | N3 PG 验收执行方案（P3 设计稿） | `docs/plans/` | 同 | **已落地（设计稿；N3 已启动，PG-01…12 待执行）** | 原生 PG 环境/脚本接口/PG-01…12/证据/验收/风险；SHA256 `455BD535EF967A5CE8F59E79B2AD2F63B576A9D912D3A0742E5759F9A59FA523`（8,004 B / 97 行） |
+| 105 | `src/README.md` | N3 工程骨架说明 | `src/` | 同 | **已落地（N3 骨架；无依赖）** | 目录规划/状态机落地/边界；SHA256 `F2036651C8290807DC759F5F9FB1C06151C75463F0F579A62EE2478E704DA46D`（1,988 B / 33 行） |
 | 106 | `migrations/001_runtime.sql` | runtime schema 迁移（真实 PG） | `migrations/` | 同 | **已落地（N3；10 表；已真实 PG 应用）** | run/job/checkpoint/lease/budget/unknown/stage/token/audit；SHA256 `5947F1FAC30CCE539C45FFECC8FA6BF9B67AE1114475C6E057424264F879176B`（4,742 B / 123 行） |
 | 107 | `migrations/002_runtime_functions.sql` | runtime PL/pgSQL 操作 | `migrations/` | 同 | **已落地（N3；12 函数；已真实 PG 应用）** | claim/heartbeat/commit/unknown/reconcile/budget/stage/complete/fail；SHA256 `751F694524F7890746827E43BE6AEAB4809BD14C4C8D5EE605FEE6AB8648D21B`（8,499 B / 186 行） |
-| 108 | `tests/README.md` | N3 验收矩阵说明 | `tests/` | 同 | **已落地（N3 骨架）** | PG-01…12 矩阵与证据约定；SHA256 `55E250A0F53CDAE15AACAC7980AF1DED68CA6D6A3EEA3DEFA06AA27B37D1FDE6`（1,472 B / 27 行） |
-| 109 | `scripts/harness/pg_local_acceptance.ps1` | 原生 PG 验收 harness（无 Docker） | `scripts/harness/` | 同 | **已落地并冒烟通过（exit 0）** | init/start/stop/status/apply/smoke/cleanup；SHA256 `B5835F2297361C53414FDC420A2510520C7A440E8E92F19E9F4FAEF342F65728`（6,135 B / 169 行） |
+| 108 | `tests/README.md` | N3 验收矩阵说明 | `tests/` | 同 | **已落地（N3 骨架）** | PG-01…12 矩阵与证据约定；SHA256 `F7748045FFCDD24C02D97AD4ADF5607AB2ACABC14C8037CD18C5222C98EFEE69`（1,472 B / 27 行） |
+| 109 | `scripts/harness/pg_local_acceptance.ps1` | 原生 PG 验收 harness（无 Docker） | `scripts/harness/` | 同 | **已落地并冒烟通过（exit 0）** | init/start/stop/status/apply/smoke/cleanup；SHA256 `E2F791C24E1F64E8FCB1EA9817AA50656DCE6A1D1692623194427306657B3FFD`（6,135 B / 169 行） |
 | 110 | `artifacts/evidence/N3-PG/HARNESS_SMOKE_20261117.md` | N3 harness 端到端冒烟证据 | `artifacts/evidence/N3-PG/` | 同 | **已落地（exit 0；10 表/12 函数）** | 命令/环境/结果/清理/修复记录；SHA256 `A2B2BFDDEA47644542A326E33EA35BBB5081CF0390493D046492FCF3418328C9`（1,890 B / 25 行） |
 
 | 111 | `migrations/003_runtime_guards.sql` | runtime 预算守卫/revision pin | `migrations/` | 同 | **已落地（N3；PG 验收 PASS；2026-11-17）** | N3 验收场景/证据；SHA256 `0EAAC13D1CCC6DB37EC1BCE209E0E2C0E4D7CBB6702F4CEA9E31C355319BFB23`（3484 B / 80 行） |
@@ -187,68 +187,68 @@
 | 131 | `migrations/005_domain.sql` | N4 核心数据域迁移（24 表/6 schema） | `migrations/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `16A0CB5A7D910A51A3995C5A4B47840FF26E81242F11CB60C83D134819A38422`（11530 B / 282 行） |
 | 132 | `tests/pg/N4-01_schema.sql` | N4 数据域 schema 校验与功能冒烟 | `tests\pg/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `C61D29E64DCE636AAFE9902ED738F40B1773C51C016A056CC70D0BF114F21292`（3935 B / 51 行） |
 | 133 | `artifacts/evidence/N4/DOMAIN_SCHEMA_20261117.md` | N4 数据域迁移证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；真实 PG 校验 PASS）** | N4 数据域；SHA256 `A1DD3D2A3C65776A95A1F46FC92E9197B944099FDB0BA049EF5D889F09017124`（1878 B / 19 行） |
-| 134 | `src/loregraph/pipeline.py` | N4 确定性 stub 抽取流水线（仅标准库+psql） | `src\loregraph/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `8B61FF74B055A79396E8CD0F642D81133E639A731018DA17014D12945180472F`（8593 B / 163 行） |
+| 134 | `src/loregraph/pipeline.py` | N4 确定性 stub 抽取流水线（仅标准库+psql） | `src\loregraph/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `4B0E339E25610F85957A0D394829B16EF8B14A025CA5D728EFD2212521389865`（8593 B / 163 行） |
 | 135 | `tests/data/sample_story.txt` | N4 自撰合成样本（2 章 11 段） | `tests\data/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `9E01B510EB98489CF66AE67EF040709C295727E4283B91F362FBA1B1E493F133`（744 B / 27 行） |
 | 136 | `tests/pg/N4-02_e2e.sql` | N4 端到端 SQL 断言 | `tests\pg/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `B68BC4DD94B06FD0C9F324E5D38A73AACACDED8DB963A76AA4EF46FE131CA58B`（2608 B / 33 行） |
 | 137 | `artifacts/evidence/N4/PIPELINE_E2E_20261117.md` | N4 流水线端到端证据 | `artifacts\evidence\N4/` | 同 | **已落地（N4；E2E PASS）** | N4 流水线；SHA256 `3FDD77B178B2DABE010F79F3AA7570D9366C58BA2F8A998C78C6E519F9FD8E0A`（2675 B / 30 行） |
-| 138 | `docs/plans/PREPROD_TEST_PLAN.md` | 预生产测试方案（PROPOSED，待输入） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `0B84EF18821FEF3438A4834CB828685531C72D72F8EABB0B8DBE4DCDE582203F`（5160 B / 81 行） |
-| 139 | `docs/plans/PREPROD_INPUT_CHECKLIST.md` | 预生产测试输入清单（待提供） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `18B7AF967EA445C744C7A74F720A8B03FF87FF837252824AF56EDDEB1B709606`（4189 B / 61 行） |
-| 140 | `scripts/harness/prepare_fusion_sample.py` | 融合+重命名样本生成器（仅标准库） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `8A2ACC8B575B57F390A170CB8803DCBFC97B608B24BD1A4C382E3B60014F08B2`（5275 B / 143 行） |
+| 138 | `docs/plans/PREPROD_TEST_PLAN.md` | 预生产测试方案（PROPOSED，待输入） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `348BF2939BEE1361005011F4E44F88475B10474B2A785D63E710296942E9A7EF`（5160 B / 81 行） |
+| 139 | `docs/plans/PREPROD_INPUT_CHECKLIST.md` | 预生产测试输入清单（待提供） | `docs/plans/` | 同 | **已落地（PROPOSED；未执行；待输入批准）** | 预生产 staging 方案/清单；SHA256 `15101843A8B9AACD7DACD624934E1BDB212FF297F18C07C74E0D10BD58DFE208`（4189 B / 61 行） |
+| 140 | `scripts/harness/prepare_fusion_sample.py` | 融合+重命名样本生成器（仅标准库） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `D64CF79836FB159F678AC5B59B4C91397F3F7810A43ED05448F58325B22D2530`（5275 B / 143 行） |
 | 141 | `scripts/harness/check_model_env.py` | model.env 检查/连通性测试（不打印 key） | `scripts\harness/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `94710D46351E89971D0E5317DC7DDF74E2B075139148D37D6D3D3BB82D89EF2D`（2876 B / 73 行） |
 | 142 | `artifacts/evidence/N4/FUSED_SAMPLE_20261117.md` | 融合样本 E2E 证据 | `artifacts\evidence\N4/` | 同 | **已落地（本地/stub 验证 PASS）** | N4 数据准备/模型配置；SHA256 `F79AEB13D6F3CEE09887B0E5115978AE2332963D7A93C3B578417AF03F382164`（1707 B / 17 行） |
 | 143 | `src/loregraph/llm.py` | OpenAI 兼容 LLM 客户端（标准库，不打印 key） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `17B8A975A5239AB568197754288C5D50B45605BE76B06D75219D6869B84C9BC8`（2331 B / 62 行） |
-| 144 | `src/loregraph/model_extract.py` | 真实模型抽取脚本（evidence/治理/派生） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `3824195DA27CF60624B5F27E775B120FEBB7C734DCBD53A1C23B6C11F6A25837`（8709 B / 161 行） |
+| 144 | `src/loregraph/model_extract.py` | 真实模型抽取脚本（evidence/治理/派生） | `src\loregraph/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `39B688D62F41B5029E1EF40D95D4330FA9246BB04915B4B386E209A2A4C05340`（8709 B / 161 行） |
 | 145 | `tests/pg/N4-03_model.sql` | N4-03 真实模型运行断言 | `tests\pg/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `41B0561D4B6F20426389F64FDACD6BF12225773226A72C530FC519D8AAA42F2F`（2375 B / 28 行） |
 | 146 | `artifacts/evidence/PREPROD/MODEL_RUN_20261117.md` | 真实模型首跑证据（tokens/结果/限制） | `artifacts\evidence\PREPROD/` | 同 | **已落地（真实模型首跑 PASS；非质量验收）** | 模型抽取/证据；SHA256 `B5B6656D64EA463A0FEA87583BBDA0EDB664BF2447369A41158C7C6422735D7A`（2505 B / 34 行） |
 | 147 | `migrations/006_narrative.sql` | N5 叙事/RKS 迁移（proposition/reveal/RKS 投影） | `migrations/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B836FBCD8F5EAC4D1FBF6E37ABB128AE1D609602EF2D08D356AAD0FD298ABF80`（4590 B / 104 行） |
 | 148 | `tests/pg/N5-01_rks.sql` | N5-01 RKS 位置/增量断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `F6FE2E64D9A44FC826BE3382316CF51D9F7E2DD354973B7A13404F4B09A1028C`（3573 B / 53 行） |
-| 149 | `tests/pg/N5-02_conflict.sql` | N5-02 冲突治理断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `B4EE80345789BDC986302A557A556F1C5C7F3B5D0092340BA0918D87027477F2`（4141 B / 51 行） |
+| 149 | `tests/pg/N5-02_conflict.sql` | N5-02 冲突治理断言 | `tests\pg/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `37E04CE4B448EF2ABFD7EA207ABC43833A240AF134F8B26F5C1BCF266438A154`（4141 B / 51 行） |
 | 150 | `artifacts/evidence/N5/NARRATIVE_RKS_20261117.md` | N5 验收证据（RKS/冲突） | `artifacts\evidence\N5/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `57F8902A541EB6B73B40A71BF4DA2E828055D41FC661C4CB769484D8511B8465`（2055 B / 34 行） |
-| 151 | `docs/plans/N4_N9_EXECUTION_AND_ACCEPTANCE.md` | N4→N9 执行与验收标准 | `docs\plans/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `C1AF418E8780B8BAEC515802E7AD46C2099B6D3F74FCF2B6659BFAEFF9667DC4`（4030 B / 53 行） |
+| 151 | `docs/plans/N4_N9_EXECUTION_AND_ACCEPTANCE.md` | N4→N9 执行与验收标准 | `docs\plans/` | 同 | **已落地（N5 PASS；2026-11-17）** | N5/验收标准；SHA256 `257EA1DD79E9AF0EAAE4B1E92BC71FE6F79FC8BE126854658E7CDA9CD0C7E55B`（4030 B / 53 行） |
 | 152 | `migrations/007_wiki.sql` | N6 wiki 派生视图/防剧透搜索迁移 | `migrations/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `7EA27CF968230FAFD2FA31457284BEBF3317636413F957999489A9AD338738F9`（2755 B / 69 行） |
 | 153 | `tests/pg/N6-01_seed.sql` | N6 seed 数据 | `tests\pg/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `C3A145FC7E19FED959FA503743861C2F5605AAF37863D7C31536405F9FB9E50F`（2370 B / 32 行） |
 | 154 | `tests/pg/N6-02_views.sql` | N6-02 视图/搜索断言 | `tests\pg/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `59D2FC46B702A7BD3D1087764909F29CEBB5F7F7B16545D1FF2175BD536C1A15`（1566 B / 28 行） |
 | 155 | `src/loregraph/wiki.py` | N6 静态 Wiki 生成器 | `src\loregraph/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `990CEDAE037FD477E55FF4BA63402AC7D3DA59F7A6851495FD25166334214DF9`（4330 B / 79 行） |
 | 156 | `artifacts/evidence/N6/WIKI_20261117.md` | N6 验收证据 | `artifacts\evidence\N6/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `496C284FFC2C41D877B5740BDFE1CDBF59C3427CB8A599239F14D226285D462D`（2012 B / 28 行） |
-| 157 | `artifacts/wiki/wiki.json` | N6 生成物：wiki | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `0731634F8A288D9A4D3143363B9DD0CC9457AD937363E13E22E43C5DA40D2A58`（305 B / 14 行） |
-| 158 | `artifacts/wiki/timeline.json` | N6 生成物：timeline | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `B49C2632CEB45F01ABCE27557CD0E226EB3ED38B443B9C24B6455315FFA82EA2`（184 B / 9 行） |
-| 159 | `artifacts/wiki/graph.json` | N6 生成物：graph | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `17F768DF10A563562CCC260643FCF0FB27394E7B44EFBB0E5AC8FE525774C3B9`（560 B / 26 行） |
-| 160 | `artifacts/wiki/search_demo.json` | N6 生成物：search demo | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `30E71736B673076B82B8C3164071A02C13B981215DC5D32468D5DD2472ACC118`（284 B / 12 行） |
+| 157 | `artifacts/wiki/wiki.json` | N6 生成物：wiki | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `1102C79924B68BF8621F8623E16428EE3EF3544EECB18B36321AE4FEA7E5A5A4`（305 B / 14 行） |
+| 158 | `artifacts/wiki/timeline.json` | N6 生成物：timeline | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `1360145C8CAD10190FC499D408296C1E38C92BF3D8B2F06310563FA2CA5DBC35`（184 B / 9 行） |
+| 159 | `artifacts/wiki/graph.json` | N6 生成物：graph | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `CCE15D2E86A030D616A38283671FE1E45F1E8BB4B5621B2AB8C31D69B49BD3D7`（560 B / 26 行） |
+| 160 | `artifacts/wiki/search_demo.json` | N6 生成物：search demo | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `6E7D8AF47E78B026CD7CFF57F6786AD3A363AC961B1DDFC950790561207C39D9`（284 B / 12 行） |
 | 161 | `artifacts/wiki/index.html` | N6 生成物：index | `artifacts\wiki/` | 同 | **已落地（N6 PASS；2026-11-17）** | N6 Wiki/产品化；SHA256 `96F2CEB4FF79C668F06F93A7F4F0D6F5B498E32998C5D50A3042ADB44B54B992`（446 B / 1 行） |
-| 162 | `src/loregraph/eval.py` | N7 评测脚本（P/R/证据覆盖/RKS 占位） | `src\loregraph/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `BD8A7877A3B0F082355A0541ED0F6B563490F365E9FF074CADAFF88D44CF2127`（4076 B / 99 行） |
+| 162 | `src/loregraph/eval.py` | N7 评测脚本（P/R/证据覆盖/RKS 占位） | `src\loregraph/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `408445D9B8AED01026EE0BF3612DBC16D09B7933670510910F1ECDF570116ED7`（4076 B / 99 行） |
 | 163 | `tests/data/gold_fused_mini.json` | N7 自建小样本金标准 | `tests\data/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `E43F2D21B1FFA822BCAEBDD668C1D3D4C7033C925D22E5C3E8E04FA52847A19B`（334 B / 9 行） |
-| 164 | `artifacts/evidence/N7/metrics.json` | N7 指标结果 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `54DE7CCDE843CF4449340F4A8A2ACB135DD4F7CF974EA248459F1AA5383E089A`（814 B / 31 行） |
+| 164 | `artifacts/evidence/N7/metrics.json` | N7 指标结果 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `C9323600A3D877ACBC55411FDBDED92F59E372BF3010A28B52572C810FD3F11F`（814 B / 31 行） |
 | 165 | `artifacts/evidence/N7/QUALITY_20261117.md` | N7 评测证据 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `2B555123C7FE3543D41D2F4403BACC118942D389BC8059320306EB50FF4B2790`（1837 B / 27 行） |
-| 166 | `src/loregraph/release_check.py` | N8 安全/release 检查 | `src\loregraph/` | 同 | **已落地（N8 安全/release 检查；2026-11-17）** | 阶段证据；SHA256 `01FF65D2FAA5D3E67D509D4B9381D0053570DDDA4898215F60E7023E02207F85`（3981 B / 93 行） |
-| 167 | `docs/plans/N8_RELEASE_PLAN.md` | N8 发布与回滚计划 | `docs\plans/` | 同 | **已落地（N8 发布与回滚计划；2026-11-17）** | 阶段证据；SHA256 `B31AA09B907C8AA8570E07E7A2C6B01AC6BD23D643DE892EDABFDBC9314C4DBB`（1674 B / 34 行） |
-| 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `958B3B715E2F00F81C8D0473650F7654EB3BB74B605C6D496F0AE8E0C5EA2927`（1152 B / 32 行） |
+| 166 | `src/loregraph/release_check.py` | N8 安全/release 检查 | `src\loregraph/` | 同 | **已落地（N8 安全/release 检查；2026-11-17）** | 阶段证据；SHA256 `352494FD5CC0E9C9894E0229CB1F4577159C224A7A20E3747BB98E12BB0CA11D`（3981 B / 93 行） |
+| 167 | `docs/plans/N8_RELEASE_PLAN.md` | N8 发布与回滚计划 | `docs\plans/` | 同 | **已落地（N8 发布与回滚计划；2026-11-17）** | 阶段证据；SHA256 `2397BE6F1F8D8A52CD62DEE4A2E8F2DF1CDD70ED72D28A03B7A4C6FB6B0317CE`（1674 B / 34 行） |
+| 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `C10547CE6EE1F5D7E5DE3ED4FBB63DA39D67BCF187A9A7395DA55F732E475458`（1152 B / 32 行） |
 | 169 | `artifacts/evidence/N8/RELEASE_20261117.md` | N8 证据（备份恢复+安全） | `artifacts\evidence\N8/` | 同 | **已落地（N8 证据（备份恢复+安全）；2026-11-17）** | 阶段证据；SHA256 `688DFECB7B60C1D714EAD3A02EA9CA9BBAA2363BF4E35C09962F4AC890914512`（1192 B / 17 行） |
-| 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `31FACE6EDDE477FA733EDD0AD9544A9C0683C7D3ECC2649FA7A73463C0956A6F`（2297 B / 34 行） |
+| 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `48EF0204476072DBDE8A46A4AE23C209B15FAECCF569399FB95DE9AB916744F4`（2297 B / 34 行） |
 | 171 | `docs/plans/NEXT_TASK_GROUP_26.md` | 下一任务群 26 项（批准版） | `docs\plans/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `138AB1765E7CFD9D02E1A42EAB72788464AEFDB715DFFFC45E7DB65CB9131690`（1426 B / 15 行） |
 | 172 | `artifacts/evidence/AUDIT/REVIEW_BATCH1_20261117.md` | 批次1复核报告（R-01…R-04 合并） | `artifacts\evidence\AUDIT/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `F7DC8ED6107119D7D399E04890AD7FF2C17E7DDACB382AA78C6AD13468A310DF`（2479 B / 39 行） |
 | 173 | `docs/plans/CI_DESIGN.md` | CI 设计（T-080） | `docs\plans/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `208D7A2B862D9B8626A8EE38572D129971617B1FC0CD4EF8211ABF9B229B09D4`（1212 B / 13 行） |
 | 174 | `docs/plans/ci.yml.template` | GitHub Actions CI 模板（T-081 BLOCKED） | `docs/plans/` | 同 | **已落地（模板；待 workflow scope）** | 工程化；SHA256 `FABF196C5D06D2673F3D7081CAC67957662C0A0D749D00E046CC0678B9C66BE8`（1652 B / 55 行） |
 | 175 | `scripts/harness/build_release.ps1` | 离线发布包脚本（T-082） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `791EA28F2B764692980324511A23A466F489FA4CE0A7CFA22A78C5429DBB2198`（2000 B / 36 行） |
-| 176 | `scripts/harness/precommit_check.ps1` | 预提交检查脚本（T-083） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `47D507CCDD247B3EB6474604085848654C68052FC6823D4C8347862D289D57C9`（1767 B / 31 行） |
+| 176 | `scripts/harness/precommit_check.ps1` | 预提交检查脚本（T-083） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `A68B048EA6ED0CDD292F9C8166C8A5B7EC8B43EFDC9FE7349815A5163544B27C`（1767 B / 31 行） |
 | 177 | `artifacts/releases/loregraph-v0.1.0-20261117-220500.zip` | 发布候选 zip v0.1.0 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `EE3FE137351AE324AD94433EB19B7DF9489F0105D7BEFA7C45DCA01C9858AFEC`（309062 B / 2279 行） |
-| 178 | `artifacts/releases/RELEASE_NOTES.md` | 发布说明 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `DF0F22EEB9E4F04109578342736D81EF6AAA57DBEB1638863481BF9DD1C1A88E`（332 B / 7 行） |
-| 179 | `artifacts/evidence/ENGINEERING_20261117.md` | 批次2工程化证据 | `artifacts\evidence/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `51F0C63E279E761F09D3886C1E8AE4B0390191084A85E7A888D5C764232BE75F`（1479 B / 26 行） |
+| 178 | `artifacts/releases/RELEASE_NOTES.md` | 发布说明 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `D82EC8622A29F1B65A2731A43E5D6F08A7BA4D7DA193CE9A6230E20A35231E5D`（332 B / 7 行） |
+| 179 | `artifacts/evidence/ENGINEERING_20261117.md` | 批次2工程化证据 | `artifacts\evidence/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `B728FBF367FAAE39C21C2EB340E7BC180BDD3A89D86CB982066B640A45CEC658`（1479 B / 26 行） |
 | 180 | `src/loregraph/config.py` | 配置加载/脱敏（T-087） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `A15E66B43AE2B50EDE950AE01C14F904A41ADAD9366A8BB4D4B44E7F2C68CC14`（1661 B / 57 行） |
 | 181 | `src/loregraph/db.py` | DB API 封装（T-085） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `B9B601CEDA9EA68412E94EF7ABED5B5EE3375D646F93E3689BD453A06158E31B`（1576 B / 55 行） |
-| 182 | `src/loregraph/cli.py` | CLI 入口（T-084） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `4B9BB789CA53F1962DFD3F893FAA3F70983167E592E3B5B15169D07FD6E8D116`（4661 B / 121 行） |
-| 183 | `tests/cli/test_cli.py` | CLI E2E 测试（T-086） | `tests\cli/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `D1A8072752E4E43987C11F4306CCBA9882CDA5C0D477293F23783B8D60EF134B`（1857 B / 53 行） |
+| 182 | `src/loregraph/cli.py` | CLI 入口（T-084） | `src\loregraph/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `962F44ED8B74C8BBFE3C5F174B74275FD75075C12DEA761ED08B79DA212F56DC`（4661 B / 121 行） |
+| 183 | `tests/cli/test_cli.py` | CLI E2E 测试（T-086） | `tests\cli/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `C31C772FCB0FAAD2DAAD77CA91BF4F5C7F8C4F0DF95D2804752E8BD0B9D0244E`（1857 B / 53 行） |
 | 184 | `docs/plans/CLI_CONTRACT.md` | CLI 契约（T-088） | `docs\plans/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `8B61732B91E45EA1FC4836A49F41FC790BC127FF321FAC7342F629B48CF1CCA2`（1493 B / 27 行） |
 | 185 | `artifacts/evidence/ENGINEERING_BATCH3_20261117.md` | 批次3证据 | `artifacts\evidence/` | 同 | **已落地（T-084…088；2026-11-17）** | 应用层；SHA256 `FCEAE7905B63ACEA38F3563217F967BA0D309F61A69A0010722F9E1A9C69A810`（1241 B / 29 行） |
 | 186 | `tests/data/gold_fused_4ch.json` | 4章金标准 | `tests\data/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `32876889B3CD4F7149D5B09BB31CEAD40CA694B95D552C274FD0A2C4D2DAB576`（597 B / 13 行） |
 | 187 | `tests/data/aliases_fused.json` | 别名归一表 | `tests\data/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `3CD362D1D535E8689CD649D01F7ADB18FA3C98B9CDC77F9F0BEA8009EF8F8BF1`（355 B / 12 行） |
-| 188 | `tests/pg/N7-01_rks_leakage.sql` | RKS泄漏率夹具 | `tests\pg/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `D3BA43D6CDD0AA036A6776EC7DB79ADF80D3E4D53AABDC9DC116ED434C08AE6A`（1900 B / 33 行） |
+| 188 | `tests/pg/N7-01_rks_leakage.sql` | RKS泄漏率夹具 | `tests\pg/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `DEB8DBA8FAA348895D17D76A2C674EDADB9F0420EFC6E5F523208564309D7A5D`（1900 B / 33 行） |
 | 189 | `artifacts/evidence/N7/QUALITY_V2_20261117.md` | N7评测报告v2 | `artifacts\evidence\N7/` | 同 | **已落地（T-089…092；2026-11-17）** | N7 v2；SHA256 `51E2ADABB4A14A951A11992D464AEE3E78881EBBD018F0E4C7558723A6E766EC`（1829 B / 22 行） |
 | 190 | `migrations/008_ledger.sql` | 迁移台账 | `migrations/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `AD2FAAAE0B74506C834F13B087B5FEEBF373ECCA7E9146FFDF76C9E32060C0A1`（711 B / 19 行） |
-| 191 | `scripts/harness/apply_migrations.ps1` | 迁移 runner | `scripts\harness/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `F8150A032AE1A394A0B4118CA3753A91C911F8B8580523021FBF6CB80F8E73DE`（1607 B / 30 行） |
+| 191 | `scripts/harness/apply_migrations.ps1` | 迁移 runner | `scripts\harness/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `6E1E440EC50886792F9340EA386D11D72D99F77DF4426D91C800A62E0C6CB33D`（1607 B / 30 行） |
 | 192 | `tests/pg/N8-02_bench.sql` | 规模基准 | `tests\pg/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `27E48B36D48A2F44898C74C1A0E68B2EA4A93DBB3E3B9CEF6167CD10A8AE0D61`（1766 B / 32 行） |
-| 193 | `src/loregraph/data_quality.py` | 数据质量检查 | `src\loregraph/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `1AA5AF5664F1042A6241F66F756FF9D22708EF18A3FFB1D15447C0BB35CA1968`（2337 B / 45 行） |
+| 193 | `src/loregraph/data_quality.py` | 数据质量检查 | `src\loregraph/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `B7A301CD1B21F4E1E47D50CCBB25EAB1E48C44BD5D198E5B006FB093049BCEAE`（2337 B / 45 行） |
 | 194 | `docs/plans/BACKUP_PITR.md` | 备份/PITR 方案 | `docs\plans/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `2FCE54AB92C00A18EB269452367F39CF773FA56283C29BACCDE8B469F6EEEDFC`（870 B / 12 行） |
-| 195 | `artifacts/evidence/DATAOPS/dq.json` | dq 结果 | `artifacts\evidence\DATAOPS/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `DC4C0EE531544A1912F4C19538ED9E2274FD609DDE34081D4E57C697826ABFBB`（460 B / 19 行） |
+| 195 | `artifacts/evidence/DATAOPS/dq.json` | dq 结果 | `artifacts\evidence\DATAOPS/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `BD0E8F0E4BCA3CB84DF592F3B49F3C1FA8FBA089ACF41A7EB6E3698F1E35EE9A`（460 B / 19 行） |
 | 196 | `artifacts/evidence/DATAOPS/BATCH5_20261117.md` | 批次5证据 | `artifacts\evidence\DATAOPS/` | 同 | **已落地（T-093…096；2026-11-17）** | 数据运维；SHA256 `DDA9D3DED1DD40BD372FF9FBF83409617FAF7D0BFD3929F34B1A923579E90E36`（1149 B / 14 行） |
 | 197 | `SECURITY.md` | 安全策略（T-097） | `/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `666C0D1420F854A69903CDE0A0B01021FCE2E6F690DD3FE09579870692CE1D61`（1074 B / 24 行） |
 | 198 | `.github/ISSUE_TEMPLATE/bug_report.md` | bug issue 模板 | `.github\ISSUE_TEMPLATE/` | 同 | **已落地（T-097…100；2026-11-17）** | 发布/安全/文档；SHA256 `90CCA88DF962E1B019D28853D43FBA46102F0F19B737B8000D87800B71988971`（414 B / 24 行） |
@@ -265,7 +265,7 @@
 | 209 | `artifacts/evidence/DECISIONS_20261117.md` | 批次7证据 | `artifacts\evidence/` | 同 | **已落地（T-101…105；2026-11-17；提案/清单）** | 决策提案；SHA256 `B68F54A695131F3C9658AE297D304B3A7B05FE9EB0BF6AC19176232B9A8E3B5B`（873 B / 11 行） |
 | 210 | `docs/plans/N10_AUTONOMOUS_HARDENING.md` | N10 自主加固 backlog | `docs\plans/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `7643DD3227872B7B68A2297CF01D6A44E847AEFF933E0863A41EC2B11C99B750`（2023 B / 30 行） |
 | 211 | `tests/unit/test_unit.py` | 单元测试（9 用例） | `tests\unit/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `4C4D7F653BF1E9E04DDD69D7AD44271049E3B8BF136D9B270C76A280C66FB443`（2736 B / 74 行） |
-| 212 | `scripts/harness/run_all_checks.ps1` | 全量验证脚本 | `scripts\harness/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `1E94C78872CED3264756D382FE6EEA556C12AD68FCAA2ABE90F5079B3188528C`（2115 B / 34 行） |
+| 212 | `scripts/harness/run_all_checks.ps1` | 全量验证脚本 | `scripts\harness/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `2C3633DA02FCBD13D68682ED834F4DB8729996761A49067B922F4D8477E55647`（2115 B / 34 行） |
 | 213 | `migrations/009_constraints.sql` | 完整性约束迁移 | `migrations/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `5B5A57FA60C3261E4A84500F42AB112768F90834C6E948D9129A50EF23D83EDC`（663 B / 17 行） |
 | 214 | `tests/pg/N9-01_constraints.sql` | 约束测试 | `tests\pg/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `06DB71BB1258625BB3CA274597163AE624F09502774825215EBB6E8139E59E06`（2157 B / 37 行） |
 | 215 | `artifacts/evidence/N10/BATCH_A_20261117.md` | 批次A证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-17）** | N10 加固；SHA256 `71255DA14066F9D3217F86CDEFBEE0BA1E046D440C78B6862E17B5F936065B2F`（1601 B / 21 行） |
@@ -286,8 +286,8 @@
 | 230 | `D:/loregraph-next/artifacts/releases/loregraph-v0.3.0-20261121-181639.zip` | 发布包 v0.3.0 | `D:\loregraph-next\artifacts\releases/` | 同 | **已落地（N10；2026-11-17）** | N10 加固/发布；SHA256 `3FEE1C987A528C4252F7C747E80BD0006314FEF77096050A7244DF16917DAA01`（350131 B / 2585 行） |
 | 231 | `artifacts/evidence/N10/variance.json` | 两轮评测方差结果 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `D2BDCB6C0C4A5FB17A20B493AC9F336E5C26FFF66C6DC0556E6AEF795EBD2202`（806 B / 1 行） |
 | 232 | `artifacts/evidence/N10/BATCH_FINAL_20261121.md` | N10 最终证据 | `artifacts\evidence\N10/` | 同 | **已落地（N10；2026-11-21）** | N10 收口；SHA256 `87BD04335CFA9634223B3BCBD78AB02074088C73DE558E05B3AFA5F3F79AF8BB`（1981 B / 30 行） |
-| 233 | `docs/plans/PROBE_FULLBOOK_ACCUMULATION.md` | P-01 节点定义（技术积累） | `docs\plans/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `43BBC9AD1635CFADDA78E77FD37B624140419B44C76FA25AC365F5CB27117756`（3437 B / 58 行） |
-| 234 | `src/loregraph/fullbook_probe.py` | 全书 probe 运行器 | `src\loregraph/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `18A61181546FF95A5B127A3483668356898B0050AADC338C863C5F51F2B2D353`（13260 B / 247 行） |
+| 233 | `docs/plans/PROBE_FULLBOOK_ACCUMULATION.md` | P-01 节点定义（技术积累） | `docs\plans/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `06581C573680F49BA443A934B471FBD538700D9C4E7B0A478250FD95C651691C`（3437 B / 58 行） |
+| 234 | `src/loregraph/fullbook_probe.py` | 全书 probe 运行器 | `src\loregraph/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `F4594DD10DD5D38B5BC9C2970E1FDE6D0B1EFC2612BA123159F4BEF836A03002`（13260 B / 247 行） |
 | 235 | `tests/pg/PROBE-01.sql` | PROBE-01 抽查 | `tests\pg/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `045B0F8C01E665B9B80A95CBD0DAF36241E1E04E3B8135A50451BDFFA9DFF13B`（2589 B / 45 行） |
 | 236 | `artifacts/evidence/PROBE/TECH_REPORT.md` | P-01 技术报告 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `911FD7939A7544C16A5736B9F8E4B0E0B1F4B9C7FB3C145BCFA5EA902628ED6C`（5626 B / 76 行） |
 | 237 | `artifacts/evidence/PROBE/summary.json` | P-01 运行汇总 | `artifacts\evidence\PROBE/` | 同 | **已落地（P-01；2026-11-21）** | 技术积累（非 demo/版本）；SHA256 `B4787498EEAC125BE1B7CF43BC2B5465BEDB1ED25E0A0FB6301537048E306F2D`（846 B / 39 行） |
@@ -317,15 +317,15 @@
 | 261 | `webui/vendor/LICENSE-novel-graph-lab.txt` | novel-graph-lab MIT 许可 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `9080B226E3ADCBF9C2CA8A4BA5AD39AA269D4E906FC8689D7AC3018376EB2D3A`（1148 B / 24 行） |
 | 262 | `webui/vendor/graph-utils.js` | vendored MIT 力导向图布局 | `webui\vendor/` | 同 | **已落地（P-01 书库/浏览；2026-11-21）** | 技术积累；SHA256 `94C92D870E107FB4C8DFBB21639FFF9E1DA5957DB53EDE691A3A2C159777B7D6`（3485 B / 36 行） |
 | 263 | `docs/research/OLD_WIKI_COMPILER_VALUE.md` | 旧概念/维基编译项目参考价值评估 | `docs/research/` | 同 | **已落地（研究参考；2026-11-22）** | 只读参考，不构成采纳决定；SHA256 `B8B84B6CF6E6D153A883A33354E413737AA8A4834BC11B864A243C39C8FD5798`（6619 B / 95 行） |
-| 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `04E02ACB89C8359A508C559A17CFFE1275F3DBED99F1665EE8FD0CD853972CFF`（8228 B / 65 行） |
+| 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `5F8D7A56F3D3D8AA09D487A049ED1DAEC690F7C27D78E498B237FDF6B095BA11`（8228 B / 65 行） |
 | 265 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 产品方向决策记录（DB-first 知识库） | `docs\decisions/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `914D14594D21E2889E4405A07C60A8EC7320EA15A851852F908F7A6458DAC7CD`（5426 B / 91 行） |
-| 266 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | DB-first 路线图（P0–P4） | `docs\plans/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `4BB85C686E45DCC18F9B20C014E58584686086C57C52DB15B97539AA7A1CEAFB`（5275 B / 93 行） |
+| 266 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | DB-first 路线图（P0–P4） | `docs\plans/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `E161368FE751B84BC22BE7C91BE16D94588A0A6E97BC96F5F09F18BC2550E96B`（5275 B / 93 行） |
 | 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v1.0.0（FROZEN） | `docs\contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定）** | DB-first P0；SHA256 `545B44B6B1512E2777BE2117787B623DE6270EEF54EC0C5E6D4E928E91C24391`（13,195 B / 212 行） |
 | 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3912 B / 75 行） |
-| 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `3F9AB8C13DE9726DE325DDB44ABE7D3E1BA8E9FECDFFF91F7EDC73C4BB04F784`（3416 B / 58 行） |
+| 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `08B8267C393B049F7898E3A79B5F2DC0C90898B6E03D710B426A27F84BAD29AF`（3416 B / 58 行） |
 | 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3107 B / 53 行） |
-| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-03；P0.4 PITR/019 down）** | DB-first P0/P0.2/P0.3/P0.4；SHA256 `788322FFA1B4623F27F9A0DFEA11D050EFC971AEC271284054A5682AB985BFE4`（6,889 B / 94 行） |
-| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-03；G-05 019 down/PITR）** | DB-first P0.2；SHA256 `7B123C6B549EEFA41B03E2F67B0B17B07C0494482CECD41FA6C13C130FD303C5`（4,984 B / 50 行） |
+| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-03；P0.4 PITR/019 down）** | DB-first P0/P0.2/P0.3/P0.4；SHA256 `687671A527AE70A4C4AED5BF781EE0499B780CBC6B44374DF3CCCF38EA52DB1B`（6,889 B / 94 行） |
+| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-03；G-05 019 down/PITR）** | DB-first P0.2；SHA256 `E359105E89E124929C5A2D9B25F0CAED4C36A9B9998A14B061F48CA89E85E227`（4,984 B / 50 行） |
 | 273 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | Prior art 调研 | `docs\research/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `0352D51327583825A3020D60B03FF59369C419EB171938BEAC2E0857EFD768D6`（4503 B / 67 行） |
 | 274 | `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` | G-01/G-02/G-03 基线修订提案（已批准并应用；历史记录） | `docs/decisions/` | 同 | **APPROVED & APPLIED（2026-12-02；N1 v0.4.0 + ADR-010 已落笔）** | DB-first P0；SHA256 `1A958E6E46E0D231F046BEB6D58547DA7DC0190352EAE9655E6AB9FC58836181`（10,990 B / 158 行） |
 | 275 | `docs/contracts/CONTRACT_V0_REVIEW.md` | G-04 知识契约 v0 评审包（自审，非独立） | `docs/contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定；G-09 独立复核仍缺）** | DB-first P0；SHA256 `B3DFB6F495CEEDC1AE4A353773AC52E3ABDD5E27B342579ED431F40D08C3F8B0`（10,967 B / 129 行） |
@@ -334,15 +334,15 @@
 | 278 | `docs/contracts/KB_CONTRACT_SCHEMA.json` | 知识契约 JSON Schema 2020-12 | `docs\contracts/` | 同 | **FROZEN（2026-12-02；contract_version=1.0.0）** | DB-first P0.1；SHA256 `A8A3D4D3FAE9751F...`（23,942 B / 1,066 行） |
 | 279 | `src/loregraph/contract.py` | 知识契约标准库校验器（Schema 子集 + JSONL + 领域不变量 + CLI） | `src/loregraph/` | 同 | **已落地（2026-12-02；21 项测试 PASS）** | DB-first P0.1/P0.2；SHA256 `FBBD5C02DF0B6FF1...`（18,581 B / 451 行） |
 | 280 | `tests/unit/test_contract.py` | 契约校验器 21 项正反例/CLI/JSONL/内容策略测试 | `tests/unit/` | 同 | **已落地（2026-12-02；unittest OK）** | DB-first P0.1/P0.2；SHA256 `9CEDC5D3795A27E7...`（8,746 B / 202 行） |
-| 281 | `tests/fixtures/contracts/valid_assertion.json` | 契约正例：Assertion | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `11CF41EB1359FB307B3FE3C0C8156A1DA30F0B720782676FB72E6A9D18A34854`（447 B / 17 行） |
-| 282 | `tests/fixtures/contracts/invalid_accepted_pending.json` | 契约反例：accepted + pending 证据 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `B5A4FFD3EB88935BF5624EF06BE524DC09C2BD0B95C8FC17DAD83A12776A2AA9`（449 B / 17 行） |
-| 283 | `tests/fixtures/contracts/valid_evidence.json` | 契约正例：Evidence + 原文切片 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `870FC476D784FC86A30F0427296C753E5CC75BE001B1625A84CA3F3D7D6E14A8`（356 B / 13 行） |
+| 281 | `tests/fixtures/contracts/valid_assertion.json` | 契约正例：Assertion | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `D89CAEC084D989EF6E559A677EC5F2819D93BAC2F03EB307E99AD9620D701255`（447 B / 17 行） |
+| 282 | `tests/fixtures/contracts/invalid_accepted_pending.json` | 契约反例：accepted + pending 证据 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `A934CA6CA4DB9FB29C55B429B1A75353331BEC8C1EB56C8E5ECA2AAF96877F9E`（449 B / 17 行） |
+| 283 | `tests/fixtures/contracts/valid_evidence.json` | 契约正例：Evidence + 原文切片 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `E6551D9827C82BEC1140318330A5ADC6199A0B9918594E7B72A870651E25B469`（356 B / 13 行） |
 | 284 | `artifacts/evidence/DB_FIRST/P0_CONTRACT_SCHEMA_20261202.md` | P0.1 Schema/校验器验证证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；契约 13 tests PASS）** | DB-first P0.1；SHA256 `91A4C68BE2843CF1FD9272CE30EC56EDF0CB199BE1E6559943D9597BBE8EF0B2`（3,119 B / 56 行） |
-| 285 | `docs/plans/TODAY_PLAN_20261202.md` | 2026-12-02 今日计划与执行记录 | `docs/plans/` | 同 | **已落地（2026-12-02；DONE）** | 今日范围/完成标准/结果；SHA256 `A67BC8419C663E24463146183B2F1BFCDE8744DA8F290EA32B1322CF239B9338`（4,445 B / 74 行） |
+| 285 | `docs/plans/TODAY_PLAN_20261202.md` | 2026-12-02 今日计划与执行记录 | `docs/plans/` | 同 | **已落地（2026-12-02；DONE）** | 今日范围/完成标准/结果；SHA256 `200855F403D1ACEFB6DD389143C724A54913AC8C8A7985F2A3D9B9A60737CDA0`（4,445 B / 74 行） |
 | 286 | `docs/plans/DB_FIRST_M1_DDL_DRAFT.md` | M1 DDL 实现记录与差异（已实现，仅隔离验证） | `docs\plans/` | 同 | **IMPLEMENTED（2026-12-02；M1/013 已执行；M2–M6 见 014–018）** | DB-first P0.2；SHA256 `BED00BB387E2B1491AED82517AF8A28B21A55F7507474247CFCCF713D3ADA90D`（17,947 B / 351 行） |
 | 287 | `artifacts/evidence/DB_FIRST/P0_2_M1_DDL_DRAFT_20261202.md` | P0.2 契约加固/M1 草案验证证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-02；49 tests PASS）** | DB-first P0.2；SHA256 `C49C406CD8561B1304EECEB3995E68AE2775CBAA6FC1BA878086936CDD9911D0`（3,370 B / 89 行） |
 
-| 288 | `docs/decisions/DB_KB_DECISIONS_20261202.md` | DB-first 决策记录 D-C01…D-C05 + G-01…G-04 + AP-07-M1 | `docs/decisions/` | 同 | **APPROVED（2026-12-02；Lead 按用户授权裁定）** | DB-first P0；SHA256 `2F69D31FBDCFA0868FA52394C965BA4DB1B52ACDA26E62ACAC6D001A8CCA2883`（11,704 B / 188 行） |
+| 288 | `docs/decisions/DB_KB_DECISIONS_20261202.md` | DB-first 决策记录 D-C01…D-C05 + G-01…G-04 + AP-07-M1 | `docs/decisions/` | 同 | **APPROVED（2026-12-02；Lead 按用户授权裁定）** | DB-first P0；SHA256 `1A4E997365B1B4AE872B7414C584EE5697E6CF8E88E43A6BAA82896CFD2A5B95`（11,704 B / 188 行） |
 | 289 | `docs/decisions/ADR/ADR-010-db-first-authoritative-kb.md` | ADR-010：PG 唯一权威/契约优先/四层版本 | `docs/decisions/ADR/` | 同 | **Accepted（2026-12-02；替代 ADR-008、修订 ADR-007）** | DB-first P0；SHA256 `D7019A8826750EE61056D0471A6CC4C811BD07095E7F588B857F8B4CD4D87FAB`（5,199 B / 104 行） |
 | 290 | `docs/product/N1_PRODUCT_REQUIREMENTS_v0.3_applied.md` | N1 v0.3 已应用版归档（修订前基线） | `docs/product/` | 同 | **已归档（只读；2026-12-02）** | 历史基线；SHA256 `229CB4F7E7A3CE101E89FBC59CEB33748FBCC1FEDB7705EBF82F67937F813A03`（31,121 B / 306 行） |
 | 291 | `migrations/013_work_document_version.sql` | M1：document/version/chapter_version/CR/ChangeSet/Interpretation/契约视图 | `migrations/` | 同 | **IMPLEMENTED（2026-12-02；已应用于本机隔离库）** | DB-first M1；SHA256 `2F6E916E862F8B3D6F47C205DBE7192B343E3017F3B4BAE1D3ABBCA80381F211`（14,632 B / 355 行） |
@@ -399,7 +399,7 @@
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests，实体告警覆盖）** | P3/T-152；SHA256 `6A520D868F60DFF79792824EF155174DF9EF441CB35DC7E3148A3D528057DB64`（1,686 B / 49 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |
 | 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含实体缺口边界）** | P3/T-152；SHA256 `B86C115991250D240DD7C7E2D1AB7E6283B048F704EDE08807F04BC452C30A83`（2,823 B / 33 行） |
-| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；含实体引用补强）** | P3/T-152；SHA256 `6161BF22FACB1117E8058120346C21F8BD2C4BE27C294EAD7C963486699EA6F7`（4,450 B / 49 行） |
+| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；含实体引用补强）** | P3/T-152；SHA256 `98BE843970092AADC762C182C4026A98588055786122329E15C53E2586AA69E1`（4,450 B / 49 行） |
 | 343 | `migrations/rollback/013_018_down.sql` | 013–018 破坏性回滚 | `migrations\rollback/` | 同 | **已落地（2026-12-03；破坏性，不保全数据；支持重跑）** | BL-027g/T-153；SHA256 `401AE19B3A198BA0FE2AD912C99C4F61096C235F5B780C56B6FEB3CBDF3F0000`（5,943 B / 138 行） |
 | 344 | `tests/pg/BL-027_down_full.ps1` | 013–018 down/重装临时库脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；BL027_DOWN_FULL_OK；支持二次 down）** | BL-027g/T-153；SHA256 `A12957CC8E01B90EA15414D940D6616C23EA4511717F414B02D5909A70AD5CCE`（2,751 B / 50 行） |
 | 345 | `tests/pg/BL-027_down_full_verify_down.sql` | down 后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；DOWN_VERIFY_OK；含函数残留断言）** | BL-027g/T-153；SHA256 `B46E2CEBC4901E589F2327D13B90D6D9FF27E98F2414E60CFBEEF7BCA0E0A815`（3,433 B / 79 行） |
@@ -408,8 +408,11 @@
 | 348 | `artifacts/evidence/DB_FIRST/QA_FINAL_20261203.md` | 独立 QA 对 60b28a9 的复核报告 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | BL-027/T-153；SHA256 `A7072BDB74931291DFE667F7AC14FEEBDB4139195DA3DC4851DE4799D4B4E1A9`（21,160 B / 213 行） |
 | 349 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` | P1-03 并发评审/应用冲突测试证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；两次 `P1_REVIEW_RACE_OK`）** | T-156/BL-027；SHA256 `96308B37F12B369CE7B1D463212643879EE172D0C492AE4AA1D40FE7DC75EBAD`（3,488 B / 69 行） |
 | 350 | `tests/pg/P1-03_review_race.ps1` | 并发评审/应用冲突测试脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；两次 exit 0）** | T-156/BL-027；SHA256 `A680E7AB327CA12922162E9D035093D255982243F337704D8D30F7D521C067D7`（5,690 B / 102 行） |
+| 351 | `scripts/harness/check_file_hashes.py` | FILE_MAP 哈希审计/校准脚本 | `scripts\harness/` | 同 | **已落地（2026-12-03；`--check/--update`）** | T-157/BL-031；SHA256 `DDCA8F00A56F40C954B6F58F093A41FA452831E8B26EE97B8192F6416D16DBDD`（5,090 B / 142 行） |
+| 352 | `tests/unit/test_check_file_hashes.py` | 哈希审计脚本单测（3 tests） | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests OK）** | T-157/BL-031；SHA256 `47736BDDB0EDA47BDF34CBA1EBB944AD60E0F4D5F7F509231FB2E2F8A65A1CB6`（2,118 B / 49 行） |
+| 353 | `artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md` | FILE_MAP 哈希校准证据（50 行修复） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；校准后 0 不一致）** | T-157/BL-031；SHA256 `AA5768BA32A896DCDE468C4F82B79C301F0285886B54C83F2EFCF5B7A1701516`（5,415 B / 89 行） |
 
-> 统计时点：2026-12-03。登记 **350**；磁盘 **357** = 登记 350 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **353**；磁盘 **360** = 登记 353 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -533,5 +536,6 @@
 | 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复**：新增 #348 QA 报告；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器删除、约束守卫；`DOWN_RERUN_OK`；登记 348、磁盘 355 | 用户 m03771 + m04264；T-153 |
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型 501；`P2-02_api.ps1` 增断言；登记数不变（348/355） | 用户 m03771 + m06322；T-155 |
 | 2026-12-03 | **P1-03 并发评审/应用冲突**：新增 #349 证据、#350 测试脚本；`P1_REVIEW_RACE_OK` 两次 exit 0；登记 350、磁盘 357 | 用户 m03771 + m06322；T-156 |
+| 2026-12-03 | **FILE_MAP 哈希校准**：新增 #351 审计脚本、#352 单测、#353 证据；279 行中修复 50 行陈旧 SHA256；登记 353、磁盘 360 | 用户 m03771 + m06322；T-157/BL-031 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

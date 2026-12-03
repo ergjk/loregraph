@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n?? artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md\n?? tests/pg/P1-03_review_race.ps1",
+  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n?? artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md\n?? scripts/harness/check_file_hashes.py\n?? tests/unit/test_check_file_hashes.py",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "3183d76 test(p1): verify concurrent review and apply conflicts",
     "604a0e5 feat(api): expose coverage and reject unsupported types",
     "325a7db feat(export): declare contract coverage and require-full gate",
     "d3725c3 docs(state): close QA, P3 and down remediation",
     "ba0aa5b chore(evidence): refresh release check snapshot",
     "85a16c5 fix(db): make 013-018 down idempotent and close QA gaps",
     "60b28a9 feat(bl-027): verify 013-018 destructive down and reinstall",
-    "fdf5438 feat(p3): read-only structural quality scan",
-    "aed8c00 feat(p2): loopback read-only contract API with pagination"
+    "fdf5438 feat(p3): read-only structural quality scan"
   ],
-  "tracked_files": 355,
+  "tracked_files": 357,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

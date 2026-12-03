@@ -48,6 +48,7 @@
 | BL-028 | **P1 端到端闭环**：真实 v1→v2 导入与章级自动对齐已做；剩余同版本真实重跑/计费、真实历史错误 UI/API、原文不可变负例、完整审计链 | P1 | `PARTIAL`（2026-12-03：导入/幂等/CR/自动章级对齐/QA 修复 DONE） | 路线图 P1 / 验收 T1/T2/T4/T5 | M2–M4 原语与 P1 导入已具备；真实重跑/UI/API 未做 | 先补真实重跑；不新增 schema 除非批准 | 验收计划 T2/T4/T5 至少各一项端到端证据；T8 并发冲突 |
 | BL-029 | **P2 只读契约导出/API**：JSONL 导出与 loopback HTTP API（分页/cursor/changes）已做；导出覆盖清单（9 类未导出及原因、`--require-full`）与 API `/coverage`/未导出类型 501 已做；Assertion/Event/Interpretation/ExtractionRun 映射、鉴权、HTTP 生产化、错误码/限流未做 | P2 | `PARTIAL`（2026-12-03：导出 + 覆盖清单 + 本机 API DONE） | 路线图 P2 / T-150/T-151/T-154/T-155 | 17 对象校验 + `P2_EXPORT_OK`/`P2_API_OK`/`--require-full` exit 3 | 先补 Assertion 契约映射；不新增 schema 除非批准 | 外部脚本可稳定读取全部契约对象并过负例；不暴露公网 |
 | BL-030 | **P3 结构质量门禁**：只读扫描已做；精度/实体归并/正式评测集/阈值/发布门禁未做；`knowledge.entity` 未被 P1 导入填充，81 条断言主语/40 条实体宾语均未解析；ref-only 77 断言不可归因需 BL-029 绑定 | P3 | `PARTIAL`（2026-12-03：结构扫描 DONE；新增实体引用/重复检查） | 路线图 P3 / T-152 | `quality_scan.py`、critical 0/warning 4（`lg_p1_20261203`） | 先补 Assertion 归因、实体抽取/归并与金标准；阈值需用户裁定 | 结构门禁可重复；精度报告需外部数据 |
+| BL-031 | **FILE_MAP 哈希基线漂移**：279 行登记中 50 行与当前文件不一致；已新增只读审计/校准脚本并修复哈希 | P2 | `DONE`（2026-12-03；`--check` 0 不一致/0 缺失；脚本 3 tests） | T-157 | 只改哈希，不改大小/行数/语义；未加入 precommit 强制门禁 | 定期运行 `python scripts/harness/check_file_hashes.py --check`；如需门禁另批 |
 
 ## 2. 使用规则
 
