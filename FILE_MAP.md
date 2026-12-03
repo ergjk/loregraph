@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**348 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 355）
+## 2. 当前实际存在的文件登记（**350 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 357）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -406,8 +406,10 @@
 | 346 | `tests/pg/BL-027_down_full_verify_up.sql` | 重装后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；UP_VERIFY_OK）** | BL-027g/T-153；SHA256 `0D9D805EC5228902A4EE3E34B788DD5A66C1479977A1D13D9B045BCEBECC2F68`（2,024 B / 49 行） |
 | 347 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` | 013–018 down/重装证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅空白隔离库；含 QA 补强）** | BL-027g/T-153；SHA256 `08A74F2C33F18BBAE2C47983F66A775A971A3E378867865AF868E7A3B9692902`（4,935 B / 76 行） |
 | 348 | `artifacts/evidence/DB_FIRST/QA_FINAL_20261203.md` | 独立 QA 对 60b28a9 的复核报告 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | BL-027/T-153；SHA256 `A7072BDB74931291DFE667F7AC14FEEBDB4139195DA3DC4851DE4799D4B4E1A9`（21,160 B / 213 行） |
+| 349 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` | P1-03 并发评审/应用冲突测试证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；两次 `P1_REVIEW_RACE_OK`）** | T-156/BL-027；SHA256 `96308B37F12B369CE7B1D463212643879EE172D0C492AE4AA1D40FE7DC75EBAD`（3,488 B / 69 行） |
+| 350 | `tests/pg/P1-03_review_race.ps1` | 并发评审/应用冲突测试脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；两次 exit 0）** | T-156/BL-027；SHA256 `A680E7AB327CA12922162E9D035093D255982243F337704D8D30F7D521C067D7`（5,690 B / 102 行） |
 
-> 统计时点：2026-12-03。登记 **348**；磁盘 **355** = 登记 348 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **350**；磁盘 **357** = 登记 350 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -529,6 +531,7 @@
 
 | 2026-12-03 | **BL-027g 013–018 down/重装**：新增 #343–#347（破坏性 down、临时库脚本、down/up 校验、证据）；`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；登记 347、磁盘 354；仅空白隔离库，不保全数据 | 用户 m03771 + m04264；T-153 |
 | 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复**：新增 #348 QA 报告；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器删除、约束守卫；`DOWN_RERUN_OK`；登记 348、磁盘 355 | 用户 m03771 + m04264；T-153 |
-| 2026-12-03 | **P2 导出覆盖清单**：`contract_export.py` 增 9 类未导出声明/`coverage()`/`--coverage-out`/`--require-full`；#328/#329/#331/#332 哈希/状态更新；补充单测 4、全量 75 tests；登记数不变（348/355） | 用户 m03771 + m06322；T-154 |
+| 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型 501；`P2-02_api.ps1` 增断言；登记数不变（348/355） | 用户 m03771 + m06322；T-155 |
+| 2026-12-03 | **P1-03 并发评审/应用冲突**：新增 #349 证据、#350 测试脚本；`P1_REVIEW_RACE_OK` 两次 exit 0；登记 350、磁盘 357 | 用户 m03771 + m06322；T-156 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

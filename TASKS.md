@@ -178,6 +178,7 @@
 | T-153 | **BL-027g 013–018 down/重装**：新增整体破坏性 down 脚本与临时库测试；验证删除契约层/恢复旧唯一约束/重装 013–019 | `DONE`（2026-12-03；`BL027_DOWN_FULL_OK`；`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；仅空白隔离库；数据不保全） | T-149 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` |
 | T-154 | **P2 导出覆盖清单**：`contract_export.py` 显式声明 9 类未导出对象及原因，新增 `--coverage-out`、`--require-full`；JSON 输出 `unsupported`；补 1 单测 | `DONE`（2026-12-03；`--require-full` exit 3；17 对象导出不受影响；75 tests OK；仅隔离库） | T-150 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` §5 |
 | T-155 | **P2 API 覆盖端点和 501**：`/coverage` 暴露 supported/unsupported；`/objects?type=<未导出>` 返回 501 及原因；`P2-02_api.ps1` 增断言 | `DONE`（2026-12-03；`P2_API_OK`；`/coverage` 9 类；Assertion 501；仅 loopback） | T-151/T-154 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` §2/§4 |
+| T-156 | **P1-03 并发评审/应用冲突测试**：`tests/pg/P1-03_review_race.ps1` 两并发 review 仅一个生效、两并发 apply 仅一个 ChangeSet；测试前建 CR、测试后清理 | `DONE`（2026-12-03；两次 `P1_REVIEW_RACE_OK review=accept-only revision=2 applies=1`，exit 0；仅数据库函数/测试夹具，不覆盖多 CR/崩溃/连接池/完整 T8） | T-144 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` |
 
 ## 3. 新任务登记格式
 
