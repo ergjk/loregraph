@@ -34,7 +34,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | 内容提交 `91a4dea`（docs(session): correct elapsed time）；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | clean；登记 **371 个受管文件**，磁盘 **378**（含四轮 QA 报告与 P2-04 测试）；origin 已同步 | `git status --short`、`precommit_check.ps1` |
+| 工作区 | clean；登记 **372 个受管文件**，磁盘 **379**（含四轮 QA 报告与 P2-04 测试）；origin 已同步 | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
