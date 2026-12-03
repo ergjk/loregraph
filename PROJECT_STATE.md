@@ -19,7 +19,7 @@
 | 项 | 值 |
 |---|---|
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；P1-03 并发 review/apply 冲突修复后三次通过；fresh QA `PASS WITH ISSUES`，F1/F2 已修；独立 QA 复核 `FAIL`（`QA_RELEASE_20261203.md`），F1–F5 已修复、待重审；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR（仅 toy 单表 marker）、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 17 对象并逐行校验，覆盖清单显式列出 9 类未导出对象，本机只读 HTTP API 分页/单对象/变更读取/`/coverage`/未导出类型 501 可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
-| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）、T-159（独立 QA FAIL 修复）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）、T-159（独立 QA FAIL 修复）、T-160（P2 API 并发 smoke）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
 | Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `e54abcf`（第二轮 QA 收尾；push 待网络重试）；生产/staging 未连接 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修；独立 QA 复核 FAIL（P1-03 假通过/哈希 2 行/precommit 弄脏/runbook PITR 过强），F1–F5 已修待重审；019 父链约束/逻辑恢复/PITR（toy 单表）/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
@@ -34,7 +34,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | `e54abcf`（第二轮 QA 收尾提交；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准）；`origin/main` 仍 `1fcd1c5`（push 待网络重试） | `git rev-parse --short HEAD` |
-| 工作区 | clean；登记 **357 个受管文件**，磁盘 **364**（含两轮 QA 报告） | `git status --short`、`precommit_check.ps1` |
+| 工作区 | clean；登记 **358 个受管文件**，磁盘 **365**（含两轮 QA 报告） | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -369,6 +369,7 @@
 | 2026-12-03 | **P2 导出覆盖清单**：`contract_export.py` 显式声明 9 类未导出对象及原因，新增 `coverage()`、`--coverage-out`、`--require-full`（exit 3）、JSON `unsupported`；补 1 单测；`lg_p1_align` 17 对象导出不变，`--require-full` 按预期失败；75 tests；文档/证据/TASKS T-154/BACKLOG BL-029 已同步；登记仍 348/355（无新增文件）；**未提交** | 用户 m03771 + m06322；T-154/BL-029 |
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型返回 501 及原因；`P2-02_api.ps1` 增断言，`P2_API_OK`；75 tests；TASKS T-155/BACKLOG BL-029/API 文档与证据同步；**未提交** | 用户 m03771 + m06322；T-155/BL-029 |
 | 2026-12-03 | **P1-03 并发评审/应用冲突测试（修复版）**：原 `FROM pg_sleep` 顺序错误，QA 复核判 FAIL；修复为 review/apply 后独立 `pg_sleep`、轮询 `pg_stat_activity` 确认持锁、阻塞毫秒断言（review ≥1000ms、apply ≥500ms）、历史 `qa-seed` 清理；修复后三次 `P1_REVIEW_RACE_OK`（3122/1938、3170/1834、3121/1772 ms），exit 0；登记 350/357；提交 `3183d76` 已推送；**原证据已重写，不覆盖多 CR/崩溃/连接池/完整 T8** | 用户 m03771 + m06322；T-156/BL-027 |
+| 2026-12-03 | **P2 API 并发 smoke**：`tests/pg/P2-03_api_concurrency.py`（8 线程 × 4 路径 × 32 请求）→ `P2_API_CONCURRENCY_OK requests=32 status=200`；证据 `P2_API_20261203.md` §5.1；TASKS T-160；登记 358/365；仅本机隔离库，不测一致性/延迟/吞吐 | 用户 m03771 + m06322；T-160 |
 | 2026-12-03 | **QA FAIL 修复提交**：`ebcaa59`（13 files，+404/−77）：P1-03 修复版、`release_check.py --no-write`、precommit 不改写、runbook PITR 收紧、P2/P3 `PGPASSWORD`、FILE_MAP #1/#168/#349/#350/#355/#356、TASKS T-159、QA 报告/修复记录；全量 78 tests、`check_file_hashes` 0/0、precommit 356/363；**push 因网络失败待重试** | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **第二轮独立 QA（10d20ef）**：`PASS WITH ISSUES`；78 tests、precommit 356/363、hash 0/0、P1-03 两次 2990/3122 + 2061/2010ms、F1–F6 FIXED；I-1 HEAD 陈旧、I-2 #1 大小注释陈旧、I-3 CRLF 依赖；报告 `QA_RELEASE_2_20261203.md`；登记 357/364；**I-1/I-2 已修，I-3 记录；push 待重试** | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **QA2 报告/I-1/I-2 提交**：`b7473d3`（5 files，+270/−14）：QA2 报告 #357、FILE_MAP #1/#354 大小/哈希、README §7、TASKS T-159；登记 357/364；**push 仍待网络重试** | 用户 m03771 + m06322；T-159 |

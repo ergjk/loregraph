@@ -37,6 +37,8 @@ python src\loregraph\contract_api.py --database lg_p1_align
 python -m unittest tests.unit.test_contract_api -v
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-02_api.ps1
 # P2_API_OK objects=8 pages=3 changes=2 contract=1.0.0
+python tests\pg\P2-03_api_concurrency.py lg_p1_align
+# P2_API_CONCURRENCY_OK requests=32 status=200
 ```
 
 ## 边界（明确未做）

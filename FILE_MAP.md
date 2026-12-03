@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**357 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 364）
+## 2. 当前实际存在的文件登记（**358 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 365）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；第二轮 QA 收尾）** | DB-first P1/P2/P3；SHA256 `26732AD385520D01F2994BDA1FCD5494F4B20687ADCF4F26D299974042949607`（61,443 B / 376 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；第二轮 QA 收尾）** | DB-first P1/P2/P3；SHA256 `83C077F39669F605984B34B71D1D78F19D11A32124064786BBC6DB668B257ACE`（61,443 B / 376 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -393,8 +393,8 @@
 | 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `5F6B6AFD4121193602AFDAD9620A4D8BEE45EDFBE5A680403ABF35D704C5BD1B`（10,273 B / 275 行） |
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `63C6C5D5771BF7E6C6FBFD4B846DB5BA32A6F29460B57DB39C20B03BCDB1B84E`（2,571 B / 80 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `D35637F5F1544865F01A5E8F8A446AA6CF9461FA07652153B498D654B349BE9F`（3,524 B / 75 行） |
-| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `B09F5DE3186BB59FB1FBB8F67FA22995BC776A824AD717F2A0BE49898C2550B7`（2,286 B / 49 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `66D480703E11C03B9E9D94E6A55F56564E02FB1AF3CCCE172F073BAB49C4FEDE`（3,279 B / 60 行） |
+| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `9E0E6C76AAC4F877A53078F2D00EF13313883507249CDC0D34439B49C157E460`（2,286 B / 49 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `A5B507D0835B19B6DEBD5ECA03AFE0A9F7F51EB43DD0E0238DC7F269A5CBF0D3`（3,279 B / 60 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 | `src\loregraph/` | 同 | **已落地（2026-12-03；含实体引用/重复实体检查；非精度评测）** | P3/T-152；SHA256 `61F890C36749A649D91542555F5B8829BB82DA59D844CDC5D9A68C3778056886`（10,501 B / 191 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests，实体告警覆盖）** | P3/T-152；SHA256 `6A520D868F60DFF79792824EF155174DF9EF441CB35DC7E3148A3D528057DB64`（1,686 B / 49 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |
@@ -415,8 +415,9 @@
 | 355 | `artifacts/evidence/DB_FIRST/QA_RELEASE_20261203.md` | 独立 QA 对 1fcd1c5 的发布复核（FAIL） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；FAIL，F1–F7）** | T-159；SHA256 `146C8BE859261E5DD757CBA3705957B9F930F39B28E71963B3DF460A7492F7E5`（17,408 B / 177 行） |
 | 356 | `artifacts/evidence/DB_FIRST/QA_RELEASE_REMEDIATION_20261203.md` | QA FAIL 修复记录（F1–F5） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；待重审）** | T-159；SHA256 `FAFF7C271CDC0F00CB2F96C212466E17E1630135062AEC469A74036E24697E5D`（4,638 B / 97 行） |
 | 357 | `artifacts/evidence/DB_FIRST/QA_RELEASE_2_20261203.md` | 第二轮独立 QA 复核（10d20ef） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | T-159；SHA256 `F138F4E628A343128951F4203F84721B0641991976F9C4F5DE1A68D46E52B793`（17,235 B / 253 行） |
+| 358 | `tests/pg/P2-03_api_concurrency.py` | API 8 线程并发只读 smoke | `tests/pg/` | `tests/pg/P2-02_api.ps1` | **已落地（2026-12-03；P2_API_CONCURRENCY_OK）** | T-160/BL-029；SHA256 `D2E771FBCC60B3F4F18CE001BFC74E4C70577DCB47EC83FE0B9C00015F4FBC7D`（3,178 B / 95 行） |
 
-> 统计时点：2026-12-03。登记 **357**；磁盘 **364** = 登记 357 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **358**；磁盘 **365** = 登记 358 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -544,6 +545,7 @@
 | 2026-12-03 | **恢复 runbook**：新增 #354 `docs/operations/RECOVERY_RUNBOOK.md`；汇总已验逻辑恢复/PITR（toy 单表）/019 down/013–018 down；PITR 范围按 QA F4 收紧；登记 354、磁盘 361 | 用户 m03771 + m06322；T-158/BL-032 |
 | 2026-12-03 | **独立 QA 发布复核 FAIL**：新增 #355 `QA_RELEASE_20261203.md`；F1 P1-03 假通过、F2 #1/#168 哈希陈旧、F3 precommit 弄脏、F4 runbook PITR 过强、F5 缺 `PGPASSWORD`；已修 #1/#168/#349/#350、release_check `--no-write`、runbook、P2/P3 证据；登记 355、磁盘 362；待重审 | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **QA FAIL 修复记录**：新增 #356 `QA_RELEASE_REMEDIATION_20261203.md`（F1–F5 修复/命令/限制；待重审）；登记 356、磁盘 363 | 用户 m03771 + m06322；T-159 |
+| 2026-12-03 | **P2 API 并发 smoke**：新增 #358 `P2-03_api_concurrency.py`（8 线程 × 32 请求，全部 200）；登记 358、磁盘 365；证据追加 `P2_API_20261203.md` §5.1 | 用户 m03771 + m06322；T-160 |
 | 2026-12-03 | **第二轮独立 QA（10d20ef）**：新增 #357 `QA_RELEASE_2_20261203.md`；F1–F6 FIXED；I-1 PROJECT_STATE HEAD 陈旧、I-2 #1 大小注释陈旧、I-3 CRLF 依赖；登记 357、磁盘 364 | 用户 m03771 + m06322；T-159 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*
