@@ -180,6 +180,7 @@
 | T-155 | **P2 API 覆盖端点和 501**：`/coverage` 暴露 supported/unsupported；`/objects?type=<未导出>` 返回 501 及原因；`P2-02_api.ps1` 增断言 | `DONE`（2026-12-03；`P2_API_OK`；`/coverage` 9 类；Assertion 501；仅 loopback） | T-151/T-154 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` §2/§4 |
 | T-156 | **P1-03 并发评审/应用冲突测试**：`tests/pg/P1-03_review_race.ps1` 两并发 review 仅一个生效、两并发 apply 仅一个 ChangeSet；测试前建 CR、测试后清理 | `DONE`（2026-12-03；两次 `P1_REVIEW_RACE_OK review=accept-only revision=2 applies=1`，exit 0；仅数据库函数/测试夹具，不覆盖多 CR/崩溃/连接池/完整 T8） | T-144 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` |
 | T-157 | **FILE_MAP 哈希基线校准**：新增 `scripts/harness/check_file_hashes.py`（`--check/--update`，仅重写 SHA256）与 3 项单测；审计 279 行，修复 50 行陈旧哈希 | `DONE`（2026-12-03；审计前 50/279 不一致，校准后 0 不一致/0 缺失；仅哈希一致性，不校大小/行数/语义） | — | `artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md` |
+| T-158 | **本机隔离恢复 runbook**：汇总已验逻辑恢复、物理 PITR、019/013–018 down 与重装；明确不适用生产、RPO/RTO/跨机未建立 | `DONE`（2026-12-03；文档；引用既有证据，不新增执行） | T-145/T-146/T-148/T-149/T-153 | `docs/operations/RECOVERY_RUNBOOK.md` |
 
 ## 3. 新任务登记格式
 

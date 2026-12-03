@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**353 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 360）
+## 2. 当前实际存在的文件登记（**354 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 361）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `4BC86643BE806531DFC9786B947347B817A8D9769ED02330E3489D1111162AD4`（57,952 B / 371 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `C062C32E1B19F97FA88C07168E52929927F8E936D843F516DA464D624D1E285F`（57,952 B / 371 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -411,8 +411,9 @@
 | 351 | `scripts/harness/check_file_hashes.py` | FILE_MAP 哈希审计/校准脚本 | `scripts\harness/` | 同 | **已落地（2026-12-03；`--check/--update`）** | T-157/BL-031；SHA256 `DDCA8F00A56F40C954B6F58F093A41FA452831E8B26EE97B8192F6416D16DBDD`（5,090 B / 142 行） |
 | 352 | `tests/unit/test_check_file_hashes.py` | 哈希审计脚本单测（3 tests） | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests OK）** | T-157/BL-031；SHA256 `47736BDDB0EDA47BDF34CBA1EBB944AD60E0F4D5F7F509231FB2E2F8A65A1CB6`（2,118 B / 49 行） |
 | 353 | `artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md` | FILE_MAP 哈希校准证据（50 行修复） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；校准后 0 不一致）** | T-157/BL-031；SHA256 `AA5768BA32A896DCDE468C4F82B79C301F0285886B54C83F2EFCF5B7A1701516`（5,415 B / 89 行） |
+| 354 | `docs/operations/RECOVERY_RUNBOOK.md` | 本机隔离恢复 runbook（逻辑/PITR/down） | `docs/operations/` | 同 | **已落地（2026-12-03；仅隔离已验证范围）** | T-158/BL-032；SHA256 `395CEE6D70A947898EF5BED2963C10450893662D700A36734A85B149A7312F55`（6,336 B / 127 行） |
 
-> 统计时点：2026-12-03。登记 **353**；磁盘 **360** = 登记 353 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **354**；磁盘 **361** = 登记 354 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -537,5 +538,6 @@
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型 501；`P2-02_api.ps1` 增断言；登记数不变（348/355） | 用户 m03771 + m06322；T-155 |
 | 2026-12-03 | **P1-03 并发评审/应用冲突**：新增 #349 证据、#350 测试脚本；`P1_REVIEW_RACE_OK` 两次 exit 0；登记 350、磁盘 357 | 用户 m03771 + m06322；T-156 |
 | 2026-12-03 | **FILE_MAP 哈希校准**：新增 #351 审计脚本、#352 单测、#353 证据；279 行中修复 50 行陈旧 SHA256；登记 353、磁盘 360 | 用户 m03771 + m06322；T-157/BL-031 |
+| 2026-12-03 | **恢复 runbook**：新增 #354 `docs/operations/RECOVERY_RUNBOOK.md`；汇总已验逻辑恢复/PITR/019 down/013–018 down；登记 354、磁盘 361 | 用户 m03771 + m06322；T-158/BL-032 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

@@ -32,7 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 
 ---
 
-## 1. 当前目录包含什么（实测：**353 个受管文件**，磁盘 360；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
+## 1. 当前目录包含什么（实测：**354 个受管文件**，磁盘 361；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -114,6 +114,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\harness\pg_local_acc
 | [docs/operations/PROTOCOL_CHANGELOG.md](docs/operations/PROTOCOL_CHANGELOG.md) | `AGENTS.md` 版本与变更记录 |
 | [docs/operations/SESSION_PHASES.md](docs/operations/SESSION_PHASES.md) | **会话阶段归属登记**（阶段预算唯一依据；跨阶段会话标 UNKNOWN） |
 | [docs/operations/P1_IMPORT.md](docs/operations/P1_IMPORT.md) | P1 导入/版本化 CLI：v1→v2、逐字证据、自动章级对齐、重复导入幂等、隔离库用法 |
+| [docs/operations/RECOVERY_RUNBOOK.md](docs/operations/RECOVERY_RUNBOOK.md) | 本机隔离恢复 runbook：逻辑恢复、物理 PITR、迁移 down/重装；仅限已验证的隔离范围 |
 | [docs/product/N1_PRODUCT_REQUIREMENTS.md](docs/product/N1_PRODUCT_REQUIREMENTS.md) | **N1 需求基线 v0.4.0（当前批准）**：DB-first 长文本知识库 + AI 接口，维护者/AI 消费者优先，读者可选（`0C15CC3F…`） |
 | [docs/product/N1_PRODUCT_REQUIREMENTS_v0.2.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.2.md) | **历史基线 v0.2**（原样保留；`81557E8B…`） |
 | [docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md](docs/product/N1_PRODUCT_REQUIREMENTS_v0.1.md) | **历史基线 v0.1**（原样保留；`499FAA64…`） |

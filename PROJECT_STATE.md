@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出覆盖清单/API `/coverage` 已补；P1-03 并发评审/应用冲突测试两次通过；FILE_MAP 279 行哈希中 50 行已校准；75 单测；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1/P2/P3 已完成；013–018 破坏性 down/重装已在空白隔离库验证；019 父链、逻辑恢复、物理 PITR、019 down-path 已提交；P2 导出覆盖清单/API `/coverage` 已补；P1-03 并发评审/应用冲突测试两次通过；FILE_MAP 哈希校准完成；本机隔离恢复 runbook 已新增；75 单测；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -19,7 +19,7 @@
 | 项 | 值 |
 |---|---|
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；P1-03 并发 review/apply 冲突两次通过；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 17 对象并逐行校验，覆盖清单显式列出 9 类未导出对象，本机只读 HTTP API 分页/单对象/变更读取/`/coverage`/未导出类型 501 可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
-| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
 | Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `604a0e5`（P1-03 证据/台账改动待提交）；生产/staging 未连接 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修，019 父链约束/逻辑恢复/PITR/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `3183d76`（P1-03 并发测试已推送）；FILE_MAP 哈希校准/台账改动待提交；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | FILE_MAP 哈希校准/台账改动待提交；登记 **353 个受管文件**，磁盘 **360** = 353 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
+| HEAD | `4eeb92c`（FILE_MAP 哈希校准已推送）；恢复 runbook/台账改动待提交；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | 恢复 runbook/台账改动待提交；登记 **354 个受管文件**，磁盘 **361** = 354 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -280,13 +280,13 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2/F3/F4 已处理；019 父链、逻辑恢复、物理 PITR、019 down-path、013–018 破坏性 down/重装通过；P2 导出 17 对象并逐行校验，本机只读 API 与 P3 结构门禁已验证；真实重跑、完整 G-09 独立 QA 未完成 |
-| 最近完成 | **2026-12-03**：P1-03 并发评审/应用冲突测试两次通过（`P1_REVIEW_RACE_OK`）；FILE_MAP 哈希基线校准（279 行修复 50 行，审计脚本 3 tests）；P2 导出覆盖清单与 API `/coverage`/未导出类型 501（75 tests）；QA 复核后的 down 幂等/函数残留修复（`DOWN_RERUN_OK`、`BL027_DOWN_FULL_OK`）；P3 实体未解析 warning（warnings=4）；BL-027g 013–018 down/重装；P2 导出/API；物理 PITR；019 down-path；证据 `P1_03_REVIEW_RACE_20261203.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
+| 最近完成 | **2026-12-03**：本机隔离恢复 runbook（`RECOVERY_RUNBOOK.md`）；P1-03 并发评审/应用冲突测试两次通过（`P1_REVIEW_RACE_OK`）；FILE_MAP 哈希基线校准（279 行修复 50 行，审计脚本 3 tests）；P2 导出覆盖清单与 API `/coverage`/未导出类型 501（75 tests）；QA 复核后的 down 幂等/函数残留修复（`DOWN_RERUN_OK`、`BL027_DOWN_FULL_OK`）；P3 实体未解析 warning（warnings=4）；BL-027g 013–018 down/重装；P2 导出/API；物理 PITR；019 down-path；证据 `RECOVERY_RUNBOOK.md`、`P1_03_REVIEW_RACE_20261203.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
 | ready-set | BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation/ExtractionRun 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 仅空白库验证、不保全数据；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 提交/推送 FILE_MAP 哈希校准与台账；继续 BL-029 可隔离项与 BL-028 可验证项；保持 6 小时工作记录；不连接生产/staging |
+| 下一步 | 提交/推送恢复 runbook 与台账；继续 BL-029 可隔离项与 BL-028 可验证项；保持 6 小时工作记录；不连接生产/staging |
 
 ### 立即（当前）
-1. 提交/推送 FILE_MAP 哈希校准与台账，刷新 RELEASE_CHECK 后保持 clean。
+1. 提交/推送恢复 runbook 与台账，刷新 RELEASE_CHECK 后保持 clean。
 2. BL-029 剩余：Assertion/Event/Interpretation/ExtractionRun 契约映射、鉴权/生产化；P3 精度/实体归并未做；不新增 schema 除非另行批准。
 3. BL-027 剩余：完整 G-09 独立 QA；013–018 down 已完成但仅空白库、不保全数据。
 4. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做。
@@ -369,4 +369,5 @@
 | 2026-12-03 | **P2 导出覆盖清单**：`contract_export.py` 显式声明 9 类未导出对象及原因，新增 `coverage()`、`--coverage-out`、`--require-full`（exit 3）、JSON `unsupported`；补 1 单测；`lg_p1_align` 17 对象导出不变，`--require-full` 按预期失败；75 tests；文档/证据/TASKS T-154/BACKLOG BL-029 已同步；登记仍 348/355（无新增文件）；**未提交** | 用户 m03771 + m06322；T-154/BL-029 |
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型返回 501 及原因；`P2-02_api.ps1` 增断言，`P2_API_OK`；75 tests；TASKS T-155/BACKLOG BL-029/API 文档与证据同步；**未提交** | 用户 m03771 + m06322；T-155/BL-029 |
 | 2026-12-03 | **P1-03 并发评审/应用冲突测试**：新增 `tests/pg/P1-03_review_race.ps1` 与证据；两次 `P1_REVIEW_RACE_OK review=accept-only revision=2 applies=1`、exit 0；验证同 CR 并发 review 仅一个生效、并发 apply 仅一个 ChangeSet；仅数据库函数/测试夹具，不覆盖多 CR/崩溃/连接池/完整 T8；登记 350/357；提交 `3183d76` 已推送 | 用户 m03771 + m06322；T-156/BL-027 |
-| 2026-12-03 | **FILE_MAP 哈希基线校准**：新增 `scripts/harness/check_file_hashes.py`（`--check/--update`）与 3 单测；审计 279 行，修复 50 行陈旧 SHA256，校准后 0 不一致/0 缺失；仅哈希一致性，不校大小/行数/语义；登记 353/360 | 用户 m03771 + m06322；T-157/BL-031 |
+| 2026-12-03 | **FILE_MAP 哈希基线校准**：新增 `scripts/harness/check_file_hashes.py`（`--check/--update`）与 3 单测；审计 279 行，修复 50 行陈旧 SHA256，校准后 0 不一致/0 缺失；仅哈希一致性，不校大小/行数/语义；登记 353/360；提交 `4eeb92c` 已推送 | 用户 m03771 + m06322；T-157/BL-031 |
+| 2026-12-03 | **本机隔离恢复 runbook**：新增 `docs/operations/RECOVERY_RUNBOOK.md`，汇总已验逻辑恢复、物理 PITR、019 down 与 013–018 down；明确不适用生产、RPO/RTO/跨机未建立；登记 354/361 | 用户 m03771 + m06322；T-158/BL-032 |
