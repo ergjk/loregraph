@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**322 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 329）
+## 2. 当前实际存在的文件登记（**327 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 334）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 状态权威 | 根 | 根 | **原位保留 · 已落地** | — | 唯一状态权威；**禁止移动**；SHA256 `2798E22D985DE292B8BA8FA7F61CDEFA8BED2BC8856DF768175995E71D23435C`（53,195 B / 361 行，2026-12-03 019 父链约束与恢复 checksum 收尾；历史 `94761E05…`、`54AE444C…`、`C1A7D76C…`、`324A5C54…`、`DA980D…`、`CE954E65…`、`DF0FBC2B…`、`7BF4C133…`、`40A911B9…`、`E35CDBCE…`、`C799BD29…`、`4FE7ADE1…`、`6AD74970…`、`6B573193…`、`21BA018A…`、`2BFBD5B4…`、`5F350292…`、`BADA9346…`、`A307C558…`、`4043616D…`、`A64BB989…`、`DBA81F56…`、`8AE03082…`、`E0015AC3…`、`1D1E8C6A…`）；备份 `.bak` = 初始版 |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；PITR/019 down）** | DB-first P1；SHA256 `6DB9E2CB50142B919B1E3E968943CB1DE568F9779B55E560A73AB6AB5936864A`（53,933 B / 362 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -324,8 +324,8 @@
 | 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3912 B / 75 行） |
 | 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `3F9AB8C13DE9726DE325DDB44ABE7D3E1BA8E9FECDFFF91F7EDC73C4BB04F784`（3416 B / 58 行） |
 | 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3107 B / 53 行） |
-| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-03；P0/P0.3 与 M1–M6/P1 状态映射）** | DB-first P0/P0.2/P0.3；SHA256 `2D638065DE090086DD98799F67A77C996DB3CE0366FEF7816CB97E32A737E467`（6,277 B / 88 行） |
-| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-03；G-05 019 父链、G-09 局部 QA）** | DB-first P0.2；SHA256 `C75265FDC0B5B9D623812AE152C2DB027717737ECAE5AB3F581881A269469935`（4,836 B / 50 行） |
+| 271 | `docs/plans/KB_ACCEPTANCE_PLAN.md` | 验收计划 P0–P2 | `docs\plans/` | 同 | **已更新（2026-12-03；P0.4 PITR/019 down）** | DB-first P0/P0.2/P0.3/P0.4；SHA256 `788322FFA1B4623F27F9A0DFEA11D050EFC971AEC271284054A5682AB985BFE4`（6,889 B / 94 行） |
+| 272 | `docs/plans/DB_FIRST_GATES.md` | 前期门禁 G-01…G-12 | `docs\plans/` | 同 | **已更新（2026-12-03；G-05 019 down/PITR）** | DB-first P0.2；SHA256 `7B123C6B549EEFA41B03E2F67B0B17B07C0494482CECD41FA6C13C130FD303C5`（4,984 B / 50 行） |
 | 273 | `docs/research/PRIOR_ART_KB_WORKFLOWS.md` | Prior art 调研 | `docs\research/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `0352D51327583825A3020D60B03FF59369C419EB171938BEAC2E0857EFD768D6`（4503 B / 67 行） |
 | 274 | `docs/decisions/DB_KB_BASELINE_REVISION_PROPOSAL.md` | G-01/G-02/G-03 基线修订提案（已批准并应用；历史记录） | `docs/decisions/` | 同 | **APPROVED & APPLIED（2026-12-02；N1 v0.4.0 + ADR-010 已落笔）** | DB-first P0；SHA256 `1A958E6E46E0D231F046BEB6D58547DA7DC0190352EAE9655E6AB9FC58836181`（10,990 B / 158 行） |
 | 275 | `docs/contracts/CONTRACT_V0_REVIEW.md` | G-04 知识契约 v0 评审包（自审，非独立） | `docs/contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定；G-09 独立复核仍缺）** | DB-first P0；SHA256 `B3DFB6F495CEEDC1AE4A353773AC52E3ABDD5E27B342579ED431F40D08C3F8B0`（10,967 B / 129 行） |
@@ -380,7 +380,13 @@
 | 321 | `tests/pg/P1-02_parent_guard.sql` | P1 父链 DB 约束验收（跨 Document/同 Document/自父/父缺失） | `tests/pg/` | 同 | **已落地（2026-12-03；三库 `P1_PARENT_GUARD_OK`）** | T-147；SHA256 `C48AA6C66C0B22EBA1DB9A2C3A24A7035512B622CD7BF04636B81D0AAFEE56E9`（2,912 B / 90 行） |
 | 322 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` | 019 父链约束实现与三库验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库，无 down/PITR）** | T-147；SHA256 `418475A05DC4F776E84FF7121F6B2F5CB838CDEE82C1C1AB6D5AB367E8ED967E`（3,186 B / 66 行） |
 
-> 统计时点：2026-12-03。登记 **322**；磁盘 **329** = 登记 322 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+| 323 | `artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md` | 物理 PITR 演练证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PITR VERIFIED；仅隔离/单次）** | T-148；SHA256 `8CF5BD2626E6F6499005037053D951A947FF7522E0886E353A5377BAF33222FE`（4,127 B / 60 行） |
+| 324 | `migrations/rollback/019_parent_document_guard_down.sql` | 019 down 脚本（仅删除 guard） | `migrations/rollback/` | 同 | **已落地（2026-12-03；不倒退 013–018）** | T-149；SHA256 `A1F13E30987BACF6E2ACD6F04F045021ECD2B64152AE5BDCB56416C468B88577`（395 B / 11 行） |
+| 325 | `tests/pg/P1-02_down.sql` | 019 down 后跨 Document 夹具 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_OK`）** | T-149；SHA256 `6261475F53149DF96F46754CDFC06781FB3526DDA993D9EA6555C64AD67372A9`（1,423 B / 45 行） |
+| 326 | `tests/pg/BL-027_down.ps1` | 019 down/重装临时库脚本 | `tests/pg/` | 同 | **已落地（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`）** | T-149；SHA256 `4452FF8E2E0849D751EAC7CA99C3781D58A8BB7118973EC010C22978E95A4E03`（2,029 B / 43 行） |
+| 327 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` | 019 down-path 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅 019）** | T-149；SHA256 `EF2BF9EE38363A4E23287236C0B4BA74671A8AF638832D05029AB82EEA2CD6B0`（1,830 B / 49 行） |
+
+> 统计时点：2026-12-03。登记 **327**；磁盘 **334** = 登记 327 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -494,3 +500,5 @@
 | 2026-12-03 | **P1 自动章级对齐 + 并发探针 + 独立 QA 修复 + 恢复演练**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`、#318 QA 复核报告、#319 恢复演练证据；#1/#307/#308/#309/#315/#316 更新；P1 11 tests、全量 63 tests、两库 `P1_ACCEPTANCE_OK`、`BL027_CONCURRENCY_OK`、逻辑 `pg_dump/pg_restore` 计数一致；登记 319、磁盘 326；跨 Document DB 约束/回滚 down/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144/T-145/T-146 |
 
 | 2026-12-03 | **BL-027d 父链 DB 约束 + 恢复 checksum 补强**：新增 #320 迁移 019、#321 `P1-02`、#322 证据；#1/#271/#272/#319 更新；三库 `P1_PARENT_GUARD_OK`、`P1_ACCEPTANCE_OK`、63 tests；登记 322、磁盘 329；down/PITR/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-147 |
+
+| 2026-12-03 | **BL-027e/f PITR + 019 down-path**：新增 #323 PITR 证据、#324 rollback、#325 down 夹具、#326 down 脚本、#327 证据；#271/#272 更新；PITR 恢复到目标时间仅 `before`；019 down 后跨 Document 可写、重装 guard 恢复；登记 327、磁盘 334；013–018 down/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-148/T-149 |

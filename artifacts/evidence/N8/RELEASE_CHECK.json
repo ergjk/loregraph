@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M docs/plans/DB_FIRST_GATES.md\n M docs/plans/DB_FIRST_MIGRATION_PLAN.md\n M docs/plans/KB_ACCEPTANCE_PLAN.md\n?? artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md\n?? migrations/019_parent_document_guard.sql\n?? tests/pg/P1-02_parent_guard.sql",
+  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M docs/plans/DB_FIRST_GATES.md\n M docs/plans/DB_FIRST_MIGRATION_PLAN.md\n M docs/plans/KB_ACCEPTANCE_PLAN.md\n?? artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md\n?? artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md\n?? migrations/rollback/\n?? tests/pg/BL-027_down.ps1\n?? tests/pg/P1-02_down.sql",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "abb2b35 feat(db): enforce parent document integrity",
     "6985507 test(db-first): strengthen restore drill with content checksums",
     "f861b04 test(db-first): add logical restore drill and QA addendum",
     "72d0f19 docs(state): record P1 QA closure",
     "71a07d0 fix(p1): align auto mapping and reject cross-document parents",
     "193db61 feat(p1): add automatic chapter alignment and concurrency probe",
     "80c465e docs(state): record P1 import slice closure",
-    "0e32070 feat(db-first): add P1 versioned book import slice",
-    "7f943e1 docs(state): finalize M2-M6 closure references"
+    "0e32070 feat(db-first): add P1 versioned book import slice"
   ],
-  "tracked_files": 326,
+  "tracked_files": 329,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

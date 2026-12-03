@@ -27,6 +27,12 @@
 - [x] 真实 v1→v2 导入与 CR/对齐数据库路径已验（2026-12-03，`P1_ACCEPTANCE_OK`）；真实历史错误/UI 未做；
 - [x] P1 局部独立 QA（`QA_REVIEW_20261203.md`，PASS WITH ISSUES；F1/F2 已修）；完整 G-09 仍未做。
 
+### P0.4 恢复/回滚补充（2026-12-03，仅本机隔离）
+- [x] 物理 PITR：独立临时集群 `pg_basebackup` + WAL 归档，恢复到目标时间后仅保留 `before` 标记（`BL_027E_PITR_20261203.md`）；不含跨机/RTO/生产；
+- [x] 019 down-path：临时库安装 001–019 → down → 跨 Document 写入被允许 → 重装 019 → `P1_PARENT_GUARD_OK`（`BL_027F_DOWN_20261203.md`）；
+- [ ] 013–018 down/数据逆向：未设计、未演练；不得由 019 down 推导为完整迁移回滚；
+- [ ] PITR 与 down/双写/备份保留组合：未验。
+
 ### P1 更新与纠错闭环（2026-12-03 导入切片）
 - [x] 多版本导入：真实 `p1_mini` v1→v2，v2 parent=v1、v1 superseded、证据按版本可查（`P1_ACCEPTANCE_OK`）；
 - [x] 重复导入幂等：同 payload/parent 返回 `already_imported`，不新增版本/证据；
@@ -85,4 +91,4 @@
 - 不做多用户并发协作验收（留 issue）；
 - 不做生产部署验收。
 
-**状态：** P0.1/P0.2/P0.3 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片、自动章级对齐、019 父链约束、序号探针、逻辑恢复已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实抽取重跑、down 迁移/PITR、完整 G-09 QA、生产验收。
+**状态：** P0.1/P0.2/P0.3/P0.4 已执行并隔离验证；M1–M6 为 `IMPLEMENTED` + `DB_ACCEPTED`（仅本机隔离）；P1 导入切片、自动章级对齐、019 父链约束、序号探针、逻辑恢复、物理 PITR、019 down-path 已验（2026-12-03）；T1/T3/T6 已验证数据库+CLI 原语，T4/T5/T7 PARTIAL，T2/T8 NOT_RUN；无真实抽取重跑、013–018 down、完整 G-09 QA、生产验收。

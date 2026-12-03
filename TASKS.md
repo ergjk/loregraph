@@ -170,6 +170,8 @@
 | T-145 | **P1 独立 QA 复核**：fresh QA 复核 commit `193db61`，报告 `PASS WITH ISSUES`；验证 63 tests、并发行锁、自动对齐 mapping；发现 P1-01 自动/手工对齐冲突与 `_preflight` 跨 Document 漏检 | `DONE`（2026-12-03；F1/F2 已修复并复测；报告入证据） | T-144 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md`；`tests/pg/P1-01_correction_alignment.sql`；`src/loregraph/p1_import.py` |
 | T-146 | **BL-027c 逻辑备份/恢复演练**：对 `lg_p1_align` 执行 `pg_dump -Fc` → 新库 `pg_restore`，比对 7 类计数，并补充 13 表逐行内容哈希/序列/约束触发器比对；清理恢复库与 dump | `DONE`（2026-12-03；`DUMP/RESTORE_EXIT=0`；计数一致；内容 `5b87232e…`、change_seq=12、constraints=263、triggers=16 两库一致；仅逻辑恢复，不含 down 迁移/PITR/RTO） | T-145 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` |
 | T-147 | **BL-027d 父 Document 数据库约束**：新增 019 触发器，拒绝跨 Document 父链/自父/父缺失；在 `lg_p1_align`、`lg_p1_20261203`、全新 `lg_p1_guard_fresh` 验证；回归 P1-01 与 63 项单测 | `DONE`（2026-12-03；`MIGRATIONS_OK`；`P1_PARENT_GUARD_OK`；`P1_ACCEPTANCE_OK`；`63 tests OK`；仅隔离库，无 down/并发/生产） | T-146 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` |
+| T-148 | **BL-027e 物理 PITR 演练**：独立临时集群开启 WAL 归档，`pg_basebackup` 后记录目标时间、插入标记、切 WAL，恢复到目标时间并验证后置标记被排除；清理临时集群 | `DONE`（2026-12-03；`PITR_VERIFIED`；恢复库仅 `before`，`count=1/max_id=1`；仅本机隔离，不含跨机/RTO/生产） | T-147 | `artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md` |
+| T-149 | **BL-027f 019 down-path**：新增 `migrations/rollback/019_parent_document_guard_down.sql` 与临时库测试脚本；安装 001–019 → down → 跨 Document 允许 → 重装 019 → guard 恢复 | `DONE`（2026-12-03；`P1_PARENT_GUARD_DOWN_PATH_OK`；仅 019，不含 013–018 down/数据逆向；临时库已清理） | T-148 | `artifacts/evidence/DB_FIRST/BL_027F_DOWN_20261203.md` |
 
 ## 3. 新任务登记格式
 
