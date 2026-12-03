@@ -52,11 +52,11 @@ P1-02_parent_guard.sql  EXIT=0  P1_PARENT_GUARD_OK
 ## 5. 只读导出与质量扫描
 
 ```text
-contract_export export --database lg_6h_final
+python src\loregraph\contract_export.py export --database lg_6h_final --out "$env:TEMP\fresh-6h-export.jsonl"
 {"ok":true,"contract_version":"1.0.0","objects":25,"by_type":{"Work":1,"Document":1,"SourceVersion":2,"Chapter":4,"Span":8,"Evidence":8,"Alignment":1},"unsupported":["Assertion","ChangeCursor","Collection","Entity","Event","Interpretation"]}
 EXPORT=0
 
-quality_scan --database lg_6h_final
+python src\loregraph\quality_scan.py --database lg_6h_final
 critical=[]；warnings=2（assertion subjects 4 / entity objects 2 未解析）；ok=true
 QUALITY=0
 ```

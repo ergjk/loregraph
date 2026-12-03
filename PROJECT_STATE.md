@@ -34,7 +34,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | 内容提交 `fd4c382`（ChangeRequest 导出 + QA CR 报告）；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | clean；登记 **362 个受管文件**，磁盘 **369**（含四轮 QA 报告与 P2-04 测试）；push 待网络恢复 | `git status --short`、`precommit_check.ps1` |
+| 工作区 | clean；登记 **364 个受管文件**，磁盘 **371**（含四轮 QA 报告与 P2-04 测试）；push 待网络恢复 | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -283,7 +283,7 @@
 | 最近完成 | **2026-12-03/04**：全新库 `lg_6h_final` 从 0 安装 001–019、导入 mini v1/v2、8 个 SQL 验收全 exit 0、导出 25 对象、质量 critical=0；ChangeRequest 只读导出（10 类/6 类未导出；有效 CR 27）；81 tests；独立 QA `PASS WITH ISSUES`；提交 `1d93ba8`/`640ca69`/`fd4c382`；P2 Span/ExtractionRun 独立导出（26 对象/7 类未导出）、API 32 请求并发 smoke、T-160/T-161/T-162；独立 QA 复核发现 F1–F5 并已修复——P1-03 改为 review/apply 后独立 sleep + 阻塞毫秒断言（三次 3121–3170/1772–1938ms 通过）；precommit 改 `release_check.py --no-write`；runbook 收紧 PITR 范围；P2/P3 证据补 `PGPASSWORD`；`TASKS.md` 增 T-159；本机隔离恢复 runbook；FILE_MAP 哈希校准；P2 覆盖清单/API `/coverage`；P1-03 原始测试；FILE_MAP 审计；80 tests；证据 `QA_RELEASE_20261203.md`、`P1_03_REVIEW_RACE_20261203.md`、`RECOVERY_RUNBOOK.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
 | ready-set | 最终整体回归 PASS（8 SQL + 5 脚本）；第二轮 QA `PASS WITH ISSUES`；I-1/I-2 已修，I-3（CRLF 依赖）记录；BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 仅空白库验证、不保全数据；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 收取 fresh 6h 回归证据并持续到 01:32；不连接生产/staging；push 待网络恢复（本地 `e10084a`） |
+| 下一步 | 收取 fresh 6h 回归证据并持续到 01:32；不连接生产/staging；push 待网络恢复（本地领先 origin/main；提交数用 `git rev-list --count origin/main..HEAD`，HEAD 以 `git rev-parse` 为准） |
 
 ### 立即（当前）
 1. QA2/QA3、P2 Span/并发 smoke、P2-04 ChangeSet 探针已提交并推送至 `6ab03b3`；I-3 CRLF 依赖仅记录，不改 `.gitattributes`。

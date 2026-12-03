@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**363 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 370）
+## 2. 当前实际存在的文件登记（**364 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 371）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `E599B6B8E6BC9D00B14D8F28ADF3A817A8C82F2C1A5DC927280951153C22AF6B`（66,286 B / 393 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `CE97C2C688005D7A1F6FE47F9FFCA47EA428EA2A618B7476E3A508385076B1EB`（66,384 B / 393 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -377,7 +377,7 @@
 | 319 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` | BL-027c 逻辑备份/恢复演练证据（计数+13 表内容哈希+约束/触发器） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；逻辑恢复 VERIFIED；QA 附录 A 复核 PASS；不含 down/PITR）** | BL-027/T-146；SHA256 `2B617035390F6DB500720A685950CF4045CAF36F587644D6365D737EB9CADC69`（5,823 B / 105 行） |
 
 | 320 | `migrations/019_parent_document_guard.sql` | 父 Document 一致性触发器 | `migrations/` | 同 | **已应用（2026-12-03；隔离库 001–019；跨 Document/自父/父缺失拒绝）** | T-147；SHA256 `731CE24DB4B57169740B813C28C858B76052FDB73A04A11278F1C04295FCD828`（1,455 B / 53 行） |
-| 321 | `tests/pg/P1-02_parent_guard.sql` | P1 父链 DB 约束验收（跨 Document/同 Document/自父/父缺失） | `tests/pg/` | 同 | **已落地（2026-12-03；三库 `P1_PARENT_GUARD_OK`）** | T-147；SHA256 `C48AA6C66C0B22EBA1DB9A2C3A24A7035512B622CD7BF04636B81D0AAFEE56E9`（2,912 B / 91 行） |
+| 321 | `tests/pg/P1-02_parent_guard.sql` | P1 父链 DB 约束验收（跨 Document/同 Document/自父/父缺失） | `tests/pg/` | 同 | **已落地（2026-12-03；三库 `P1_PARENT_GUARD_OK`）** | T-147；SHA256 `9BF95FCB293F0AAD0E431C62B6EDA217E770A53636BB208DCECCDABACEEFAB22`（2,912 B / 91 行） |
 | 322 | `artifacts/evidence/DB_FIRST/BL_027D_PARENT_GUARD_20261203.md` | 019 父链约束实现与三库验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库，无 down/PITR）** | T-147；SHA256 `418475A05DC4F776E84FF7121F6B2F5CB838CDEE82C1C1AB6D5AB367E8ED967E`（3,186 B / 67 行） |
 
 | 323 | `artifacts/evidence/DB_FIRST/BL_027E_PITR_20261203.md` | 物理 PITR 演练证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PITR VERIFIED；仅隔离/单次）** | T-148；SHA256 `8CF5BD2626E6F6499005037053D951A947FF7522E0886E353A5377BAF33222FE`（4,127 B / 61 行） |
@@ -420,15 +420,18 @@
 | 360 | `tests/pg/P2-04_changeset_export.py` | P2 ChangeSet 导出探针（真实 CR→review→apply→导出→回滚/清理；断言 seq/ID/0 残留） | `tests/pg/` | 同 | **已落地（2026-12-03；`P2_04_CHANGESET_EXPORT_OK` + `P2_04_CLEANUP_OK`）** | T-164/T-165/BL-029；SHA256 `17AF1302BF8C9AA13C8BA1A016E69220C3E5F74F527472D1612C7F5BED7EBD85`（5,362 B / 135 行） |
 | 361 | `artifacts/evidence/DB_FIRST/QA_RELEASE_3_20261203.md` | 第三轮独立 QA（45a7cf7/b570a31）：PASS WITH ISSUES | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；Critical 0/High 0/Medium 1）** | T-165；SHA256 `3C55A56D23694910EC13EA8778F540F2B86212063E1B8FA5006ACE74EB8C0449`（23,123 B / 353 行） |
 | 362 | `artifacts/evidence/DB_FIRST/QA_CR_20261203.md` | 第四轮独立 QA（ChangeRequest 导出，HEAD 640ca69）：PASS WITH ISSUES | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；F1–F5 文档/口径已修）** | T-166/BL-029；SHA256 `A205F0C63D0068B89302A154FAE3C5650712E0039A72C7AA173177541C386F27`（21,856 B / 306 行） |
-| 363 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` | 6h 最终全新库回归：001–019/P1 v1-v2/8 SQL/导出/质量 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；VERIFIED，仅隔离空白库）** | T-167；SHA256 `04CA9146A52594CA61262CB07E5B8D3694D0AB62054F65B1AF2AD82D6F0791F4`（3,112 B / 71 行） |
+| 363 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` | 6h 最终全新库回归：001–019/P1 v1-v2/8 SQL/导出/质量 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；VERIFIED，仅隔离空白库）** | T-167；SHA256 `0A1F323FE04AB816672509ED03CAB36E43DD2EEECC74769EF964ADA76A125CA5`（3,200 B / 71 行） |
+| 364 | `artifacts/evidence/DB_FIRST/QA_FRESH_6H_20261203.md` | fresh 6h 独立 QA（HEAD 96d9d2c）：PASS WITH ISSUES，0C/0H/0M/3L | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；L1–L3 已修）** | T-168/BL-029；SHA256 `5867B101C86D91E5CC19E6FABAAB4A67C5648EDA98025506C8D387890930BB5D`（17,133 B / 304 行） |
 
-> 统计时点：2026-12-03。登记 **363**；磁盘 **370** = 登记 363 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **364**；磁盘 **371** = 登记 364 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
 ---
 
 | 2026-12-03 | **ChangeRequest 导出 + QA CR 复核**：`contract_export` 支持 CR（10 类/6 类未导出）；`P2-04` 断言真实 CR 导出；新增 #362 QA CR 报告（PASS WITH ISSUES，F1–F5 文档口径已修）；登记 **362**、磁盘 **369**；导出经 Schema 校验 target_refs，legacy 业务 ID 会被拒绝 | 用户 m03771 + m06322；T-166/BL-029 |
+
+| 2026-12-04 | **fresh 6h 独立 QA**：新增 #364 QA 报告（PASS WITH ISSUES，0C/0H/0M/3L；L1–L3 已修）；`lg_6h_final` 001–019 + 25 对象复验；登记 **364**、磁盘 **371** | T-167/T-168/BL-029 |
 
 ## 3. 计划创建（当前不存在，勿误判为已完成）
 

@@ -1,4 +1,4 @@
--- P1-05: database-level parent/version document consistency (rolled back).
+-- P1-02: database-level parent/version document consistency (rolled back).
 BEGIN;
 
 DO $$
