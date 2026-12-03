@@ -103,3 +103,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-01_export.ps1
 ```
 
 范围：Span 只补对象覆盖，不代表 Assertion 映射完成；`--require-full` 仍因 8 类未导出而 exit 3。`P2-01` 已同步期望 25 个对象。
+
+## 9. 补 ExtractRun（2026-12-03 晚）
+
+`contract.v_extraction_run` 已包含 `id/version_id/model/prompt_hash/schema_version/params/token_usage/status/failures/started_at/finished_at`，且 `version_id` 为 SourceVersion 契约 ID，满足冻结契约。新增导出查询：
+
+```sql
+SELECT id, version_id, model, prompt_hash, schema_version, params, token_usage,
+       status, failures, to_char(started_at AT TIME ZONE 'UTC', ...), ...
+FROM contract.v_extraction_run
+```
+
+验证（`lg_p1_align`；P2-01 临时插入并清理一条运行记录）：
+
+```text
+{"ok": true, "objects": 26,
+ "by_type": {"Work":1,"Document":1,"SourceVersion":2,"Chapter":4,
+             "Span":8,"Evidence":8,"Alignment":1,"ExtractionRun":1},
+ "unsupported": ["Assertion","ChangeCursor","ChangeRequest","Collection",
+                 "Entity","Event","Interpretation"]}
+P2_EXPORT_OK objects=26 by_type={...,"ExtractionRun":1,...}
+exit 0
+```
+
+支持类型 9 类，未导出 7 类；`--require-full` 仍因 7 类未导出而 exit 3。范围：只补运行账导出，不代表 Assertion/Entity/Event/Interpretation/ChangeRequest 映射完成，也不代表真实模型运行已发生。

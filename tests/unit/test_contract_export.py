@@ -18,10 +18,12 @@ class ContractExportTests(unittest.TestCase):
         self.assertIn("Work", cov["supported"])
         self.assertIn("Span", cov["supported"])
         self.assertIn("Evidence", cov["supported"])
+        self.assertIn("ExtractionRun", cov["supported"])
         self.assertIn("Assertion", cov["unsupported"])
         self.assertIn("Entity", cov["unsupported"])
         self.assertNotIn("Work", cov["unsupported"])
         self.assertNotIn("Span", cov["unsupported"])
+        self.assertNotIn("ExtractionRun", cov["unsupported"])
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
             "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
@@ -61,6 +63,19 @@ class ContractExportTests(unittest.TestCase):
         envelope = build_envelopes(rows)[0]
         self.assertEqual(envelope["object_type"], "Span")
         self.assertRegex(envelope["object"]["fingerprint"], r"^sha256:[0-9a-f]{64}$")
+        self.assertEqual(validate_envelopes([envelope]), [])
+
+    def test_extraction_run_is_exported(self):
+        rows = {"ExtractionRun": [{
+            "id": "run_demo", "version_id": "ver_demo",
+            "model": "test-model", "prompt_hash": "sha256:" + "b" * 64,
+            "schema_version": "1.0.0", "params": {"temperature": 0},
+            "token_usage": {"input": 1, "output": 1}, "status": "done",
+            "failures": [], "started_at": "2026-01-01T00:00:00.000000Z",
+            "finished_at": "2026-01-01T00:00:01.000000Z",
+        }]}
+        envelope = build_envelopes(rows)[0]
+        self.assertEqual(envelope["object_type"], "ExtractionRun")
         self.assertEqual(validate_envelopes([envelope]), [])
 
     def test_invalid_envelope_reports_error(self):

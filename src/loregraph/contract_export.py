@@ -2,11 +2,11 @@
 """Export the isolated LoreGraph database as contract v1.0.0 JSONL.
 
 This is a read-only P2 vertical slice: Work, Document, SourceVersion, Chapter,
-Span, Evidence, Alignment and ChangeSet objects are emitted as envelope records
-and validated with :mod:`loregraph.contract`.  Span fingerprints are hashed
-again into the contract's ``sha256:`` fingerprint form; the raw legacy
-fingerprint remains in the database.  It deliberately does not export
-Assertion rows: the legacy table has no contract ID/work binding yet and
+Span, Evidence, Alignment, ExtractionRun and ChangeSet objects are emitted as
+envelope records and validated with :mod:`loregraph.contract`.  Span
+fingerprints are hashed again into the contract's ``sha256:`` fingerprint form;
+the raw legacy fingerprint remains in the database.  It deliberately does not
+export Assertion rows: the legacy table has no contract ID/work binding yet and
 fabricating one would violate the frozen contract.  That gap is recorded in
 the evidence file and ticket BL-029.
 
@@ -175,6 +175,20 @@ def _query_alignments() -> str:
     """
 
 
+def _query_extraction_runs() -> str:
+    return f"""
+    WITH data AS (
+      SELECT id, version_id, model, prompt_hash, schema_version,
+             params, token_usage, status, failures,
+             {_ts_sql('started_at')} AS started_at,
+             {_ts_sql('finished_at')} AS finished_at
+      FROM contract.v_extraction_run
+      WHERE id IS NOT NULL AND version_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_changesets() -> str:
     return f"""
     WITH data AS (
@@ -198,6 +212,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Span", _query_spans),
     ("Evidence", _query_evidence),
     ("Alignment", _query_alignments),
+    ("ExtractionRun", _query_extraction_runs),
     ("ChangeSet", _query_changesets),
 )
 
@@ -212,7 +227,6 @@ UNSUPPORTED_TYPES: dict[str, str] = {
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
     "Interpretation": "knowledge.interpretation rows are not yet emitted; about_refs/provenance need a reviewed mapping",
     "ChangeRequest": "governance.change_request rows are not yet emitted; target_refs must be validated contract IDs",
-    "ExtractionRun": "runtime.extraction_run is not yet emitted; require a non-null prompt_hash and finished timestamps",
     "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",
 }
 
