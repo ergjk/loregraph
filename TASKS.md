@@ -185,6 +185,7 @@
 | T-160 | **P2 API 并发只读 smoke**：8 线程 × 4 请求覆盖 health/coverage/objects/changes，全部 200/JSON 合法；明确不测一致性/延迟/吞吐 | `DONE`（2026-12-03；`P2_API_CONCURRENCY_OK requests=32 status=200`；仅隔离库 smoke） | T-155；BL-029 | `tests/pg/P2-03_api_concurrency.py`、`artifacts/evidence/DB_FIRST/P2_API_20261203.md` §5.1 |
 | T-161 | **P2 Span 独立导出**：`source.span` → 契约 SpanRecord；旧 fingerprint 二次 sha256；未导出 9→8 类，导出 17→25 对象 | `DONE`（2026-12-03；`P2_EXPORT_OK objects=25`；`P2-01`/`P2-03` 通过；仅隔离库） | T-150/T-154；BL-029 | `src/loregraph/contract_export.py`、`tests/pg/P2-01_export.ps1`、`P2_CONTRACT_EXPORT_20261203.md` §8 |
 | T-162 | **P2 ExtractionRun 导出**：`contract.v_extraction_run` → 契约 ExtractionRun；P2-01 临时建/清运行记录；未导出 8→7 类，导出 25→26 对象 | `DONE`（2026-12-03；`P2_EXPORT_OK objects=26`；`P2-01` exit 0；单测 6 tests；仅隔离库） | T-161；BL-029 | `src/loregraph/contract_export.py`、`tests/unit/test_contract_export.py`、`tests/pg/P2-01_export.ps1`、`P2_CONTRACT_EXPORT_20261203.md` §9 |
+| T-163 | **P1/P2/P3 最终整体回归**：M1–M6、P1-01/02、P1-03 并发、P2 导出 26 对象/API/32 请求、P3 扫描在同库连续执行 | `DONE`（2026-12-03；8 SQL + 5 脚本全 exit 0；`FINAL_REGRESSION_20261203.md`；仅隔离库/Lead 自测） | T-142/T-156/T-161/T-162；BL-027/BL-029 | `artifacts/evidence/DB_FIRST/FINAL_REGRESSION_20261203.md` |
 
 ## 3. 新任务登记格式
 
