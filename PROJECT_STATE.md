@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-03（DB-first P1 导入切片已验证；完成父版本自动章级对齐、变更序号并发探针与 fresh QA 复核；QA 发现 F1/F2 已修复、复测并提交 `71a07d0`；生产/staging 未连接）
+**最后更新：** 2026-12-03（DB-first P1 导入切片已验证；自动章级对齐、并发探针、fresh QA 复核与 F1/F2 修复已完成；新增逻辑备份/恢复演练；提交 `71a07d0`/`72d0f19` 已创建，恢复演练待提交；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -18,11 +18,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；fresh QA 复核 `PASS WITH ISSUES`，F1/F2 已修；无生产/staging 连接 |
-| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
+| 阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；fresh QA 复核 `PASS WITH ISSUES`，F1/F2 已修；逻辑备份/恢复演练通过；无生产/staging 连接 |
+| 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `71a07d0`，QA 修复已提交；生产/staging 未连接 |
-| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修；**真实重跑、跨 Document DB 约束、回滚演练、G-09 完整独立 QA 未完成** |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `72d0f19`，恢复演练待提交；生产/staging 未连接 |
+| 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修，逻辑恢复演练通过；**真实重跑、跨 Document DB 约束、迁移 down/PITR、G-09 完整独立 QA 未完成** |
 | 当前门禁 | M1–M6 仅本机隔离已执行；P1 导入无新迁移；生产/新批次仍需批准；G-09 完整 QA 仍缺；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `71a07d0`（QA F1/F2 修复，已提交）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | QA F1/F2 修复/P1-01/证据/台账已提交；登记 **318 个受管文件**，磁盘 **325** = 318 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
+| HEAD | `72d0f19`（QA 收尾，已提交；推送待网络恢复）；恢复演练待提交，最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | 恢复演练证据/台账待提交；登记 **319 个受管文件**，磁盘 **326** = 319 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -279,15 +279,15 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA 复核 `PASS WITH ISSUES`，F1/F2 已修；真实重跑/回滚/G-09 完整 QA 未完成 |
-| 最近完成 | **2026-12-03**：`p1_import.py` 父版本自动 `chapter-order-v1` Alignment；`BL-027_concurrency.ps1` 两事务行锁验证；fresh QA 复核（63 tests、自动对齐 mapping、并发）发现 P1-01 对齐冲突与 `_preflight` 跨 Document 漏检；已修并复跑两库 `P1_ACCEPTANCE_OK`、63 tests PASS；证据 `P1_IMPORT_20261203.md` §11 + `QA_REVIEW_20261203.md` |
-| ready-set | BL-027 剩余（回滚演练/跨 Document DB 约束/G-09 完整 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；外部 staging/金标准/CI scope 并行 |
-| 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；跨 Document 父链 DB 约束未加（CLI 已拒绝）；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 完成 QA 修复的文档/证据/Git 收盘；继续 BL-027/BL-028 隔离验证；保持 6 小时工作记录；不连接生产/staging |
+| 当前阶段 | **DB-first P0 已完成；P1 导入切片已验**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2 已修；逻辑恢复演练通过；真实重跑/down 迁移/PITR/G-09 完整 QA 未完成 |
+| 最近完成 | **2026-12-03**：P1 QA F1/F2 修复（P1-01 兼容自动/手工对齐、`_assert_parent_document` + 3 tests）、两库 `P1_ACCEPTANCE_OK`、63 tests；`lg_p1_align` 逻辑 `pg_dump/pg_restore` 演练，7 类计数一致；证据 `BL_027C_RESTORE_DRILL_20261203.md` |
+| ready-set | BL-027 剩余（迁移 down/PITR/跨 Document DB 约束/G-09 完整 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；外部 staging/金标准/CI scope 并行 |
+| 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；跨 Document 父链 DB 约束未加（CLI 已拒绝）；迁移 down/PITR 未设计；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
+| 下一步 | 恢复演练文档/证据/Git 收盘；继续 BL-027/BL-028 隔离验证；保持 6 小时工作记录；不连接生产/staging |
 
 ### 立即（当前）
-1. 完成 QA 修复的文档/台账/全量测试与 precommit；提交并推送。
-2. BL-027 剩余：回滚演练、跨 Document 父链 DB 约束（需批准）、G-09 完整 QA；本轮 fresh QA 是局部复核，不等同 G-09 全部通过。
+1. 完成恢复演练的文档/台账/全量测试与 precommit；提交并推送（推送网络恢复后）。
+2. BL-027 剩余：迁移 down/PITR、跨 Document 父链 DB 约束（需批准）、G-09 完整 QA；逻辑恢复不等同迁移回滚。
 3. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做；不新增 schema 除非另行批准。
 4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
 
@@ -357,3 +357,4 @@
 | 2026-12-03 | **P1 真实导入切片**：新增 `src/loregraph/p1_import.py`（v1→v2/父链/active/逐字证据/重复导入幂等）、`tests/unit/test_p1_import.py`（6 tests）、`tests/pg/P1-01_correction_alignment.sql`、`tests/fixtures/p1_mini/`、`docs/operations/P1_IMPORT.md`、证据 `P1_IMPORT_20261203.md`；隔离库 `lg_p1_20261203` 实测 v1/v2/幂等/CR/回滚/手工对齐；全量 58 tests PASS；`P1_ACCEPTANCE_OK`；登记 316/323；内容提交 `0e32070` 已推送；**自动对齐/真实重跑/独立 QA/生产未做** | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
 | 2026-12-03 | **P1 自动章级对齐 + 序号并发探针**：`p1_import.py` 在父版本导入同事务生成 `chapter-order-v1` Alignment（`lg_p1_align` 实测 2 章映射）；新增 `tests/pg/BL-027_concurrency.ps1`，两事务实测 `seq_a=5→seq_b=6`、`BL027_CONCURRENCY_OK`；P1 单测 8、全量 60 tests PASS；证据 §11；登记 317/324；**跨 Document DB 约束/回滚/QA/生产未做** | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144 |
 | 2026-12-03 | **P1 独立 QA 复核与 F1/F2 修复**：fresh QA 复核 `193db61`，报告 `QA_REVIEW_20261203.md`，结论 `PASS WITH ISSUES`；确认 63 tests、并发真行锁、自动对齐 mapping；发现 `P1-01` 在自动对齐库重复插入冲突、`_preflight` 在无 Document 时接受外部 parent。已修：P1-01 兼容自动/手工对齐并验证 `span` 自动 ID；新增 `_assert_parent_document` + 3 单测；两库 `P1_ACCEPTANCE_OK`、63 tests、`BL027_CONCURRENCY_OK`、precommit PASS（318/325）；**回滚演练/跨 Document DB 约束/G-09 完整 QA/生产未做；提交 `71a07d0`** | 用户 m03771 + m04264；T-145 |
+| 2026-12-03 | **BL-027c 逻辑备份/恢复演练**：`pg_dump -Fc` `lg_p1_align` → 新库 `pg_restore`；7 类计数（document/version/span/evidence/assertion/alignment/change_set）与源库一致；恢复库/dump 已清理；证据 `BL_027C_RESTORE_DRILL_20261203.md`；**仅逻辑恢复，不含迁移 down/PITR/RTO/跨机/并发；不构成生产备份验收**；登记 319/326 | 用户 m03771 + m04264；T-146 |

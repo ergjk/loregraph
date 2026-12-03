@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/operations/P1_IMPORT.md\n M src/loregraph/p1_import.py\n M tests/pg/P1-01_correction_alignment.sql\n M tests/unit/test_p1_import.py\n?? artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md",
+  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md\n?? artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "72d0f19 docs(state): record P1 QA closure",
+    "71a07d0 fix(p1): align auto mapping and reject cross-document parents",
     "193db61 feat(p1): add automatic chapter alignment and concurrency probe",
     "80c465e docs(state): record P1 import slice closure",
     "0e32070 feat(db-first): add P1 versioned book import slice",
     "7f943e1 docs(state): finalize M2-M6 closure references",
     "0e10ccf docs(state): record M2-M6 isolated acceptance",
-    "024c799 feat(db-first): implement M2-M6 migrations and isolated acceptance",
-    "7205005 docs(state): finalize DB-first HEAD references",
-    "3159931 docs(state): record DB-first M1 closure"
+    "024c799 feat(db-first): implement M2-M6 migrations and isolated acceptance"
   ],
-  "tracked_files": 324,
+  "tracked_files": 325,
   "secret_hits": [],
   "external_dirs": {
     "data": true,

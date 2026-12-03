@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**318 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 325）
+## 2. 当前实际存在的文件登记（**319 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 326）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -373,9 +373,10 @@
 | 315 | `docs/operations/P1_IMPORT.md` | P1 导入/版本化/自动章级对齐说明 | `docs/operations/` | 同 | **已落地（2026-12-03；含自动对齐与已知缺口）** | P1；SHA256 `D17A69C77FF07DF5334A3C25581152CFF3CE11AF8229ACF2F44D21E0229AAF15`（3,918 B / 74 行） |
 | 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入/自动对齐/并发隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `9FE60CF2BCC5A2E33F197A9BA47C59AF8D2E747DCBA6A9D842F1D0234E483C72`（8,733 B / 190 行；含 QA 修复记录） |
 | 317 | `tests/pg/BL-027_concurrency.ps1` | 变更序号并发分配探针（两事务行锁） | `tests/pg/` | 同 | **已落地（2026-12-03；`BL027_CONCURRENCY_OK`）** | BL-027；SHA256 `D3B6CABD6373A05372407F936FB68E21B8B1178E5911810C1AE7215439A41875`（3,202 B / 80 行） |
-| 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `D416F1FE2FEF704FFA7B7CC49034EF62FED73DC0BBC102CDE279A0EB730069C2`（17,967 B / 236 行） |
+| 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES；附录 A 恢复演练 PASS） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `981A96D85081A4C9C6F3A8742C96385589D7E5A121FE0C14352B5F47F4873E07`（22,288 B / 291 行） |
+| 319 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` | BL-027c 逻辑备份/恢复演练证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；逻辑恢复 VERIFIED；QA 附录 A 复核 PASS；不含 down/PITR）** | BL-027/T-146；SHA256 `3EAF545273FADF0916542A5571B782AA28034FEE00BDF48CE12491912BE8AA38`（3,286 B / 64 行） |
 
-> 统计时点：2026-12-03。登记 **318**；磁盘 **325** = 登记 318 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **319**；磁盘 **326** = 登记 319 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -486,4 +487,4 @@
 | 2026-12-02 | **DB-first 决策落笔 + M1/013 实现验证**：新增 #288 决策、#289 ADR-010、#290 N1 v0.3 归档、#291 迁移 013、#292–#294 M1 测试、#295 M1 证据；#267/#271/#272/#275/#278–#280/#286 更新；契约 21 tests、全量 52 tests PASS；登记 295、磁盘 302；仅本机隔离库；M2–M6 未执行 | 用户 m02460（全面研究后决定并完成） |
 | 2026-12-02 | **M2–M6/014–018 实现与隔离验收**：新增 #296–#300 迁移 014–018、#301–#305 M2–M6 验收、#306 M2–M6 证据；#1/#267/#271/#272/#275/#286/#288 更新；六项 `*_ACCEPTANCE_OK`、全新库 001–018 `MIGRATIONS_OK`、全量 52 tests；登记 306、磁盘 313；未回滚/并发/独立 QA、未提交 | 用户 m03151“需要授权的，你研究后可以直接执行”；T-142 |
 | 2026-12-03 | **P1 真实导入切片**：新增 #307–#316（导入 CLI、单测、SQL、fixtures、操作文档、证据）；#1/#267/#271/#272/#275/#286/#288 更新；隔离库 v1/v2/幂等/证据/CR/回滚/手工对齐通过；全量 58 tests、`P1_ACCEPTANCE_OK`；登记 316、磁盘 323；未自动对齐/真实重跑/独立 QA；提交 `0e32070`、状态 `80c465e` | 用户 m03771“准备今晚6个小时的任务，必须完成既定任务且工作6小时”；T-143 |
-| 2026-12-03 | **P1 自动章级对齐 + 并发探针 + 独立 QA 修复**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`、#318 QA 复核报告；#1/#307/#308/#309/#315/#316 更新；P1 11 tests、全量 63 tests、两库 `P1_ACCEPTANCE_OK`、`BL027_CONCURRENCY_OK`；登记 318、磁盘 325；跨 Document DB 约束/回滚/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144/T-145 |
+| 2026-12-03 | **P1 自动章级对齐 + 并发探针 + 独立 QA 修复 + 恢复演练**：`p1_import.py` 父版本导入生成 `chapter-order-v1` Alignment；新增 #317 `tests/pg/BL-027_concurrency.ps1`、#318 QA 复核报告、#319 恢复演练证据；#1/#307/#308/#309/#315/#316 更新；P1 11 tests、全量 63 tests、两库 `P1_ACCEPTANCE_OK`、`BL027_CONCURRENCY_OK`、逻辑 `pg_dump/pg_restore` 计数一致；登记 319、磁盘 326；跨 Document DB 约束/回滚 down/生产未做；待提交 | 用户 m03771 + m04264“接着往下，把剩余任务完成”；T-144/T-145/T-146 |
