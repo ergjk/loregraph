@@ -197,7 +197,7 @@
 | T-171 | **6h 会话报告**：记录 P1/P2/P3/恢复/QA/限制/恢复入口 | `DONE`（2026-12-04；`docs/operations/SESSION_6H_20261203.md`；明确未满 6h） | T-140…T-170 | `docs/operations/SESSION_6H_20261203.md` |
 | T-172 | **6h 末轮独立 QA**：qa-session 复核 `af2b2fd`（最终树 `91a4dea`） | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/1H/2M/5L；M-1 恢复日志、M-2 首轮 FAIL、H-1 工时已修） | T-171；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_20261203.md` |
 | T-173 | **恢复库验收留存日志**：`RESTORE_6H_20261203.log` | `DONE`（2026-12-04；源库 1/2/8/8/4/1；8 SQL exit 0） | T-146；T-172 | `artifacts/evidence/DB_FIRST/RESTORE_6H_20261203.log` |
-| T-174 | **6h 修复轮独立复核**：qa-session-verify 复核 4edf0cf | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/0H/0M/2L/3I；H-1/M-2 CLOSED，M-1 按口径 CLOSED） | T-172；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md` |
+| T-174 | **6h 修复轮独立复核**：qa-session-verify 复核 4edf0cf | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/0H/0M/2L/4I；H-1/M-2 CLOSED，M-1 按口径 CLOSED） | T-172；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md` |
 
 ## 3. 新任务登记格式
 

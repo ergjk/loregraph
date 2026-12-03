@@ -263,10 +263,10 @@ OK
 
 ## 8. 复核边界与过程说明
 
-- 本轮为 **read-only QA**：唯写入为 `git status` 可观察的未跟踪报告文件；未修改任何现有文件。
-- 门禁（precommit）在**本报告创建前**运行；创建报告后磁盘受管文件变为 376，`precommit_check` 的文件计数会报 `registered=368 disk=376`（delta 8），需 Lead 将本报告登记为 #369 后才会回到 0。该“先门禁、后写报告”的顺序本身是 QA 交付的已知过程事实，不应被误读为门禁失败。
-- 本报告落盘后，`git status --porcelain` 应仅显示：
-  `?? artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md`
+- QA 自身为 **read-only**：未修改任何代码/状态/现有证据，唯一写入为本报告。但本报告在复核期间已被 Lead 以 `8464bc4` 提交（中间版本 280 行 / 14,388 B，SHA256 `4145442…00DB`）；QA 随后对报告的修正是**未暂存**修改，未由 QA commit。
+- `git status --porcelain` 当前应仅显示：
+  ` M artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md`
+- 门禁（precommit/check_file_hashes）在**本报告创建前**、`4edf0cf` 上运行，当时 368/375、0/0。`8464bc4` 已把报告登记为 #369 并更新为 369/376；但 #369 登记的是中间版本，当前工作树报告已修正，故现在 `check_file_hashes --check` 会对 #369 报哈希/尺寸/行数不匹配，`precommit` 也不会是 0/0。接收修正版后必须重登 #369（hash/size/line/统计）并重跑门禁。
 - 临时文件 `%TEMP%\qa_export_verify.json`、`%TEMP%\qa_ut_err.txt` 位于仓库外，可由 Lead/下一轮清理。
 
 ---
@@ -287,6 +287,19 @@ OK
 
 上轮 H-1、M-2 已实质关闭；M-1 已按本轮验收口径关闭，保留“恢复链不可独立回放”的 Low 级证据粒度问题。未发现新的代码/功能/门禁阻断，也未发现首轮 FAIL 被再次掩盖。
 
+截至 `8464bc4`（复核期间 Lead 提交）：Low-1/Info-1/Info-2 已修，未关闭项为 **Low-2 + Info-4（1 Low / 1 Info）**；`4edf0cf` 判定仍为 2 Low/4 Info。
+
+---
+
+## 10. 复核期间 HEAD 移动（post-target 观察，不计入 `4edf0cf` 判定）
+
+- 2026-12-04 00:57:14，Lead 提交 `8464bc4`（docs-only，5 files：`FILE_MAP.md`、`PROJECT_STATE.md`、`README.md`、`TASKS.md`、本报告），把本报告登记为 #369，并新增 T-174。
+- `8464bc4` 已修：Low-1（`PROJECT_STATE.md:24/36` 改为 `docs(session): correct elapsed time`）、Info-1（T-172 改为“复核 `af2b2fd`（最终树 `91a4dea`）”）、Info-2（`PROJECT_STATE.md:283` 加“历史叙事中的 80 为当时计数”）。
+- `8464bc4` 未修：Low-2（恢复日志仍为摘要，`lg_6h_restore` 仍不存在）、Info-4（305/309/314 仍三个表头）。
+- #369 登记的是中间版本：SHA256 `4145442D2549E79888235A67662C5150E5AAB59C102A10ED6F79A44614CC00DB`，14,388 B / 281 行，描述 2L/3I；本报告当前工作树为修正版（2L/4I，含 Info-4 与行数更正），二者不一致。
+- 截至 `8464bc4`：未关闭 **Low-2 + Info-4（1L/1I）**；T-174 仍写“2L/3I”，需随 #369 重登一起更正。
+- 处理建议：Lead 决定接收修正版并重登 #369（hash/size/line/369→376 统计、T-174 2L/4I），或回退 QA 的未暂存修改；在决定前不要直接 commit 当前工作树。
+
 **QA 签署：** qa-session（fresh，只读）  
 **证据路径：** `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md`  
-**时间：** 2026-12-04 00:55 +08:00
+**时间：** 2026-12-04 01:00 +08:00
