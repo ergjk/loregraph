@@ -1,0 +1,22 @@
+﻿LoreGraph 6h restore verification 2026-12-04T00:48:10.7805932+08:00
+SOURCE_DB=lg_6h_final
+DUMP_EXIT=0
+dropdb.exe : NOTICE:  database "lg_6h_restore" does not exist, skipping
+所在位置 行:1 字符: 703
++ ... oding utf8; & "$bin\dropdb.exe" -h 127.0.0.1 -p 55432 -U loregraph -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (NOTICE:  databa...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CREATE_EXIT=0
+RESTORE_EXIT=0
+COUNTS=1/2/8/8/4/1
+M1-01.sql_EXIT=0
+M2-01.sql_EXIT=0
+M3-01.sql_EXIT=0
+M4-01.sql_EXIT=0
+M5-01.sql_EXIT=0
+M6-01.sql_EXIT=0
+P1-01_correction_alignment.sql_EXIT=0
+P1-02_EXIT=0
+DROP_RESTORE_EXIT=0

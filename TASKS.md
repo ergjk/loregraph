@@ -195,6 +195,8 @@
 | T-169 | **`--parent-version` UUID 别名**：接受 contract_id 或 source_version UUID，解析后再走父链/幂等校验 | `DONE`（2026-12-04；`lg_6h_final` UUID 解析 → `already_imported`，14 项 P1 单测；全量 84） | T-143；BL-028 | `src/loregraph/p1_import.py` / `tests/unit/test_p1_import.py` |
 | T-170 | **UUID 父版本独立 QA**：qa-uuid 复核 77af573 | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/0H/2M/4L；M-1/M-2/L 已修；84 tests） | T-169；BL-028 | `artifacts/evidence/DB_FIRST/QA_UUID_20261203.md` |
 | T-171 | **6h 会话报告**：记录 P1/P2/P3/恢复/QA/限制/恢复入口 | `DONE`（2026-12-04；`docs/operations/SESSION_6H_20261203.md`；明确未满 6h） | T-140…T-170 | `docs/operations/SESSION_6H_20261203.md` |
+| T-172 | **6h 末轮独立 QA**：qa-session 复核 91a4dea | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/1H/2M/5L；M-1 恢复日志、M-2 首轮 FAIL、H-1 工时已修） | T-171；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_20261203.md` |
+| T-173 | **恢复库验收留存日志**：`RESTORE_6H_20261203.log` | `DONE`（2026-12-04；源库 1/2/8/8/4/1；8 SQL exit 0） | T-146；T-172 | `artifacts/evidence/DB_FIRST/RESTORE_6H_20261203.log` |
 
 ## 3. 新任务登记格式
 
