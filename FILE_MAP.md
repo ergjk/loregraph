@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `B79171A10BA6109DFC9E05A0E3E2D53E143E9682F2462898B36828091CBEA732`（67,178 B / 407 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `D1DE21AB4B60448F81F36521B049EE07534A1DF866DAAC9DDFD08DFBEEE1A9FE`（67,115 B / 400 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -426,7 +426,7 @@
 | 366 | `docs/operations/SESSION_6H_20261203.md` | 6h 会话报告：P1/P2/P3/恢复/QA/限制/恢复入口 | `docs\operations/` | 同 | **已落地（2026-12-04；如实标注未满 6h）** | T-171；SHA256 `199DD24631613AA301C54845FDC8D5BB99F2B7CC45F0840186E3D17D586B12A2`（5,265 B / 84 行） |
 | 367 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_20261203.md` | 6h 末轮独立 QA：0C/1H/2M/5L | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-172；SHA256 `E62FA65981A55A170187F98174BB83E52DD8E40E01D5736FB7F280A3063BE68F`（23,846 B / 421 行） |
 | 368 | `artifacts/evidence/DB_FIRST/RESTORE_6H_20261203.log` | 恢复库验收命令/退出码/计数日志 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-173；SHA256 `24A2C123EBFCA1D636BC2E9ACC0C8E7196D632017D1194F90DE52D0421C97DBF`（765 B / 23 行） |
-| 369 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md` | 6h 修复轮独立复核：0C/0H/0M/2L/3I | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-174；SHA256 `4145442D2549E79888235A67662C5150E5AAB59C102A10ED6F79A44614CC00DB`（14,388 B / 281 行） |
+| 369 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md` | 6h 修复轮独立复核：0C/0H/0M/2L/3I | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-174；SHA256 `25AB6ABA4C2267D5DBC4962E5CB5D7E568BFE8997F61B1CF6D06D0F451B913CE`（15,074 B / 287 行） |
 
 > 统计时点：2026-12-03。登记 **369**；磁盘 **376** = 登记 369 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 

@@ -149,7 +149,7 @@ change_sets=0
 | 检查点 | 实际值 | 判定 |
 |---|---|---|
 | README 受管文件数 | 第 47 行“**368 个受管文件**，磁盘 375” | PASS |
-| TASKS T-172 | 存在，`DONE`；“6h 末轮独立 QA：qa-session 复核 91a4dea”；“PASS WITH ISSUES 0C/1H/2M/5L；M-1 恢复日志、M-2 首轮 FAIL、H-1 工时已修” | PASS（措辞 See Info-2） |
+| TASKS T-172 | 存在，`DONE`；“6h 末轮独立 QA：qa-session 复核 91a4dea”；“PASS WITH ISSUES 0C/1H/2M/5L；M-1 恢复日志、M-2 首轮 FAIL、H-1 工时已修” | PASS（措辞 See Info-1） |
 | TASKS T-173 | 存在，`DONE`；“源库 1/2/8/8/4/1；8 SQL exit 0” | PASS |
 | PROJECT_STATE 测试数 | 第 283 行“84 tests”；实际 84 | PASS |
 | PROJECT_STATE HEAD | 第 24/36 行 `91a4dea`，并注明“本状态文件提交会使 HEAD 再前进一格” | **PASS（快照口径）** |
@@ -230,6 +230,12 @@ OK
 - FILE_MAP 的 84/421/23 与 `read`/`wc -l` 的 83/420/22 相差 1，原因是 Python `split('\n')` 计数含末尾空段。
 - 三个文件均与登记口径一致；不是哈希/尺寸错误。
 
+### Info-4 — PROJECT_STATE 变更历史多出一个重复表头
+
+- `PROJECT_STATE.md` 第 305/309/314 行出现三个 `| 日期 | 变更 |` 表头；`4edf0cf` 在插入“6h 末轮 QA/恢复日志”行后，又为“6h 会话报告”行补了一个表头，形成两个连续表格（原第 310 行表头顺移到 314）。
+- Markdown 渲染不受影响，属格式冗余，不是事实错误。
+- 建议：合并为一张表，删除第 309 行的重复表头。
+
 ---
 
 ## 7. 未验证范围（明确声明）
@@ -271,7 +277,7 @@ OK
 | 任务项 6（未验证范围） | 已列于 §7 |
 | 前轮 M-2（QA 历史掩盖） | **CLOSED** |
 
-**总体判定：PASS WITH ISSUES — 0 Critical / 0 High / 0 Medium / 2 Low / 3 Info。**
+**总体判定：PASS WITH ISSUES — 0 Critical / 0 High / 0 Medium / 2 Low / 4 Info。**
 
 上轮 H-1、M-2 已实质关闭；M-1 已按本轮验收口径关闭，保留“恢复链不可独立回放”的 Low 级证据粒度问题。未发现新的代码/功能/门禁阻断，也未发现首轮 FAIL 被再次掩盖。
 

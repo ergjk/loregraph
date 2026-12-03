@@ -305,14 +305,7 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-04 | **6h 末轮 QA/恢复日志**：QA_SESSION（0C/1H/2M/5L，H-1/M-1/M-2 已修）；新增 RESTORE_6H 日志；登记 368/375；84 tests |
-
-| 日期 | 变更 |
-|---|---|
 | 2026-12-04 | **6h 会话报告**：新增 `docs/operations/SESSION_6H_20261203.md`，如实记录 5h18m、P1/P2/P3/恢复/QA 与限制；登记 366/373 |
-
-
-| 日期 | 变更 |
-|---|---|
 | 2026-12-04 | **P1 UUID 父版本别名**：`--parent-version` 接受 `ver_...` 或 `source_version.version_id` UUID；`lg_6h_final` 实测 UUID→already_imported；P1 单测 14、全量 84；QA fresh 报告 L1–L3 已修 |
 
 
