@@ -145,7 +145,7 @@ python tests\pg\P2-04_changeset_export.py lg_final_e2e
 
 ## 11. 补 ChangeRequest 导出（2026-12-03 晚）
 
-`ChangeRequest` 此前列为不导出，理由写的是“target_refs 需已验证契约 ID”。但该对象本身是治理申请记录，`target_refs` 是申请目标原样值（当前 P1 中仍是 legacy assertion 业务 ID，不是 `asr_` 契约 ID），不应因为目标尚未契约化就隐藏整个申请。新增只读查询：
+`ChangeRequest` 此前列为不导出，理由写的是“target_refs 需已验证契约 ID”。但该对象本身是治理申请记录，`target_refs` 是申请目标原样值；历史 P1 CR 可能指向 legacy assertion 业务 ID，而冻结契约要求 `asr_` ID 形态，因此这类行会被导出校验拒绝。新增只读查询：
 
 ```sql
 SELECT contract_id AS id, target_kind, target_refs, kind, proposed, reason,
@@ -162,4 +162,4 @@ P2_04_CLEANUP_OK requests=0 changesets=0
 exit 0
 ```
 
-当前支持 10 类、未导出 6 类（Collection/Entity/Assertion/Event/Interpretation/ChangeCursor）。`--require-full` 仍因 6 类未导出 exit 3。限制：ChangeRequest 的 `target_refs` 不做契约 ID 校验；这不代表 Assertion 映射完成，也不代表治理审批语义已通过契约测试。
+当前支持 10 类、未导出 6 类（Collection/Entity/Assertion/Event/Interpretation/ChangeCursor）。`--require-full` 仍因 6 类未导出 exit 3。限制：导出经冻结 Schema 校验 `target_refs`/`evidence_ids` 的 ID 形态，但不校验目标是否存在、是否属于同一 Work，也不做业务语义判断；legacy 业务 ID（如真实 assertion UUID）会令导出失败，探针使用 contract-shaped `asr_p2_probe`。这不代表 Assertion 映射完成，也不代表治理审批语义已通过契约测试。

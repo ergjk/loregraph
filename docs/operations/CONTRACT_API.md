@@ -45,6 +45,6 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 
 - 仅本机、无鉴权/限流/TLS；不是公网服务。
 - 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
-- Assertion / Event / Interpretation 未导出；Assertion 缺 `contract_id/work_id`；请求这些 type 返回 501 并附原因，`/coverage` 列出完整清单（当前 7 类未导出）。ExtractionRun 自本次起可导出。
+- Assertion / Event / Interpretation 未导出；Assertion 缺 `contract_id/work_id`；请求这些 type 返回 501 并附原因，`/coverage` 列出完整清单（当前 6 类未导出）。Span / ExtractionRun / ChangeRequest 自本次起可导出。
 - 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。
 - 不连接生产/staging；不构成生产接口验收。

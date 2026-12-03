@@ -31,6 +31,8 @@ try {
     $coverage = Get-Json '/coverage'
     if (-not $coverage.supported -or -not $coverage.unsupported) { throw "coverage manifest missing" }
     if (-not $coverage.unsupported.Assertion) { throw "Assertion must be declared unsupported" }
+    if ($coverage.supported -notcontains 'ChangeRequest') { throw "ChangeRequest must be supported" }
+    if ((Get-Status '/objects?type=ChangeRequest') -ne 200) { throw "ChangeRequest endpoint must be 200" }
     if ((Get-Status '/objects?type=Assertion') -ne 501) { throw "supported type Assertion must be 501" }
     if ((Get-Status '/objects?type=NoSuchType') -ne 200) { throw "unknown type should page empty (200)" }
 

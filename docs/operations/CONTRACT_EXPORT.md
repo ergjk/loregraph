@@ -32,7 +32,7 @@ python src\loregraph\contract_export.py export `
 | Evidence | `evidence.evidence` + `source.span` | `span` 与 `quote`、`quote_hash`；写入时已由 017 校验 |
 | Alignment | `source.version_alignment` | 章/段映射，自动或手工生成 |
 | ExtractionRun | `contract.v_extraction_run` | 抽取运行版本账；`version_id` 为 SourceVersion 契约 ID |
-| ChangeRequest | `governance.change_request` | 治理申请；`target_refs` 原样保留，当前可能是 legacy 业务 ID 而非契约 ID |
+| ChangeRequest | `governance.change_request` | 治理申请；导出经契约校验器，`target_refs`/`evidence_ids` 必须是契约 ID 形态；legacy 业务 ID 会令整包 `EXPORT_INVALID`（不导出、不静默降级） |
 | ChangeSet | `governance.change_set` | 已应用/回滚变更；seq 来自共享行锁序列 |
 
 **不导出 Assertion：** 现有 `knowledge.assertion` 无 `contract_id`、无 `work_id`，subject/object 仍是 legacy 文本；按契约伪造 `asr_` 或 work 绑定会违反证据优先原则。该缺口登记在 BL-029，待 M7/回填或专门映射器。
