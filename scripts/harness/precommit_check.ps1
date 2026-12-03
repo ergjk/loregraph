@@ -18,8 +18,9 @@ Check 'file-count' (($disk - $registered) -eq 7) "registered=$registered disk=$d
 $declFiles = @('README.md','PROJECT_STATE.md','DECISIONS.md','TASKS.md','FILE_MAP.md')
 $missing = @(); foreach ($f in $declFiles) { if (-not ((Get-Content $f -Raw -ErrorAction SilentlyContinue) -match 'AI 生成声明')) { $missing += $f } }
 Check 'ai-declaration' ($missing.Count -eq 0) ("missing=" + ($missing -join ','))
-# 3) secret scan via release_check (exit code)
-python src/loregraph/release_check.py *> $null
+# 3) secret scan via release_check (exit code); --no-write keeps the tracked
+# RELEASE_CHECK.json snapshot stable so precommit does not dirty the worktree.
+python src/loregraph/release_check.py --no-write *> $null
 Check 'secret/remote scan' ($LASTEXITCODE -eq 0) "release_check exit=$LASTEXITCODE"
 # 4) python syntax
 python -m compileall -q src *> $null

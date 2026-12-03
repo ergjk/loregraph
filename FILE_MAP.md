@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**354 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 361）
+## 2. 当前实际存在的文件登记（**356 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 363）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；P2 覆盖清单/API）** | DB-first P1/P2；SHA256 `C062C32E1B19F97FA88C07168E52929927F8E936D843F516DA464D624D1E285F`（57,952 B / 371 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；独立 QA FAIL 修复中）** | DB-first P1/P2/P3；SHA256 `1336283E94BE93EAF47714A4AA1D6689E8B8E4BF2629BB5EDB5AB9E687A7F792`（60,674 B / 374 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -219,9 +219,9 @@
 | 163 | `tests/data/gold_fused_mini.json` | N7 自建小样本金标准 | `tests\data/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `E43F2D21B1FFA822BCAEBDD668C1D3D4C7033C925D22E5C3E8E04FA52847A19B`（334 B / 9 行） |
 | 164 | `artifacts/evidence/N7/metrics.json` | N7 指标结果 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `C9323600A3D877ACBC55411FDBDED92F59E372BF3010A28B52572C810FD3F11F`（814 B / 31 行） |
 | 165 | `artifacts/evidence/N7/QUALITY_20261117.md` | N7 评测证据 | `artifacts\evidence\N7/` | 同 | **已落地（N7 PASS；2026-11-17）** | N7 质量评测；SHA256 `2B555123C7FE3543D41D2F4403BACC118942D389BC8059320306EB50FF4B2790`（1837 B / 27 行） |
-| 166 | `src/loregraph/release_check.py` | N8 安全/release 检查 | `src\loregraph/` | 同 | **已落地（N8 安全/release 检查；2026-11-17）** | 阶段证据；SHA256 `352494FD5CC0E9C9894E0229CB1F4577159C224A7A20E3747BB98E12BB0CA11D`（3981 B / 93 行） |
+| 166 | `src/loregraph/release_check.py` | N8 安全/release 检查 | `src\loregraph/` | 同 | **已落地（N8 安全/release 检查；2026-11-17）** | 阶段证据；SHA256 `5F1F14D153EBAB9A4C7317B108AD4A7FC142500598D7D1E464B35AACDB178F9B`（3981 B / 93 行） |
 | 167 | `docs/plans/N8_RELEASE_PLAN.md` | N8 发布与回滚计划 | `docs\plans/` | 同 | **已落地（N8 发布与回滚计划；2026-11-17）** | 阶段证据；SHA256 `2397BE6F1F8D8A52CD62DEE4A2E8F2DF1CDD70ED72D28A03B7A4C6FB6B0317CE`（1674 B / 34 行） |
-| 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-11-17）** | 阶段证据；SHA256 `C10547CE6EE1F5D7E5DE3ED4FBB63DA39D67BCF187A9A7395DA55F732E475458`（1152 B / 32 行） |
+| 168 | `artifacts/evidence/N8/RELEASE_CHECK.json` | N8 release_check 结果 | `artifacts\evidence\N8/` | 同 | **已落地（N8 release_check 结果；2026-12-03 刷新）** | 阶段证据；SHA256 `D64BAACF2B6817406F000B84D63A83D828CAAB2499B4A92A8370524BFA09251E`（1,337 B / 39 行） |
 | 169 | `artifacts/evidence/N8/RELEASE_20261117.md` | N8 证据（备份恢复+安全） | `artifacts\evidence\N8/` | 同 | **已落地（N8 证据（备份恢复+安全）；2026-11-17）** | 阶段证据；SHA256 `688DFECB7B60C1D714EAD3A02EA9CA9BBAA2363BF4E35C09962F4AC890914512`（1192 B / 17 行） |
 | 170 | `artifacts/evidence/N9/ACCEPTANCE_REPORT.md` | N9 N4–N8 验收报告 | `artifacts\evidence\N9/` | 同 | **已落地（N9 N4–N8 验收报告；2026-11-17）** | 阶段证据；SHA256 `48EF0204476072DBDE8A46A4AE23C209B15FAECCF569399FB95DE9AB916744F4`（2297 B / 34 行） |
 | 171 | `docs/plans/NEXT_TASK_GROUP_26.md` | 下一任务群 26 项（批准版） | `docs\plans/` | 同 | **已落地（批次1复核；2026-11-17）** | 复核/任务群；SHA256 `138AB1765E7CFD9D02E1A42EAB72788464AEFDB715DFFFC45E7DB65CB9131690`（1426 B / 15 行） |
@@ -229,7 +229,7 @@
 | 173 | `docs/plans/CI_DESIGN.md` | CI 设计（T-080） | `docs\plans/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `208D7A2B862D9B8626A8EE38572D129971617B1FC0CD4EF8211ABF9B229B09D4`（1212 B / 13 行） |
 | 174 | `docs/plans/ci.yml.template` | GitHub Actions CI 模板（T-081 BLOCKED） | `docs/plans/` | 同 | **已落地（模板；待 workflow scope）** | 工程化；SHA256 `FABF196C5D06D2673F3D7081CAC67957662C0A0D749D00E046CC0678B9C66BE8`（1652 B / 55 行） |
 | 175 | `scripts/harness/build_release.ps1` | 离线发布包脚本（T-082） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `791EA28F2B764692980324511A23A466F489FA4CE0A7CFA22A78C5429DBB2198`（2000 B / 36 行） |
-| 176 | `scripts/harness/precommit_check.ps1` | 预提交检查脚本（T-083） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `A68B048EA6ED0CDD292F9C8166C8A5B7EC8B43EFDC9FE7349815A5163544B27C`（1767 B / 31 行） |
+| 176 | `scripts/harness/precommit_check.ps1` | 预提交检查脚本（T-083） | `scripts\harness/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `8E2F66D100EAF8D35804B8EF35FFD56339755F5B6C350EABF4BE16FD88C240E9`（1767 B / 31 行） |
 | 177 | `artifacts/releases/loregraph-v0.1.0-20261117-220500.zip` | 发布候选 zip v0.1.0 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `EE3FE137351AE324AD94433EB19B7DF9489F0105D7BEFA7C45DCA01C9858AFEC`（309062 B / 2279 行） |
 | 178 | `artifacts/releases/RELEASE_NOTES.md` | 发布说明 | `artifacts\releases/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `D82EC8622A29F1B65A2731A43E5D6F08A7BA4D7DA193CE9A6230E20A35231E5D`（332 B / 7 行） |
 | 179 | `artifacts/evidence/ENGINEERING_20261117.md` | 批次2工程化证据 | `artifacts\evidence/` | 同 | **已落地（T-080…083；2026-11-17）** | 工程化；SHA256 `B728FBF367FAAE39C21C2EB340E7BC180BDD3A89D86CB982066B640A45CEC658`（1479 B / 26 行） |
@@ -394,26 +394,28 @@
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `63C6C5D5771BF7E6C6FBFD4B846DB5BA32A6F29460B57DB39C20B03BCDB1B84E`（2,571 B / 80 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `D35637F5F1544865F01A5E8F8A446AA6CF9461FA07652153B498D654B349BE9F`（3,524 B / 75 行） |
 | 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `B09F5DE3186BB59FB1FBB8F67FA22995BC776A824AD717F2A0BE49898C2550B7`（2,286 B / 49 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `76112C4FD4279AC03925A0416FAF4D0944A47AA645F089A8F251EAEE99488E3C`（3,279 B / 60 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `66D480703E11C03B9E9D94E6A55F56564E02FB1AF3CCCE172F073BAB49C4FEDE`（3,279 B / 60 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 | `src\loregraph/` | 同 | **已落地（2026-12-03；含实体引用/重复实体检查；非精度评测）** | P3/T-152；SHA256 `61F890C36749A649D91542555F5B8829BB82DA59D844CDC5D9A68C3778056886`（10,501 B / 191 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests，实体告警覆盖）** | P3/T-152；SHA256 `6A520D868F60DFF79792824EF155174DF9EF441CB35DC7E3148A3D528057DB64`（1,686 B / 49 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |
 | 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含实体缺口边界）** | P3/T-152；SHA256 `B86C115991250D240DD7C7E2D1AB7E6283B048F704EDE08807F04BC452C30A83`（2,823 B / 33 行） |
-| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；含实体引用补强）** | P3/T-152；SHA256 `98BE843970092AADC762C182C4026A98588055786122329E15C53E2586AA69E1`（4,450 B / 49 行） |
+| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；含实体引用补强）** | P3/T-152；SHA256 `919E906437159020CDFC6EB1DC53A930D30EE63787F1A23D9B72B9A984E018D0`（4,450 B / 49 行） |
 | 343 | `migrations/rollback/013_018_down.sql` | 013–018 破坏性回滚 | `migrations\rollback/` | 同 | **已落地（2026-12-03；破坏性，不保全数据；支持重跑）** | BL-027g/T-153；SHA256 `401AE19B3A198BA0FE2AD912C99C4F61096C235F5B780C56B6FEB3CBDF3F0000`（5,943 B / 138 行） |
 | 344 | `tests/pg/BL-027_down_full.ps1` | 013–018 down/重装临时库脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；BL027_DOWN_FULL_OK；支持二次 down）** | BL-027g/T-153；SHA256 `A12957CC8E01B90EA15414D940D6616C23EA4511717F414B02D5909A70AD5CCE`（2,751 B / 50 行） |
 | 345 | `tests/pg/BL-027_down_full_verify_down.sql` | down 后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；DOWN_VERIFY_OK；含函数残留断言）** | BL-027g/T-153；SHA256 `B46E2CEBC4901E589F2327D13B90D6D9FF27E98F2414E60CFBEEF7BCA0E0A815`（3,433 B / 79 行） |
 | 346 | `tests/pg/BL-027_down_full_verify_up.sql` | 重装后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；UP_VERIFY_OK）** | BL-027g/T-153；SHA256 `0D9D805EC5228902A4EE3E34B788DD5A66C1479977A1D13D9B045BCEBECC2F68`（2,024 B / 49 行） |
 | 347 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` | 013–018 down/重装证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅空白隔离库；含 QA 补强）** | BL-027g/T-153；SHA256 `08A74F2C33F18BBAE2C47983F66A775A971A3E378867865AF868E7A3B9692902`（4,935 B / 76 行） |
 | 348 | `artifacts/evidence/DB_FIRST/QA_FINAL_20261203.md` | 独立 QA 对 60b28a9 的复核报告 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | BL-027/T-153；SHA256 `A7072BDB74931291DFE667F7AC14FEEBDB4139195DA3DC4851DE4799D4B4E1A9`（21,160 B / 213 行） |
-| 349 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` | P1-03 并发评审/应用冲突测试证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；两次 `P1_REVIEW_RACE_OK`）** | T-156/BL-027；SHA256 `96308B37F12B369CE7B1D463212643879EE172D0C492AE4AA1D40FE7DC75EBAD`（3,488 B / 69 行） |
-| 350 | `tests/pg/P1-03_review_race.ps1` | 并发评审/应用冲突测试脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；两次 exit 0）** | T-156/BL-027；SHA256 `A680E7AB327CA12922162E9D035093D255982243F337704D8D30F7D521C067D7`（5,690 B / 102 行） |
+| 349 | `artifacts/evidence/DB_FIRST/P1_03_REVIEW_RACE_20261203.md` | P1-03 并发评审/应用冲突测试证据（修复版） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；修复后三次 `P1_REVIEW_RACE_OK`）** | T-156/T-159/BL-027；SHA256 `46424F88390C0FF0A102A9FD1E1B420B872F502466102AF5C5D0F4C0EB69B779`（4,679 B / 83 行） |
+| 350 | `tests/pg/P1-03_review_race.ps1` | 并发评审/应用冲突测试脚本（修复版） | `tests\pg/` | 同 | **已落地（2026-12-03；三次 exit 0 + 阻塞断言）** | T-156/T-159/BL-027；SHA256 `6E1F0CA3AF1956A031F081D56A29CD9EB0F79BB70FA98551792274F696AA9C16`（7,663 B / 123 行） |
 | 351 | `scripts/harness/check_file_hashes.py` | FILE_MAP 哈希审计/校准脚本 | `scripts\harness/` | 同 | **已落地（2026-12-03；`--check/--update`）** | T-157/BL-031；SHA256 `DDCA8F00A56F40C954B6F58F093A41FA452831E8B26EE97B8192F6416D16DBDD`（5,090 B / 142 行） |
 | 352 | `tests/unit/test_check_file_hashes.py` | 哈希审计脚本单测（3 tests） | `tests\unit/` | 同 | **已落地（2026-12-03；3 tests OK）** | T-157/BL-031；SHA256 `47736BDDB0EDA47BDF34CBA1EBB944AD60E0F4D5F7F509231FB2E2F8A65A1CB6`（2,118 B / 49 行） |
 | 353 | `artifacts/evidence/DB_FIRST/FILE_MAP_HASH_AUDIT_20261203.md` | FILE_MAP 哈希校准证据（50 行修复） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；校准后 0 不一致）** | T-157/BL-031；SHA256 `AA5768BA32A896DCDE468C4F82B79C301F0285886B54C83F2EFCF5B7A1701516`（5,415 B / 89 行） |
-| 354 | `docs/operations/RECOVERY_RUNBOOK.md` | 本机隔离恢复 runbook（逻辑/PITR/down） | `docs/operations/` | 同 | **已落地（2026-12-03；仅隔离已验证范围）** | T-158/BL-032；SHA256 `395CEE6D70A947898EF5BED2963C10450893662D700A36734A85B149A7312F55`（6,336 B / 127 行） |
+| 354 | `docs/operations/RECOVERY_RUNBOOK.md` | 本机隔离恢复 runbook（逻辑/PITR/down） | `docs/operations/` | 同 | **已落地（2026-12-03；仅隔离已验证范围）** | T-158/BL-032；SHA256 `F6943C7BB304ECED0ED1A88CE5E87B5E933826DBD1D391E0B6604684EF86CD33`（6,336 B / 127 行） |
+| 355 | `artifacts/evidence/DB_FIRST/QA_RELEASE_20261203.md` | 独立 QA 对 1fcd1c5 的发布复核（FAIL） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；FAIL，F1–F7）** | T-159；SHA256 `146C8BE859261E5DD757CBA3705957B9F930F39B28E71963B3DF460A7492F7E5`（17,408 B / 177 行） |
+| 356 | `artifacts/evidence/DB_FIRST/QA_RELEASE_REMEDIATION_20261203.md` | QA FAIL 修复记录（F1–F5） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；待重审）** | T-159；SHA256 `FAFF7C271CDC0F00CB2F96C212466E17E1630135062AEC469A74036E24697E5D`（4,638 B / 97 行） |
 
-> 统计时点：2026-12-03。登记 **354**；磁盘 **361** = 登记 354 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **356**；磁盘 **363** = 登记 356 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -536,8 +538,10 @@
 | 2026-12-03 | **BL-027g 013–018 down/重装**：新增 #343–#347（破坏性 down、临时库脚本、down/up 校验、证据）；`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；登记 347、磁盘 354；仅空白隔离库，不保全数据 | 用户 m03771 + m04264；T-153 |
 | 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复**：新增 #348 QA 报告；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器删除、约束守卫；`DOWN_RERUN_OK`；登记 348、磁盘 355 | 用户 m03771 + m04264；T-153 |
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型 501；`P2-02_api.ps1` 增断言；登记数不变（348/355） | 用户 m03771 + m06322；T-155 |
-| 2026-12-03 | **P1-03 并发评审/应用冲突**：新增 #349 证据、#350 测试脚本；`P1_REVIEW_RACE_OK` 两次 exit 0；登记 350、磁盘 357 | 用户 m03771 + m06322；T-156 |
+| 2026-12-03 | **P1-03 并发评审/应用冲突（修复版）**：新增 #349 证据、#350 测试脚本；原 `FROM pg_sleep` 顺序错误，QA 复核 FAIL；改为 review/apply 后独立 sleep + 阻塞毫秒断言，修复后三次 `P1_REVIEW_RACE_OK`；登记 350、磁盘 357 | 用户 m03771 + m06322；T-156/T-159 |
 | 2026-12-03 | **FILE_MAP 哈希校准**：新增 #351 审计脚本、#352 单测、#353 证据；279 行中修复 50 行陈旧 SHA256；登记 353、磁盘 360 | 用户 m03771 + m06322；T-157/BL-031 |
-| 2026-12-03 | **恢复 runbook**：新增 #354 `docs/operations/RECOVERY_RUNBOOK.md`；汇总已验逻辑恢复/PITR/019 down/013–018 down；登记 354、磁盘 361 | 用户 m03771 + m06322；T-158/BL-032 |
+| 2026-12-03 | **恢复 runbook**：新增 #354 `docs/operations/RECOVERY_RUNBOOK.md`；汇总已验逻辑恢复/PITR（toy 单表）/019 down/013–018 down；PITR 范围按 QA F4 收紧；登记 354、磁盘 361 | 用户 m03771 + m06322；T-158/BL-032 |
+| 2026-12-03 | **独立 QA 发布复核 FAIL**：新增 #355 `QA_RELEASE_20261203.md`；F1 P1-03 假通过、F2 #1/#168 哈希陈旧、F3 precommit 弄脏、F4 runbook PITR 过强、F5 缺 `PGPASSWORD`；已修 #1/#168/#349/#350、release_check `--no-write`、runbook、P2/P3 证据；登记 355、磁盘 362；待重审 | 用户 m03771 + m06322；T-159 |
+| 2026-12-03 | **QA FAIL 修复记录**：新增 #356 `QA_RELEASE_REMEDIATION_20261203.md`（F1–F5 修复/命令/限制；待重审）；登记 356、磁盘 363 | 用户 m03771 + m06322；T-159 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

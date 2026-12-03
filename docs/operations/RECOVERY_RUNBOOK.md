@@ -1,6 +1,6 @@
 # 本机隔离恢复 Runbook（DB-first）
 
-- **状态：** VERIFIED 的范围仅限 2026-12-03 在本机隔离环境执行过的逻辑恢复、物理 PITR 与迁移 down/重装；**不是生产恢复手册**。
+- **状态：** VERIFIED 的范围仅限 2026-12-03 在本机隔离环境执行过的逻辑恢复、019/013–018 down、以及**独立 toy 集群上的单表 marker PITR 演练**；**不是生产恢复手册，也未在 LoreGraph schema/真实数据上验证 PITR**。
 - **适用：** `D:\loregraph-next` 的本机隔离 PostgreSQL 18.6（`127.0.0.1:55432`），以及临时恢复集群。
 - **不适用：** 生产、staging、跨机、云托管、未经批准的数据副本。
 - **权威：** 具体执行以 `PROJECT_STATE.md` 与当次证据为准；本文件只汇总已验证步骤与边界。
@@ -33,9 +33,9 @@ git status --short          # 恢复演练不得依赖未提交的业务改动
 | 场景 | 方式 | 已验证证据 |
 |---|---|---|
 | 单库逻辑损坏、需要保留其他库 | `pg_dump -Fc` → 新库 `pg_restore` | `BL_027C_RESTORE_DRILL_20261203.md`（计数 + 13 表内容哈希/序列/约束触发器） |
-| 需要回到某个时间点、集群级 | 物理基础备份 + WAL 归档 + `recovery_target_time` | `BL_027E_PITR_20261203.md` |
+| 需要回到某个时间点、集群级 | 物理基础备份 + WAL 归档 + `recovery_target_time` | `BL_027E_PITR_20261203.md`（仅独立 toy 集群单表 marker 演练，未在 LoreGraph schema/数据上验证） |
 | 迁移本身需要撤销（仅空白库） | 019 down 或 013–018 整体 down | `BL_027F_DOWN_20261203.md`、`BL_027G_DOWN_013_018_20261203.md` |
-| 只验证 schema 可重装 | 临时库 001→019 + 验收 SQL | `M2_M6_ACCEPTANCE_20261202.md`、`P1_ACCEPTANCE` |
+| 只验证 schema 可重装 | 临时库 001→019 + 验收 SQL | `M2_M6_ACCEPTANCE_20261202.md`、`tests/pg/P1-01_correction_alignment.sql`（`P1_ACCEPTANCE_OK`） |
 
 **不要**把“逻辑恢复成功”当成 PITR/RTO/生产备份验收；两者证据不同。
 
@@ -45,7 +45,7 @@ git status --short          # 恢复演练不得依赖未提交的业务改动
 $env:PGPASSWORD = (Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
 $pg = 'C:\Program Files\PostgreSQL\18\bin'
 $dump = Join-Path $env:TEMP 'loregraph-lg_p1_align.dump'
-$restore = 'lg_p1_restore_manual'
+$restore = 'lg_p1_restore'
 
 & "$pg\pg_dump.exe" -h 127.0.0.1 -p 55432 -U loregraph -Fc -d lg_p1_align -f $dump
 & "$pg\dropdb.exe" -h 127.0.0.1 -p 55432 -U loregraph --if-exists --force $restore
@@ -74,7 +74,7 @@ SELECT count(*) FROM governance.change_set;
 Remove-Item $dump -Force
 ```
 
-## 4. 物理 PITR（已验证一次）
+## 4. 物理 PITR（仅独立 toy 单表 marker 演练，已验证一次）
 
 前置：独立数据目录（如 `D:\loregraph-pg-pitr`）、独立端口（如 `55434`/`55435`）、WAL 归档目录；**不得**复用主集群目录。
 
@@ -90,6 +90,8 @@ Remove-Item $dump -Force
 4. 预置所需 WAL 段到 `restoreN\pg_wal`（Windows `copy` 在目标存在时返回 0 文件，不能只依赖 `restore_command`），启动临时实例。
 5. 校验：只能看到目标时间前的标记；日志出现 `archive recovery complete`；时间线切换。
 6. 停止并删除临时实例与归档；保留证据。
+
+**范围限制：** 2026-12-03 的演练是独立临时集群上的 `marker(id,note)` 单表 demo，未在 LoreGraph schema/真实数据上执行 PITR；不得据此承诺业务库可恢复到某个时间点。
 
 **已知坑：**
 

@@ -3,7 +3,7 @@
 
 Checks: git state (remote must be empty; dirty reported), tag list, file counts,
 secret patterns in tracked files, external data dirs outside repo, python syntax.
-Writes JSON result; exit 0 unless a blocking issue (secret in repo / remote configured).
+Writes JSON result unless --no-write; exit 0 unless a blocking issue (secret in repo / remote configured).
 """
 import json
 import os
@@ -25,7 +25,9 @@ def run(*args):
     return subprocess.run(args, cwd=REPO, capture_output=True, text=True).stdout.strip()
 
 
-def main():
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    no_write = "--no-write" in args
     result = {"repo": REPO, "blocking": [], "warnings": []}
     result["git_status"] = run("git", "status", "--porcelain=v1")
     result["git_remotes"] = run("git", "remote", "-v")
@@ -85,9 +87,10 @@ def main():
         result["blocking"].append("python syntax errors")
 
     result["ok"] = not result["blocking"]
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+    if not no_write:
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
     print(json.dumps({"ok": result["ok"], "blocking": result["blocking"],
                       "warnings": result["warnings"], "tracked": result["tracked_files"],
                       "tags": result["git_tags"]}, ensure_ascii=False))

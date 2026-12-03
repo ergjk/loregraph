@@ -23,18 +23,22 @@
 ## 4. 命令与结果
 ```powershell
 python src\loregraph\quality_scan.py --database lg_p1_20261203 --json
+# 前置：$env:PGPASSWORD = (Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
 # {"metrics":{"works":2,"documents":2,"versions_total":3,"versions_active":2,
 #  "versions_ref_only":1,"chapters":14,"spans":8,"evidence_total":8,
 #  "evidence_valid":8,"evidence_pending":0,"evidence_invalid":0,
 #  "assertions_total":81,"assertions_linked":4,"orphan_assertions":77,
-#  "orphan_evidence":0,"duplicate_active_versions":0,
+#  "assertions_subject_unresolved":81,"assertions_object_unresolved":40,
+#  "duplicate_entity_names":0,"orphan_evidence":0,"duplicate_active_versions":0,
 #  "missing_contract_ids":0,"alignments_active":0,"alignments_invalid":0},
 #  "critical":[],"warnings":["assertions without evidence links: 77",
-#  "ref-only versions (no full text): 1"],"ok":true,...}
+#  "ref-only versions (no full text): 1",
+#  "assertion subjects not found in entity table: 81",
+#  "assertion entity objects not found in entity table: 40"],"ok":true,...}
 # exit 0
 
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P3-01_quality.ps1
-# P3_QUALITY_OK assertions=81 orphans=77 warnings=2 strict_exit=1
+# P3_QUALITY_OK assertions=81 orphans=77 warnings=4 strict_exit=1
 # exit 0
 ```
 
@@ -42,6 +46,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P3-01_quality.ps1
 
 ## 5. 发现
 - **77 条无证据断言**：来自 `books/mojiaoxueyuan` 的 ref-only 导入（无全文/span/evidence）。`knowledge.assertion` 目前没有 `work_id/contract_id`，无法归因到作品，也无法导出为契约 Assertion。
+- **81 主语 / 40 实体宾语未解析**：`knowledge.entity` 为空，断言文本未实体化；这是 P3 归一/实体解析缺口，不改变断言事实判断。
 - **1 个 ref-only 版本**：符合“默认只存引用”的决策，但意味着该作品的断言无法被证据支持。
 - 无重复 active 版本、无缺失契约 ID、无 invalid 证据、无非法对齐。
 
