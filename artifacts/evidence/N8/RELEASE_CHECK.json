@@ -2,7 +2,7 @@
   "repo": "D:\\loregraph-next",
   "blocking": [],
   "warnings": [],
-  "git_status": "M BACKLOG.md\n M FILE_MAP.md\n M PROJECT_STATE.md\n M README.md\n M TASKS.md\n M artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md\n M artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md\n M artifacts/evidence/N8/RELEASE_CHECK.json\n M docs/operations/QUALITY_SCAN.md\n M migrations/rollback/013_018_down.sql\n M src/loregraph/quality_scan.py\n M tests/pg/BL-027_down_full.ps1\n M tests/pg/BL-027_down_full_verify_down.sql\n M tests/pg/P3-01_quality.ps1\n M tests/unit/test_quality_scan.py\n?? artifacts/evidence/DB_FIRST/QA_FINAL_20261203.md",
+  "git_status": "",
   "git_remotes": "origin\thttps://github.com/ergjk/loregraph.git (fetch)\norigin\thttps://github.com/ergjk/loregraph.git (push)",
   "git_tags": [
     "n10-a",
@@ -17,16 +17,16 @@
     "n9-done"
   ],
   "git_log": [
+    "85a16c5 fix(db): make 013-018 down idempotent and close QA gaps",
     "60b28a9 feat(bl-027): verify 013-018 destructive down and reinstall",
     "fdf5438 feat(p3): read-only structural quality scan",
     "aed8c00 feat(p2): loopback read-only contract API with pagination",
     "55de8bc feat(p2): read-only contract export with 17-object validation",
     "bf8601a feat(db): verify PITR and 019 down-path",
     "abb2b35 feat(db): enforce parent document integrity",
-    "6985507 test(db-first): strengthen restore drill with content checksums",
-    "f861b04 test(db-first): add logical restore drill and QA addendum"
+    "6985507 test(db-first): strengthen restore drill with content checksums"
   ],
-  "tracked_files": 354,
+  "tracked_files": 355,
   "secret_hits": [],
   "external_dirs": {
     "data": true,
