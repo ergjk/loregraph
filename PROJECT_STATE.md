@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；P1-03 并发 review/apply 冲突修复后三次通过；fresh QA `PASS WITH ISSUES`，F1/F2 已修；独立 QA 复核 `FAIL`（`QA_RELEASE_20261203.md`），F1–F5 已修复、待重审；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR（仅 toy 单表 marker）、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 17 对象并逐行校验，覆盖清单显式列出 9 类未导出对象，本机只读 HTTP API 分页/单对象/变更读取/`/coverage`/未导出类型 501 可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
 | 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）、T-159（独立 QA FAIL 修复）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `1fcd1c5`（独立 QA 复核对象；QA 修复提交后以 `git rev-parse --short HEAD` 为准）；生产/staging 未连接 |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `ebcaa59`（QA F1–F5 修复；push 待网络重试）；生产/staging 未连接 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修；独立 QA 复核 FAIL（P1-03 假通过/哈希 2 行/precommit 弄脏/runbook PITR 过强），F1–F5 已修待重审；019 父链约束/逻辑恢复/PITR（toy 单表）/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `1fcd1c5`（独立 QA 复核时的 HEAD）；当前有未提交的 QA 修复，最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | 未提交（QA F1–F5 修复/证据/台账）；登记 **356 个受管文件**，磁盘 **363**（含 QA 复核与修复记录） | `git status --short`、`precommit_check.ps1` |
+| HEAD | `ebcaa59`（QA F1–F5 修复提交；`origin/main` 暂为 `1fcd1c5`，push 因网络失败待重试）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | clean；登记 **356 个受管文件**，磁盘 **363**（含 QA 复核与修复记录） | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -281,12 +281,12 @@
 |---|---|
 | 当前阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2/F3/F4 已处理；独立 QA 复核 `FAIL`（P1-03 原脚本假通过、哈希 2 行陈旧、precommit 弄脏工作区、PITR 表述过强），F1–F5 已修复、待重审；019 父链、逻辑恢复、物理 PITR（仅 toy 单表 marker）、019 down-path、013–018 破坏性 down/重装通过；P2 导出 17 对象并逐行校验，本机只读 API 与 P3 结构门禁已验证；真实重跑、完整 G-09 独立 QA 未完成 |
 | 最近完成 | **2026-12-03**：独立 QA 复核发现 F1–F5 并已修复——P1-03 改为 review/apply 后独立 sleep + 阻塞毫秒断言（三次 3121–3170/1772–1938ms 通过）；precommit 改 `release_check.py --no-write`；runbook 收紧 PITR 范围；P2/P3 证据补 `PGPASSWORD`；`TASKS.md` 增 T-159；本机隔离恢复 runbook；FILE_MAP 哈希校准；P2 覆盖清单/API `/coverage`；P1-03 原始测试；FILE_MAP 审计；证据 `QA_RELEASE_20261203.md`、`P1_03_REVIEW_RACE_20261203.md`、`RECOVERY_RUNBOOK.md`、`FILE_MAP_HASH_AUDIT_20261203.md`、`BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`P2_API_20261203.md` |
-| ready-set | 重新运行独立 QA 复核修复后的提交；BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation/ExtractionRun 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
+| ready-set | 对 `ebcaa59` 重跑独立只读 QA；BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation/ExtractionRun 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 仅空白库验证、不保全数据；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 完成 QA FAIL 修复的哈希/台账/提交，重新运行独立只读 QA；继续 BL-029 可隔离项与 BL-028 可验证项；不连接生产/staging |
+| 下一步 | 对 `ebcaa59` 重跑独立只读 QA；继续 BL-029 可隔离项与 BL-028 可验证项；不连接生产/staging |
 
 ### 立即（当前）
-1. 完成独立 QA FAIL 修复的哈希/台账/提交，并对新 HEAD 重新运行独立只读 QA。
+1. 对 `ebcaa59` 重跑独立只读 QA 并处理发现（push 待网络恢复）。
 2. BL-029 剩余：Assertion/Event/Interpretation/ExtractionRun 契约映射、鉴权/生产化；P3 精度/实体归并未做；不新增 schema 除非另行批准。
 3. BL-027 剩余：完整 G-09 独立 QA；013–018 down 已完成但仅空白库、不保全数据。
 4. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做。
@@ -369,6 +369,6 @@
 | 2026-12-03 | **P2 导出覆盖清单**：`contract_export.py` 显式声明 9 类未导出对象及原因，新增 `coverage()`、`--coverage-out`、`--require-full`（exit 3）、JSON `unsupported`；补 1 单测；`lg_p1_align` 17 对象导出不变，`--require-full` 按预期失败；75 tests；文档/证据/TASKS T-154/BACKLOG BL-029 已同步；登记仍 348/355（无新增文件）；**未提交** | 用户 m03771 + m06322；T-154/BL-029 |
 | 2026-12-03 | **P2 API 覆盖端点/501**：`/coverage` 暴露 supported/unsupported；`/objects?type=Assertion` 等未导出类型返回 501 及原因；`P2-02_api.ps1` 增断言，`P2_API_OK`；75 tests；TASKS T-155/BACKLOG BL-029/API 文档与证据同步；**未提交** | 用户 m03771 + m06322；T-155/BL-029 |
 | 2026-12-03 | **P1-03 并发评审/应用冲突测试（修复版）**：原 `FROM pg_sleep` 顺序错误，QA 复核判 FAIL；修复为 review/apply 后独立 `pg_sleep`、轮询 `pg_stat_activity` 确认持锁、阻塞毫秒断言（review ≥1000ms、apply ≥500ms）、历史 `qa-seed` 清理；修复后三次 `P1_REVIEW_RACE_OK`（3122/1938、3170/1834、3121/1772 ms），exit 0；登记 350/357；提交 `3183d76` 已推送；**原证据已重写，不覆盖多 CR/崩溃/连接池/完整 T8** | 用户 m03771 + m06322；T-156/BL-027 |
-| 2026-12-03 | **独立 QA 复核 FAIL 与修复**：QA 对 `1fcd1c5` 判 FAIL（P1-03 假通过、FILE_MAP #1/#168 哈希陈旧、precommit 改写 RELEASE_CHECK、runbook PITR 过强、P2/P3 缺 `PGPASSWORD`）；已修 P1-03（review/apply 后独立 sleep+阻塞断言，三次 3121–3170/1772–1938ms 通过）、`release_check.py --no-write`、runbook 范围、P2/P3 证据；TASKS 增 T-159；修复记录 `QA_RELEASE_REMEDIATION_20261203.md`；**修复提交后需重跑独立 QA** | 用户 m03771 + m06322；T-159 |
+| 2026-12-03 | **QA FAIL 修复提交**：`ebcaa59`（13 files，+404/−77）：P1-03 修复版、`release_check.py --no-write`、precommit 不改写、runbook PITR 收紧、P2/P3 `PGPASSWORD`、FILE_MAP #1/#168/#349/#350/#355/#356、TASKS T-159、QA 报告/修复记录；全量 78 tests、`check_file_hashes` 0/0、precommit 356/363；**push 因网络失败待重试** | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **FILE_MAP 哈希基线校准**：新增 `scripts/harness/check_file_hashes.py`（`--check/--update`）与 3 单测；审计 279 行，修复 50 行陈旧 SHA256，校准后 0 不一致/0 缺失；仅哈希一致性，不校大小/行数/语义；登记 353/360；提交 `4eeb92c` 已推送 | 用户 m03771 + m06322；T-157/BL-031 |
 | 2026-12-03 | **本机隔离恢复 runbook**：新增 `docs/operations/RECOVERY_RUNBOOK.md`，汇总已验逻辑恢复、物理 PITR、019 down 与 013–018 down；明确不适用生产、RPO/RTO/跨机未建立；登记 354/361 | 用户 m03771 + m06322；T-158/BL-032 |
