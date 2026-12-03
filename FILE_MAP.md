@@ -374,7 +374,7 @@
 | 316 | `artifacts/evidence/DB_FIRST/P1_IMPORT_20261203.md` | P1 导入/自动对齐/并发隔离验收证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；VERIFIED 限定范围）** | P1；SHA256 `9FE60CF2BCC5A2E33F197A9BA47C59AF8D2E747DCBA6A9D842F1D0234E483C72`（8,733 B / 190 行；含 QA 修复记录） |
 | 317 | `tests/pg/BL-027_concurrency.ps1` | 变更序号并发分配探针（两事务行锁） | `tests/pg/` | 同 | **已落地（2026-12-03；`BL027_CONCURRENCY_OK`）** | BL-027；SHA256 `D3B6CABD6373A05372407F936FB68E21B8B1178E5911810C1AE7215439A41875`（3,202 B / 80 行） |
 | 318 | `artifacts/evidence/DB_FIRST/QA_REVIEW_20261203.md` | P1 独立 QA 复核报告（PASS WITH ISSUES；附录 A 恢复演练 PASS） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；只读复核，F1/F2 已修）** | T-145/G-09 局部；SHA256 `981A96D85081A4C9C6F3A8742C96385589D7E5A121FE0C14352B5F47F4873E07`（22,288 B / 291 行） |
-| 319 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` | BL-027c 逻辑备份/恢复演练证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；逻辑恢复 VERIFIED；QA 附录 A 复核 PASS；不含 down/PITR）** | BL-027/T-146；SHA256 `3EAF545273FADF0916542A5571B782AA28034FEE00BDF48CE12491912BE8AA38`（3,286 B / 64 行） |
+| 319 | `artifacts/evidence/DB_FIRST/BL_027C_RESTORE_DRILL_20261203.md` | BL-027c 逻辑备份/恢复演练证据（计数+13 表内容哈希+约束/触发器） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；逻辑恢复 VERIFIED；QA 附录 A 复核 PASS；不含 down/PITR）** | BL-027/T-146；SHA256 `2B617035390F6DB500720A685950CF4045CAF36F587644D6365D737EB9CADC69`（5,823 B / 104 行） |
 
 > 统计时点：2026-12-03。登记 **319**；磁盘 **326** = 登记 319 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
