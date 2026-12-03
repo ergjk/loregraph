@@ -1,0 +1,25 @@
+﻿LoreGraph cold-clone full acceptance 2026-12-04T01:07:11.0676188+08:00
+CLONE_EXIT=0
+CLONE_DIR=C:\Users\test123\AppData\Local\Temp\lg-coldfull-8d46c210
+dropdb.exe : NOTICE:  database "lg_cold_full" does not exist, skipping
+所在位置 行:1 字符: 732
++ ... QL\18\bin'; & "$bin\dropdb.exe" -h 127.0.0.1 -p 55432 -U loregraph -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (NOTICE:  databa...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CREATE_EXIT=0
+MIGRATIONS_EXIT=0
+V1_EXIT=0 V1=ver_p1_minisha25683357202a53_8966bf2d
+V2_EXIT=0 V2=ver_p1_minisha2564384b60eedd_f76452f9
+SQL_M1-01.sql_EXIT=0
+SQL_M2-01.sql_EXIT=0
+SQL_M3-01.sql_EXIT=0
+SQL_M4-01.sql_EXIT=0
+SQL_M5-01.sql_EXIT=0
+SQL_M6-01.sql_EXIT=0
+SQL_P1-01_correction_alignment.sql_EXIT=0
+SQL_P1-02_parent_guard.sql_EXIT=0
+EXPORT_EXIT=0
+DROP_DB_EXIT=0
+CLONE_CLEANED=1
