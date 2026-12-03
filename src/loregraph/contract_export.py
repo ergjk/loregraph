@@ -2,11 +2,13 @@
 """Export the isolated LoreGraph database as contract v1.0.0 JSONL.
 
 This is a read-only P2 vertical slice: Work, Document, SourceVersion, Chapter,
-Evidence, Alignment and ChangeSet objects are emitted as envelope records and
-validated with :mod:`loregraph.contract`.  It deliberately does not export
+Span, Evidence, Alignment and ChangeSet objects are emitted as envelope records
+and validated with :mod:`loregraph.contract`.  Span fingerprints are hashed
+again into the contract's ``sha256:`` fingerprint form; the raw legacy
+fingerprint remains in the database.  It deliberately does not export
 Assertion rows: the legacy table has no contract ID/work binding yet and
 fabricating one would violate the frozen contract.  That gap is recorded in
-the evidence file and ticket BL-028.
+the evidence file and ticket BL-029.
 
 Usage:
     python src/loregraph/contract_export.py export --database lg_p1_align \
@@ -17,6 +19,7 @@ No third-party dependencies; psql is used only as a transport.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -126,6 +129,21 @@ def _query_chapters() -> str:
     """
 
 
+def _query_spans() -> str:
+    return f"""
+    WITH data AS (
+      SELECT s.contract_id AS id, v.contract_id AS version_id,
+             s.start_offset AS start, s.end_offset AS end,
+             s.fingerprint
+      FROM source.span s
+      JOIN source.source_version v ON v.version_id = s.version_id
+      WHERE s.contract_id IS NOT NULL AND v.contract_id IS NOT NULL
+        AND s.end_offset > s.start_offset
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_evidence() -> str:
     return f"""
     WITH data AS (
@@ -177,6 +195,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Document", _query_documents),
     ("SourceVersion", _query_versions),
     ("Chapter", _query_chapters),
+    ("Span", _query_spans),
     ("Evidence", _query_evidence),
     ("Alignment", _query_alignments),
     ("ChangeSet", _query_changesets),
@@ -188,7 +207,6 @@ _QUERIES: tuple[tuple[str, str], ...] = (
 # ``--require-full`` can turn it into a hard failure for release gates.
 UNSUPPORTED_TYPES: dict[str, str] = {
     "Collection": "no persisted collection binding in the current schema",
-    "Span": "spans are embedded in Evidence; no standalone Span envelope is emitted",
     "Entity": "knowledge.entity is empty and entity resolution is not implemented",
     "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
@@ -226,6 +244,11 @@ def build_envelopes(rows_by_type: dict[str, list[dict[str, Any]]]) -> list[dict[
     envelopes: list[dict[str, Any]] = []
     for object_type, _ in _QUERIES:
         for row in rows_by_type.get(object_type, []):
+            if object_type == "Span":
+                row = dict(row)
+                raw = str(row.get("fingerprint") or "")
+                if not raw.startswith("sha256:"):
+                    row["fingerprint"] = "sha256:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()
             envelopes.append(make_envelope(object_type, _normalise(row)))
     return envelopes
 

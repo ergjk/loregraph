@@ -79,3 +79,27 @@ python src\loregraph\contract_export.py export --database lg_p1_align `
 - 状态：`IMPLEMENTED` + `UNIT_TESTED` + `DB_ACCEPTED`（仅 `lg_p1_align` 只读导出）。
 - 结论：契约 v1.0.0 可由隔离库导出并通过独立校验；这是 P2 的只读最小切片，不是完整 AI 接口，也不是生产验收。
 - 后续：Assertion/Entity/Event/Interpretation/ChangeRequest/ExtractionRun 导出、分页/游标、稳定排序、错误码与鉴权。
+
+## 8. Span 导出补充（2026-12-03 晚）
+为减少 Evidence 内嵌 span 与契约 Span 对象的不一致，新增 `source.span` 独立导出：
+- 查询仅取 `contract_id`/父版本 `contract_id` 非空且 `end_offset > start_offset` 的 span；
+- 旧 `fingerprint` 文本再次 `sha256` 为契约 `sha256:<64hex>`（不修改库内原值）；
+- 支持类型从 7 类变为 8 类，未导出从 9 类降为 8 类。
+
+```powershell
+$env:PGPASSWORD=(Get-Content 'D:\loregraph-pg-acceptance\pw.txt' -Raw).Trim()
+python src\loregraph\contract_export.py export --database lg_p1_align `
+  --out artifacts\tmp\p2-span.jsonl --coverage-out artifacts\tmp\p2-span-coverage.json
+# {"ok": true, "objects": 25, "by_type": {"Work":1,"Document":1,"SourceVersion":2,
+#   "Chapter":4,"Span":8,"Evidence":8,"Alignment":1},
+#  "unsupported": ["Assertion","ChangeCursor","ChangeRequest","Collection",
+#                  "Entity","Event","ExtractionRun","Interpretation"]}
+
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P2-01_export.ps1
+# {"ok": true, "checked": 25, "errors": []}
+# P2_EXPORT_OK objects=25 by_type={"Alignment":1,"Chapter":4,"Document":1,
+#   "Evidence":8,"SourceVersion":2,"Span":8,"Work":1}
+# exit 0
+```
+
+范围：Span 只补对象覆盖，不代表 Assertion 映射完成；`--require-full` 仍因 8 类未导出而 exit 3。`P2-01` 已同步期望 25 个对象。

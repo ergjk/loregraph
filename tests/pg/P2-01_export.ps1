@@ -27,11 +27,11 @@ import json, sys
 from collections import Counter
 lines = [json.loads(line) for line in open(sys.argv[1], encoding='utf-8') if line.strip()]
 counts = Counter(item['object_type'] for item in lines)
-expected = {'Work': 1, 'Document': 1, 'SourceVersion': 2, 'Chapter': 4, 'Evidence': 8, 'Alignment': 1}
-assert len(lines) == 17, len(lines)
+expected = {'Work': 1, 'Document': 1, 'SourceVersion': 2, 'Chapter': 4, 'Span': 8, 'Evidence': 8, 'Alignment': 1}
+assert len(lines) == 25, len(lines)
 assert dict(counts) == expected, dict(counts)
 assert all(item['contract_version'] == '1.0.0' for item in lines)
-print('P2_EXPORT_OK objects=17 by_type=' + json.dumps(dict(sorted(counts.items())), sort_keys=True))
+print('P2_EXPORT_OK objects=25 by_type=' + json.dumps(dict(sorted(counts.items())), sort_keys=True))
 "@ $out
   if ($LASTEXITCODE -ne 0) { throw "shape assertion failed ($LASTEXITCODE)" }
 }

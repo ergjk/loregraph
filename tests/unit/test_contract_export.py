@@ -16,10 +16,12 @@ class ContractExportTests(unittest.TestCase):
         cov = coverage()
         self.assertEqual(cov["contract_version"], "1.0.0")
         self.assertIn("Work", cov["supported"])
+        self.assertIn("Span", cov["supported"])
         self.assertIn("Evidence", cov["supported"])
         self.assertIn("Assertion", cov["unsupported"])
         self.assertIn("Entity", cov["unsupported"])
         self.assertNotIn("Work", cov["unsupported"])
+        self.assertNotIn("Span", cov["unsupported"])
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
             "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
@@ -50,6 +52,16 @@ class ContractExportTests(unittest.TestCase):
     def test_normalise_keeps_false_and_zero(self):
         row = {"a": 0, "b": False, "c": None, "d": [{"e": None, "f": 1}]}
         self.assertEqual(_normalise(row), {"a": 0, "b": False, "d": [{"f": 1}]})
+
+    def test_span_fingerprint_is_hashed(self):
+        rows = {"Span": [{
+            "id": "spn_demo", "version_id": "ver_demo",
+            "start": 0, "end": 2, "fingerprint": "legacy-fingerprint",
+        }]}
+        envelope = build_envelopes(rows)[0]
+        self.assertEqual(envelope["object_type"], "Span")
+        self.assertRegex(envelope["object"]["fingerprint"], r"^sha256:[0-9a-f]{64}$")
+        self.assertEqual(validate_envelopes([envelope]), [])
 
     def test_invalid_envelope_reports_error(self):
         rows = {"Work": [{"id": "bad_id", "title": "T", "recorded_at": "2026-01-01T00:00:00Z"}]}
