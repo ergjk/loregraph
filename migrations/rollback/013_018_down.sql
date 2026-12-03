@@ -7,8 +7,9 @@
 -- database after a backup, or as part of a documented rebuild.
 --
 -- Ordering matters: drop downstream objects before the columns/tables they
--- depend on. Re-running this script is safe (all drops use IF EXISTS), but it
--- is not safe to run while application writers are active.
+-- depend on. Re-running this script is safe on an already-rolled-back empty
+-- database (all drops use IF EXISTS and the legacy constraint is guarded), but
+-- it is not safe to run while application writers are active.
 BEGIN;
 
 -- 019: parent/document guard.
@@ -46,15 +47,24 @@ DROP INDEX IF EXISTS source.source_version_change_seq_uq;
 ALTER TABLE source.source_version DROP COLUMN IF EXISTS change_seq;
 
 -- 015: correction workflow (functions, review table, added columns).
-DROP TRIGGER IF EXISTS change_request_prepare ON governance.change_request;
-DROP TRIGGER IF EXISTS change_set_set_contract_id ON governance.change_set;
-DROP TRIGGER IF EXISTS change_review_set_contract_id ON governance.change_review;
+DO $$
+BEGIN
+  IF to_regclass('governance.change_request') IS NOT NULL THEN
+    EXECUTE 'DROP TRIGGER IF EXISTS change_request_prepare ON governance.change_request';
+  END IF;
+  IF to_regclass('governance.change_set') IS NOT NULL THEN
+    EXECUTE 'DROP TRIGGER IF EXISTS change_set_set_contract_id ON governance.change_set';
+  END IF;
+  IF to_regclass('governance.change_review') IS NOT NULL THEN
+    EXECUTE 'DROP TRIGGER IF EXISTS change_review_set_contract_id ON governance.change_review';
+  END IF;
+END $$;
 DROP FUNCTION IF EXISTS governance.rollback_change_set(uuid, text, text);
 DROP FUNCTION IF EXISTS governance.apply_change_request(uuid, jsonb, jsonb, text);
 DROP FUNCTION IF EXISTS governance.review_change_request(uuid, text, text, text);
 DROP FUNCTION IF EXISTS governance.prepare_change_request();
 DROP TABLE IF EXISTS governance.change_review;
-ALTER TABLE governance.change_request
+ALTER TABLE IF EXISTS governance.change_request
   DROP COLUMN IF EXISTS legacy_status,
   DROP COLUMN IF EXISTS reviewed_at,
   DROP COLUMN IF EXISTS review_note,
@@ -77,6 +87,13 @@ DROP TABLE IF EXISTS knowledge.interpretation;
 DROP TABLE IF EXISTS governance.change_set;
 DROP TABLE IF EXISTS governance.change_request;
 DROP TABLE IF EXISTS governance.change_sequence;
+
+-- 013 helper functions only survive while their table does. Drop them after the
+-- tables so a second run leaves no orphan function (strict zero-residue check).
+DROP TRIGGER IF EXISTS change_set_assign_seq ON governance.change_set;
+DROP FUNCTION IF EXISTS governance.assign_change_seq();
+DROP FUNCTION IF EXISTS governance.next_change_seq();
+
 DROP TABLE IF EXISTS source.chapter_version;
 
 ALTER TABLE source.source_version
@@ -104,8 +121,18 @@ ALTER TABLE evidence.evidence
   DROP COLUMN IF EXISTS contract_id;
 
 -- Restore the legacy global uniqueness. This can fail if two documents share
--- identical content; that is a real data conflict, not a migration bug.
-ALTER TABLE source.source_version
-  ADD CONSTRAINT source_version_content_hash_key UNIQUE (content_hash);
+-- identical content; that is a real data conflict, not a migration bug. The
+-- guard makes a second down run idempotent when the constraint already exists.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+     WHERE conrelid = 'source.source_version'::regclass
+       AND conname = 'source_version_content_hash_key'
+  ) THEN
+    ALTER TABLE source.source_version
+      ADD CONSTRAINT source_version_content_hash_key UNIQUE (content_hash);
+  END IF;
+END $$;
 
 COMMIT;

@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 17 对象并逐行校验，本机只读 HTTP API 分页/单对象/变更读取可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
 | 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `fdf5438`（P3 已推送；BL-027g down/重装待提交）；生产/staging 未连接 |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `60b28a9`（BL-027g down/重装已推送；QA 复核后的 down 幂等/函数残留修复待提交）；生产/staging 未连接 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修，019 父链约束/逻辑恢复/PITR/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `fdf5438`（P3 结构扫描，已推送；BL-027g down/重装待提交）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
-| 工作区 | BL-027g down/重装待提交；登记 **347 个受管文件**，磁盘 **354** = 347 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
+| HEAD | `60b28a9`（BL-027g 013–018 down/重装，已推送；QA 修复待提交）；最终 HEAD 以 `git rev-parse --short HEAD` 为准 | `git rev-parse --short HEAD` |
+| 工作区 | QA 修复、down 幂等/函数残留、P3 实体缺口 warning；登记 **348 个受管文件**，磁盘 **355** = 348 + 7 份未登记 TECH-AUDIT 材料（另 `.bak`/本地 `HANDOFF-新Agent完整说明.md` 不计） | `precommit_check.ps1`（2026-12-03 复跑） |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -279,16 +279,16 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2 已修；019 父链、逻辑恢复、物理 PITR、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 17 对象并逐行校验，本机只读 API 与 P3 结构门禁已验证；真实重跑、完整 G-09 独立 QA 未完成 |
-| 最近完成 | **2026-12-03**：BL-027g 013–018 破坏性 down/重装（`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`、`UP_VERIFY_OK`）；P2 只读导出/API 与 P3 结构质量扫描（`P2_EXPORT_OK`、`P2_API_OK`、`P3_QUALITY_OK`，74 tests）；物理 PITR 与 019 down-path；证据 `BL_027G_DOWN_013_018_20261203.md`、`P2_CONTRACT_EXPORT_20261203.md`、`BL_027E_PITR_20261203.md` |
+| 当前阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0 / ADR-010 / 契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离库验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已完成；fresh QA `PASS WITH ISSUES`，F1/F2/F3/F4 已处理；019 父链、逻辑恢复、物理 PITR、019 down-path、013–018 破坏性 down/重装通过；P2 导出 17 对象并逐行校验，本机只读 API 与 P3 结构门禁已验证；真实重跑、完整 G-09 独立 QA 未完成 |
+| 最近完成 | **2026-12-03**：QA 复核后的 down 幂等/函数残留修复（`DOWN_RERUN_OK`、`BL027_DOWN_FULL_OK`）；P3 结构扫描补实体未解析 warning（warnings=4，74 tests）；BL-027g 013–018 down/重装；P2 导出/API；物理 PITR；019 down-path；证据 `BL_027G_DOWN_013_018_20261203.md`、`QA_FINAL_20261203.md`、`P3_QUALITY_SCAN_20261203.md` |
 | ready-set | BL-027 剩余（完整 G-09 独立 QA）；BL-028 剩余（真实重跑/计费/UI/API/审计链）；BL-029 剩余（Assertion/Event/Interpretation/ExtractionRun 导出、鉴权/生产化）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；G-09 完整独立 QA 仍缺；013–018 down 仅空白库验证、不保全数据；staging 凭据（#3/#4）、正式金标准/问题集/阈值（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待用户/外部 |
-| 下一步 | 提交/推送 BL-027g 收尾；继续 BL-029 Assertion 契约映射与 BL-028 可隔离项；保持 6 小时工作记录；不连接生产/staging |
+| 下一步 | 提交/推送本轮 QA/P3/down 修复；继续 BL-029 可隔离项与 BL-028 可验证项；保持 6 小时工作记录；不连接生产/staging |
 
 ### 立即（当前）
-1. 完成 P3 结构扫描的台账、precommit 与提交/推送。
+1. 提交/推送本轮 QA/P3/down 修复，刷新 RELEASE_CHECK 后保持 clean。
 2. BL-029 剩余：Assertion/Event/Interpretation/ExtractionRun 契约映射、鉴权/生产化；P3 精度/实体归并未做；不新增 schema 除非另行批准。
-3. BL-027 剩余：013–018 down（需设计/批准）、G-09 完整 QA；019 down 不等同 013–018 down。
+3. BL-027 剩余：完整 G-09 独立 QA；013–018 down 已完成但仅空白库、不保全数据。
 4. BL-028 剩余：真实重跑/计费/UI/API/审计链仅在隔离库/授权样本上做。
 4. 外部阻塞项保持 `WAITING/BLOCKED`，不伪造完成。
 
@@ -365,3 +365,4 @@
 | 2026-12-03 | **P2 只读契约 API**：新增 `contract_api.py`、6 单测、`P2-02_api.ps1`、文档/证据；`/health`、`/objects` 分页、`/objects/<id>`、`/changes`；`P2_API_OK objects=8 pages=3`；全量 72 tests；仅 loopback/无鉴权；登记 337/344 | 用户 m03771 + m04264；T-151 |
 | 2026-12-03 | **P3 结构质量扫描**：新增 `quality_scan.py`、2 单测、`P3-01_quality.ps1`、文档/证据；`lg_p1_20261203` critical 0、warning 2（77 条 ref-only 无证据断言、1 个 ref-only 版本）；`P3_QUALITY_OK`、全量 74 tests；非精度评测；登记 342/349 | 用户 m03771 + m04264；T-152 |
 | 2026-12-03 | **BL-027g 013–018 破坏性 down/重装**：`migrations/rollback/013_018_down.sql` 按 019→018→…→013 卸载，`BL-027_down_full.ps1` 在空白临时库执行 down/校验/重装/校验；`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`、`UP_VERIFY_OK`；仅空白库、不保全数据；登记 347/354；**数据逆向/逐版本 down/完整 G-09/生产未做** | 用户 m03771 + m04264；T-153 |
+| 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复 + P3 实体 warning**：QA `PASS WITH ISSUES`（报告 `QA_FINAL_20261203.md`）；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器/`ALTER TABLE IF EXISTS`/约束守卫，`DOWN_RERUN_OK`；P3 增 `assertions_subject/object_unresolved`、`duplicate_entity_names`，warnings=4；全量 74 tests、precommit PASS（348/355）；**数据逆向/逐版本 down/完整 G-09/生产未做；本轮待提交** | 用户 m03771 + m04264；T-153/BL-030 |

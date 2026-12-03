@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**347 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 354）
+## 2. 当前实际存在的文件登记（**348 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 355）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -395,18 +395,19 @@
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK objects=8）** | P2/T-151；SHA256 `6C50EF814EB472C6A05D60BA07FAA51EBB842767B2B071F92FF0C81C2C1F140E`（3,075 B / 68 行） |
 | 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含限制）** | P2/T-151；SHA256 `02B870D79E069FA78826F2B9D6CA8CE146F082040085CDD774D5E2DB969A8898`（2,094 B / 47 行） |
 | 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离）** | P2/T-151；SHA256 `D50CCA9D0ABAF132B57C39FFCB0466C91A271529B8916D3B18E387A5B56D80AD`（2,670 B / 50 行） |
-| 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 | `src\loregraph/` | 同 | **已落地（2026-12-03；非精度评测）** | P3/T-152；SHA256 `6D79976B18569EA7D0E682BB5C0EFB71CD23F620695C10D3D5C5BB22BF1CBDCD`（9,391 B / 178 行） |
-| 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests）** | P3/T-152；SHA256 `051887E5094538CAAE4D1F114FE758EA7E8920FF0927F33D1E7FE4627CCF0247`（1,413 B / 43 行） |
-| 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK）** | P3/T-152；SHA256 `1641218CDD4683029632FA3F2D6EFDD35AFDFA193BAFEEE618FD14C69A35B6C1`（1,362 B / 22 行） |
-| 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含边界）** | P3/T-152；SHA256 `F51BCFBCE802CC23B6352FB96A318CFB276728FE75D148CC4B24D812B5EF0B1C`（1,962 B / 38 行） |
-| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅结构检查）** | P3/T-152；SHA256 `87E9DDADC2758E72BB9CEF08D3E787834CED13411A2AFF174085D599DF40BBA2`（3,127 B / 51 行） |
-| 343 | `migrations/rollback/013_018_down.sql` | 013–018 破坏性回滚 | `migrations\rollback/` | 同 | **已落地（2026-12-03；破坏性，不保全数据）** | BL-027g/T-153；SHA256 `3F41B0238CB07CDFB9E3A7073EDD407EBAD92E239F24BE7540D31601112C0937`（4,939 B / 111 行） |
-| 344 | `tests/pg/BL-027_down_full.ps1` | 013–018 down/重装临时库脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；BL027_DOWN_FULL_OK）** | BL-027g/T-153；SHA256 `992D69036DD28086E5A42FC835D3DA55DF878B287E0290FA2CE9708A225E2FF9`（2,190 B / 43 行） |
-| 345 | `tests/pg/BL-027_down_full_verify_down.sql` | down 后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；DOWN_VERIFY_OK）** | BL-027g/T-153；SHA256 `9B6CE732534488069FD41A7A3C0237CBB6D7A052FA9EBCCA8F28F313A8425B2F`（2,839 B / 67 行） |
+| 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 | `src\loregraph/` | 同 | **已落地（2026-12-03；含实体引用/重复实体检查；非精度评测）** | P3/T-152；SHA256 `61F890C36749A649D91542555F5B8829BB82DA59D844CDC5D9A68C3778056886`（10,501 B / 191 行） |
+| 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-03；2 tests，实体告警覆盖）** | P3/T-152；SHA256 `6A520D868F60DFF79792824EF155174DF9EF441CB35DC7E3148A3D528057DB64`（1,686 B / 49 行） |
+| 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |
+| 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含实体缺口边界）** | P3/T-152；SHA256 `B86C115991250D240DD7C7E2D1AB7E6283B048F704EDE08807F04BC452C30A83`（2,823 B / 33 行） |
+| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；含实体引用补强）** | P3/T-152；SHA256 `6161BF22FACB1117E8058120346C21F8BD2C4BE27C294EAD7C963486699EA6F7`（4,450 B / 49 行） |
+| 343 | `migrations/rollback/013_018_down.sql` | 013–018 破坏性回滚 | `migrations\rollback/` | 同 | **已落地（2026-12-03；破坏性，不保全数据；支持重跑）** | BL-027g/T-153；SHA256 `401AE19B3A198BA0FE2AD912C99C4F61096C235F5B780C56B6FEB3CBDF3F0000`（5,943 B / 138 行） |
+| 344 | `tests/pg/BL-027_down_full.ps1` | 013–018 down/重装临时库脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；BL027_DOWN_FULL_OK；支持二次 down）** | BL-027g/T-153；SHA256 `A12957CC8E01B90EA15414D940D6616C23EA4511717F414B02D5909A70AD5CCE`（2,751 B / 50 行） |
+| 345 | `tests/pg/BL-027_down_full_verify_down.sql` | down 后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；DOWN_VERIFY_OK；含函数残留断言）** | BL-027g/T-153；SHA256 `B46E2CEBC4901E589F2327D13B90D6D9FF27E98F2414E60CFBEEF7BCA0E0A815`（3,433 B / 79 行） |
 | 346 | `tests/pg/BL-027_down_full_verify_up.sql` | 重装后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；UP_VERIFY_OK）** | BL-027g/T-153；SHA256 `0D9D805EC5228902A4EE3E34B788DD5A66C1479977A1D13D9B045BCEBECC2F68`（2,024 B / 49 行） |
-| 347 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` | 013–018 down/重装证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅空白隔离库）** | BL-027g/T-153；SHA256 `B712D5207FF0C9CE59F00E2949BAC2DC0D5383518791555E6F335FB6D4F9C24D`（3306 B / 63 行） |
+| 347 | `artifacts/evidence/DB_FIRST/BL_027G_DOWN_013_018_20261203.md` | 013–018 down/重装证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅空白隔离库；含 QA 补强）** | BL-027g/T-153；SHA256 `08A74F2C33F18BBAE2C47983F66A775A971A3E378867865AF868E7A3B9692902`（4,935 B / 76 行） |
+| 348 | `artifacts/evidence/DB_FIRST/QA_FINAL_20261203.md` | 独立 QA 对 60b28a9 的复核报告 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；PASS WITH ISSUES）** | BL-027/T-153；SHA256 `A7072BDB74931291DFE667F7AC14FEEBDB4139195DA3DC4851DE4799D4B4E1A9`（21,160 B / 213 行） |
 
-> 统计时点：2026-12-03。登记 **347**；磁盘 **354** = 登记 347 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **348**；磁盘 **355** = 登记 348 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -521,10 +522,12 @@
 | 2026-12-03 | **BL-027d 父链 DB 约束 + 恢复 checksum 补强**：新增 #320 迁移 019、#321 `P1-02`、#322 证据；#1/#271/#272/#319 更新；三库 `P1_PARENT_GUARD_OK`、`P1_ACCEPTANCE_OK`、63 tests；登记 322、磁盘 329；down/PITR/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-147 |
 
 | 2026-12-03 | **P3 结构质量扫描**：新增 #338 扫描器、#339 单测、#340 隔离脚本、#341 文档、#342 证据；`P3_QUALITY_OK`、critical 0/warning 2（77 孤儿断言/1 ref-only）；登记 342、磁盘 349 | 用户 m03771 + m04264；T-152 |
+| 2026-12-03 | **P3 实体引用补强**：`quality_scan.py` 增断言主语/实体宾语未解析、重复实体名检查；`lg_p1_align` 4/2 未解析、`lg_p1_20261203` 81/40；`P3_QUALITY_OK warnings=4`；#338–#342 哈希/状态更新；登记数不变 | 用户 m03771 + m04264；T-152 |
 | 2026-12-03 | **P2 只读契约 API**：新增 #333 API、#334 单测、#335 隔离脚本、#336 文档、#337 证据；`P2_API_OK objects=8 pages=3 changes=2`；仅 loopback/无鉴权；登记 337、磁盘 344 | 用户 m03771 + m04264；T-151 |
 | 2026-12-03 | **P2 只读契约导出**：新增 #328 导出器、#329 单测、#330 隔离库脚本、#331 操作文档、#332 证据；`P2_EXPORT_OK objects=17`、全量 66 tests；Assertion 未导出；登记 332、磁盘 339 | 用户 m03771 + m04264；T-150 |
 | 2026-12-03 | **BL-027e/f PITR + 019 down-path**：新增 #323 PITR 证据、#324 rollback、#325 down 夹具、#326 down 脚本、#327 证据；#271/#272 更新；PITR 恢复到目标时间仅 `before`；019 down 后跨 Document 可写、重装 guard 恢复；登记 327、磁盘 334；013–018 down/完整 QA 未做；push 待网络 | 用户 m03771 + m04264；T-148/T-149 |
 
 | 2026-12-03 | **BL-027g 013–018 down/重装**：新增 #343–#347（破坏性 down、临时库脚本、down/up 校验、证据）；`BL027_DOWN_FULL_OK`、`DOWN_VERIFY_OK`/`UP_VERIFY_OK`；登记 347、磁盘 354；仅空白隔离库，不保全数据 | 用户 m03771 + m04264；T-153 |
+| 2026-12-03 | **独立 QA 复核 + down 幂等/函数残留修复**：新增 #348 QA 报告；down 增删 `governance.next_change_seq/assign_change_seq`、条件触发器删除、约束守卫；`DOWN_RERUN_OK`；登记 348、磁盘 355 | 用户 m03771 + m04264；T-153 |
 
 *本表随每次结构变更同批更新；未登记的文件不得擅自移动。*

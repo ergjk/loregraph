@@ -49,3 +49,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\pg\P3-01_quality.ps1
 - 状态：`IMPLEMENTED` + `UNIT_TESTED` + `DB_ACCEPTED`（仅结构检查，非精度验收）。
 - 结论：结构门禁可用，并暴露了 ref-only 断言不可归因的真实缺口；该缺口需要 BL-029 的 Assertion 契约绑定（`work_id/contract_id`/实体映射）后才能闭合。
 - 后续：若要作为发布门禁，需用户裁定阈值；精度评测仍需正式金标准/问题集。
+
+## 7. 补强：实体引用与重复实体（2026-12-03 晚）
+
+新增三项 warning：
+- `assertions_subject_unresolved`：断言主语文本在 `knowledge.entity.canonical_name` 中找不到同名实体。
+- `assertions_object_unresolved`：`object_kind='entity'` 的宾语找不到同名实体。
+- `duplicate_entity_names`：同 `type` + 小写 `canonical_name` 的实体多于 1 个。
+
+实测（`lg_p1_align`）：
+```text
+metrics.assertions_subject_unresolved = 4
+metrics.assertions_object_unresolved = 2
+metrics.duplicate_entity_names = 0
+warnings = ["assertion subjects not found in entity table: 4",
+            "assertion entity objects not found in entity table: 2"]
+ok = true, critical = []
+```
+`lg_p1_align` 的 `knowledge.entity` 为空（0 行）；P1 导入当前只写 `knowledge.assertion.subject_ref/object_ref` 文本，不创建实体。故这不是扫描误报，而是 **P1 → 契约 Entity 的未闭合缺口**：后续 BL-029 必须先补实体抽取/归并或显式实体映射，才能导出契约 Assertion 的 `EntityRef`。
+
+`lg_p1_20261203` 复跑：`assertions_subject_unresolved=81`、`assertions_object_unresolved=40`，warnings 由 2 增至 4；`P3_QUALITY_OK assertions=81 orphans=77 warnings=4 strict_exit=1`，exit 0。
+
+单测仍为 2 项（纯函数），全量 74 tests PASS。

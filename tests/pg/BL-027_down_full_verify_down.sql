@@ -25,6 +25,18 @@ BEGIN
   IF to_regclass('contract.v_alignment') IS NOT NULL THEN
     RAISE EXCEPTION 'contract views still exist';
   END IF;
+  IF to_regprocedure('governance.next_change_seq()') IS NOT NULL THEN
+    RAISE EXCEPTION 'governance.next_change_seq() still exists';
+  END IF;
+  IF to_regprocedure('governance.assign_change_seq()') IS NOT NULL THEN
+    RAISE EXCEPTION 'governance.assign_change_seq() still exists';
+  END IF;
+  IF to_regprocedure('source.ensure_parent_same_document()') IS NOT NULL THEN
+    RAISE EXCEPTION 'source.ensure_parent_same_document() still exists';
+  END IF;
+  IF to_regprocedure('evidence.validate_quote()') IS NOT NULL THEN
+    RAISE EXCEPTION 'evidence.validate_quote() still exists';
+  END IF;
 
   IF EXISTS (
     SELECT 1 FROM information_schema.columns

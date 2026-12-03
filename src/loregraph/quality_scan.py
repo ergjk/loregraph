@@ -93,6 +93,13 @@ def _query_metrics() -> str:
            UNION ALL SELECT contract_id FROM governance.change_set WHERE contract_id IS NULL OR contract_id = ''
            UNION ALL SELECT contract_id FROM knowledge.interpretation WHERE contract_id IS NULL OR contract_id = ''
         ) bad) AS missing_contract_ids,
+        (SELECT count(*) FROM knowledge.assertion a WHERE NOT EXISTS
+           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.subject_ref)) AS assertions_subject_unresolved,
+        (SELECT count(*) FROM knowledge.assertion a WHERE a.object_kind = 'entity' AND NOT EXISTS
+           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.object_ref)) AS assertions_object_unresolved,
+        (SELECT count(*) FROM (
+           SELECT type, lower(canonical_name) FROM knowledge.entity
+            GROUP BY type, lower(canonical_name) HAVING count(*) > 1) AS duplicate_entity_names) AS duplicate_entity_names,
         (SELECT count(*) FROM source.version_alignment WHERE status = 'active') AS alignments_active,
         (SELECT count(*) FROM source.version_alignment
           WHERE status = 'active' AND (from_version_id = to_version_id
@@ -142,6 +149,12 @@ def warning_issues(metrics: dict[str, Any]) -> list[str]:
         issues.append(f"evidence without assertion links: {metrics['orphan_evidence']}")
     if metrics.get("versions_ref_only", 0):
         issues.append(f"ref-only versions (no full text): {metrics['versions_ref_only']}")
+    if metrics.get("assertions_subject_unresolved", 0):
+        issues.append(f"assertion subjects not found in entity table: {metrics['assertions_subject_unresolved']}")
+    if metrics.get("assertions_object_unresolved", 0):
+        issues.append(f"assertion entity objects not found in entity table: {metrics['assertions_object_unresolved']}")
+    if metrics.get("duplicate_entity_names", 0):
+        issues.append(f"duplicate entity names: {metrics['duplicate_entity_names']}")
     return issues
 
 
