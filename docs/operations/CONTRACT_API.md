@@ -1,6 +1,6 @@
 # P2 只读契约 API（本地）
 
-`src/loregraph/contract_api.py` 是 P2 的最小只读 HTTP 切片：把 P1 已导入的 Work / Document / SourceVersion / Chapter / Evidence / Alignment / ChangeSet 以契约 v1.0.0 envelope 暴露给本机调用方。它复用 `contract_export.py` 的查询与 `loregraph.contract` 校验，不写库、不新增依赖。
+`src/loregraph/contract_api.py` 是 P2 的最小只读 HTTP 切片：把 P1 已导入的 Work / Document / SourceVersion / Chapter / Span / Evidence / Alignment / ExtractionRun / ChangeRequest / ChangeSet 以契约 v1.0.0 envelope 暴露给本机调用方。它复用 `contract_export.py` 的查询与 `loregraph.contract` 校验，不写库、不新增依赖。
 
 ## 启动
 

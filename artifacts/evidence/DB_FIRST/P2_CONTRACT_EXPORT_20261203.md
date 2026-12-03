@@ -142,3 +142,24 @@ python tests\pg\P2-04_changeset_export.py lg_final_e2e
 ```
 
 范围：只验证 ChangeSet 对象可导出/可校验及清理；`seq` 是全局变更序（含探针消耗），不是业务版本号。同日 P2-01 的 26 对象计数未包含此探针，不改变 P1-03 的并发不变量结论，也不代表 ChangeRequest 已导出（仍为 7 类未导出之一）。
+
+## 11. 补 ChangeRequest 导出（2026-12-03 晚）
+
+`ChangeRequest` 此前列为不导出，理由写的是“target_refs 需已验证契约 ID”。但该对象本身是治理申请记录，`target_refs` 是申请目标原样值（当前 P1 中仍是 legacy assertion 业务 ID，不是 `asr_` 契约 ID），不应因为目标尚未契约化就隐藏整个申请。新增只读查询：
+
+```sql
+SELECT contract_id AS id, target_kind, target_refs, kind, proposed, reason,
+       evidence_ids, submitted_by, status, created_at, reviewed_by, review_note
+FROM governance.change_request
+WHERE contract_id IS NOT NULL
+```
+
+`P2-04` 现在同时断言：导出中恰好 1 条 ChangeRequest，`target_kind='assertion'`，`target_refs=['asr_p2_probe']`。`lg_final_e2e` 实测：
+
+```text
+P2_04_CHANGESET_EXPORT_OK id=chg_dcec5260-6be1-453b-9741-_8cebb27d seq=19 request=crq_77e2a5a2-a0ea-4af7-bdd3-_9e1f2f35
+P2_04_CLEANUP_OK requests=0 changesets=0
+exit 0
+```
+
+当前支持 10 类、未导出 6 类（Collection/Entity/Assertion/Event/Interpretation/ChangeCursor）。`--require-full` 仍因 6 类未导出 exit 3。限制：ChangeRequest 的 `target_refs` 不做契约 ID 校验；这不代表 Assertion 映射完成，也不代表治理审批语义已通过契约测试。

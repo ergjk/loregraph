@@ -66,16 +66,26 @@ COMMIT;
             ok = False
         else:
             changes = []
+            requests = []
             for line in out.read_text(encoding="utf-8").splitlines():
                 env = json.loads(line)
                 if env.get("object_type") == "ChangeSet":
                     changes.append(env)
+                elif env.get("object_type") == "ChangeRequest":
+                    requests.append(env)
             if len(changes) != 1:
                 print(f"P2_04_FAIL changesets={len(changes)}", file=sys.stderr)
                 ok = False
+            elif len(requests) != 1:
+                print(f"P2_04_FAIL change_requests={len(requests)}", file=sys.stderr)
+                ok = False
             else:
                 obj = changes[0]["object"]
-                if obj.get("before") != {"state": "pending"} or obj.get("after") != {"state": "accepted"}:
+                creq = requests[0]["object"]
+                if creq.get("target_kind") != "assertion" or creq.get("target_refs") != ["asr_p2_probe"]:
+                    print(f"P2_04_FAIL change_request target={creq.get('target_kind')}/{creq.get('target_refs')}", file=sys.stderr)
+                    ok = False
+                elif obj.get("before") != {"state": "pending"} or obj.get("after") != {"state": "accepted"}:
                     print(f"P2_04_FAIL before/after={obj.get('before')}/{obj.get('after')}", file=sys.stderr)
                     ok = False
                 elif not isinstance(obj.get("seq"), int) or obj["seq"] <= 0:
@@ -85,7 +95,7 @@ COMMIT;
                     print(f"P2_04_FAIL id={obj.get('id')!r}", file=sys.stderr)
                     ok = False
                 else:
-                    print(f"P2_04_CHANGESET_EXPORT_OK id={obj.get('id')} seq={obj.get('seq')}")
+                    print(f"P2_04_CHANGESET_EXPORT_OK id={obj.get('id')} seq={obj.get('seq')} request={creq.get('id')}")
     finally:
         cleanup_ok, detail = _cleanup(req, chg)
         if not cleanup_ok:

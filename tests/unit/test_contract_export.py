@@ -19,11 +19,13 @@ class ContractExportTests(unittest.TestCase):
         self.assertIn("Span", cov["supported"])
         self.assertIn("Evidence", cov["supported"])
         self.assertIn("ExtractionRun", cov["supported"])
+        self.assertIn("ChangeRequest", cov["supported"])
         self.assertIn("Assertion", cov["unsupported"])
         self.assertIn("Entity", cov["unsupported"])
         self.assertNotIn("Work", cov["unsupported"])
         self.assertNotIn("Span", cov["unsupported"])
         self.assertNotIn("ExtractionRun", cov["unsupported"])
+        self.assertNotIn("ChangeRequest", cov["unsupported"])
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
             "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
@@ -76,6 +78,19 @@ class ContractExportTests(unittest.TestCase):
         }]}
         envelope = build_envelopes(rows)[0]
         self.assertEqual(envelope["object_type"], "ExtractionRun")
+        self.assertEqual(validate_envelopes([envelope]), [])
+
+
+    def test_change_request_is_exported(self):
+        rows = {"ChangeRequest": [{
+            "id": "crq_demo", "target_kind": "assertion",
+            "target_refs": ["asr_demo"], "kind": "correct",
+            "proposed": {"op": "replace_field", "field": "state", "value": "accepted"},
+            "reason": "demo", "evidence_ids": [], "submitted_by": "tester",
+            "status": "open", "created_at": "2026-01-01T00:00:00.000000Z",
+        }]}
+        envelope = build_envelopes(rows)[0]
+        self.assertEqual(envelope["object_type"], "ChangeRequest")
         self.assertEqual(validate_envelopes([envelope]), [])
 
     def test_invalid_envelope_reports_error(self):

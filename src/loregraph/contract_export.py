@@ -189,6 +189,20 @@ def _query_extraction_runs() -> str:
     """
 
 
+def _query_change_requests() -> str:
+    return f"""
+    WITH data AS (
+      SELECT contract_id AS id, target_kind, target_refs, kind, proposed,
+             reason, evidence_ids, submitted_by, status,
+             {_ts_sql('created_at')} AS created_at,
+             reviewed_by, review_note
+      FROM governance.change_request
+      WHERE contract_id IS NOT NULL
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_changesets() -> str:
     return f"""
     WITH data AS (
@@ -213,6 +227,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Evidence", _query_evidence),
     ("Alignment", _query_alignments),
     ("ExtractionRun", _query_extraction_runs),
+    ("ChangeRequest", _query_change_requests),
     ("ChangeSet", _query_changesets),
 )
 
@@ -226,7 +241,6 @@ UNSUPPORTED_TYPES: dict[str, str] = {
     "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
     "Interpretation": "knowledge.interpretation rows are not yet emitted; about_refs/provenance need a reviewed mapping",
-    "ChangeRequest": "governance.change_request rows are not yet emitted; target_refs must be validated contract IDs",
     "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",
 }
 
