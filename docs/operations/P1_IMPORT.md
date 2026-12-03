@@ -10,7 +10,7 @@ python src\loregraph\p1_import.py import `
   --book-json books\mojiaoxueyuan\book.json `
   --text-dir <可选：章节文本目录> `
   --database <隔离库名> `
-  [--parent-version <父版本 contract_id>] `
+  [--parent-version <父版本 contract_id 或 UUID>] `
   [--change-reason <原因>] `
   [--dry-run] [--json]
 ```
@@ -32,7 +32,7 @@ python src\loregraph\p1_import.py import `
 ## 3. 版本语义
 
 - 首次导入：`version_no=1`，`status=active`，无父版本。
-- 使用 `--parent-version`：父版本必须先存在且属于同一 Document；父版本从 `active` 改为
+- 使用 `--parent-version`：可传契约 `ver_...` 或数据库 `version_id` UUID（CLI 会先解析为 contract_id）；父版本必须先存在且属于同一 Document；父版本从 `active` 改为
   `superseded`，新版本 `version_no = max + 1`，`parent_version_id` 指向父版本。
 - 同一 Document 同一 content hash 且同一父版本（或当前 active 版本）再次导入：返回
   `already_imported`，不新增行。

@@ -192,6 +192,7 @@
 | T-166 | **ChangeRequest 契约导出**：`contract_export` 新增只读 CR 查询；`P2-04` 断言真实 CR 导出与 target；支持 10 类/未导出 6 类 | `DONE`（2026-12-03；81 tests；`P2_04_CHANGESET_EXPORT_OK ... request=crq_...`；独立 QA `PASS WITH ISSUES`，F1–F5 已修；仅隔离库） | T-165；BL-029 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` §11；`tests/unit/test_contract_export.py` |
 | T-167 | **全新库 6h 最终回归**：`lg_6h_final` 从零安装 001–019、导入 mini v1/v2、M1–M6/P1-01/02 全部 SQL 验收、导出 25 对象、质量扫描 | `DONE`（2026-12-04；`MIGRATIONS_OK`、2 versions/8 spans/8 valid evidence/4 assertions/1 alignment、8 SQL exit 0、`EXPORT=0`/`QUALITY=0`；仅本机隔离空白库） | T-163；BL-029/BL-030 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` |
 | T-168 | **fresh 6h 独立 QA**：qa-6h 在 `qa_fresh_6h` 独立重建复验 | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/0H/0M/3L；L1–L3 已修；81 tests/precommit/hash PASS） | T-167；BL-029 | `artifacts/evidence/DB_FIRST/QA_FRESH_6H_20261203.md` |
+| T-169 | **`--parent-version` UUID 别名**：接受 contract_id 或 source_version UUID，解析后再走父链/幂等校验 | `DONE`（2026-12-04；`lg_6h_final` UUID 解析 → `already_imported`，14 项 P1 单测；全量 84） | T-143；BL-028 | `src/loregraph/p1_import.py` / `tests/unit/test_p1_import.py` |
 
 ## 3. 新任务登记格式
 

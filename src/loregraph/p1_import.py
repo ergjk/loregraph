@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -223,6 +224,28 @@ def _query_json(args, sql: str):
         return json.loads(raw.splitlines()[-1])
     except json.JSONDecodeError as exc:
         raise P1Error("unexpected query output: %s" % exc)
+
+
+UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+
+
+def _resolve_parent_contract(args, value: str | None) -> str | None:
+    """Accept either a contract ID or a source_version UUID for --parent-version.
+
+    The CLI/documentation use contract IDs, but UUIDs are the natural value
+    returned by the database and by ``psql``. Resolve UUIDs once, before
+    preflight, so both forms have identical semantics.
+    """
+    if not value or not UUID_RE.match(value):
+        return value
+    row = _query_json(
+        args,
+        "SELECT json_build_object('contract_id', contract_id) AS row "
+        "FROM source.source_version WHERE version_id = %s::uuid;" % _sql_lit(value),
+    )
+    if not row or not row.get("contract_id"):
+        raise P1Error("parent version not found: %s" % value)
+    return row["contract_id"]
 
 
 def _assert_parent_document(state: dict, parent: dict) -> None:
@@ -475,6 +498,7 @@ def run_import(args) -> dict:
     }
     plan = build_plan(book, Path(args.text_dir) if args.text_dir else None,
                       args.allow_missing_quotes)
+    args.parent_version = _resolve_parent_contract(args, args.parent_version)
     state, status = _preflight(args, book, plan, args.parent_version)
     if status == "already_imported":
         active = state.get("active") or {}

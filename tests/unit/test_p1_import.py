@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src", "loregraph"))
@@ -110,6 +111,27 @@ class TestP1Import(unittest.TestCase):
         state = {"novel": {"contract_id": "wrk_x"}, "doc": {"document_id": "doc-a"}}
         parent = {"document_id": "doc-a", "contract_id": "ver_a"}
         p1_import._assert_parent_document(state, parent)
+
+    def test_resolve_parent_uuid(self):
+        args = SimpleNamespace()
+        with mock.patch.object(p1_import, "_query_json", return_value={"contract_id": "ver_x"}):
+            got = p1_import._resolve_parent_contract(
+                args, "11111111-2222-3333-4444-555555555555")
+        self.assertEqual(got, "ver_x")
+
+    def test_resolve_parent_contract_passthrough(self):
+        args = SimpleNamespace()
+        with mock.patch.object(p1_import, "_query_json") as query:
+            got = p1_import._resolve_parent_contract(args, "ver_x")
+        self.assertEqual(got, "ver_x")
+        query.assert_not_called()
+
+    def test_resolve_parent_uuid_missing(self):
+        args = SimpleNamespace()
+        with mock.patch.object(p1_import, "_query_json", return_value=None):
+            with self.assertRaises(p1_import.P1Error):
+                p1_import._resolve_parent_contract(
+                    args, "11111111-2222-3333-4444-555555555555")
 
 
 if __name__ == "__main__":
