@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0/P1/P2/P3 已完成**：N1 v0.4.0、ADR-010、契约 v1.0.0 FROZEN；M1–M6/013–018 已实现并在本机隔离 PostgreSQL 验证；P1 v1→v2/幂等/证据/纠错/自动章级对齐/序号并发探针已验；P1-03 并发 review/apply 冲突修复后三次通过；fresh QA `PASS WITH ISSUES`，F1/F2 已修；独立 QA 复核 `FAIL`（`QA_RELEASE_20261203.md`），F1–F5 已修复、待重审；019 父 Document DB 约束、逻辑备份/恢复、物理 PITR（仅 toy 单表 marker）、019 down-path 通过；013–018 破坏性 down/重装已在空白隔离库验证；P2 导出 26 对象（含 Span/ExtractionRun）并逐行校验，覆盖清单显式列出 7 类未导出对象，本机只读 HTTP API 分页/单对象/变更读取/`/coverage`/未导出类型 501 可用；P3 结构质量扫描已验证；Assertion 未导出；完整 G-09 独立 QA 与生产/staging 未做 |
 | 任务 ID | T-140（决策/基线/契约冻结）、T-141（M1/013）、T-142（M2–M6/014–018）、T-143（P1 导入切片）、T-144（自动对齐/并发探针）、T-145（独立 QA 复核）、T-146（逻辑恢复演练）、T-147（019 父链 DB 约束）、T-148（物理 PITR）、T-149（019 down-path）、T-150（P2 只读导出）、T-151（本机只读 API）、T-152（P3 结构质量扫描）、T-153（013–018 破坏性 down/重装）、T-154（P2 导出覆盖清单）、T-155（API 覆盖端点/501）、T-156（P1-03 并发评审/应用冲突）、T-157（FILE_MAP 哈希校准）、T-158（隔离恢复 runbook）、T-159（独立 QA FAIL 修复）、T-160（P2 API 并发 smoke）、T-161（P2 Span 独立导出）；此前 T-134…T-139 已完成/被覆盖；历史 N1–N9/N10/T-078/T-119…T-133 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `f04c5b5`（P2 Span 导出；push 待网络重试）；生产/staging 未连接 |
+| Harness 工程轨道 | 历史记录保留；当前工作目录 `D:\loregraph-next`；HEAD `5aa021c`（P2 ExtractionRun 导出；已推送）；生产/staging 未连接 |
 | 状态 | N1 出口验收历史 PASS；N4–N9 收口；2026-11-30 方向调整为 DB-first 长文本知识库 + AI 接口；2026-12-02 决策/基线/契约/M1–M6 已落笔；2026-12-03 P1 导入切片已验，QA F1/F2 已修；独立 QA 复核 FAIL（P1-03 假通过/哈希 2 行/precommit 弄脏/runbook PITR 过强），F1–F5 已修待重审；019 父链约束/逻辑恢复/PITR（toy 单表）/019 down 通过，P2 只读导出/API、P3 结构门禁、013–018 破坏性 down/重装已验，P2 覆盖清单与 P1-03 并发评审/应用冲突测试已补；**真实重跑、完整 G-09 独立 QA、Assertion 契约导出未完成** |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,7 +33,7 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `f04c5b5`（P2 Span 导出提交；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准）；`origin/main` 仍 `1fcd1c5`（push 待网络重试） | `git rev-parse --short HEAD` |
+| HEAD | 内容提交 `5aa021c`（P2 ExtractionRun 导出）已推送；本状态文件自身的收尾提交会使 HEAD 再前进一格，最终以 `git rev-parse --short HEAD` 为准；网络已恢复 | `git rev-parse --short HEAD` |
 | 工作区 | clean；登记 **358 个受管文件**，磁盘 **365**（含两轮 QA 报告） | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
@@ -376,4 +376,4 @@
 | 2026-12-03 | **QA2 报告/I-1/I-2 提交**：`b7473d3`（5 files，+270/−14）：QA2 报告 #357、FILE_MAP #1/#354 大小/哈希、README §7、TASKS T-159；登记 357/364；**push 仍待网络重试** | 用户 m03771 + m06322；T-159 |
 | 2026-12-03 | **FILE_MAP 哈希基线校准**：新增 `scripts/harness/check_file_hashes.py`（`--check/--update`）与 3 单测；审计 279 行，修复 50 行陈旧 SHA256，校准后 0 不一致/0 缺失；仅哈希一致性，不校大小/行数/语义；登记 353/360；提交 `4eeb92c` 已推送 | 用户 m03771 + m06322；T-157/BL-031 |
 | 2026-12-03 | **本机隔离恢复 runbook**：新增 `docs/operations/RECOVERY_RUNBOOK.md`，汇总已验逻辑恢复、物理 PITR、019 down 与 013–018 down；明确不适用生产、RPO/RTO/跨机未建立；登记 354/361 | 用户 m03771 + m06322；T-158/BL-032 |
-| 2026-12-03 | **P2 ExtractionRun 导出**：`contract.v_extraction_run` → 契约 ExtractionRun（version_id 为 SourceVersion 契约 ID）；P2-01 临时建/清运行记录；支持 9 类/26 对象，未导出 8→7 类；`P2_EXPORT_OK objects=26`、6 项导出单测、80 tests；TASKS T-162；登记仍 358/365；提交待推送 | 用户 m03771 + m06322；T-162 |
+| 2026-12-03 | **P2 ExtractionRun 导出**：`contract.v_extraction_run` → 契约 ExtractionRun（version_id 为 SourceVersion 契约 ID）；P2-01 临时建/清运行记录；支持 9 类/26 对象，未导出 8→7 类；`P2_EXPORT_OK objects=26`、6 项导出单测、80 tests；TASKS T-162；登记仍 358/365；提交 `5aa021c` 已推送 | 用户 m03771 + m06322；T-162 |
