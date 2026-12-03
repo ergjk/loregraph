@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**365 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 372）
+## 2. 当前实际存在的文件登记（**366 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 373）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `CA8D76C5B8FA590F92C74DE4DC4DF8B7DA9F0AA3249564705FAB13327BDBF689`（66,800 B / 398 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `253586984C8367D132AF38E614163E660579EC5FDCAC8C18A3AAC70ABEEE3949`（66,988 B / 403 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -423,8 +423,9 @@
 | 363 | `artifacts/evidence/DB_FIRST/FRESH_6H_FINAL_20261203.md` | 6h 最终全新库回归：001–019/P1 v1-v2/8 SQL/导出/质量 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；VERIFIED，仅隔离空白库）** | T-167；SHA256 `0A1F323FE04AB816672509ED03CAB36E43DD2EEECC74769EF964ADA76A125CA5`（3,200 B / 71 行） |
 | 364 | `artifacts/evidence/DB_FIRST/QA_FRESH_6H_20261203.md` | fresh 6h 独立 QA（HEAD 96d9d2c）：PASS WITH ISSUES，0C/0H/0M/3L | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；L1–L3 已修）** | T-168/BL-029；SHA256 `5867B101C86D91E5CC19E6FABAAB4A67C5648EDA98025506C8D387890930BB5D`（17,133 B / 304 行） |
 | 365 | `artifacts/evidence/DB_FIRST/QA_UUID_20261203.md` | UUID 父版本独立 QA（HEAD 77af573）：PASS WITH ISSUES 0C/0H/2M/4L | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；M/L 已修）** | T-170/BL-028；SHA256 `34DB3C26F8FBFB8299905ADAD83200A86A0DCF7BD5481F93024EE47A40621235`（21,636 B / 320 行） |
+| 366 | `docs/operations/SESSION_6H_20261203.md` | 6h 会话报告：P1/P2/P3/恢复/QA/限制/恢复入口 | `docs\operations/` | 同 | **已落地（2026-12-04；如实标注未满 6h）** | T-171；SHA256 `6090771BD3D29146E58D526BDFF6216C99B15ECA452C77B6861C535DEAC9F6D2`（4,660 B / 81 行） |
 
-> 统计时点：2026-12-03。登记 **365**；磁盘 **372** = 登记 365 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **366**；磁盘 **373** = 登记 366 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
