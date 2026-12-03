@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,7 @@ COMMIT;
         return 1
     req, _rev, chg = ids
     out = Path(tempfile.mkdtemp(prefix="p2-04-")) / "export.jsonl"
+    ok = True
     try:
         exp = subprocess.run(
             [sys.executable, str(ROOT / "src" / "loregraph" / "contract_export.py"), "export",
@@ -61,36 +63,61 @@ COMMIT;
         )
         if exp.returncode != 0:
             print(f"P2_04_FAIL export: {exp.stderr.strip()}", file=sys.stderr)
-            return 1
-        changes = []
-        for line in out.read_text(encoding="utf-8").splitlines():
-            env = json.loads(line)
-            if env.get("object_type") == "ChangeSet":
-                changes.append(env)
-        if len(changes) != 1:
-            print(f"P2_04_FAIL changesets={len(changes)}", file=sys.stderr)
-            return 1
-        obj = changes[0]["object"]
-        if obj.get("before") != {"state": "pending"} or obj.get("after") != {"state": "accepted"}:
-            print(f"P2_04_FAIL before/after={obj.get('before')}/{obj.get('after')}", file=sys.stderr)
-            return 1
-        print(f"P2_04_CHANGESET_EXPORT_OK id={obj.get('id')} seq={obj.get('seq')}")
-        return 0
+            ok = False
+        else:
+            changes = []
+            for line in out.read_text(encoding="utf-8").splitlines():
+                env = json.loads(line)
+                if env.get("object_type") == "ChangeSet":
+                    changes.append(env)
+            if len(changes) != 1:
+                print(f"P2_04_FAIL changesets={len(changes)}", file=sys.stderr)
+                ok = False
+            else:
+                obj = changes[0]["object"]
+                if obj.get("before") != {"state": "pending"} or obj.get("after") != {"state": "accepted"}:
+                    print(f"P2_04_FAIL before/after={obj.get('before')}/{obj.get('after')}", file=sys.stderr)
+                    ok = False
+                elif not isinstance(obj.get("seq"), int) or obj["seq"] <= 0:
+                    print(f"P2_04_FAIL seq={obj.get('seq')!r}", file=sys.stderr)
+                    ok = False
+                elif not re.fullmatch(r"chg_[A-Za-z0-9_-]{24}_[0-9a-f]{8}", str(obj.get("id"))):
+                    print(f"P2_04_FAIL id={obj.get('id')!r}", file=sys.stderr)
+                    ok = False
+                else:
+                    print(f"P2_04_CHANGESET_EXPORT_OK id={obj.get('id')} seq={obj.get('seq')}")
     finally:
-        cleanup = f"""SELECT governance.rollback_change_set('{chg}', 'p2-cleanup', 'probe') AS rb;
-DELETE FROM governance.change_set WHERE request_id = '{req}';
-DELETE FROM governance.change_review WHERE request_id = '{req}';
-DELETE FROM governance.change_request WHERE request_id = '{req}';
-"""
-        try:
-            run_psql(cleanup)
-        except Exception as exc:  # cleanup failure is reported, not hidden
-            print(f"P2_04_WARN cleanup: {exc}", file=sys.stderr)
+        cleanup_ok, detail = _cleanup(req, chg)
+        if not cleanup_ok:
+            print(f"P2_04_FAIL cleanup: {detail}", file=sys.stderr)
+            ok = False
+        else:
+            print("P2_04_CLEANUP_OK requests=0 changesets=0")
         try:
             out.unlink()
             out.parent.rmdir()
         except OSError:
             pass
+    return 0 if ok else 1
+
+
+def _cleanup(req: str, chg: str) -> tuple[bool, str]:
+    cleanup = f"""SELECT governance.rollback_change_set('{chg}', 'p2-cleanup', 'probe') AS rb;
+DELETE FROM governance.change_set WHERE request_id = '{req}';
+DELETE FROM governance.change_review WHERE request_id = '{req}';
+DELETE FROM governance.change_request WHERE request_id = '{req}';
+"""
+    try:
+        run_psql(cleanup)
+        counts = run_psql(
+            "SELECT (SELECT count(*) FROM governance.change_request WHERE request_id = '%s'), "
+            "(SELECT count(*) FROM governance.change_set WHERE request_id = '%s');" % (req, req)
+        )
+    except Exception as exc:
+        return False, str(exc)
+    if counts != "0|0":
+        return False, f"residual rows {counts!r}"
+    return True, "ok"
 
 
 if __name__ == "__main__":

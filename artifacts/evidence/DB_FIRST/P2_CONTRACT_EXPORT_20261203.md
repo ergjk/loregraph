@@ -130,13 +130,15 @@ exit 0
 
 ## 10. 补 ChangeSet 导出（2026-12-03 晚）
 
-此前的 `P2-01` 导出 ChangeSet 类型但计数为 0，未验证真实 CR→review→apply 后的对象。新增 `tests/pg/P2-04_changeset_export.py`：在隔离库创建一个 `correct` CR，经 `review_change_request`/`apply_change_request` 形成真实 ChangeSet，调用正常 JSONL 导出器，断言 ChangeSet 的 `before/after` 与 `seq`，随后 `rollback_change_set` 并删除探针行（校验清理后 request/change_set 计数均为 0）。
+此前的 `P2-01` 导出 ChangeSet 类型但计数为 0，未验证真实 CR→review→apply 后的对象。新增 `tests/pg/P2-04_changeset_export.py`：在隔离库创建一个 `correct` CR，经 `review_change_request`/`apply_change_request` 形成真实 ChangeSet，调用正常 JSONL 导出器，断言：恰好 1 个 ChangeSet；`before`/`after` 精确匹配；`seq` 为大于 0 的整数；`id` 匹配 `^chg_[A-Za-z0-9_-]{24}_[0-9a-f]{8}$`。随后 `rollback_change_set`、删除探针行，并在测试内查询断言 `change_request`/`change_set` 均为 0；任一清理失败或残留行都会使测试 exit 1。
 
 ```text
 python tests\pg\P2-04_changeset_export.py lg_final_e2e
-# P2_04_CHANGESET_EXPORT_OK id=chg_5d430ebe-96aa-4bc2-82ad-_1f5c615f seq=5
+# P2_04_CHANGESET_EXPORT_OK id=chg_7fd3d09a-2d34-4391-a65c-_78e80dd5 seq=15
+# P2_04_CLEANUP_OK requests=0 changesets=0
 # exit 0
-# 复跑：P2_04_CHANGESET_EXPORT_OK id=chg_18c97a92-23d8-4dd4-8532-_8a3ca983 seq=7，exit 0
+# 复跑：P2_04_CHANGESET_EXPORT_OK id=chg_29b1584c-e63e-4410-a0fe-_457e5e5a seq=17
+#       P2_04_CLEANUP_OK requests=0 changesets=0；exit 0
 ```
 
-范围：只验证 ChangeSet 对象可导出/可校验及清理；同日 P2-01 的 26 对象计数未包含此探针，不改变 P1-03 的并发不变量结论，也不代表 ChangeRequest 已导出（仍为 7 类未导出之一）。
+范围：只验证 ChangeSet 对象可导出/可校验及清理；`seq` 是全局变更序（含探针消耗），不是业务版本号。同日 P2-01 的 26 对象计数未包含此探针，不改变 P1-03 的并发不变量结论，也不代表 ChangeRequest 已导出（仍为 7 类未导出之一）。
