@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hmac
 import json
 import sys
 import threading
@@ -176,7 +177,7 @@ class ContractHandler(BaseHTTPRequestHandler):
         if not token:
             return True
         header = self.headers.get("Authorization", "")
-        return header == f"Bearer {token}"
+        return hmac.compare_digest(header, f"Bearer {token}")
 
     def do_GET(self) -> None:  # noqa: N802 (BaseHTTPRequestHandler API)
         parsed = urlparse(self.path)
@@ -366,12 +367,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db-port", type=int, default=55432)
     parser.add_argument("--user", default="loregraph")
     parser.add_argument("--database", default="postgres")
-    parser.add_argument("--token", default=None, help="optional bearer token; /health stays public")
+    token_group = parser.add_mutually_exclusive_group()
+    token_group.add_argument("--token", default=None, help="optional bearer token; /health stays public")
+    token_group.add_argument("--token-file", default=None, help="read bearer token from a UTF-8 file (first line)")
     args = parser.parse_args(argv)
+    token = args.token
+    if args.token_file:
+        try:
+            token = Path(args.token_file).read_text(encoding="utf-8").splitlines()[0].strip()
+        except (OSError, IndexError) as exc:
+            parser.error(f"cannot read token file: {exc}")
+        if not token:
+            parser.error("token file is empty")
     serve(
         host=args.host, port=args.port, psql=args.psql,
         db_host=args.db_host, db_port=args.db_port,
-        user=args.user, database=args.database, token=args.token,
+        user=args.user, database=args.database, token=token,
     )
     return 0
 

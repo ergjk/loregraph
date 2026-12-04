@@ -384,3 +384,4 @@
 | T-200 | **P2/P3 整体回归**：P2-01…P2-07 + P3-01 + 99 tests 全通过 | `DONE`（2026-12-04；8 脚本 exit 0） | T-199；BL-029/030 | `FULL_REGRESSION_20261204.md` | 不重跑 schema SQL；无 QA |
 | T-201 | **API `/metrics`**：进程内请求计数（状态/路径/uptime），重启清零 | `DONE`（2026-12-04；P2_API_OK） | T-199；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §12 | 无持久化/无 Prometheus |
 | T-202 | **psql 查询超时**：30s，`TimeoutExpired`→`ExportError`/API 503 | `DONE`（2026-12-04；单测） | T-201；BL-029 | `contract_export.py`；`test_contract_export.py`；P2 证据 §13 | 仅超时保护，非重试/熔断 |
+| T-203 | **API 鉴权加固**：`--token-file` 首行读取（与 `--token` 互斥）、`hmac.compare_digest` | `DONE`（2026-12-04；P2_API_AUTH_OK） | T-198；BL-029 | `contract_api.py`；`P2-07_api_auth.ps1`；P2 证据 §14 | 无 TLS/无 token 轮换 |

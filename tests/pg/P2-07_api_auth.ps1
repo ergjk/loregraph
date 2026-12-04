@@ -3,6 +3,8 @@ $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $repo
 $python = (Get-Command python).Source
 $log = Join-Path $env:TEMP 'loregraph-api-auth.log'
+$tokenFile = Join-Path $env:TEMP 'loregraph-api-auth.token'
+Set-Content -Path $tokenFile -Value 'test-token' -Encoding ascii
 $proc = $null
 function Status([string]$Path, [string]$Token = '') {
     $params = @{ Uri = "http://127.0.0.1:8794$Path"; TimeoutSec = 10; UseBasicParsing = $true }
@@ -10,7 +12,7 @@ function Status([string]$Path, [string]$Token = '') {
     try { Invoke-WebRequest @params | Out-Null; return 200 } catch { return [int]$_.Exception.Response.StatusCode }
 }
 try {
-    $proc = Start-Process -FilePath $python -ArgumentList 'src\loregraph\contract_api.py','--database','lg_p1_align','--port','8794','--token','test-token' `
+    $proc = Start-Process -FilePath $python -ArgumentList 'src\loregraph\contract_api.py','--database','lg_p1_align','--port','8794','--token-file',$tokenFile `
         -PassThru -RedirectStandardError $log -RedirectStandardOutput ($log + '.out')
     for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep -Milliseconds 300
@@ -23,4 +25,5 @@ try {
     'P2_API_AUTH_OK'
 } finally {
     if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+    Remove-Item $tokenFile -Force -ErrorAction SilentlyContinue
 }
