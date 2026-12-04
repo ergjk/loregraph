@@ -28,6 +28,11 @@ try {
   & $psql -h $HostName -p $Port -U $User -d $Database -v ON_ERROR_STOP=1 -f (Join-Path $root 'migrations\rollback\019_parent_document_guard_down.sql')
   if ($LASTEXITCODE -ne 0) { throw "down script failed: $LASTEXITCODE" }
 
+  # Re-running down on an already-rolled-back database must remain a no-op.
+  & $psql -h $HostName -p $Port -U $User -d $Database -v ON_ERROR_STOP=1 -f (Join-Path $root 'migrations\rollback\019_parent_document_guard_down.sql')
+  if ($LASTEXITCODE -ne 0) { throw "second 019 down failed (not idempotent): $LASTEXITCODE" }
+  Write-Output 'DOWN_RERUN_OK'
+
   & $psql -h $HostName -p $Port -U $User -d $Database -v ON_ERROR_STOP=1 -f (Join-Path $root 'tests\pg\P1-02_down.sql')
   if ($LASTEXITCODE -ne 0) { throw "down fixture failed: $LASTEXITCODE" }
 

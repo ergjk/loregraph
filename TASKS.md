@@ -207,6 +207,8 @@
 | T-181 | **质量阈值门禁**：`quality_scan.py` 增加 `gate_status` 与 `--max-warnings`；单测覆盖 strict/上限边界 | `DONE`（2026-12-04；3 tests；92 tests；`lg_p1_align` max1=exit1/max2=exit0） | T-152；BL-030 | `src/loregraph/quality_scan.py`；`tests/unit/test_quality_scan.py`；`artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` §8 | 阈值行为可重复；正式阈值/精度仍待用户裁定 |
 | T-182 | **Assertion 导出 readiness 诊断**：`contract_export readiness` 统计可安全映射条数，不合成 ID、不写库 | `DONE`（2026-12-04；`lg_p1_align` 4/0、样书 81/0 exportable；8 tests；全量 94） | T-166；BL-029 | `src/loregraph/contract_export.py`；`tests/unit/test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §12 | `readiness` 可重复；Assertion 仍不导出 |
 | T-183 | **质量扫描实体缺口显式化**：metrics 增加 entities_total/entity_aliases_total；实体表为空时新增 warning | `DONE`（2026-12-04；4 tests；全量 95；`P3_QUALITY_OK warnings=5`） | T-181；BL-030 | `src/loregraph/quality_scan.py`；`tests/unit/test_quality_scan.py`；`P3_QUALITY_SCAN_20261203.md` §9 | 告警可重复；不创建实体 |
+| T-184 | **API Assertion readiness 端点**：`GET /readiness` 暴露 exportable/blocked/reasons | `DONE`（2026-12-04；`P2_API_OK`；total=4/exportable=0） | T-182；BL-029 | `src/loregraph/contract_api.py`；`tests/pg/P2-02_api.ps1`；`P2_API_20261203.md` §8 | 端点只读；不导出 Assertion |
+| T-185 | **down 幂等补测**：019 down 二次执行 + 013–018 整体 down 二次执行 | `DONE`（2026-12-04；`DOWN_RERUN_OK`；`P1_PARENT_GUARD_DOWN_PATH_OK`） | T-149；BL-026 | `tests/pg/BL-027_down.ps1`；`BL_027F_DOWN_20261203.md` §4 | 不声称每个迁移单独 down |
 
 ## 3. 新任务登记格式
 

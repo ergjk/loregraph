@@ -19,6 +19,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/` | 端点列表 |
 | GET | `/health` | 数据库、契约版本、`read_only=true` |
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
+| GET | `/readiness` | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
 | GET | `/objects?type=Work&limit=50&cursor=...` | 稳定排序的分页对象；`type` 可选，`limit` 1–200；未导出的 type 返回 501 |
 | GET | `/objects/<id>` | 按稳定 ID 取单个 envelope；未知 404 |
 | GET | `/changes?since=0&limit=50` | 复用 `contract.read_changes` 的提交可见变更页 |
@@ -45,6 +46,6 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 
 - 仅本机、无鉴权/限流/TLS；不是公网服务。
 - 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
-- Assertion / Event / Interpretation 未导出；Assertion 缺 `contract_id/work_id`；请求这些 type 返回 501 并附原因，`/coverage` 列出完整清单（当前 6 类未导出）。Span / ExtractionRun / ChangeRequest 自本次起可导出。
+- Assertion / Event / Interpretation 未导出；Assertion 缺 `contract_id/work_id`；请求这些 type 返回 501 并附原因，`/coverage` 列出完整清单（当前 6 类未导出），`/readiness` 给出 Assertion 的 exportable/blocked 诊断。Span / ExtractionRun / ChangeRequest 自本次起可导出。
 - 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。
 - 不连接生产/staging；不构成生产接口验收。

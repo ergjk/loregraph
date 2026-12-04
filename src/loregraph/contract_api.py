@@ -34,6 +34,7 @@ from loregraph.contract_export import (
     ExportError,
     UNSUPPORTED_TYPES,
     _psql_json,
+    assertion_readiness,
     coverage,
     export,
     validate_envelopes,
@@ -143,6 +144,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._health()
             elif parsed.path == "/coverage":
                 self._coverage()
+            elif parsed.path == "/readiness":
+                self._readiness()
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -153,7 +156,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/readiness", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -186,6 +189,10 @@ class ContractHandler(BaseHTTPRequestHandler):
 
     def _coverage(self) -> None:
         self._send(200, {"ok": True, **coverage()})
+
+    def _readiness(self) -> None:
+        report = assertion_readiness(**self.db_config)
+        self._send(200, {"ok": True, **report})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]
