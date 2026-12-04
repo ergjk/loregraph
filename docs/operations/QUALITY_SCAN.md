@@ -43,3 +43,5 @@ python src\loregraph\quality_scan.py --database lg_p1_20261203 --strict
 - `orphan_assertions` 的根因是 `knowledge.assertion` 尚无 `work_id/contract_id`，且 ref-only 导入没有 span/evidence；在 BL-029 补齐前，这部分断言无法进入契约导出。
 - 实体引用检查只做名称匹配，不做别名/类型/跨作品消歧；`knowledge.entity` 当前未由 P1 导入填充，因此“未解析”是**真实缺口**而非误报。补齐实体抽取/归并后再把该项作为发布门禁。
 - 输出是快照，不作为发布门禁阈值；阈值需用户裁定。
+
+- 2026-12-04：新增 `accepted_assertions_without_valid_evidence` critical 检查（accepted 断言缺 valid 证据即失败）。

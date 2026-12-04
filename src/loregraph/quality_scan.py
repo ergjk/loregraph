@@ -80,6 +80,10 @@ def _query_metrics() -> str:
         (SELECT count(DISTINCT assertion_id) FROM knowledge.evidence_assertion_link) AS assertions_linked,
         (SELECT count(*) FROM knowledge.assertion a WHERE NOT EXISTS
            (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS orphan_assertions,
+        (SELECT count(*) FROM knowledge.assertion a WHERE a.state = 'accepted' AND NOT EXISTS
+           (SELECT 1 FROM knowledge.evidence_assertion_link l
+              JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+             WHERE l.assertion_id = a.assertion_id AND e.validation_status = 'valid')) AS accepted_assertions_without_valid_evidence,
         (SELECT count(*) FROM evidence.evidence e WHERE NOT EXISTS
            (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.evidence_id = e.evidence_id)) AS orphan_evidence,
         (SELECT count(*) FROM source.document d WHERE
@@ -140,6 +144,8 @@ def critical_issues(metrics: dict[str, Any]) -> list[str]:
         issues.append(f"invalid evidence: {metrics['evidence_invalid']}")
     if metrics.get("alignments_invalid", 0):
         issues.append(f"invalid active alignments: {metrics['alignments_invalid']}")
+    if metrics.get("accepted_assertions_without_valid_evidence", 0):
+        issues.append(f"accepted assertions without valid evidence: {metrics['accepted_assertions_without_valid_evidence']}")
     return issues
 
 

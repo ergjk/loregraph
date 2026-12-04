@@ -16,6 +16,7 @@ class QualityScanTests(unittest.TestCase):
             "missing_contract_ids": 0,
             "evidence_invalid": 0,
             "alignments_invalid": 0,
+            "accepted_assertions_without_valid_evidence": 0,
             "orphan_assertions": 0,
             "orphan_evidence": 0,
             "versions_ref_only": 0,
@@ -32,6 +33,7 @@ class QualityScanTests(unittest.TestCase):
             "missing_contract_ids": 2,
             "evidence_invalid": 3,
             "alignments_invalid": 4,
+            "accepted_assertions_without_valid_evidence": 1,
             "orphan_assertions": 5,
             "orphan_evidence": 6,
             "versions_ref_only": 7,
@@ -39,9 +41,10 @@ class QualityScanTests(unittest.TestCase):
             "assertions_object_unresolved": 9,
             "duplicate_entity_names": 10,
         }
-        self.assertEqual(len(critical_issues(metrics)), 4)
+        self.assertEqual(len(critical_issues(metrics)), 5)
         self.assertEqual(len(warning_issues(metrics)), 6)
         self.assertIn("duplicate active versions: 1", critical_issues(metrics)[0])
+        self.assertIn("accepted assertions without valid evidence: 1", critical_issues(metrics)[-1])
         self.assertIn("assertions without evidence links: 5", warning_issues(metrics)[0])
 
     def test_empty_entity_table_is_warning(self) -> None:

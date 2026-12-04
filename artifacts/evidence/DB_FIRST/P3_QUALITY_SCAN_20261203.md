@@ -93,3 +93,9 @@ ok = true, critical = []
 - `lg_p1_align`：warnings 3（4/2 未解析 + 实体表为空）。
 - 该告警只说明结构缺口，不改变断言/实体数据；实体归并仍待 BL-030。
 
+## 10. accepted 断言必须绑定有效证据（2026-12-04）
+
+- 新增 metric `accepted_assertions_without_valid_evidence` 与 critical 检查：`state='accepted'` 但无 `validation_status='valid'` 的证据链即 critical。
+- 探针：临时插入 `quality_probe` accepted 断言后扫描，得到 `critical=["accepted assertions without valid evidence: 1"]`、`ok=false`、exit 1；清理后恢复。
+- 未改 schema；与契约“accepted 必须有有效证据”一致。
+
