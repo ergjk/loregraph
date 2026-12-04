@@ -150,6 +150,19 @@ class Metrics:
             }
 
 
+_METRIC_PATHS = {
+    "/", "/health", "/coverage", "/readiness", "/schema", "/quality",
+    "/metrics", "/review/entities", "/review/assertions", "/objects", "/changes",
+}
+
+
+def metric_path(path: str) -> str:
+    """Bound metrics cardinality for per-object detail routes."""
+    if path.startswith("/objects/") and path.count("/") == 2 and len(path) > len("/objects/"):
+        return "/objects/:id"
+    return path if path in _METRIC_PATHS else "/other"
+
+
 class ContractHandler(BaseHTTPRequestHandler):
     server_version = "LoreGraphContract/1.0"
     db_config: dict[str, Any] = {}
@@ -161,7 +174,7 @@ class ContractHandler(BaseHTTPRequestHandler):
     def _send(self, status: int, payload: dict[str, Any]) -> None:
         metrics = getattr(self.server, "metrics", None)
         if metrics is not None:
-            metrics.record(urlparse(self.path).path, status)
+            metrics.record(metric_path(urlparse(self.path).path), status)
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")

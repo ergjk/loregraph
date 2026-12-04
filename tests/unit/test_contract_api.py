@@ -14,6 +14,7 @@ from loregraph.contract_api import (  # noqa: E402
     decode_cursor,
     encode_cursor,
     find_object,
+    metric_path,
     page_objects,
     read_token_file,
 )
@@ -114,6 +115,11 @@ class TokenFileTests(unittest.TestCase):
             contract_api.main(["--token", "令牌", "--database", "x"])
         self.assertEqual(ctx.exception.code, 2)
         self.assertIn("ASCII", err.getvalue())
+    def test_metric_path_bounds_object_details(self):
+        self.assertEqual(metric_path("/objects/evd_1"), "/objects/:id")
+        self.assertEqual(metric_path("/objects/evd_1/extra"), "/other")
+        self.assertEqual(metric_path("/quality"), "/quality")
+        self.assertEqual(metric_path("/nope"), "/other")
 
 if __name__ == "__main__":
     unittest.main()

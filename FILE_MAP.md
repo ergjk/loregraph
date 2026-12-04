@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/114 tests/394 登记）** | DB-first P0–P3 + API；SHA256 `5C3FA3FB527DAF04C21CACAFFABAE9BC4B17DD6BAC7079A74E62C932E0FF95F4`（67,475 B / 422 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/115 tests/394 登记）** | DB-first P0–P3 + API；SHA256 `F373FC6DB7D67011EA3B899CBC8D05A1C283E44046D7B2C3D6E8224437E1D5CF`（67,498 B / 422 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -390,11 +390,11 @@
 | 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本（26 对象） | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=26）** | P2/T-150/T-161/T-162；SHA256 `09B8FF555FF6A6B7F95E4CB39C1746EFEDDC4CAFFB7243F2BD491507D188FC4C`（2,991 B / 57 行） |
 | 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明（10 类/26 对象；6 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖清单/限制）** | P2/T-150/T-154/T-162；SHA256 `F403F6941D9B8687402BC3986FF108A5B3D7623F270632DD5628C231F5340F7A`（4,783 B / 73 行） |
 | 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154/T-162；SHA256 `46C48691B928DF81B7A7469886B400C889B4E70C549D86E3AC0E17B46920D2AF`（12,651 B / 209 行） |
-| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `98FA0CA3E8699DC1BFD5A5D50FFD321C6C07CD95A715AEA7100353857CEE339E`（17,367 B / 426 行） |
-| 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `E093244E641F42A27372C30E2237031CE4BA69D6D827D7634D949B582EBF011B`（4,341 B / 119 行） |
-| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `65169B11526ABEE396FADE9221614BBF9A980DA21677A089295B0D1B3BAEE05E`（7,066 B / 116 行） |
-| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（11 类/5 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `4D612835036A4D6139D4BEFABC1DAFD6630D7138968B06B00D3FCBA42F317303`（4,404 B / 75 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `0525C6D35EE79B531C7312F0E1F91E06A6A9470794DA06B9DBEACDF5B970E638`（10,628 B / 194 行） |
+| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `56ACEA1057B7D950F46734681B5F976D3CE2EE18B153321DBDBC5EDDB9375F1E`（17,850 B / 439 行） |
+| 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `969C10597C3718090F4CD1A4CB03D172D6A3EBC206E4175DE9116CC45C6A6A99`（4,681 B / 125 行） |
+| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `24BE874F526288B2FF07708C672D8206A322004071575124DC9EF80521F00CD7`（7,166 B / 117 行） |
+| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（11 类/5 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `96046DDAC534A44BF274CE5B131896747113900D85666CF08FBF982600EC4717`（4,477 B / 75 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `B534B626DB04AA3D24A14D424F70B6D40B6FEBF33E75E7E506ADCD6439A42E24`（10,897 B / 199 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `DBA82E638DFF7D618E05C6E28E3C9BF50668EB88B88EC077425B47348A74D437`（12,739 B / 220 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `C75287F27C760888AE0A2E8E08C5A600EE2FA0F98A42949CD070B479B2DB0923`（2,931 B / 71 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `45B30F99F2ED1784DF5930106809DA13A6DF5DED510D24A8B135096928A8A861`（1,683 B / 24 行） |

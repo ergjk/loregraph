@@ -103,6 +103,7 @@ try {
     if ($metrics.requests_total -lt 5) { throw "metrics requests_total too low: $($metrics.requests_total)" }
     if (-not $metrics.by_status.'200') { throw "metrics missing 200 status" }
     if (-not $metrics.by_path.'/health') { throw "metrics missing /health path" }
+if (-not $metrics.by_path.'/objects/:id') { throw "metrics should normalize object detail paths" }
 
     Write-Output ("P2_API_OK objects=8 pages=3 changes=2 contract={0}" -f $health.contract_version)
     exit 0

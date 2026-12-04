@@ -400,3 +400,4 @@
 | T-216 | **跨 type 重名质量告警**：新增 `cross_type_duplicate_entity_names`，绑定按名称匹配时同名不同 type 可产生歧义；P2-09 断言 metric=1 + warning | `DONE`（2026-12-05） | T-215 | `QUALITY_SCAN.md`；`P3_QUALITY_SCAN_20261203.md` | 仅静态/隔离；不改变绑定决策 |
 | T-217 | **全套 P2/P3 回归**：P2-01…P2-09 + P3-01 共 10 个脚本全部 exit 0；P2-08/09 临时实体清理 | `DONE`（2026-12-05） | T-213/T-215 | `FULL_REGRESSION_20261204.md` §2026-12-05 | 113 tests；仅隔离库 |
 | T-218 | **非 ASCII token 拒绝**：启动时校验 token 为 ASCII，避免 compare_digest TypeError 造成“配置成功但永远 401” | `DONE`（2026-12-05） | T-214 | `tests/unit/test_contract_api.py` | 114 tests |
+| T-219 | **metrics 路径基数收敛**：`/objects/<id>`→`/objects/:id`，未知路径→`/other`；P2-02 断言 | `DONE`（2026-12-05） | T-201 | `tests/unit/test_contract_api.py`、`P2-02_api.ps1` | 115 tests |
