@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**384 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 391）
+## 2. 当前实际存在的文件登记（**385 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 392）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `656AAFD39A0FF60C8F5C5EE8B6AFFC8BA29EBB3A374496C3B109878A4965B160`（65,327 B / 409 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `EF54B4355D763560CCDC7E03294DE6536E152C569643DAA37996399A38F066EF`（65,519 B / 410 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -444,8 +444,9 @@
 | 382 | `artifacts/evidence/DB_FIRST/ENTITY_REVIEW_20261204.md` | 实体复核队列证据（4 入队/4 主语/2 宾语） | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `5DA2256B6801B1A9ADC021CD3647D809035FCF9DE9D15EBE3094B82DCB6A5E81`（1,297 B / 30 行） |
 | 383 | `artifacts/evidence/DB_FIRST/QA_API_20261204.md` | 独立 QA：API/导出增量复核（PASS WITH ISSUES；Entity 未导出、死单测、计数/文档问题） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-196；SHA256 `DE21CAEB8C7C073AC17905707F4CEB8F9586B9838A5CEB9AE6C5B78E2490C912`（16,316 B / 153 行） |
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `493F96430BE7D14117585B23EDEA2B1F7E788CC3E0C4011A81743FC1D6C943AA`（1,421 B / 26 行） |
+| 385 | `artifacts/evidence/DB_FIRST/FULL_REGRESSION_20261204.md` | P2/P3 只读面整体回归证据（8 脚本） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-200；SHA256 `22940CAED3778C4F4085787A0F8768A175C29FED427694BBF592FD7D8C3A80C5`（1,539 B / 28 行） |
 
-> 统计时点：2026-12-04。登记 **384**；磁盘 **391** = 登记 384 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-04。登记 **385**；磁盘 **392** = 登记 385 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -592,3 +593,5 @@
 | 2026-12-04 | **API/导出独立 QA + 修复**：新增 #383 QA_API 报告（PASS WITH ISSUES）；修死单测 `test_filter_envelopes_by_type`（移入类内并导入）、CONTRACT_API 11/5、PROJECT_STATE 99 tests/383/390、FILE_MAP 表头/尾统计；登记 383、磁盘 390 | 用户 m09353；T-196 |
 
 | 2026-12-04 | **API 可选 Bearer 鉴权**：新增 #384 P2-07 脚本；`--token` 启用，`/health` 公开，其余端点 401/200；仍 loopback/无限流/TLS；登记 384、磁盘 391 | 用户 m09353；T-198 |
+
+| 2026-12-04 | **P2/P3 整体回归**：新增 #385 证据；P2-01…P2-07 + P3-01 全部 exit 0；单元 99；未重跑 M1–M6/P1 SQL、无 QA；登记 385、磁盘 392 | 用户 m09353；T-200 |
