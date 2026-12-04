@@ -1,6 +1,7 @@
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 SRC = pathlib.Path(__file__).resolve().parents[2] / "src"
@@ -12,6 +13,7 @@ from loregraph.contract_api import (  # noqa: E402
     encode_cursor,
     find_object,
     page_objects,
+    read_token_file,
 )
 
 
@@ -75,6 +77,24 @@ class PageTests(unittest.TestCase):
         self.assertEqual(find_object(self.rows, "evd_b")["object_type"], "Evidence")
         self.assertIsNone(find_object(self.rows, "nope"))
 
+
+class TokenFileTests(unittest.TestCase):
+    def test_reads_first_nonempty_line(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "token.txt"
+            path.write_text("secret-token\nignored\n", encoding="utf-8")
+            self.assertEqual(read_token_file(path), "secret-token")
+
+    def test_empty_file_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "token.txt"
+            path.write_text("\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_token_file(path)
+
+    def test_missing_file_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            read_token_file(pathlib.Path(tempfile.gettempdir()) / "no-such-loregraph-token")
 
 if __name__ == "__main__":
     unittest.main()

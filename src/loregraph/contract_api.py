@@ -336,6 +336,17 @@ class ContractHandler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True, "contract_version": CONTRACT_VERSION, **payload})
 
 
+def read_token_file(path: str | Path) -> str:
+    """Read the first line of a token file; empty/missing is an error."""
+    try:
+        token = Path(path).read_text(encoding="utf-8").splitlines()[0].strip()
+    except (OSError, IndexError) as exc:
+        raise ValueError(f"cannot read token file: {exc}") from exc
+    if not token:
+        raise ValueError("token file is empty")
+    return token
+
+
 def serve(
     *, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT,
     psql: str = "psql", db_host: str = "127.0.0.1", db_port: int = 55432,
@@ -374,11 +385,9 @@ def main(argv: list[str] | None = None) -> int:
     token = args.token
     if args.token_file:
         try:
-            token = Path(args.token_file).read_text(encoding="utf-8").splitlines()[0].strip()
-        except (OSError, IndexError) as exc:
-            parser.error(f"cannot read token file: {exc}")
-        if not token:
-            parser.error("token file is empty")
+            token = read_token_file(args.token_file)
+        except ValueError as exc:
+            parser.error(str(exc))
     serve(
         host=args.host, port=args.port, psql=args.psql,
         db_host=args.db_host, db_port=args.db_port,
