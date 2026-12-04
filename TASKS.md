@@ -378,3 +378,4 @@
 > - 台账现状：本表**无 T-054 条目**（历史最高 T-053；本次新增 T-055/T-056）；
 > - 可证产物：`docs/operations/SESSION_PHASES.md`、`scripts/harness/budget_warn.ps1`、`ENGINEERING_RULES.md:131`、本文件 §4.4/§4.7 记录 CONSULT-02 口径；
 | T-196 | **API/导出 QA 修复**：死单测移入类内、Entity 口径澄清、计数/文档统一 | `DONE`（2026-12-04；99 tests；QA_API 报告 #383） | T-195；BL-029 | QA_API_20261204.md；test_contract_export.py；CONTRACT_API.md | 不实现 Entity 导出 |
+| T-197 | **API 未知 type 400**：未知对象类型从 200 空页改为 400；已知未导出保持 501 | `DONE`（2026-12-04；P2_API_OK） | T-195；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §10.3 | 不改变 supported/unsupported 清单 |

@@ -40,7 +40,7 @@ try {
     if ($coverage.supported -notcontains 'Interpretation') { throw "Interpretation must be supported" }
     if ((Get-Status '/objects?type=Interpretation') -ne 200) { throw "Interpretation endpoint must be 200" }
     if ((Get-Status '/objects?type=Assertion') -ne 501) { throw "supported type Assertion must be 501" }
-    if ((Get-Status '/objects?type=NoSuchType') -ne 200) { throw "unknown type should page empty (200)" }
+    if ((Get-Status '/objects?type=NoSuchType') -ne 400) { throw "unknown type must be 400" }
 
     $schema = Get-Json '/schema'
     if (-not $schema.'$defs'.Envelope -or -not $schema.'$defs'.Assertion) { throw "schema endpoint mismatch" }

@@ -243,6 +243,9 @@ class ContractHandler(BaseHTTPRequestHandler):
         object_type = (query.get("type") or [None])[0]
         if object_type == "":
             object_type = None
+        known = set(coverage()["supported"]) | set(UNSUPPORTED_TYPES)
+        if object_type is not None and object_type not in known:
+            raise ValueError(f"unknown object type: {object_type}")
         if object_type in UNSUPPORTED_TYPES:
             self._error(
                 501,
