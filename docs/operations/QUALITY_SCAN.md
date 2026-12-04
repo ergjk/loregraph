@@ -10,7 +10,9 @@ python src\loregraph\quality_scan.py --database lg_p1_20261203 --json
 python src\loregraph\quality_scan.py --database lg_p1_20261203 --strict
 ```
 
-参数：`--psql/--host/--port/--user/--database`；`--out` 写文件；`--strict` 让 warning 也返回 1。
+参数：`--psql/--host/--port/--user/--database`；`--out` 写文件；`--strict` 让 warning 也返回 1；`--max-warnings N` 在 warning 数超过 N 时返回 1（`N=0` 等价于拒绝任何 warning）。退出规则：有 critical → 1；`--strict` 且有 warning → 1；`len(warnings) > max-warnings` → 1；否则 0。
+
+阈值仍只用于**本地质量门禁**，不代表产品/发布验收标准；正式阈值需用户批准。
 
 ## 检查项
 

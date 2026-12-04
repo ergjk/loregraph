@@ -6,7 +6,7 @@ SRC = pathlib.Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.quality_scan import critical_issues, warning_issues  # noqa: E402
+from loregraph.quality_scan import critical_issues, gate_status, warning_issues  # noqa: E402
 
 
 class QualityScanTests(unittest.TestCase):
@@ -43,6 +43,17 @@ class QualityScanTests(unittest.TestCase):
         self.assertEqual(len(warning_issues(metrics)), 6)
         self.assertIn("duplicate active versions: 1", critical_issues(metrics)[0])
         self.assertIn("assertions without evidence links: 5", warning_issues(metrics)[0])
+
+    def test_gate_status(self) -> None:
+        clean = {"critical": [], "warnings": []}
+        warn = {"critical": [], "warnings": ["w1", "w2"]}
+        crit = {"critical": ["c1"], "warnings": []}
+        self.assertEqual(gate_status(clean), 0)
+        self.assertEqual(gate_status(warn), 0)
+        self.assertEqual(gate_status(warn, strict=True), 1)
+        self.assertEqual(gate_status(warn, max_warnings=1), 1)
+        self.assertEqual(gate_status(warn, max_warnings=2), 0)
+        self.assertEqual(gate_status(crit, max_warnings=99), 1)
 
 
 if __name__ == "__main__":

@@ -76,3 +76,12 @@ ok = true, critical = []
 `lg_p1_20261203` 复跑：`assertions_subject_unresolved=81`、`assertions_object_unresolved=40`，warnings 由 2 增至 4；`P3_QUALITY_OK assertions=81 orphans=77 warnings=4 strict_exit=1`，exit 0。
 
 单测仍为 2 项（纯函数），全量 74 tests PASS。
+
+## 8. 质量阈值门禁（2026-12-04 补强）
+
+- `quality_scan.py` 增加纯函数 `gate_status(report, *, strict=False, max_warnings=None)`：有 critical → 1；`--strict` 且有 warning → 1；warning 数超过 `--max-warnings` → 1；否则 0。
+- `tests/unit/test_quality_scan.py` 增加 `test_gate_status`（干净/有 warning/strict/上限边界），该文件 3 tests。
+- 实测 `lg_p1_align`：实际 warnings=2（4 个主语、2 个实体宾语未解析）；`--max-warnings 1` → exit 1，`--max-warnings 2`/`3` → exit 0。命令使用 `--out`（UTF-8）而非 PowerShell `>`（会写 UTF-16）。
+- 限制：该阈值不是产品发布标准；未接 CI，未覆盖 warning 分类权重，未改变 DB 数据。
+
+结论：质量扫描从“报告”增加为可选本地门禁；`critical=0` 前提下可按 warning 数拦截。

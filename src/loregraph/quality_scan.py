@@ -158,6 +158,18 @@ def warning_issues(metrics: dict[str, Any]) -> list[str]:
     return issues
 
 
+def gate_status(report: dict, *, strict: bool = False, max_warnings: int | None = None) -> int:
+    """Return 0 (pass) or 1 (gate failure); pure, no DB access."""
+    if report.get("critical"):
+        return 1
+    warnings = report.get("warnings") or []
+    if strict and warnings:
+        return 1
+    if max_warnings is not None and len(warnings) > max_warnings:
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--psql", default="psql")
@@ -167,6 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--database", default="postgres")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
+    parser.add_argument("--max-warnings", type=int, default=None,
+                        help="exit 1 when warnings exceed this count")
     parser.add_argument("--json", action="store_true", help="compact JSON on stdout")
     args = parser.parse_args(argv)
     try:
@@ -182,9 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text + "\n", encoding="utf-8")
-    if report["critical"] or (args.strict and report["warnings"]):
-        return 1
-    return 0
+    return gate_status(report, strict=args.strict, max_warnings=args.max_warnings)
 
 
 if __name__ == "__main__":
