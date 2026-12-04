@@ -79,7 +79,7 @@ class PageTests(unittest.TestCase):
 
 
 class TokenFileTests(unittest.TestCase):
-    def test_reads_first_nonempty_line(self) -> None:
+    def test_reads_first_line(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "token.txt"
             path.write_text("secret-token\nignored\n", encoding="utf-8")

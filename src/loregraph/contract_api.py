@@ -180,7 +180,10 @@ class ContractHandler(BaseHTTPRequestHandler):
         if not token:
             return True
         header = self.headers.get("Authorization", "")
-        return hmac.compare_digest(header, f"Bearer {token}")
+        try:
+            return hmac.compare_digest(header, f"Bearer {token}")
+        except (TypeError, UnicodeEncodeError):
+            return False
 
     def do_GET(self) -> None:  # noqa: N802 (BaseHTTPRequestHandler API)
         parsed = urlparse(self.path)
@@ -345,8 +348,8 @@ class ContractHandler(BaseHTTPRequestHandler):
     def _changes(self, query: dict[str, list[str]]) -> None:
         since = int((query.get("since") or ["0"])[0])
         limit = int((query.get("limit") or [str(DEFAULT_LIMIT)])[0])
-        if since < 0 or limit < 1 or limit > 1000:
-            raise ValueError("since must be >= 0 and limit must be 1..1000")
+        if since < 0 or since > 2**63 - 1 or limit < 1 or limit > 1000:
+            raise ValueError("since must be 0..2^63-1 and limit must be 1..1000")
         rows = _psql_json(
             **self.db_config,
             sql=f"SELECT jsonb_build_array(contract.read_changes({since}, {limit})) AS x",

@@ -24,6 +24,8 @@ try {
     if ((Status '/coverage') -ne 401) { throw "coverage without token must be 401" }
     if ((Status '/coverage' 'wrong') -ne 401) { throw "coverage with bad token must be 401" }
     if ((Status '/coverage' 'test-token') -ne 200) { throw "coverage with token must be 200" }
+    $nonAscii = & curl.exe -s -o NUL -w "%{http_code}" -H "Authorization: Bearer 中文" http://127.0.0.1:8794/coverage
+    if ($nonAscii -ne '401') { throw "non-ascii token must be 401, got $nonAscii" }
     'P2_API_AUTH_OK'
 } finally {
     if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }

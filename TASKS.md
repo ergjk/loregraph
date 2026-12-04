@@ -393,3 +393,4 @@
 | T-209 | **FILE_MAP 未哈希行可见性**：`check_file_hashes` 报告 `unhashed`，`--require-all` 严格失败；测试 5 项 | `DONE`（2026-12-04） | T-157；BL-031 | `scripts/harness/check_file_hashes.py` | 默认行为兼容；当前 71 行未哈希 |
 | T-210 | **冷克隆 110 tests/导出复验**：干净 clone 跑 110 tests、25 对象导出、JSONL 校验 0 错误 | `DONE`（2026-12-05） | T-209；BL-029 | `COLD_CLONE_110_20261205.md` | 只读；临时 clone 已删除 |
 | T-211 | **API `/health` 暴露 `token_required`**：不泄露 token，仅标识是否启用鉴权；P2-02/P2-07 断言 | `DONE`（2026-12-05） | T-198；BL-029 | `contract_api.py` | 110 tests；P2_API_OK/P2_API_AUTH_OK |
+| T-212 | **QA_API_BINDING 修复**：`/changes` 超大 since→400；非 ASCII token→401；空 literal/event 宾语 reasons；`work_ids` 映射契约 `wrk_`；`read_token_file` 测试名更正 | `DONE`（2026-12-05） | T-211；BL-029/BL-030 | `QA_API_BINDING_20261204.md` | 112 tests；P2-02/P2-07 通过 |

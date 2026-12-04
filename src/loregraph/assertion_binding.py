@@ -28,12 +28,14 @@ _SQL = """
 WITH ev AS (
   SELECT eal.assertion_id,
          count(DISTINCT ev.evidence_id) AS evidence_count,
-         array_agg(DISTINCT d.work_id) FILTER (WHERE d.work_id IS NOT NULL) AS work_ids
+         array_agg(DISTINCT d.work_id) FILTER (WHERE d.work_id IS NOT NULL) AS work_ids_internal,
+         array_agg(DISTINCT n.contract_id) FILTER (WHERE n.contract_id IS NOT NULL) AS work_ids
   FROM knowledge.evidence_assertion_link eal
   JOIN evidence.evidence ev ON ev.evidence_id = eal.evidence_id
   JOIN source.span spn ON spn.span_id = ev.span_id
   JOIN source.source_version sv ON sv.version_id = spn.version_id
   JOIN source.document d ON d.document_id = sv.document_id
+  LEFT JOIN source.novel n ON n.novel_id = d.work_id
   GROUP BY eal.assertion_id
 ),
 subj AS (
@@ -65,6 +67,7 @@ SELECT a.assertion_id,
        a.state, a.subject_ref, a.object_kind, a.object_ref,
        coalesce(ev.evidence_count, 0) AS evidence_count,
        coalesce(ev.work_ids, ARRAY[]::text[]) AS work_ids,
+       coalesce(ev.work_ids_internal, ARRAY[]::text[]) AS work_ids_internal,
        coalesce(subj.n, 0) AS subject_matches,
        coalesce(obj.n, 0) AS object_matches
 FROM knowledge.assertion a
@@ -96,13 +99,20 @@ def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
         subject_ok = False
         reasons.append("subject_missing")
     kind = row.get("object_kind")
-    if kind == "literal":
+    literal = str(row.get("object_ref") or "").strip()
+    if kind == "literal" and literal:
         object_ok = True
+    elif kind == "literal":
+        object_ok = False
+        reasons.append("object_missing")
     elif kind == "entity" and object_n == 1:
         object_ok = True
     elif kind == "entity" and object_n > 1:
         object_ok = False
         reasons.append("object_ambiguous")
+    elif kind == "event":
+        object_ok = False
+        reasons.append("object_event_unsupported")
     else:
         object_ok = False
         reasons.append("object_missing")
@@ -151,7 +161,7 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
         else:
             counts["subject_missing"] += 1
         kind = row.get("object_kind")
-        if kind == "literal":
+        if kind == "literal" and str(row.get("object_ref") or "").strip():
             counts["object_literal"] += 1
         elif kind == "entity" and object_n == 1:
             counts["object_resolved"] += 1

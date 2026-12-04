@@ -44,6 +44,17 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(out["counts"]["object_ambiguous"], 1)
         self.assertIn("multiple_works", out["blockers"])
 
+    def test_empty_literal_is_blocked(self) -> None:
+        out = analyze([row(object_ref="   ")])
+        self.assertEqual(out["counts"]["object_missing"], 1)
+        self.assertEqual(out["counts"]["fully_bound"], 0)
+        self.assertIn("object_missing", out["blockers"])
+
+    def test_event_object_reason_is_specific(self) -> None:
+        out = analyze([row(object_kind="event", object_ref='{"x":1}')])
+        self.assertEqual(out["counts"]["object_missing"], 1)
+        self.assertIn("object_event_unsupported", out["blockers"])
+
     def test_no_evidence(self) -> None:
         out = analyze([row(evidence_count=0, work_ids=[])])
         self.assertEqual(out["counts"]["no_work"], 1)

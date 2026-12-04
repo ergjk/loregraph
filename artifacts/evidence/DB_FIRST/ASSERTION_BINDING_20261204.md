@@ -60,3 +60,8 @@ python -m unittest discover -s tests\unit            -> Ran 107 tests / OK / exi
 - `GET /review/assertions?limit=N` 返回 blocked rows + reasons；P2-02 断言 `total=4`、`queued>=1`、limit 生效。
 - 单测 6 项（新增 details 2 项）；全量 109 tests。
 
+### 2026-12-05 QA 修复
+
+- `work_ids` 改为从 `source.novel.contract_id` 映射的 `wrk_`；内部 ID 另存 `work_ids_internal`。
+- 空/空白 literal 宾语、`object_kind='event'` 不再误算 literal/object_missing；event 返回 `object_event_unsupported`。
+- 8 项单测通过；`lg_p1_align` 仍 4 blocked（subject_missing 4、object_missing 2）。
