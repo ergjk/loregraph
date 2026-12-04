@@ -218,7 +218,7 @@
 | T-192 | **API `/quality` 端点**：只读结构质量扫描 | `DONE`（2026-12-04；P2-02 通过） | T-184/T-190；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9 | 只诊断不修数据 |
 | T-193 | **API `/quality` 阈值参数**：`max_warnings`/`strict` 返回 `gate_ok`/`gate_exit` | `DONE`（2026-12-04；P2-02 通过） | T-192；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9.1 | 参数非法 400；只读 |
 | T-194 | **Assertion 实体复核队列**：只读列出未解析主语/实体宾语，不创建实体/不导出 | `DONE`（2026-12-04；lg_p1_align 4 入队/4 主语/2 宾语；2 tests） | T-192；BL-030 | `entity_review.py`；`test_entity_review.py`；`ENTITY_REVIEW.md`；证据 | 精确匹配仅；不修数据 |
-| T-195 | **API `/review/entities` 端点**：只读实体复核队列 | `DONE`（2026-12-04；total/queued/limit 通过） | T-194；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §10 | 不创建实体/不导出 Assertion |
+| T-195 | **API `/review/entities` 端点 + coverage 清单断言**：只读实体复核队列；P2-02 断言 11 支持/5 未导出 | `DONE`（2026-12-04；total/queued/limit + 清单通过） | T-194；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §10 | 不创建实体/不导出 Assertion |
 
 ## 3. 新任务登记格式
 

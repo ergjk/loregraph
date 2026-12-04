@@ -30,6 +30,10 @@ try {
 
     $coverage = Get-Json '/coverage'
     if (-not $coverage.supported -or -not $coverage.unsupported) { throw "coverage manifest missing" }
+    $expectedSupported = @('Work','Document','SourceVersion','Chapter','Span','Evidence','Alignment','Interpretation','ExtractionRun','ChangeRequest','ChangeSet') | Sort-Object
+    $expectedUnsupported = @('Collection','Entity','Assertion','Event','ChangeCursor') | Sort-Object
+    if (Compare-Object ($coverage.supported | Sort-Object) $expectedSupported) { throw "supported list mismatch" }
+    if (Compare-Object ($coverage.unsupported.PSObject.Properties.Name | Sort-Object) $expectedUnsupported) { throw "unsupported list mismatch" }
     if (-not $coverage.unsupported.Assertion) { throw "Assertion must be declared unsupported" }
     if ($coverage.supported -notcontains 'ChangeRequest') { throw "ChangeRequest must be supported" }
     if ((Get-Status '/objects?type=ChangeRequest') -ne 200) { throw "ChangeRequest endpoint must be 200" }
