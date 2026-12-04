@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0/P1/P2/P3 已完成 + BL-025 校验器加固**：N1 v0.4.0/ADR-010/契约 v1.0.0 FROZEN；M1–M6/013–018、P1 导入/版本/证据/纠错/对齐、P2 导出/API、P3 质量扫描、019 父链、逻辑恢复/PITR/019 down、013–018 down 均在本机隔离库或临时空白库验证；P2 导出 10 类/26 对象（含临时 ExtractionRun/ChangeRequest），6 类未导出；P1-03 并发 review/apply 冲突测试与独立 QA 多轮复核；BL-025 已补 Schema 元检查/Unicode 码点/DB 哈希一致（契约 24 tests、全量 87）；**未做真实模型重跑、完整 G-09、Assertion/Event/Interpretation 导出、生产/staging** |
 | 任务 ID | T-140…T-178（T-140…T-177 已完成；T-178 BL-025 DONE）；当前重点 T-178/BL-025、BL-027/028/029 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `baf1d68`（本状态提交会使 HEAD 前进一格，最终以 `git rev-parse` 为准）；工作区 clean；登记 377/384；origin 已同步至 `a62f9c4`，本地 3 个提交待推送（GitHub 连接失败）；生产/staging 未连接 |
+| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `c39cc54`（本状态提交会使 HEAD 前进一格，最终以 `git rev-parse` 为准）；工作区 clean；登记 377/384；origin 已同步至 `c39cc54`；生产/staging 未连接 |
 | 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA 多轮；2026-12-04 BL-025 校验器加固（Schema 元检查/Unicode/DB parity）完成；**89 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -33,7 +33,7 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `baf1d68`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
+| HEAD | `c39cc54`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
 | 工作区 | dirty（BL-025 内容/证据/台账）；登记 **377 个受管文件**，磁盘 **384**；origin 已同步至 `540a580`，BL-025 待提交 | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
@@ -280,10 +280,10 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0–P3 + BL-025 校验器加固**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；BL-025 完成 Schema 元检查/Unicode/DB parity；质量阈值门禁 + Assertion readiness + 实体缺口告警；95 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
-| 最近完成 | **2026-12-04**：质量阈值门禁（`gate_status`/`--max-warnings`，3 tests；全量 95 tests；`lg_p1_align` max1→1/max2→0）；BL-025/BL-024/P2 确定性已完成；此前 6h P1/P2/P3/恢复/QA 已收口 |
+| 最近完成 | **2026-12-04**：质量扫描实体缺口显式告警（entities_total/entity_aliases_total；实体表为空 warning；4 tests；全量 95）；此前 Assertion readiness、质量门禁、BL-025/BL-024/P2 确定性、6h P1/P2/P3/恢复/QA 已收口 |
 | ready-set | 提交 Assertion readiness；BL-029 剩余（Assertion/Event/Interpretation 导出、鉴权/生产化）；BL-027 剩余（完整 G-09）；BL-028 剩余（真实重跑/UI/API/审计）；BL-030 正式阈值/精度；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
-| 下一步 | 完成 Assertion readiness 哈希/precommit/提交；继续 BL-030 实体归并设计或 BL-029 剩余；不连接生产/staging；HEAD/提交数一律实测 |
+| 下一步 | 收尾实体告警状态提交；继续 BL-030 实体归并设计或 BL-029 剩余；不连接生产/staging；HEAD/提交数一律实测 |
 
 ### 立即（当前）
 1. Assertion readiness 已实现未提交：先 `check_file_hashes --update`、precommit、commit/push；契约/全量测试 26/94。
