@@ -19,6 +19,8 @@ try {
         try { if ((Status '/health') -eq 200) { break } } catch { }
     }
     if ((Status '/health') -ne 200) { throw "health should be public" }
+    $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8794/health' -TimeoutSec 10
+    if (-not $health.token_required) { throw 'health token_required should be true with --token-file' }
     if ((Status '/coverage') -ne 401) { throw "coverage without token must be 401" }
     if ((Status '/coverage' 'wrong') -ne 401) { throw "coverage with bad token must be 401" }
     if ((Status '/coverage' 'test-token') -ne 200) { throw "coverage with token must be 200" }

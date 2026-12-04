@@ -392,3 +392,4 @@
 | T-208 | **Assertion/Entity 绑定方案**：迁移 020 草案（实体/断言列、唯一回填、导出/验收/风险） | `DONE`（2026-12-04；DESIGN ONLY，未执行） | T-206；BL-033 | `ASSERTION_ENTITY_BINDING_PLAN.md` | 需用户批准 AP-07 新批次后才可实施 |
 | T-209 | **FILE_MAP 未哈希行可见性**：`check_file_hashes` 报告 `unhashed`，`--require-all` 严格失败；测试 5 项 | `DONE`（2026-12-04） | T-157；BL-031 | `scripts/harness/check_file_hashes.py` | 默认行为兼容；当前 71 行未哈希 |
 | T-210 | **冷克隆 110 tests/导出复验**：干净 clone 跑 110 tests、25 对象导出、JSONL 校验 0 错误 | `DONE`（2026-12-05） | T-209；BL-029 | `COLD_CLONE_110_20261205.md` | 只读；临时 clone 已删除 |
+| T-211 | **API `/health` 暴露 `token_required`**：不泄露 token，仅标识是否启用鉴权；P2-02/P2-07 断言 | `DONE`（2026-12-05） | T-198；BL-029 | `contract_api.py` | 110 tests；P2_API_OK/P2_API_AUTH_OK |

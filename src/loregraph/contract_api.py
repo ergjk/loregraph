@@ -245,6 +245,7 @@ class ContractHandler(BaseHTTPRequestHandler):
             "database": row.get("db"),
             "schema_version": row.get("schema_version"),
             "read_only": True,
+            "token_required": bool(getattr(self.server, "token", None)),
         })
 
     def _metrics(self) -> None:
