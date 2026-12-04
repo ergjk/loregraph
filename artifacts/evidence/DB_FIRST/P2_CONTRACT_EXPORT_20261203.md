@@ -183,3 +183,9 @@ exit 0
 - `lg_p1_20261203`：81 条，subject_resolved=0、literal_objects=41、entity_objects_resolved=0、with_evidence=4、exportable=0；`blocked=81`，另 77 条无证据链接。
 - 结论：Assertion 仍不导出；先补实体归并/`work_id`/证据绑定，不能用合成 ID 造假。
 
+## 12. Interpretation 导出（2026-12-04）
+
+- 新增 `_query_interpretations()`：`contract_id`/`work_id`（映射 `source.novel.contract_id`）/claim/about_refs/evidence_ids（映射 `evd_`）/confidence/provenance/status；`provenance='import'` 不导出（契约枚举无 import）。
+- 在 `lg_p1_align` 临时插入 `int_p2_probe` 后导出：26 对象（含 Interpretation 1），校验通过；随后删除。
+- 未导出降为 5 类（Assertion/ChangeCursor/Collection/Entity/Event）。
+

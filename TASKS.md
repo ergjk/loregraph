@@ -209,6 +209,7 @@
 | T-183 | **质量扫描实体缺口显式化**：metrics 增加 entities_total/entity_aliases_total；实体表为空时新增 warning | `DONE`（2026-12-04；4 tests；全量 95；`P3_QUALITY_OK warnings=5`） | T-181；BL-030 | `src/loregraph/quality_scan.py`；`tests/unit/test_quality_scan.py`；`P3_QUALITY_SCAN_20261203.md` §9 | 告警可重复；不创建实体 |
 | T-184 | **API Assertion readiness 端点**：`GET /readiness` 暴露 exportable/blocked/reasons | `DONE`（2026-12-04；`P2_API_OK`；total=4/exportable=0） | T-182；BL-029 | `src/loregraph/contract_api.py`；`tests/pg/P2-02_api.ps1`；`P2_API_20261203.md` §8 | 端点只读；不导出 Assertion |
 | T-185 | **down 幂等补测**：019 down 二次执行 + 013–018 整体 down 二次执行 | `DONE`（2026-12-04；`DOWN_RERUN_OK`；`P1_PARENT_GUARD_DOWN_PATH_OK`） | T-149；BL-026 | `tests/pg/BL-027_down.ps1`；`BL_027F_DOWN_20261203.md` §4 | 不声称每个迁移单独 down |
+| T-186 | **Interpretation 契约导出**：11 类支持/5 类未导出，work/evidence ID 映射 | `DONE`（2026-12-04；临时 `int_p2_probe` 导出校验通过） | T-161；BL-029 | `contract_export.py`；`test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §12 | `provenance=import` 不导出 |
 
 ## 3. 新任务登记格式
 

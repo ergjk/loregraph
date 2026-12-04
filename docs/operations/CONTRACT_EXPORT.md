@@ -32,6 +32,7 @@ python src\loregraph\contract_export.py export `
 | Evidence | `evidence.evidence` + `source.span` | `span` 与 `quote`、`quote_hash`；写入时已由 017 校验 |
 | Alignment | `source.version_alignment` | 章/段映射，自动或手工生成 |
 | ExtractionRun | `contract.v_extraction_run` | 抽取运行版本账；`version_id` 为 SourceVersion 契约 ID |
+| Interpretation | `knowledge.interpretation` | `work_id` 映射 Work 契约 ID，`evidence_ids` 映射 `evd_`；`provenance=import` 不导出 |
 | ChangeRequest | `governance.change_request` | 治理申请；导出经契约校验器，`target_refs`/`evidence_ids` 必须是契约 ID 形态；legacy 业务 ID 会令整包 `EXPORT_INVALID`（不导出、不静默降级） |
 | ChangeSet | `governance.change_set` | 已应用/回滚变更；seq 来自共享行锁序列 |
 
@@ -49,14 +50,13 @@ python -m loregraph.contract_export readiness --database lg_p1_align --json
 
 `--coverage-out` 输出机器可读的 `{contract_version,supported,unsupported}`；JSONL 结果的
 `unsupported` 字段列出所有未导出的契约类型及原因。`--require-full` 用于发布门禁：只要
-仍有未导出类型就 `exit 3`，避免把“导出 10 类”误称为完整导出。
+仍有未导出类型就 `exit 3`，避免把“导出 11 类”误称为完整导出。
 
-当前不导出 6 类：
+当前不导出 5 类：
 - Collection：无持久绑定；
 - Entity：实体表为空，未做实体解析；
 - Assertion：缺 contract_id/work_id，文本主语/宾语不能安全映射；
 - Event：缺 contract_id/work_id/participants；
-- Interpretation：未物化 about_refs/provenance；
 - ChangeCursor：是查询结果而非持久行。
 
 ## 验证
@@ -68,6 +68,6 @@ P2-01 对 `lg_p1_align` 期望 26 个对象：Work 1、Document 1、SourceVersio
 
 ## 限制
 - 仅本机隔离库；DSN/密码由环境提供，不写入文件。
-- 只导出当前可映射对象；6 类见“覆盖清单”，`--require-full` 会显式失败。
+- 只导出当前可映射对象；5 类见“覆盖清单”，`--require-full` 会显式失败。
 - 不保证跨库稳定排序；按查询顺序输出。
 - 不是公共 API，无鉴权/限流；不要暴露到网络。

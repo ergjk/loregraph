@@ -20,14 +20,14 @@
 | `Entity` | 否 | 是 | `knowledge.entity` | 未导出；无 contract_id，P1 导入未建实体 |
 | `Assertion` | 否 | 是 | `knowledge.assertion` | 未导出；无 contract_id/work_id，legacy 文本 |
 | `Event` | 否 | 是 | `knowledge.event` | 未导出；无 contract_id |
-| `Interpretation` | 否 | 是 | `knowledge.interpretation` | 未导出；有 contract_id，当前 0 行，未做映射 |
+| `Interpretation` | 是 | 是 | `knowledge.interpretation`；单元 `test_interpretation_is_exported`，集成临时 `int_p2_probe` | 已导出；work/evidence 契约为映射，`provenance=import` 不导出 |
 | `Alignment` | 是 | 是 | `source.version_alignment`；M2-01、P2-01 | 已验；手动+章级自动 |
 | `ChangeRequest` | 是 | 是 | `governance.change_request`；M3-01、P2-04 | 已验；target_refs 只校验 ID 形态 |
 | `ChangeSet` | 是 | 是 | `governance.change_set`；M3-01/M4-01、P2-04 | 已验；清理后 0/0 |
 | `ExtractionRun` | 是 | 是 | `contract.v_extraction_run`；M6-01、P2-01 | 已验；临时记录 |
 | `ChangeCursor` | 否 | 是 | 值对象（`read_changes`） | 非持久对象，不导出；M4-01 验证 |
 
-**导出覆盖：** 10 类 / 26 对象（`lg_final_e2e` 口径）；未导出 6 类：Collection、Entity、Assertion、Event、Interpretation、ChangeCursor。
+**导出覆盖：** 11 类 / 26 对象（`lg_final_e2e` 口径，含 ExtractionRun；Interpretation 以临时行单独验证）；未导出 5 类：Collection、Entity、Assertion、Event、ChangeCursor。
 **API 覆盖：** `/objects?type=` 已导出类型分页；未导出类型 501 + 原因；`/coverage` 暴露清单。
 
 ## 2. 验收场景（T1–T8）
@@ -40,7 +40,7 @@
 | T4 同版本重跑幂等 | `PARTIAL` | M6-01、`runtime` 表 | 无真实模型重跑/计费 |
 | T5 跨 Work 对齐/解释分离 | `PARTIAL` | M2-01、P1 自动章级 | 无跨 Work 真实样本 |
 | T6 非逐字引文拒绝 | `VERIFIED`（DB/工具层） | M5-01、`validator` | 不覆盖所有入口 |
-| T7 Schema 导出 | `PARTIAL` | P2-01、`--require-full` | 6 类未导出；Assertion 映射缺失 |
+| T7 Schema 导出 | `PARTIAL` | P2-01、`--require-full` | 5 类未导出；Assertion 映射缺失 |
 | T8 revision 冲突不静默覆盖 | `PARTIAL` | M3-01、P1-03 | 无端到端 UI/API 冲突 |
 
 ## 3. 运行入口
@@ -60,3 +60,5 @@ python tests\pg\P2-05_export_determinism.py
 2. 新增契约对象时，先改 Schema/领域校验，再补矩阵行与至少一个测试。
 3. 本表不复制 `PROJECT_STATE` 的阶段结论，只链接证据。
 4. 未导出对象必须写明原因；不得用“暂不支持”代替缺口。
+
+- 2026-12-04：`Interpretation` 已导出（work/evidence 契约 ID 映射；provenance=import 不导出），未导出降为 5 类。

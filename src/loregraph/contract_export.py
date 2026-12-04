@@ -203,6 +203,25 @@ def _query_change_requests() -> str:
     """
 
 
+def _query_interpretations() -> str:
+    return """
+    WITH data AS (
+      SELECT i.contract_id AS id, n.contract_id AS work_id, i.claim, i.about_refs,
+             COALESCE((
+               SELECT jsonb_agg(e.contract_id ORDER BY e.contract_id)
+               FROM evidence.evidence e
+               WHERE e.evidence_id = ANY(i.evidence_ids)
+                 AND e.contract_id IS NOT NULL
+             ), '[]'::jsonb) AS evidence_ids,
+             i.confidence, i.provenance, i.status
+      FROM knowledge.interpretation i
+      JOIN source.novel n ON n.novel_id = i.work_id
+      WHERE i.provenance IN ('human', 'model', 'scholar')
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_changesets() -> str:
     return f"""
     WITH data AS (
@@ -227,6 +246,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Evidence", _query_evidence),
     ("Alignment", _query_alignments),
     ("ExtractionRun", _query_extraction_runs),
+    ("Interpretation", _query_interpretations),
     ("ChangeRequest", _query_change_requests),
     ("ChangeSet", _query_changesets),
 )
@@ -240,7 +260,6 @@ UNSUPPORTED_TYPES: dict[str, str] = {
     "Entity": "knowledge.entity is empty and entity resolution is not implemented",
     "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
-    "Interpretation": "knowledge.interpretation rows are not yet emitted; about_refs/provenance need a reviewed mapping",
     "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",
 }
 
