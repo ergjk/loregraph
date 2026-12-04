@@ -217,6 +217,7 @@
 | T-191 | **契约导出 `--type` 过滤**：按对象类型导出，供 AI 消费者按需拉取 | `DONE`（2026-12-04；单类型 Evidence=8，9 tests） | T-162；BL-029 | `contract_export.py`；`test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §14 | 过滤不改 coverage 语义 |
 | T-192 | **API `/quality` 端点**：只读结构质量扫描 | `DONE`（2026-12-04；P2-02 通过） | T-184/T-190；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9 | 只诊断不修数据 |
 | T-193 | **API `/quality` 阈值参数**：`max_warnings`/`strict` 返回 `gate_ok`/`gate_exit` | `DONE`（2026-12-04；P2-02 通过） | T-192；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9.1 | 参数非法 400；只读 |
+| T-194 | **Assertion 实体复核队列**：只读列出未解析主语/实体宾语，不创建实体/不导出 | `DONE`（2026-12-04；lg_p1_align 4 入队/4 主语/2 宾语；2 tests） | T-192；BL-030 | `entity_review.py`；`test_entity_review.py`；`ENTITY_REVIEW.md`；证据 | 精确匹配仅；不修数据 |
 
 ## 3. 新任务登记格式
 

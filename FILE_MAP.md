@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `13333987E4EDE5A13EF8C886417E333F0738396C254066885FAB2F83E1EA3F91`（64,809 B / 407 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `57269DF502084FE42375556C8164990EA6CEE4B57013BB884DFCA5CB8444CF4F`（64,809 B / 407 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -438,7 +438,12 @@
 
 | 378 | `tests/pg/P2-06_readiness_alias.py` | readiness 别名解析探针 | `tests\pg/` | 同 | **已落地（2026-12-04；P2_READINESS_ALIAS_OK）** | T-187；SHA256 `4C124D9EBF04A390F1D930D0C9A01FA82E4D38E96C66BE23749A0F3D3386C401`（3,755 B / 80 行） |
 
-> 统计时点：2026-12-04。登记 **378**；磁盘 **385** = 登记 377 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+| 379 | `src/loregraph/entity_review.py` | Assertion 实体复核队列（只读 CLI） | `src\loregraph\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `7B96E7537B8674799F7B8D4DD7BEED045AC40C71B3EBAC6A29D977753E12E178`（4,133 B / 100 行） |
+| 380 | `tests/unit/test_entity_review.py` | 实体复核纯逻辑单测（2 tests） | `tests\unit\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `57BA054C4CE6E2A34A83CE2082DFCCE5BB3C3B7960299A8A51B1D833203F653F`（1,237 B / 25 行） |
+| 381 | `docs/operations/ENTITY_REVIEW.md` | 实体复核队列用法/边界 | `docs\operations\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `AE4FF12BA07A4E41B79397461A295ECC14B67A36C06D9941727951BA2281E658`（1,128 B / 22 行） |
+| 382 | `artifacts/evidence/DB_FIRST/ENTITY_REVIEW_20261204.md` | 实体复核队列证据（4 入队/4 主语/2 宾语） | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `5DA2256B6801B1A9ADC021CD3647D809035FCF9DE9D15EBE3094B82DCB6A5E81`（1,297 B / 30 行） |
+
+> 统计时点：2026-12-04。登记 **382**；磁盘 **389** = 登记 382 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 

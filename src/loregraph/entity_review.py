@@ -1,0 +1,100 @@
+"""Read-only review queue for Assertion subject/object resolution.
+
+This does not create entities or aliases. It only reports which assertions a
+maintainer should resolve before Assertion contract export is possible.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from loregraph.contract_export import DEFAULT_PSQL, ExportError, _psql_json
+
+
+SQL = """
+WITH resolved AS (
+    SELECT a.assertion_id::text AS assertion_id,
+           a.subject_ref,
+           a.object_kind,
+           a.object_ref,
+           COALESCE(
+               (SELECT e.entity_id FROM knowledge.entity e
+                WHERE lower(e.canonical_name) = lower(a.subject_ref) LIMIT 1),
+               (SELECT e.entity_id FROM knowledge.entity e
+                JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+                WHERE lower(ea.alias) = lower(a.subject_ref) LIMIT 1)
+           )::text AS subject_entity_id,
+           CASE WHEN a.object_kind = 'entity' THEN COALESCE(
+               (SELECT e.entity_id FROM knowledge.entity e
+                WHERE lower(e.canonical_name) = lower(a.object_ref) LIMIT 1),
+               (SELECT e.entity_id FROM knowledge.entity e
+                JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+                WHERE lower(ea.alias) = lower(a.object_ref) LIMIT 1)
+           )::text END AS object_entity_id
+    FROM knowledge.assertion a
+)
+SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved
+"""
+
+
+def needs_review(row: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    if not row.get("subject_entity_id"):
+        reasons.append("subject_unresolved")
+    if row.get("object_kind") == "entity" and not row.get("object_entity_id"):
+        reasons.append("object_unresolved")
+    return reasons
+
+
+def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        reasons = needs_review(row)
+        if unresolved_only and not reasons:
+            continue
+        out.append({**row, "reasons": reasons})
+    return out
+
+
+def fetch_rows(*, psql: str, host: str, port: int, user: str, database: str) -> list[dict[str, Any]]:
+    return _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=SQL)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="read-only Assertion entity review queue")
+    ap.add_argument("--database", required=True)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=55432)
+    ap.add_argument("--user", default="loregraph")
+    ap.add_argument("--psql", default=DEFAULT_PSQL)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--all", action="store_true", help="include resolved assertions")
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args(argv)
+    try:
+        rows = fetch_rows(psql=args.psql, host=args.host, port=args.port,
+                          user=args.user, database=args.database)
+    except ExportError as exc:
+        print(f"REVIEW_ERROR: {exc}", file=sys.stderr)
+        return 2
+    queue = review_rows(rows, unresolved_only=not args.all)
+    if args.limit > 0:
+        queue = queue[:args.limit]
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("w", encoding="utf-8", newline="\n") as handle:
+            for row in queue:
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    print(json.dumps({"ok": True, "total": len(rows), "queued": len(queue),
+                      "reasons": {reason: sum(reason in row["reasons"] for row in queue)
+                                  for reason in ("subject_unresolved", "object_unresolved")},
+                      "file": args.out}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,22 @@
+# Assertion 实体复核队列（只读）
+
+`entity_review.py` 列出主语/宾语尚未解析到 `knowledge.entity`（含别名）的断言，供维护者补实体/别名。它**不创建**实体、别名或断言，也不修改数据。
+
+## 用法
+
+```powershell
+$env:PGPASSWORD = (Get-Content D:\loregraph-pg-acceptance\pw.txt -Raw).Trim()
+$env:PYTHONPATH = 'D:\loregraph-next\src'
+python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp\entity-review.jsonl
+```
+
+- `--all`：包含已解析断言。
+- `--limit N`：只输出前 N 条。
+- 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`reasons`。
+- `reasons` 目前只有 `subject_unresolved` / `object_unresolved`；literal 宾语不要求实体。
+
+## 边界
+
+- 只按 `lower(canonical_name)` 或 `entity_alias.alias` 精确匹配，不做模糊/语义匹配。
+- 不判断证据是否充分；证据覆盖用 `quality_scan`/`readiness`。
+- 输出是人工复核队列，不是自动归并结果；`entity` 表为空时所有断言都会入队。

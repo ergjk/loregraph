@@ -1,0 +1,25 @@
+"""Unit tests for entity_review (read-only review queue)."""
+import sys
+import unittest
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[2] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from loregraph.entity_review import needs_review, review_rows
+
+
+class EntityReviewTests(unittest.TestCase):
+    def test_reasons(self):
+        self.assertEqual(needs_review({"subject_entity_id": None, "object_kind": "literal"}), ["subject_unresolved"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": None}), ["object_unresolved"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2"}), [])
+
+    def test_review_rows_filters_resolved(self):
+        rows = [
+            {"assertion_id": "a", "subject_entity_id": None, "object_kind": "literal"},
+            {"assertion_id": "b", "subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2"},
+        ]
+        self.assertEqual([r["assertion_id"] for r in review_rows(rows)], ["a"])
+        self.assertEqual([r["assertion_id"] for r in review_rows(rows, unresolved_only=False)], ["a", "b"])
