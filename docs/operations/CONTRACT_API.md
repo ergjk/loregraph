@@ -47,7 +47,7 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 
 ## 边界（明确未做）
 
-- 仅本机、无鉴权/限流/TLS；不是公网服务。
+- 仅本机；可选 `--token` Bearer 鉴权（`/health` 公开），仍无限流/TLS，不是公网服务。
 - 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
 - 未导出 5 类：Collection / Entity / Assertion / Event / ChangeCursor；`/coverage` 列出完整清单。Assertion 缺 `contract_id/work_id`，请求返回 501 并附原因；`/readiness` 给出 Assertion 的 exportable/blocked 诊断。Span / ExtractionRun / ChangeRequest / Interpretation 自 2026-12-04 起可导出。
 - 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。

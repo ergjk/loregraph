@@ -139,10 +139,20 @@ class ContractHandler(BaseHTTPRequestHandler):
     def _error(self, status: int, message: str) -> None:
         self._send(status, {"ok": False, "error": message})
 
+    def _authorized(self) -> bool:
+        token = getattr(self.server, "token", None)
+        if not token:
+            return True
+        header = self.headers.get("Authorization", "")
+        return header == f"Bearer {token}"
+
     def do_GET(self) -> None:  # noqa: N802 (BaseHTTPRequestHandler API)
         parsed = urlparse(self.path)
         query = parse_qs(parsed.query)
         try:
+            if parsed.path != "/health" and not self._authorized():
+                self._error(401, "unauthorized")
+                return
             if parsed.path == "/health":
                 self._health()
             elif parsed.path == "/coverage":
@@ -290,7 +300,7 @@ class ContractHandler(BaseHTTPRequestHandler):
 def serve(
     *, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT,
     psql: str = "psql", db_host: str = "127.0.0.1", db_port: int = 55432,
-    user: str = "loregraph", database: str = "postgres",
+    user: str = "loregraph", database: str = "postgres", token: str | None = None,
 ) -> None:
     if host not in {"127.0.0.1", "localhost", "::1"}:
         raise SystemExit("refusing non-loopback bind; this API has no authentication")
@@ -298,7 +308,8 @@ def serve(
         "psql": psql, "host": db_host, "port": db_port, "user": user, "database": database,
     }
     httpd = ThreadingHTTPServer((host, port), ContractHandler)
-    print(f"contract-api listening on http://{host}:{port} db={database}", file=sys.stderr)
+    httpd.token = token  # type: ignore[attr-defined]
+    print(f"contract-api listening on http://{host}:{port} db={database} auth={'token' if token else 'none'}", file=sys.stderr)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -316,11 +327,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db-port", type=int, default=55432)
     parser.add_argument("--user", default="loregraph")
     parser.add_argument("--database", default="postgres")
+    parser.add_argument("--token", default=None, help="optional bearer token; /health stays public")
     args = parser.parse_args(argv)
     serve(
         host=args.host, port=args.port, psql=args.psql,
         db_host=args.db_host, db_port=args.db_port,
-        user=args.user, database=args.database,
+        user=args.user, database=args.database, token=args.token,
     )
     return 0
 
