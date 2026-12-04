@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0–P3 + AI 只读接口持续加固**：N1 v0.4.0/ADR-010/契约 v1.0.0 FROZEN；M1–M6/013–019、P1、P2 导出/API、P3 质量扫描、恢复/PITR/down 均隔离验证；导出支持 11 类（含 Span/ExtractionRun/ChangeRequest/Interpretation），5 类未导出；API 提供 `/coverage`、`/schema`、`/readiness`、`/quality`（阈值参数）；**未做真实模型重跑、完整 G-09、Assertion/Entity/Event 导出、生产/staging** |
 | 任务 ID | T-140…T-193（T-190–T-193 为 API/导出增量）；当前重点 BL-025/027/028/029/030 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `2fa27fa`（本状态提交会使 HEAD 前进一格，最终以 `git rev-parse` 为准）；工作区 clean；登记 383/390；origin `87c585b`，本地 ahead 1（push 待网络）；生产/staging 未连接 |
+| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD 以 `git rev-parse` 为准（本行不固化提交哈希）；工作区 clean；登记 383/390；origin 以 `git ls-remote` 为准，最近一次 `cc120d9..74339dd` push 成功；生产/staging 未连接 |
 | 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**99 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
