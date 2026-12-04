@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-04（持续工作；P2 导出/API 增量：`--type` 过滤、`/schema`、`/quality` 阈值参数、Interpretation/Span/ExtractionRun/ChangeRequest 导出；全量 99 tests；登记 382/389；HEAD/工作区以实测为准；生产/staging 未连接）
+**最后更新：** 2026-12-04（持续工作；P2 导出/API 增量：`--type` 过滤、`/schema`、`/quality` 阈值参数、Interpretation/Span/ExtractionRun/ChangeRequest 导出；全量 99 tests；登记 383/390；HEAD/工作区以实测为准；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03“持续工作，直到我说暂停” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -21,8 +21,8 @@
 | 阶段 | **DB-first P0–P3 + AI 只读接口持续加固**：N1 v0.4.0/ADR-010/契约 v1.0.0 FROZEN；M1–M6/013–019、P1、P2 导出/API、P3 质量扫描、恢复/PITR/down 均隔离验证；导出支持 11 类（含 Span/ExtractionRun/ChangeRequest/Interpretation），5 类未导出；API 提供 `/coverage`、`/schema`、`/readiness`、`/quality`（阈值参数）；**未做真实模型重跑、完整 G-09、Assertion/Entity/Event 导出、生产/staging** |
 | 任务 ID | T-140…T-193（T-190–T-193 为 API/导出增量）；当前重点 BL-025/027/028/029/030 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `577a3c1`（本状态提交会使 HEAD 前进一格，最终以 `git rev-parse` 为准）；工作区 clean；登记 382/389；origin 已同步至 `577a3c1`；生产/staging 未连接 |
-| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**97 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
+| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `2fa27fa`（本状态提交会使 HEAD 前进一格，最终以 `git rev-parse` 为准）；工作区 clean；登记 383/390；origin `87c585b`，本地 ahead 1（push 待网络）；生产/staging 未连接 |
+| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**99 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -279,7 +279,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0–P3 + AI 只读接口**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；导出 11 类/API `/schema` `/quality`/`--type` 过滤；97 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
+| 当前阶段 | **DB-first P0–P3 + AI 只读接口**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；导出 11 类/API `/schema` `/quality`/`--type` 过滤；99 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
 | 最近完成 | **2026-12-04**：导出 `--type` 过滤、`/schema`、`/quality`（阈值参数）、`Interpretation`/`Span`/`ExtractionRun`/`ChangeRequest` 导出；97 tests；此前质量门禁/readiness/BL-025/恢复/QA 已收口 |
 | ready-set | BL-029 剩余（Assertion/Entity/Event 导出、鉴权/生产化）；BL-027（完整 G-09）；BL-028（真实重跑/UI/API/审计）；BL-030 正式阈值/精度；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
@@ -405,3 +405,4 @@
 | 2026-12-04 | **P2 导出确定性**：`contract_export.build_envelopes` 按类型顺序+对象 ID 排序；`P2-05_export_determinism.py` 连续两次导出字节一致（25 对象，SHA256 `9f52972a…`）；T-179；登记 377/384 | 用户 m09353；T-179/BL-029 |
 | 2026-12-04 | **BL-025 校验器加固**：Schema 元检查（pattern/required/enum/minItems/minimum）、Unicode 码点证据测试、Python/DB 哈希一致；契约 26 tests、全量 95 tests；`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；登记 377/384；未改 schema/契约版本 | 用户 m09353；T-178/BL-025 |
 | 2026-12-04 | **P2 导出/API 增量**：`--type` 过滤、`/schema`、`/quality`（`max_warnings`/`strict` 返回 `gate_ok`/`gate_exit`）；Interpretation/Span/ExtractionRun/ChangeRequest 导出；97 tests；378/385；HEAD `577a3c1` | 用户 m09353；T-190–T-193/BL-029 |
+| 2026-12-04 | **API/导出 QA 修复**：独立 QA 报告 #383（PASS WITH ISSUES）；修复死单测 `test_filter_envelopes_by_type` 并导入 `filter_envelopes`（99 tests）；`CONTRACT_API.md` 改 11 支持/5 未导出；`PROJECT_STATE`/`FILE_MAP` 计数 383/390；未实现 Entity 导出 | 用户 m09353；T-196 |

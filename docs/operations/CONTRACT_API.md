@@ -1,6 +1,6 @@
 # P2 只读契约 API（本地）
 
-`src/loregraph/contract_api.py` 是 P2 的最小只读 HTTP 切片：把 P1 已导入的 Work / Document / SourceVersion / Chapter / Span / Evidence / Alignment / ExtractionRun / ChangeRequest / ChangeSet 以契约 v1.0.0 envelope 暴露给本机调用方。它复用 `contract_export.py` 的查询与 `loregraph.contract` 校验，不写库、不新增依赖。
+`src/loregraph/contract_api.py` 是 P2 的最小只读 HTTP 切片：把 P1 已导入的 Work / Document / SourceVersion / Chapter / Span / Evidence / Alignment / Interpretation / ExtractionRun / ChangeRequest / ChangeSet 以契约 v1.0.0 envelope 暴露给本机调用方。它复用 `contract_export.py` 的查询与 `loregraph.contract` 校验，不写库、不新增依赖。
 
 ## 启动
 
@@ -49,6 +49,6 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 
 - 仅本机、无鉴权/限流/TLS；不是公网服务。
 - 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
-- Assertion / Event / Interpretation 未导出；Assertion 缺 `contract_id/work_id`；请求这些 type 返回 501 并附原因，`/coverage` 列出完整清单（当前 5 类未导出），`/readiness` 给出 Assertion 的 exportable/blocked 诊断。Span / ExtractionRun / ChangeRequest 自本次起可导出。
+- 未导出 5 类：Collection / Entity / Assertion / Event / ChangeCursor；`/coverage` 列出完整清单。Assertion 缺 `contract_id/work_id`，请求返回 501 并附原因；`/readiness` 给出 Assertion 的 exportable/blocked 诊断。Span / ExtractionRun / ChangeRequest / Interpretation 自 2026-12-04 起可导出。
 - 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。
 - 不连接生产/staging；不构成生产接口验收。

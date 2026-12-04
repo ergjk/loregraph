@@ -9,7 +9,7 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.contract_export import _normalise, assertion_readiness, build_envelopes, coverage, validate_envelopes
+from loregraph.contract_export import _normalise, assertion_readiness, build_envelopes, coverage, filter_envelopes, validate_envelopes
 
 
 class ContractExportTests(unittest.TestCase):
@@ -131,17 +131,19 @@ class ContractExportTests(unittest.TestCase):
         self.assertTrue(errors)
         self.assertIn("line 0", errors[0])
 
+    def test_filter_envelopes_by_type(self):
+        envelopes = [
+            {"object_type": "Work", "object": {"id": "wrk_a"}},
+            {"object_type": "Evidence", "object": {"id": "evd_b"}},
+            {"object_type": "Evidence", "object": {"id": "evd_c"}},
+        ]
+        self.assertEqual(
+            [e["object"]["id"] for e in filter_envelopes(envelopes, ["Evidence"])],
+            ["evd_b", "evd_c"],
+        )
+        self.assertEqual(filter_envelopes(envelopes, None), envelopes)
+        self.assertEqual(filter_envelopes(envelopes, []), envelopes)
+
 
 if __name__ == "__main__":
     unittest.main()
-
-
-def test_filter_envelopes_by_type() -> None:
-    envelopes = [
-        {"object_type": "Work", "object": {"id": "wrk_a"}},
-        {"object_type": "Evidence", "object": {"id": "evd_b"}},
-        {"object_type": "Evidence", "object": {"id": "evd_c"}},
-    ]
-    assert [e["object"]["id"] for e in filter_envelopes(envelopes, ["Evidence"])] == ["evd_b", "evd_c"]
-    assert filter_envelopes(envelopes, None) == envelopes
-    assert filter_envelopes(envelopes, []) == envelopes
