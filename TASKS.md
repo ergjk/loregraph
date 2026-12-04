@@ -210,6 +210,7 @@
 | T-184 | **API Assertion readiness 端点**：`GET /readiness` 暴露 exportable/blocked/reasons | `DONE`（2026-12-04；`P2_API_OK`；total=4/exportable=0） | T-182；BL-029 | `src/loregraph/contract_api.py`；`tests/pg/P2-02_api.ps1`；`P2_API_20261203.md` §8 | 端点只读；不导出 Assertion |
 | T-185 | **down 幂等补测**：019 down 二次执行 + 013–018 整体 down 二次执行 | `DONE`（2026-12-04；`DOWN_RERUN_OK`；`P1_PARENT_GUARD_DOWN_PATH_OK`） | T-149；BL-026 | `tests/pg/BL-027_down.ps1`；`BL_027F_DOWN_20261203.md` §4 | 不声称每个迁移单独 down |
 | T-186 | **Interpretation 契约导出**：11 类支持/5 类未导出，work/evidence ID 映射 | `DONE`（2026-12-04；临时 `int_p2_probe` 导出校验通过） | T-161；BL-029 | `contract_export.py`；`test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §12 | `provenance=import` 不导出 |
+| T-187 | **readiness 别名解析**：subject/entity object 同时匹配 canonical_name 与 entity_alias.alias | `DONE`（2026-12-04；`P2_READINESS_ALIAS_OK before=0 after=1`） | T-182；BL-029 | `contract_export.py`；`tests/pg/P2-06_readiness_alias.py` | 只读诊断；不导出 Assertion |
 
 ## 3. 新任务登记格式
 

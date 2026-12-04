@@ -44,7 +44,7 @@ python src\loregraph\contract_export.py export `
 python -m loregraph.contract_export readiness --database lg_p1_align --json
 ```
 
-输出 `assertions_total/subject_resolved/literal_objects/entity_objects_resolved/with_evidence/exportable/blocked/reasons`。它只统计“在不伪造 ID 的前提下可安全映射多少条”，不做导出、不写库。`--require-exportable` 在存在 blocked 行时返回 4。当前 `lg_p1_align`（4 条）与 `lg_p1_20261203`（81 条）均 `exportable=0`，原因：`knowledge.entity` 为空，主语/实体宾语无法解析；样书另有 77 条无证据链接。
+输出 `assertions_total/subject_resolved/literal_objects/entity_objects_resolved/with_evidence/exportable/blocked/reasons`。它只统计“在不伪造 ID 的前提下可安全映射多少条”，不做导出、不写库。`--require-exportable` 在存在 blocked 行时返回 4。当前 `lg_p1_align`（4 条）与 `lg_p1_20261203`（81 条）均 `exportable=0`，原因：`knowledge.entity`/`entity_alias` 无匹配，主语/实体宾语无法解析；样书另有 77 条无证据链接。别名与 canonical_name 都参与解析。
 
 ## 覆盖清单
 

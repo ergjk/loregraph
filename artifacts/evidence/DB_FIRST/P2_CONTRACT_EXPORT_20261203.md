@@ -189,3 +189,9 @@ exit 0
 - 在 `lg_p1_align` 临时插入 `int_p2_probe` 后导出：26 对象（含 Interpretation 1），校验通过；随后删除。
 - 未导出降为 5 类（Assertion/ChangeCursor/Collection/Entity/Event）。
 
+## 13. readiness 别名解析（2026-12-04）
+
+- `assertion_readiness` 的 subject/entity object 解析从“仅 canonical_name”改为 `canonical_name UNION entity_alias.alias`；否则别名命中会被误报为未解析。
+- `tests/pg/P2-06_readiness_alias.py` 临时插入 entity + alias + assertion + evidence link，断言 `subject_resolved`/`exportable` 各 +1，finally 清理；实测 `P2_READINESS_ALIAS_OK before=0 after=1`。
+- 仍为只读诊断；不导出 Assertion。
+

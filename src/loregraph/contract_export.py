@@ -338,17 +338,29 @@ def assertion_readiness(*, psql: str = DEFAULT_PSQL, host: str = "127.0.0.1", po
     be mapped without inventing IDs, instead of exporting partial fabrications.
     """
     sql = """
+WITH names AS (
+  SELECT canonical_name AS name FROM knowledge.entity
+  UNION
+  SELECT alias AS name FROM knowledge.entity_alias
+), readiness AS (
+  SELECT count(*) AS assertions_total,
+         count(*) FILTER (WHERE a.subject_ref IN (SELECT name FROM names)) AS subject_resolved,
+         count(*) FILTER (WHERE a.object_kind = 'literal') AS literal_objects,
+         count(*) FILTER (WHERE a.object_kind = 'entity' AND a.object_ref IN (SELECT name FROM names)) AS entity_objects_resolved,
+         count(*) FILTER (WHERE EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS with_evidence,
+         count(*) FILTER (WHERE a.subject_ref IN (SELECT name FROM names)
+                          AND (a.object_kind = 'literal' OR a.object_ref IN (SELECT name FROM names))
+                          AND EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS exportable
+  FROM knowledge.assertion a
+)
 SELECT json_build_array(json_build_object(
-         'assertions_total', count(*),
-         'subject_resolved', count(*) FILTER (WHERE a.subject_ref IN (SELECT canonical_name FROM knowledge.entity)),
-         'literal_objects', count(*) FILTER (WHERE a.object_kind = 'literal'),
-         'entity_objects_resolved', count(*) FILTER (WHERE a.object_kind = 'entity' AND a.object_ref IN (SELECT canonical_name FROM knowledge.entity)),
-         'with_evidence', count(*) FILTER (WHERE EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)),
-         'exportable', count(*) FILTER (WHERE a.subject_ref IN (SELECT canonical_name FROM knowledge.entity)
-                          AND (a.object_kind = 'literal' OR a.object_ref IN (SELECT canonical_name FROM knowledge.entity))
-                          AND EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id))
-       ))
-FROM knowledge.assertion a
+  'assertions_total', assertions_total,
+  'subject_resolved', subject_resolved,
+  'literal_objects', literal_objects,
+  'entity_objects_resolved', entity_objects_resolved,
+  'with_evidence', with_evidence,
+  'exportable', exportable
+)) FROM readiness
 """
     rows = _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=sql)
     result = rows[0] if rows else {}
