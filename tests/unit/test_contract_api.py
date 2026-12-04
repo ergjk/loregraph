@@ -106,6 +106,14 @@ class TokenFileTests(unittest.TestCase):
             contract_api.main(["--token", "   ", "--database", "x"])
         self.assertEqual(ctx.exception.code, 2)
         self.assertIn("non-empty", err.getvalue())
+    def test_non_ascii_token_is_rejected(self):
+        import contextlib
+        import io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+            contract_api.main(["--token", "令牌", "--database", "x"])
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("ASCII", err.getvalue())
 
 if __name__ == "__main__":
     unittest.main()

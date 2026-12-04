@@ -412,6 +412,8 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(str(exc))
     if token is not None and not token.strip():
         parser.error("--token/--token-file must be non-empty")
+    if token is not None and not token.isascii():
+        parser.error("--token/--token-file must be ASCII")
     serve(
         host=args.host, port=args.port, psql=args.psql,
         db_host=args.db_host, db_port=args.db_port,

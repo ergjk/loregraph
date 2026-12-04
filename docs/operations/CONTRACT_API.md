@@ -60,7 +60,7 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 - 未知 `type`（不在 supported/unsupported 清单）→ 400；已知但未导出（Entity/Assertion/Event/Collection/ChangeCursor）→ 501 并附原因。
 - `/changes?since=` 仅接受 `0..2^63-1`；超大/非整数 → 400。
 - 非 ASCII `Authorization` 头 → 401（不抛 500）。
-- `--token`/`--token-file` 解析结果为空/纯空白 → 启动参数错误 exit 2，不启用“无鉴权”模式。
+- `--token`/`--token-file` 解析结果为空/纯空白 → 启动参数错误 exit 2，不启用“无鉴权”模式；token 必须为 ASCII，否则 exit 2。
 
 ## 鉴权（可选）
 
