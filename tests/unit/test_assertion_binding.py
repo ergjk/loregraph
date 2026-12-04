@@ -49,6 +49,16 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(out["counts"]["no_work"], 1)
         self.assertEqual(out["counts"]["with_evidence"], 0)
 
+    def test_details_only_for_blocked_rows(self) -> None:
+        out = analyze([row(), row(assertion_id="a2", subject_matches=0)], with_details=True)
+        self.assertEqual(len(out["details"]), 1)
+        self.assertEqual(out["details"][0]["assertion_id"], "a2")
+        self.assertIn("subject_missing", out["details"][0]["reasons"])
+
+    def test_no_details_by_default(self) -> None:
+        out = analyze([row(subject_matches=0)])
+        self.assertNotIn("details", out)
+
 
 if __name__ == "__main__":
     unittest.main()

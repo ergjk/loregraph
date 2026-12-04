@@ -93,6 +93,10 @@ try {
     $changes = Get-Json '/changes?since=0&limit=5'
     if ($changes.changes.Count -ne 2) { throw "expected 2 changes, got $($changes.changes.Count)" }
 
+    $review = Get-Json '/review/assertions?limit=2'
+    if ($review.total -ne 4 -or $review.queued -lt 1) { throw "unexpected assertion review: $($review.total)/$($review.queued)" }
+    if ($review.rows.Count -gt 2) { throw 'assertion review limit ignored' }
+    if ($review.rows[0].reasons.Count -lt 1) { throw 'assertion review missing reasons' }
     $metrics = Get-Json '/metrics'
     if ($metrics.requests_total -lt 5) { throw "metrics requests_total too low: $($metrics.requests_total)" }
     if (-not $metrics.by_status.'200') { throw "metrics missing 200 status" }

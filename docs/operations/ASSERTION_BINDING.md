@@ -31,14 +31,18 @@ python src\loregraph\assertion_binding.py --database lg_p1_align --json
 结论：当前 `knowledge.entity` 为空，主语/实体宾语无法解析；样书 77 条断言无证据。
 即使有证据的 4 条，也没有实体可绑定。**不能直接导出 Assertion。**
 
-## 4. 限制
+## 4. API 队列
+
+`GET /review/assertions?limit=N` 返回 `total/queued/rows`；每行含 `reasons`，供人工复核；不写库。
+
+## 5. 限制
 
 - 名称/别名匹配是精确小写比较，不做模糊/编辑距离。
 - 同一名称跨实体类型可出现多匹配，保守判为 ambiguous。
 - 未处理事件宾语、代词、跨作品同名实体、别名冲突。
 - 不代表实体识别质量；没有金标准。
 
-## 5. 后续（需新迁移/用户批准）
+## 6. 后续（需新迁移/用户批准）
 
 1. 迁移 020：给 assertion/entity 增加 `work_id`/`contract_id`/绑定状态/方法/置信度。
 2. 先回填“唯一可绑定”的行；其余保持 blocked，禁止伪造。

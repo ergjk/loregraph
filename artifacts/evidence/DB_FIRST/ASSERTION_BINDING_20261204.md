@@ -54,3 +54,9 @@ python -m unittest discover -s tests\unit            -> Ran 107 tests / OK / exi
 - 无实体金标准，无法评估实体识别精度。
 - 未创建迁移 020、未回填、未导出 Assertion/Entity。
 - 未连接生产/staging。
+
+## API 队列（2026-12-04）
+
+- `GET /review/assertions?limit=N` 返回 blocked rows + reasons；P2-02 断言 `total=4`、`queued>=1`、limit 生效。
+- 单测 6 项（新增 details 2 项）；全量 109 tests。
+

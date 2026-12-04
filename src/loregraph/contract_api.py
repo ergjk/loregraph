@@ -44,6 +44,7 @@ from loregraph.contract_export import (
 )
 from loregraph.quality_scan import gate_status, scan as quality_scan
 from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue
+from loregraph.assertion_binding import report as assertion_binding_report
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
@@ -202,6 +203,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._metrics()
             elif parsed.path == "/review/entities":
                 self._entity_review(query)
+            elif parsed.path == "/review/assertions":
+                self._assertion_review(query)
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -212,7 +215,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/metrics", "/review/entities", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/metrics", "/review/entities", "/review/assertions", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -289,6 +292,19 @@ class ContractHandler(BaseHTTPRequestHandler):
         queue = entity_review_queue(rows, unresolved_only=not include_resolved)
         self._send(200, {"ok": True, "total": len(rows), "queued": len(queue),
                          "rows": queue[:limit]})
+
+    def _assertion_review(self, query: dict[str, list[str]]) -> None:
+        raw = (query.get("limit") or ["50"])[0]
+        try:
+            limit = int(raw)
+        except ValueError as exc:
+            raise ValueError("limit must be an integer") from exc
+        if not 1 <= limit <= 500:
+            raise ValueError("limit must be between 1 and 500")
+        result = assertion_binding_report(**self.db_config, with_details=True)
+        details = result.pop("details", [])
+        self._send(200, {"ok": True, "total": result["counts"]["total"],
+                         "queued": len(details), "rows": details[:limit], **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]

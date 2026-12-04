@@ -415,3 +415,4 @@
 | 2026-12-04 | **API 安全响应头**：nosniff/no-referrer；T-205 | 用户 m09353；T-205 |
 | 2026-12-04 | **API 加固批次**：metrics、30s psql 超时、token-file/常量时间比较、read_token_file 3 单测、nosniff/referrer-policy；103 tests；HEAD 5299429；4 commits 已推送 | 用户 m09353；T-201–T-205 |
 | 2026-12-04 | **Assertion 绑定就绪分析**：`assertion_binding.py` 只读统计 work/主语/宾语；lg_p1_align 4 条全 blocked、样书 81 条全 blocked；107 tests；T-206/BL-033；登记 389/396 | 用户 m09353；T-206 |
+| 2026-12-04 | **Assertion 复核队列 API**：`/review/assertions` blocked rows/reasons；109 tests；T-207 | 用户 m09353；T-207 |

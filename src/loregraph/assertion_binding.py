@@ -76,7 +76,42 @@ ORDER BY a.assertion_id
 """
 
 
-def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
+    evidence = int(row.get("evidence_count") or 0)
+    works = row.get("work_ids") or []
+    subject_n = int(row.get("subject_matches") or 0)
+    object_n = int(row.get("object_matches") or 0)
+    reasons: list[str] = []
+    if len(works) == 1:
+        work_ok = True
+    else:
+        work_ok = False
+        reasons.append("multiple_works" if len(works) > 1 else "no_evidence_work")
+    if subject_n == 1:
+        subject_ok = True
+    elif subject_n > 1:
+        subject_ok = False
+        reasons.append("subject_ambiguous")
+    else:
+        subject_ok = False
+        reasons.append("subject_missing")
+    kind = row.get("object_kind")
+    if kind == "literal":
+        object_ok = True
+    elif kind == "entity" and object_n == 1:
+        object_ok = True
+    elif kind == "entity" and object_n > 1:
+        object_ok = False
+        reasons.append("object_ambiguous")
+    else:
+        object_ok = False
+        reasons.append("object_missing")
+    if not evidence:
+        reasons.append("no_evidence")
+    return work_ok, subject_ok, object_ok, reasons
+
+
+def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[str, Any]:
     """Classify rows returned by :func:`_SQL` without writing anything."""
     blockers: Counter[str] = Counter()
     counts = {
@@ -95,6 +130,7 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "fully_bound": 0,
     }
     accepted = {"total": 0, "fully_bound": 0}
+    details: list[dict[str, Any]] = []
     for row in rows:
         evidence = int(row.get("evidence_count") or 0)
         works = row.get("work_ids") or []
@@ -104,60 +140,62 @@ def analyze(rows: list[dict[str, Any]]) -> dict[str, Any]:
             counts["with_evidence"] += 1
         if len(works) == 1:
             counts["work_bound"] += 1
-            work_ok = True
+        elif len(works) > 1:
+            counts["multi_work"] += 1
         else:
-            work_ok = False
-            if len(works) > 1:
-                counts["multi_work"] += 1
-                blockers["multiple_works"] += 1
-            else:
-                counts["no_work"] += 1
-                blockers["no_evidence_work"] += 1
+            counts["no_work"] += 1
         if subject_n == 1:
             counts["subject_resolved"] += 1
-            subject_ok = True
         elif subject_n > 1:
             counts["subject_ambiguous"] += 1
-            subject_ok = False
-            blockers["subject_ambiguous"] += 1
         else:
             counts["subject_missing"] += 1
-            subject_ok = False
-            blockers["subject_missing"] += 1
         kind = row.get("object_kind")
         if kind == "literal":
             counts["object_literal"] += 1
-            object_ok = True
         elif kind == "entity" and object_n == 1:
             counts["object_resolved"] += 1
-            object_ok = True
         elif kind == "entity" and object_n > 1:
             counts["object_ambiguous"] += 1
-            object_ok = False
-            blockers["object_ambiguous"] += 1
         else:
             counts["object_missing"] += 1
-            object_ok = False
-            blockers["object_missing"] += 1
-        fully = work_ok and subject_ok and object_ok
+        _, _, _, reasons = _reasons(row)
+        for reason in reasons:
+            blockers[reason] += 1
+        fully = not reasons
         if fully:
             counts["fully_bound"] += 1
         if row.get("state") == "accepted":
             accepted["total"] += 1
             if fully:
                 accepted["fully_bound"] += 1
-    return {
+        if with_details and not fully:
+            details.append({
+                "assertion_id": row.get("assertion_id"),
+                "state": row.get("state"),
+                "subject_ref": row.get("subject_ref"),
+                "object_kind": row.get("object_kind"),
+                "object_ref": row.get("object_ref"),
+                "evidence_count": evidence,
+                "work_ids": works,
+                "reasons": reasons,
+            })
+    result: dict[str, Any] = {
         "ok": True,
         "counts": counts,
         "accepted": accepted,
         "blockers": dict(blockers.most_common()),
     }
+    if with_details:
+        result["details"] = details
+    return result
 
 
 def report(*, psql: str = "psql", host: str = "127.0.0.1", port: int = 55432,
-           user: str = "loregraph", database: str = "postgres") -> dict[str, Any]:
+           user: str = "loregraph", database: str = "postgres",
+           with_details: bool = False) -> dict[str, Any]:
     rows = _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=_SQL)
-    return analyze(rows)
+    return analyze(rows, with_details=with_details)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -168,10 +206,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--user", default="loregraph")
     parser.add_argument("--database", default="postgres")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--details", action="store_true", help="include one row per blocked assertion")
     args = parser.parse_args(argv)
     try:
         result = report(psql=args.psql, host=args.db_host, port=args.db_port,
-                        user=args.user, database=args.database)
+                        user=args.user, database=args.database,
+                        with_details=args.details)
     except ExportError as exc:
         print(f"ASSERTION_BINDING_FAILED: {exc}", file=sys.stderr)
         return 1
