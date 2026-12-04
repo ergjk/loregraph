@@ -39,6 +39,7 @@ from loregraph.contract_export import (
     export,
     validate_envelopes,
 )
+from loregraph.quality_scan import scan as quality_scan
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
@@ -149,6 +150,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._readiness()
             elif parsed.path == "/schema":
                 self._schema()
+            elif parsed.path == "/quality":
+                self._quality()
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -159,7 +162,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -203,6 +206,9 @@ class ContractHandler(BaseHTTPRequestHandler):
         except (OSError, json.JSONDecodeError) as exc:
             raise ExportError(f"contract schema unavailable: {type(exc).__name__}") from exc
         self._send(200, schema)
+
+    def _quality(self) -> None:
+        self._send(200, quality_scan(**self.db_config))
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]

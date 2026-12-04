@@ -41,6 +41,9 @@ try {
     $schema = Get-Json '/schema'
     if (-not $schema.'$defs'.Envelope -or -not $schema.'$defs'.Assertion) { throw "schema endpoint mismatch" }
 
+    $quality = Get-Json '/quality'
+    if ($quality.metrics.assertions_total -ne 4 -or $quality.critical.Count -ne 0) { throw "quality endpoint mismatch" }
+
     $ready = Get-Json '/readiness'
     if ($ready.assertions_total -ne 4 -or $ready.exportable -ne 0) { throw "readiness mismatch" }
     if (-not $ready.blocked -or -not $ready.reasons) { throw "readiness blockers missing" }
