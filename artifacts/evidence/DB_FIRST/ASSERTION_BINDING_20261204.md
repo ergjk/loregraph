@@ -70,3 +70,8 @@ python -m unittest discover -s tests\unit            -> Ran 107 tests / OK / exi
 
 - `tests/pg/P2-08_binding_entities.py` 临时插入 5 个 accepted 实体（林舟/信/白发老人/北塔/旧书店），运行分析后断言 `total=4, fully_bound=4, subject_resolved=4, object_resolved=2`，`finally` 按 entity_id 清理；实测 `P2_08_BINDING_OK`，exit 0。
 - 清理后 `knowledge.entity` 计数 0；不持久化实体、不改 schema。
+
+### 2026-12-05 歧义路径验证
+
+- `tests/pg/P2-09_binding_ambiguity.py` 插入同名不同 type 的两个 accepted 实体（person/place `林舟`），分析结果 `subject_ambiguous=2, subject_missing=2, fully_bound=0`，`P2_09_AMBIGUITY_OK`，exit 0。
+- `knowledge.entity_type_name_uidx` 只阻止同 type 同名；跨 type 同名仍可能出现，绑定层必须报歧义而不是任选。`finally` 按 entity_id 清理，实体计数回到 0。
