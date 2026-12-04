@@ -9,6 +9,7 @@ Usage:
     python scripts/harness/check_file_hashes.py --check
     python scripts/harness/check_file_hashes.py --update
     python scripts/harness/check_file_hashes.py --check --json
+    python scripts/harness/check_file_hashes.py --check --require-all
 """
 
 from __future__ import annotations
@@ -56,6 +57,16 @@ def parse_rows(text: str) -> list[Row]:
                 declared_lines=int(size_match.group(2)) if size_match else None,
             )
         )
+    return rows
+
+
+def unhashed_rows(text: str) -> list[dict[str, object]]:
+    """Rows that carry a path but no SHA256 annotation (cannot be audited)."""
+    rows: list[dict[str, object]] = []
+    for line in text.splitlines():
+        match = ROW_RE.match(line)
+        if match and not HASH_RE.search(line):
+            rows.append({"number": int(match.group(1)), "path": match.group(2).replace("\\", "/")})
     return rows
 
 
@@ -132,12 +143,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--map", default="FILE_MAP.md", help="path to FILE_MAP.md")
     parser.add_argument("--root", default=".", help="repository root used to resolve registered paths")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
+    parser.add_argument("--require-all", action="store_true", help="exit 1 if any row lacks a SHA256 annotation")
     args = parser.parse_args(argv)
 
     map_path = Path(args.map)
     root = Path(args.root)
     text = map_path.read_text(encoding="utf-8")
     mismatches, missing = inspect(root, text)
+    unhashed = unhashed_rows(text)
 
     if args.update:
         updates = {
@@ -148,17 +161,19 @@ def main(argv: list[str] | None = None) -> int:
         }
         if updates:
             map_path.write_text(rewrite(text, updates), encoding="utf-8", newline="")
-        result = {"updated": len(updates), "missing": missing, "rows": len(parse_rows(text))}
+        result = {"updated": len(updates), "missing": missing, "rows": len(parse_rows(text)),
+                  "unhashed": len(unhashed)}
         print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else
-              f"updated={len(updates)} missing={len(missing)} rows={len(parse_rows(text))}")
+              f"updated={len(updates)} missing={len(missing)} rows={len(parse_rows(text))} unhashed={len(unhashed)}")
         return 0
 
-    result = {"ok": not mismatches and not missing, "rows": len(parse_rows(text)),
+    result = {"ok": not mismatches and not missing and not (args.require_all and unhashed),
+              "rows": len(parse_rows(text)), "unhashed": len(unhashed),
               "mismatches": mismatches, "missing": missing}
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(f"rows={result['rows']} mismatches={len(mismatches)} missing={len(missing)}")
+        print(f"rows={result['rows']} mismatches={len(mismatches)} missing={len(missing)} unhashed={len(unhashed)}")
         for item in mismatches[:50]:
             flag = "hash" if not item["hash_ok"] else "size"
             print(f"  #{item['number']} {item['path']} [{flag}] {str(item['declared'])[:8]} -> {str(item['actual'])[:8]}")

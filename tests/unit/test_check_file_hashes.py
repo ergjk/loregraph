@@ -1,4 +1,7 @@
+import contextlib
 import hashlib
+import io
+import json
 import sys
 import tempfile
 import unittest
@@ -49,6 +52,27 @@ class CheckFileHashesTests(unittest.TestCase):
             self.assertIn("（12 B / 2 行）", updated)
             mismatches2, _ = cfh.inspect(root, updated)
             self.assertEqual(mismatches2, [])
+
+    def test_reports_unhashed_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.txt").write_text("hello", encoding="utf-8")
+            digest = hashlib.sha256(b"hello").hexdigest().upper()
+            map_path = root / "FILE_MAP.md"
+            map_path.write_text(
+                row(1, "a.txt", digest) + "\n"
+                + "| 2 | `b.txt` | demo | `docs/` | 同 | ready | no hash |\n",
+                encoding="utf-8",
+            )
+            self.assertEqual([r["number"] for r in cfh.unhashed_rows(map_path.read_text(encoding="utf-8"))], [2])
+            self.assertEqual(cfh.main(["--check", "--map", str(map_path), "--root", str(root)]), 0)
+            self.assertEqual(
+                cfh.main(["--check", "--require-all", "--map", str(map_path), "--root", str(root)]), 1
+            )
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cfh.main(["--check", "--json", "--map", str(map_path), "--root", str(root)])
+            self.assertEqual(json.loads(buf.getvalue())["unhashed"], 1)
 
     def test_check_and_update_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

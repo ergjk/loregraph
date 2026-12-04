@@ -390,3 +390,4 @@
 | T-206 | **Assertion 绑定就绪分析**：只读 SQL + `analyze()`；lg_p1_align 4 条全 blocked、样书 81 条全 blocked | `DONE`（2026-12-04；107 tests） | T-190；BL-033 | `assertion_binding.py`；单测；`ASSERTION_BINDING.md`；证据 | 不迁移/不回填/不导出 |
 | T-207 | **Assertion 复核队列 API**：`/review/assertions?limit=N` 返回 blocked rows/reasons | `DONE`（2026-12-04；109 tests） | T-206；BL-033 | `assertion_binding.py`；`contract_api.py`；`P2-02` | 只读；不修复 |
 | T-208 | **Assertion/Entity 绑定方案**：迁移 020 草案（实体/断言列、唯一回填、导出/验收/风险） | `DONE`（2026-12-04；DESIGN ONLY，未执行） | T-206；BL-033 | `ASSERTION_ENTITY_BINDING_PLAN.md` | 需用户批准 AP-07 新批次后才可实施 |
+| T-209 | **FILE_MAP 未哈希行可见性**：`check_file_hashes` 报告 `unhashed`，`--require-all` 严格失败；测试 5 项 | `DONE`（2026-12-04） | T-157；BL-031 | `scripts/harness/check_file_hashes.py` | 默认行为兼容；当前 71 行未哈希 |
