@@ -195,3 +195,10 @@ exit 0
 - `tests/pg/P2-06_readiness_alias.py` 临时插入 entity + alias + assertion + evidence link，断言 `subject_resolved`/`exportable` 各 +1，finally 清理；实测 `P2_READINESS_ALIAS_OK before=0 after=1`。
 - 仍为只读诊断；不导出 Assertion。
 
+## 14. 类型过滤（2026-12-04）
+
+- `export --type NAME`（可重复）仅写出指定对象类型；None/空保持全部。
+- 纯函数 `filter_envelopes` 单测覆盖全量/空/单类型；`test_contract_export.py` 9 项通过。
+- 实测 `--type Evidence`：`objects=8 by_type={"Evidence":8}`，exit 0；输出 8 行。
+- 过滤不改变 `/coverage` 与 `--require-full` 语义：未导出的契约类型仍会报 `EXPORT_INCOMPLETE`。
+

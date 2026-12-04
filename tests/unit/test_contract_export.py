@@ -134,3 +134,14 @@ class ContractExportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_filter_envelopes_by_type() -> None:
+    envelopes = [
+        {"object_type": "Work", "object": {"id": "wrk_a"}},
+        {"object_type": "Evidence", "object": {"id": "evd_b"}},
+        {"object_type": "Evidence", "object": {"id": "evd_c"}},
+    ]
+    assert [e["object"]["id"] for e in filter_envelopes(envelopes, ["Evidence"])] == ["evd_b", "evd_c"]
+    assert filter_envelopes(envelopes, None) == envelopes
+    assert filter_envelopes(envelopes, []) == envelopes

@@ -214,6 +214,7 @@
 | T-188 | **accepted 断言证据 critical 检查**：accepted 无 valid evidence 即 critical | `DONE`（2026-12-04；探针 critical/exit 1；清理后恢复） | T-183；BL-030 | `quality_scan.py`；`test_quality_scan.py`；`P3_QUALITY_SCAN_20261203.md` §10 | 只读扫描；未改 schema |
 | T-189 | **质量扫描别名一致性**：未解析统计同时匹配 canonical_name/entity_alias | `DONE`（2026-12-04；P2-06 增加 scan 断言） | T-187；BL-030 | `quality_scan.py`；`P2-06_readiness_alias.py` | 只读；不改 schema |
 | T-190 | **API `/schema` 端点**：只读返回冻结 JSON Schema | `DONE`（2026-12-04；`$defs.Envelope/Assertion` 断言通过） | T-184；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9 | 不替代契约变更流程 |
+| T-191 | **契约导出 `--type` 过滤**：按对象类型导出，供 AI 消费者按需拉取 | `DONE`（2026-12-04；单类型 Evidence=8，9 tests） | T-162；BL-029 | `contract_export.py`；`test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §14 | 过滤不改 coverage 语义 |
 
 ## 3. 新任务登记格式
 

@@ -18,7 +18,7 @@ python src\loregraph\contract_export.py export `
 ```
 
 参数：`--host`（默认 127.0.0.1）、`--port`（默认 55432）、`--user`（默认 loregraph）、
-`--psql`、`--out`（必填）、`--coverage-out`（可选，写覆盖清单）、`--require-full`
+`--psql`、`--out`（必填）、`--type`（可选，可重复，只导出指定对象类型）、`--coverage-out`（可选，写覆盖清单）、`--require-full`
 （存在未导出类型时 exit 3）、`--no-validate`、`--quiet`。
 
 ## 导出范围

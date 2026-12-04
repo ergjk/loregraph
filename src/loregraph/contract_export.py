@@ -287,6 +287,14 @@ def _normalise(obj: dict[str, Any]) -> dict[str, Any]:
     return _strip_none(obj)
 
 
+def filter_envelopes(envelopes: list[dict[str, Any]], types: list[str] | None) -> list[dict[str, Any]]:
+    """Return only the requested object types; None/empty means no filter."""
+    if not types:
+        return envelopes
+    wanted = set(types)
+    return [env for env in envelopes if env.get("object_type") in wanted]
+
+
 def build_envelopes(rows_by_type: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
     envelopes: list[dict[str, Any]] = []
     for object_type, _ in _QUERIES:
@@ -398,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     exp.add_argument("--user", default="loregraph")
     exp.add_argument("--psql", default=DEFAULT_PSQL)
     exp.add_argument("--out", required=True)
+    exp.add_argument("--type", action="append", choices=[name for name, _ in _QUERIES],
+                     help="only emit this object type; repeat for multiple")
     exp.add_argument("--coverage-out", default=None,
                      help="write the coverage manifest (supported/unsupported types) as JSON")
     exp.add_argument("--require-full", action="store_true",
@@ -438,6 +448,7 @@ def main(argv: list[str] | None = None) -> int:
     except ExportError as exc:
         print(f"EXPORT_ERROR: {exc}", file=sys.stderr)
         return 2
+    envelopes = filter_envelopes(envelopes, args.type)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
