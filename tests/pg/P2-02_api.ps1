@@ -41,6 +41,9 @@ try {
     $schema = Get-Json '/schema'
     if (-not $schema.'$defs'.Envelope -or -not $schema.'$defs'.Assertion) { throw "schema endpoint mismatch" }
 
+    $review = Get-Json '/review/entities?limit=2'
+    if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
+
     $quality = Get-Json '/quality'
     if ($quality.metrics.assertions_total -ne 4 -or $quality.critical.Count -ne 0) { throw "quality endpoint mismatch" }
     $qWarn = Get-Json '/quality?max_warnings=1'

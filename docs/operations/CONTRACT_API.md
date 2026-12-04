@@ -20,6 +20,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/health` | 数据库、契约版本、`read_only=true` |
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
 | GET | `/schema` | 返回冻结的 `KB_CONTRACT_SCHEMA.json`（v1.0.0 JSON Schema） |
+| GET | `/review/entities` | 只读 Assertion 实体复核队列；`?limit=1..500`、`?all=1`；不创建实体 |
 | GET | `/quality` | 只读结构质量扫描：metrics、work_summary、critical、warnings、ok；支持 `?max_warnings=N`、`?strict=1`，返回 `gate_ok`/`gate_exit` |
 | GET | `/readiness` | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
 | GET | `/objects?type=Work&limit=50&cursor=...` | 稳定排序的分页对象；`type` 可选，`limit` 1–200；未导出的 type 返回 501 |
