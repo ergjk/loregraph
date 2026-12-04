@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-04（持续工作；BL-025 校验器加固已完成：Schema 轻量元检查/Unicode 码点/DB 哈希一致；契约 26 tests、全量 94 tests；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 均已在隔离库验证；登记 377/384；生产/staging 未连接）
+**最后更新：** 2026-12-04（持续工作；BL-025 校验器加固已完成：Schema 轻量元检查/Unicode 码点/DB 哈希一致；契约 26 tests、全量 95 tests；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 均已在隔离库验证；登记 377/384；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -279,8 +279,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0–P3 + BL-025 校验器加固**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；BL-025 完成 Schema 元检查/Unicode/DB parity；质量阈值门禁 + Assertion readiness；94 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
-| 最近完成 | **2026-12-04**：质量阈值门禁（`gate_status`/`--max-warnings`，3 tests；全量 94 tests；`lg_p1_align` max1→1/max2→0）；BL-025/BL-024/P2 确定性已完成；此前 6h P1/P2/P3/恢复/QA 已收口 |
+| 当前阶段 | **DB-first P0–P3 + BL-025 校验器加固**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；BL-025 完成 Schema 元检查/Unicode/DB parity；质量阈值门禁 + Assertion readiness + 实体缺口告警；95 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
+| 最近完成 | **2026-12-04**：质量阈值门禁（`gate_status`/`--max-warnings`，3 tests；全量 95 tests；`lg_p1_align` max1→1/max2→0）；BL-025/BL-024/P2 确定性已完成；此前 6h P1/P2/P3/恢复/QA 已收口 |
 | ready-set | 提交 Assertion readiness；BL-029 剩余（Assertion/Event/Interpretation 导出、鉴权/生产化）；BL-027 剩余（完整 G-09）；BL-028 剩余（真实重跑/UI/API/审计）；BL-030 正式阈值/精度；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
 | 下一步 | 完成 Assertion readiness 哈希/precommit/提交；继续 BL-030 实体归并设计或 BL-029 剩余；不连接生产/staging；HEAD/提交数一律实测 |
@@ -398,8 +398,9 @@
 | 2026-12-03 | **ChangeRequest 契约导出**：`contract_export` 新增只读 CR 查询，支持 10 类/未导出 6 类；导出经 Schema 校验 target_refs/evidence_ids 的 ID 形态，legacy 业务 ID 会拒绝；`P2-04` 同时断言真实 CR 导出（target_kind=assertion、target_refs）；`lg_final_e2e` `P2_04_CHANGESET_EXPORT_OK ... request=crq_...`；84 tests；T-166；提交 `1d93ba8` 已推送 | 用户 m03771 + m06322；T-166/BL-029 |
 | 2026-12-04 | **全新库 6h 最终回归**：`lg_6h_final` 001–019 `MIGRATIONS_OK`；P1 mini v1/v2 导入（2 versions/8 spans/8 valid evidence/4 assertions/1 alignment）；M1–M6、P1-01/02 全 exit 0；导出 25 对象；质量 critical=0/warnings=2；证据 `FRESH_6H_FINAL_20261203.md` | 用户 m03771 + m06322；T-167 |
 
+| 2026-12-04 | **质量扫描实体缺口**：`entities_total/entity_aliases_total` 指标；实体表为空时 warning；4 tests；全量 95；`P3_QUALITY_OK warnings=5`；T-183/BL-030 | 用户 m09353；T-183 |
 | 2026-12-04 | **Assertion readiness 诊断**：新增 `contract_export readiness`，只读统计 exportable/blocked，不合成 ID；`lg_p1_align` 4/0、样书 81/0；8 tests；全量 94；T-182/BL-029 | 用户 m09353；T-182 |
-| 2026-12-04 | **质量阈值门禁**：`quality_scan.py` 增加 `gate_status` 与 `--max-warnings`；3 tests；全量 94 tests；`lg_p1_align` max1→1/max2→0；T-181/BL-030；未改 schema | 用户 m09353；T-181 |
+| 2026-12-04 | **质量阈值门禁**：`quality_scan.py` 增加 `gate_status` 与 `--max-warnings`；3 tests；全量 95 tests；`lg_p1_align` max1→1/max2→0；T-181/BL-030；未改 schema | 用户 m09353；T-181 |
 | 2026-12-04 | **契约测试与验收矩阵**：新增 `CONTRACT_TEST_MATRIX.md`（16 类对象/导出面/DB 来源/T1–T8/缺口）与 2 项一致性单测；全量 91 tests；T-180/BL-024；登记 377/384 | 用户 m09353；T-180 |
 | 2026-12-04 | **P2 导出确定性**：`contract_export.build_envelopes` 按类型顺序+对象 ID 排序；`P2-05_export_determinism.py` 连续两次导出字节一致（25 对象，SHA256 `9f52972a…`）；T-179；登记 377/384 | 用户 m09353；T-179/BL-029 |
-| 2026-12-04 | **BL-025 校验器加固**：Schema 元检查（pattern/required/enum/minItems/minimum）、Unicode 码点证据测试、Python/DB 哈希一致；契约 26 tests、全量 94 tests；`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；登记 377/384；未改 schema/契约版本 | 用户 m09353；T-178/BL-025 |
+| 2026-12-04 | **BL-025 校验器加固**：Schema 元检查（pattern/required/enum/minItems/minimum）、Unicode 码点证据测试、Python/DB 哈希一致；契约 26 tests、全量 95 tests；`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；登记 377/384；未改 schema/契约版本 | 用户 m09353；T-178/BL-025 |

@@ -85,3 +85,11 @@ ok = true, critical = []
 - 限制：该阈值不是产品发布标准；未接 CI，未覆盖 warning 分类权重，未改变 DB 数据。
 
 结论：质量扫描从“报告”增加为可选本地门禁；`critical=0` 前提下可按 warning 数拦截。
+
+## 9. 实体表为空显式告警（2026-12-04）
+
+- metrics 新增 `entities_total`、`entity_aliases_total`；当 `assertions_total>0` 且 `entities_total=0` 时增加 warning：`entity table is empty: N assertions cannot resolve subjects/objects`。
+- `lg_p1_20261203`：warnings 由 4 变 5（新增实体表为空）；`P3_QUALITY_OK assertions=81 orphans=77 warnings=5 strict_exit=1`，exit 0。
+- `lg_p1_align`：warnings 3（4/2 未解析 + 实体表为空）。
+- 该告警只说明结构缺口，不改变断言/实体数据；实体归并仍待 BL-030。
+

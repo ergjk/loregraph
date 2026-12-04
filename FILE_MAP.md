@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；质量门禁/92 tests/377 登记）** | DB-first P0–P3 + 质量门禁；SHA256 `7AB0457DD72629197DEC352CE90FA317BABE7312639A1FA099F5CA0FF7409A30`（64,872 B / 405 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；质量门禁/92 tests/377 登记）** | DB-first P0–P3 + 质量门禁；SHA256 `5843FAAA850BFCB4D61316E330A1EDF7D0636822056BD6D92A04E5A2B3862882`（65,106 B / 406 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -395,11 +395,11 @@
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501）** | P2/T-151/T-155；SHA256 `1DA41B7B88301B40F378C5A0CEAA4F308AFD5695F8D1CA7FA3352238B4076AAD`（3,733 B / 76 行） |
 | 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（10 类/6 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `8D60364CE5067D006085906B741E43781555F39166E9DD462627EF118259E9F0`（2,497 B / 50 行） |
 | 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `5DF13E5E0C61757C8DC59FBEA139CE319D8FE1E2FBA3DB99B860EED7DB91F05E`（5,877 B / 103 行） |
-| 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `0AFAAFCF42388C9C35BF48FEF16A84E78F183B3C86B493F06E5AAC5F851B4AF6`（11,225 B / 203 行） |
-| 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `E1F77F09752CC93CE802E3696026EFE04164479B5207B5FAA7C00947A56F4464`（2,304 B / 60 行） |
-| 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `FEF1802828D81A8F8374EB1A36DAE11C4593BC455FADAF1234B1A94268BBEF7F`（1,659 B / 24 行） |
-| 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含实体缺口边界）** | P3/T-152；SHA256 `664FA8AADD43A36E91607E60E51A21B25F6C877430A3E189F2CF1C77A034E804`（3,197 B / 44 行） |
-| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；含阈值门禁 §8）** | P3/T-152、T-181；SHA256 `BA53846F18EF2C49E858D7D66FD39EED914142693ADEBD06947888028AAE5E75`（5,863 B / 87 行） |
+| 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `0AE1B7C437507175FD5202B15621700C01BF58B188BC927FABB6EAC0BF14AAA9`（11,581 B / 207 行） |
+| 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `9FC5163A683A19C3EBF4B35E10660018E48F2615E05E5356543D4ECFB3332A00`（2,599 B / 66 行） |
+| 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `45B30F99F2ED1784DF5930106809DA13A6DF5DED510D24A8B135096928A8A861`（1,683 B / 24 行） |
+| 341 | `docs/operations/QUALITY_SCAN.md` | 结构质量扫描说明 | `docs\operations/` | 同 | **已落地（2026-12-03；含实体缺口边界）** | P3/T-152；SHA256 `901346BBF680301A55A8E3D848E68415C675E194A9D57381F01E1B06ACEACC1D`（3,294 B / 45 行） |
+| 342 | `artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` | 结构质量扫描证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-04；含阈值门禁 §8）** | P3/T-152、T-181；SHA256 `B821206A8082EA4404C51DA81CECD87D805E150E66096099F5F367448983A447`（6,439 B / 95 行） |
 | 343 | `migrations/rollback/013_018_down.sql` | 013–018 破坏性回滚 | `migrations\rollback/` | 同 | **已落地（2026-12-03；破坏性，不保全数据；支持重跑）** | BL-027g/T-153；SHA256 `401AE19B3A198BA0FE2AD912C99C4F61096C235F5B780C56B6FEB3CBDF3F0000`（5,943 B / 138 行） |
 | 344 | `tests/pg/BL-027_down_full.ps1` | 013–018 down/重装临时库脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；BL027_DOWN_FULL_OK；支持二次 down）** | BL-027g/T-153；SHA256 `A12957CC8E01B90EA15414D940D6616C23EA4511717F414B02D5909A70AD5CCE`（2,751 B / 50 行） |
 | 345 | `tests/pg/BL-027_down_full_verify_down.sql` | down 后结构校验 | `tests\pg/` | 同 | **已落地（2026-12-03；DOWN_VERIFY_OK；含函数残留断言）** | BL-027g/T-153；SHA256 `B46E2CEBC4901E589F2327D13B90D6D9FF27E98F2414E60CFBEEF7BCA0E0A815`（3,433 B / 79 行） |

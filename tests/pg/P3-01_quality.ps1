@@ -9,7 +9,7 @@ $report = $raw | ConvertFrom-Json
 if (-not $report.ok) { throw "report not ok: $($report.critical -join '; ')" }
 if ($report.metrics.assertions_total -ne 81) { throw "unexpected assertions: $($report.metrics.assertions_total)" }
 if ($report.metrics.orphan_assertions -ne 77) { throw "unexpected orphans: $($report.metrics.orphan_assertions)" }
-if ($report.warnings.Count -ne 4) { throw "unexpected warnings: $($report.warnings -join '; ')" }
+if ($report.warnings.Count -ne 5) { throw "unexpected warnings: $($report.warnings -join '; ')" }
 if ($report.metrics.assertions_subject_unresolved -ne 81) { throw "unexpected subject unresolved: $($report.metrics.assertions_subject_unresolved)" }
 if ($report.metrics.assertions_object_unresolved -ne 40) { throw "unexpected object unresolved: $($report.metrics.assertions_object_unresolved)" }
 if ($report.work_summary.Count -ne 2) { throw "unexpected works: $($report.work_summary.Count)" }

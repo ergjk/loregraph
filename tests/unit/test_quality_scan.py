@@ -44,6 +44,12 @@ class QualityScanTests(unittest.TestCase):
         self.assertIn("duplicate active versions: 1", critical_issues(metrics)[0])
         self.assertIn("assertions without evidence links: 5", warning_issues(metrics)[0])
 
+    def test_empty_entity_table_is_warning(self) -> None:
+        metrics = {"assertions_total": 4, "entities_total": 0}
+        self.assertIn("entity table is empty", warning_issues(metrics)[0])
+        metrics["entities_total"] = 2
+        self.assertEqual(warning_issues(metrics), [])
+
     def test_gate_status(self) -> None:
         clean = {"critical": [], "warnings": []}
         warn = {"critical": [], "warnings": ["w1", "w2"]}

@@ -75,6 +75,8 @@ def _query_metrics() -> str:
         (SELECT count(*) FROM evidence.evidence WHERE validation_status = 'pending') AS evidence_pending,
         (SELECT count(*) FROM evidence.evidence WHERE validation_status = 'invalid') AS evidence_invalid,
         (SELECT count(*) FROM knowledge.assertion) AS assertions_total,
+        (SELECT count(*) FROM knowledge.entity) AS entities_total,
+        (SELECT count(*) FROM knowledge.entity_alias) AS entity_aliases_total,
         (SELECT count(DISTINCT assertion_id) FROM knowledge.evidence_assertion_link) AS assertions_linked,
         (SELECT count(*) FROM knowledge.assertion a WHERE NOT EXISTS
            (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS orphan_assertions,
@@ -145,6 +147,8 @@ def warning_issues(metrics: dict[str, Any]) -> list[str]:
     issues: list[str] = []
     if metrics.get("orphan_assertions", 0):
         issues.append(f"assertions without evidence links: {metrics['orphan_assertions']}")
+    if metrics.get("assertions_total", 0) and not metrics.get("entities_total", 0):
+        issues.append(f"entity table is empty: {metrics['assertions_total']} assertions cannot resolve subjects/objects")
     if metrics.get("orphan_evidence", 0):
         issues.append(f"evidence without assertion links: {metrics['orphan_evidence']}")
     if metrics.get("versions_ref_only", 0):

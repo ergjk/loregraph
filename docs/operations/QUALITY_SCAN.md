@@ -28,6 +28,7 @@ python src\loregraph\quality_scan.py --database lg_p1_20261203 --strict
 | warning | `assertions_subject_unresolved` | 断言主语文本在实体表中无同名实体 |
 | warning | `assertions_object_unresolved` | `object_kind=entity` 的宾语在实体表中无同名实体 |
 | warning | `duplicate_entity_names` | 同类型实体存在重复规范化名称 |
+| warning | `entity table is empty` | 有断言但实体表为空，主语/宾语无法解析 |
 
 输出含 `metrics`、`work_summary`（每作品文档/版本/章/span/证据/已链接断言）、`critical[]`、`warnings[]`、`ok`。
 
