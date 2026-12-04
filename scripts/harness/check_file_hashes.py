@@ -2,9 +2,8 @@
 """Audit and optionally refresh SHA256 hashes registered in FILE_MAP.md.
 
 The map is a human-maintained ledger; it is not a security boundary.  This
-tool deliberately keeps the edit narrow: it only rewrites the 64-hex hash of a
-registered row.  Size/line annotations are reported separately and are not
-silently changed.
+tool rewrites the 64-hex hash and the optional `(N B / M 行)` size/line
+annotation of a registered row.  It does not change descriptions or status.
 
 Usage:
     python scripts/harness/check_file_hashes.py --check
@@ -33,6 +32,8 @@ class Row:
     path: str
     declared: str
     line_index: int
+    declared_size: int | None = None
+    declared_lines: int | None = None
 
 
 def parse_rows(text: str) -> list[Row]:
@@ -44,12 +45,15 @@ def parse_rows(text: str) -> list[Row]:
         hash_match = HASH_RE.search(line)
         if not hash_match:
             continue
+        size_match = SIZE_RE.search(line)
         rows.append(
             Row(
                 number=int(match.group(1)),
                 path=match.group(2).replace("\\", "/"),
                 declared=hash_match.group(1).upper(),
                 line_index=index,
+                declared_size=int(size_match.group(1).replace(",", "")) if size_match else None,
+                declared_lines=int(size_match.group(2)) if size_match else None,
             )
         )
     return rows
@@ -72,30 +76,49 @@ def inspect(root: Path, text: str) -> tuple[list[dict[str, object]], list[dict[s
             missing.append({"number": row.number, "path": row.path})
             continue
         actual = sha256_file(target)
-        if actual != row.declared:
+        size_actual = target.stat().st_size
+        with target.open("rb") as handle:
+            lines_actual = sum(1 for _ in handle)
+        hash_bad = actual != row.declared
+        size_bad = row.declared_size is not None and (
+            size_actual != row.declared_size or lines_actual != row.declared_lines
+        )
+        if hash_bad or size_bad:
             mismatches.append(
                 {
                     "number": row.number,
                     "path": row.path,
                     "declared": row.declared,
                     "actual": actual,
+                    "hash_ok": not hash_bad,
+                    "declared_size": row.declared_size,
+                    "declared_lines": row.declared_lines,
+                    "actual_size": size_actual,
+                    "actual_lines": lines_actual,
                 }
             )
     return mismatches, missing
 
 
-def rewrite(text: str, updates: dict[int, str]) -> str:
-    """Return text with hashes for the given row numbers replaced."""
+def rewrite(text: str, updates: dict[int, tuple[str, int, int] | str]) -> str:
+    """Return text with hashes and optional size/line annotations replaced."""
     lines = text.splitlines()
     for index, line in enumerate(lines):
         match = ROW_RE.match(line)
         if not match:
             continue
         number = int(match.group(1))
-        new_hash = updates.get(number)
-        if not new_hash:
+        update = updates.get(number)
+        if not update:
             continue
-        lines[index] = HASH_RE.sub(f"SHA256 `{new_hash}`", line, count=1)
+        if isinstance(update, str):
+            new_hash, new_size, new_lines = update, None, None
+        else:
+            new_hash, new_size, new_lines = update
+        line = HASH_RE.sub(f"SHA256 `{new_hash}`", line, count=1)
+        if new_size is not None and new_lines is not None:
+            line = SIZE_RE.sub(f"（{new_size:,} B / {new_lines} 行）", line, count=1)
+        lines[index] = line
     newline = "\r\n" if "\r\n" in text else "\n"
     trailing = newline if text.endswith(("\n", "\r\n")) else ""
     return newline.join(lines) + trailing
@@ -117,7 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     mismatches, missing = inspect(root, text)
 
     if args.update:
-        updates = {int(item["number"]): str(item["actual"]) for item in mismatches}
+        updates = {
+            int(item["number"]): (
+                str(item["actual"]), int(item["actual_size"]), int(item["actual_lines"])
+            )
+            for item in mismatches
+        }
         if updates:
             map_path.write_text(rewrite(text, updates), encoding="utf-8", newline="")
         result = {"updated": len(updates), "missing": missing, "rows": len(parse_rows(text))}
@@ -132,7 +160,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"rows={result['rows']} mismatches={len(mismatches)} missing={len(missing)}")
         for item in mismatches[:50]:
-            print(f"  #{item['number']} {item['path']} {str(item['declared'])[:8]} -> {str(item['actual'])[:8]}")
+            flag = "hash" if not item["hash_ok"] else "size"
+            print(f"  #{item['number']} {item['path']} [{flag}] {str(item['declared'])[:8]} -> {str(item['actual'])[:8]}")
         for item in missing[:50]:
             print(f"  #{item['number']} {item['path']} MISSING")
     return 0 if result["ok"] else 1

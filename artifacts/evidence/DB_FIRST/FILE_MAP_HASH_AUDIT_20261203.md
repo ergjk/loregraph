@@ -87,3 +87,12 @@
 ## 6. 结论
 
 本次将 50 行陈旧哈希校准到当前字节，并在校准后复验为 0 不一致、0 缺失。该结论仅覆盖哈希一致性。
+
+## 9. 2026-12-04 补强：大小/行数也纳入门禁
+
+- 原工具只校验 SHA256，不校验 `(N B / M 行)`，导致 #1 PROJECT_STATE 大小陈旧而门禁仍绿（第二轮 QA I-2）。
+- 现 `check_file_hashes.py` 同时解析并校验大小/行数：`--check` 在任一 hash 或 size/line 不符时 exit 1；`--update` 同步重写 hash 与大小/行数；`rewrite` 仍保留 CRLF。
+- 全量重算：`updated=279 missing=0 rows=306`，随后 `rows=306 mismatches=0 missing=0`；diff 为 284 行大小/行数更新，无描述/状态改动。
+- 测试 `tests/unit/test_check_file_hashes.py` 增加 size 重写用例（4 tests）；全量单测 93。
+
+限制：大小/行数只是弱一致性信号，不是内容正确性证明；历史行被批量更新，diff 噪声较大。
