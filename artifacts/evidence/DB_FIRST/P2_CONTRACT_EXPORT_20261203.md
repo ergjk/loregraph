@@ -202,3 +202,8 @@ exit 0
 - 实测 `--type Evidence`：`objects=8 by_type={"Evidence":8}`，exit 0；输出 8 行。
 - 过滤不改变 `/coverage` 与 `--require-full` 语义：未导出的契约类型仍会报 `EXPORT_INCOMPLETE`。
 
+### 13. psql 查询超时（2026-12-04）
+
+- `_psql_json` 统一 `timeout=30`；`TimeoutExpired` 转 `ExportError`，API 返回 503，不挂起请求线程。
+- 单测 `test_psql_timeout_is_export_error` 覆盖异常转换。
+

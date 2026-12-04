@@ -9,7 +9,7 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.contract_export import _normalise, assertion_readiness, build_envelopes, coverage, filter_envelopes, validate_envelopes
+from loregraph.contract_export import _normalise, _psql_json, ExportError, assertion_readiness, build_envelopes, coverage, filter_envelopes, validate_envelopes
 
 
 class ContractExportTests(unittest.TestCase):
@@ -144,6 +144,12 @@ class ContractExportTests(unittest.TestCase):
         self.assertEqual(filter_envelopes(envelopes, None), envelopes)
         self.assertEqual(filter_envelopes(envelopes, []), envelopes)
 
+
+    def test_psql_timeout_is_export_error(self):
+        import subprocess as sp
+        with patch("loregraph.contract_export.subprocess.run", side_effect=sp.TimeoutExpired(cmd="psql", timeout=1)):
+            with self.assertRaises(ExportError):
+                _psql_json(psql="psql", host="h", port=1, user="u", database="d", sql="SELECT 1")
 
 if __name__ == "__main__":
     unittest.main()

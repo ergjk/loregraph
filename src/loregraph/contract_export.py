@@ -23,6 +23,8 @@ import hashlib
 import json
 import os
 import subprocess
+
+PSQL_TIMEOUT_SECONDS = 30
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -47,8 +49,11 @@ def _psql_json(*, psql: str, host: str, port: int, user: str, database: str, sql
     env = dict(os.environ)
     env["PGCLIENTENCODING"] = "UTF8"
     # The caller supplies PGPASSWORD through the environment; never put it in argv.
-    run = subprocess.run(cmd, text=True, encoding="utf-8", errors="replace",
-                         capture_output=True, env=env)
+    try:
+        run = subprocess.run(cmd, text=True, encoding="utf-8", errors="replace",
+                             capture_output=True, env=env, timeout=PSQL_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired as exc:
+        raise ExportError(f"psql timed out after {PSQL_TIMEOUT_SECONDS}s") from exc
     if run.returncode != 0:
         raise ExportError(f"psql failed ({run.returncode}): {run.stderr.strip()[:500]}")
     raw = run.stdout.strip()
