@@ -387,3 +387,4 @@
 | T-203 | **API 鉴权加固**：`--token-file` 首行读取（与 `--token` 互斥）、`hmac.compare_digest` | `DONE`（2026-12-04；P2_API_AUTH_OK） | T-198；BL-029 | `contract_api.py`；`P2-07_api_auth.ps1`；P2 证据 §14 | 无 TLS/无 token 轮换 |
 | T-204 | **token-file 纯函数与测试**：首行读取/空/缺失；3 项单测 | `DONE`（2026-12-04；103 tests） | T-203；BL-029 | `contract_api.py`；`test_contract_api.py`；P2 证据 §15 | 无 token 轮换 |
 | T-205 | **JSON 安全响应头**：nosniff / no-referrer；P2-02 断言 | `DONE`（2026-12-04；P2_API_OK） | T-198；BL-029 | `contract_api.py`；`P2-02_api.ps1`；P2 证据 §16 | 无 CSP/HSTS |
+| T-206 | **Assertion 绑定就绪分析**：只读 SQL + `analyze()`；lg_p1_align 4 条全 blocked、样书 81 条全 blocked | `DONE`（2026-12-04；107 tests） | T-190；BL-033 | `assertion_binding.py`；单测；`ASSERTION_BINDING.md`；证据 | 不迁移/不回填/不导出 |

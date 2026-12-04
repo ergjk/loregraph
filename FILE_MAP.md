@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `38275DA2E3E0CC813D4F4F11375B67C56E01884DE404FC7F47FE113643DE3529`（66,277 B / 416 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-04；P2/API 增量/97 tests/378 登记）** | DB-first P0–P3 + API；SHA256 `FF8E4D64BED9DF82FE7DC423ACFEB01CB5B7D59DB3EFEE95D89D13323CABBFBF`（66,511 B / 417 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -445,8 +445,12 @@
 | 383 | `artifacts/evidence/DB_FIRST/QA_API_20261204.md` | 独立 QA：API/导出增量复核（PASS WITH ISSUES；Entity 未导出、死单测、计数/文档问题） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-196；SHA256 `DE21CAEB8C7C073AC17905707F4CEB8F9586B9838A5CEB9AE6C5B78E2490C912`（16,316 B / 153 行） |
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `417A6F3BB6C9DDDE8BE01A3E1EE4D9F72799B88C22D628D5560A609EA364A6AC`（1,641 B / 29 行） |
 | 385 | `artifacts/evidence/DB_FIRST/FULL_REGRESSION_20261204.md` | P2/P3 只读面整体回归证据（8 脚本） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-200；SHA256 `22940CAED3778C4F4085787A0F8768A175C29FED427694BBF592FD7D8C3A80C5`（1,539 B / 28 行） |
+| 386 | `src/loregraph/assertion_binding.py` | Assertion 绑定就绪只读分析（work/主语/宾语；不写库） | `src/loregraph/` | 同 | **已落地（2026-12-04；107 tests）** | T-206/BL-033；SHA256 `7D430AF5825EA2DC489C25138AE486E8EA88CC184C8A265A6B1C50E7C99D7EF5`（6,639 B / 183 行） |
+| 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 4 项单测 | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `71519EFC48F77F95EF0823C285E851A10C5B06B46F15D07F018536F2EF311F12`（1,857 B / 54 行） |
+| 388 | `docs/operations/ASSERTION_BINDING.md` | 绑定就绪分析说明/判定/限制 | `docs/operations/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `BCA806F8F147F3E4864CDB1D04CC86744F2A2DC396FFB14CCE6E7CB7E4A8C71A`（2,214 B / 46 行） |
+| 389 | `artifacts/evidence/DB_FIRST/ASSERTION_BINDING_20261204.md` | 只读分析实测证据 | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `F826D8940FDA5922357A8B2024138C19F12C1D1465EC5FA1B1D0B741ED06478D`（2,151 B / 56 行） |
 
-> 统计时点：2026-12-04。登记 **385**；磁盘 **392** = 登记 385 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-04。登记 **389**；磁盘 **396** = 登记 385 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 

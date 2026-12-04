@@ -1,0 +1,54 @@
+import pathlib
+import sys
+import unittest
+
+SRC = pathlib.Path(__file__).resolve().parents[2] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from loregraph.assertion_binding import analyze  # noqa: E402
+
+
+def row(**overrides):
+    base = {
+        "assertion_id": "a1",
+        "state": "candidate",
+        "subject_ref": "S",
+        "object_kind": "literal",
+        "object_ref": "v",
+        "evidence_count": 1,
+        "work_ids": ["w1"],
+        "subject_matches": 1,
+        "object_matches": 0,
+    }
+    base.update(overrides)
+    return base
+
+
+class AnalyzeTests(unittest.TestCase):
+    def test_fully_bound_literal(self) -> None:
+        out = analyze([row()])
+        self.assertEqual(out["counts"]["fully_bound"], 1)
+        self.assertEqual(out["blockers"], {})
+
+    def test_missing_subject_and_entity_object(self) -> None:
+        out = analyze([row(subject_matches=0, object_kind="entity", object_matches=0)])
+        self.assertEqual(out["counts"]["fully_bound"], 0)
+        self.assertEqual(out["counts"]["subject_missing"], 1)
+        self.assertEqual(out["counts"]["object_missing"], 1)
+
+    def test_multi_work_and_ambiguous(self) -> None:
+        out = analyze([row(work_ids=["w1", "w2"], subject_matches=2, object_kind="entity", object_matches=2)])
+        self.assertEqual(out["counts"]["multi_work"], 1)
+        self.assertEqual(out["counts"]["subject_ambiguous"], 1)
+        self.assertEqual(out["counts"]["object_ambiguous"], 1)
+        self.assertIn("multiple_works", out["blockers"])
+
+    def test_no_evidence(self) -> None:
+        out = analyze([row(evidence_count=0, work_ids=[])])
+        self.assertEqual(out["counts"]["no_work"], 1)
+        self.assertEqual(out["counts"]["with_evidence"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
