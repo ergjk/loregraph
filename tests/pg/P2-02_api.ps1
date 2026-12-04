@@ -90,6 +90,11 @@ try {
     $changes = Get-Json '/changes?since=0&limit=5'
     if ($changes.changes.Count -ne 2) { throw "expected 2 changes, got $($changes.changes.Count)" }
 
+    $metrics = Get-Json '/metrics'
+    if ($metrics.requests_total -lt 5) { throw "metrics requests_total too low: $($metrics.requests_total)" }
+    if (-not $metrics.by_status.'200') { throw "metrics missing 200 status" }
+    if (-not $metrics.by_path.'/health') { throw "metrics missing /health path" }
+
     Write-Output ("P2_API_OK objects=8 pages=3 changes=2 contract={0}" -f $health.contract_version)
     exit 0
 } catch {

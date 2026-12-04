@@ -20,6 +20,8 @@ import argparse
 import base64
 import json
 import sys
+import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -119,6 +121,33 @@ def load_envelopes(*, psql: str, host: str, port: int, user: str, database: str)
     return envelopes
 
 
+class Metrics:
+    """Small in-memory request counter; no persistence, reset on restart."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.started_at = time.time()
+        self.total = 0
+        self.by_status: dict[str, int] = {}
+        self.by_path: dict[str, int] = {}
+
+    def record(self, path: str, status: int) -> None:
+        with self.lock:
+            self.total += 1
+            key = str(status)
+            self.by_status[key] = self.by_status.get(key, 0) + 1
+            self.by_path[path] = self.by_path.get(path, 0) + 1
+
+    def snapshot(self) -> dict[str, Any]:
+        with self.lock:
+            return {
+                "requests_total": self.total,
+                "by_status": dict(self.by_status),
+                "by_path": dict(self.by_path),
+                "uptime_seconds": round(time.time() - self.started_at, 3),
+            }
+
+
 class ContractHandler(BaseHTTPRequestHandler):
     server_version = "LoreGraphContract/1.0"
     db_config: dict[str, Any] = {}
@@ -128,6 +157,9 @@ class ContractHandler(BaseHTTPRequestHandler):
         print(f"{self.address_string()} {fmt % args}", file=sys.stderr)
 
     def _send(self, status: int, payload: dict[str, Any]) -> None:
+        metrics = getattr(self.server, "metrics", None)
+        if metrics is not None:
+            metrics.record(urlparse(self.path).path, status)
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -163,6 +195,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._schema()
             elif parsed.path == "/quality":
                 self._quality(query)
+            elif parsed.path == "/metrics":
+                self._metrics()
             elif parsed.path == "/review/entities":
                 self._entity_review(query)
             elif parsed.path == "/objects":
@@ -175,7 +209,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/review/entities", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/metrics", "/review/entities", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -206,6 +240,9 @@ class ContractHandler(BaseHTTPRequestHandler):
             "schema_version": row.get("schema_version"),
             "read_only": True,
         })
+
+    def _metrics(self) -> None:
+        self._send(200, {"ok": True, **self.server.metrics.snapshot()})
 
     def _coverage(self) -> None:
         self._send(200, {"ok": True, **coverage()})
@@ -310,6 +347,7 @@ def serve(
     }
     httpd = ThreadingHTTPServer((host, port), ContractHandler)
     httpd.token = token  # type: ignore[attr-defined]
+    httpd.metrics = Metrics()  # type: ignore[attr-defined]
     print(f"contract-api listening on http://{host}:{port} db={database} auth={'token' if token else 'none'}", file=sys.stderr)
     try:
         httpd.serve_forever()

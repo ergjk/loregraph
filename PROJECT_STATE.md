@@ -408,3 +408,4 @@
 | 2026-12-04 | **API/导出 QA 修复**：独立 QA 报告 #383（PASS WITH ISSUES）；修复死单测 `test_filter_envelopes_by_type` 并导入 `filter_envelopes`（99 tests）；`CONTRACT_API.md` 改 11 支持/5 未导出；`PROJECT_STATE`/`FILE_MAP` 计数 383/390；未实现 Entity 导出 | 用户 m09353；T-196 |
 | 2026-12-04 | **API 可选 Bearer 鉴权**：`--token`；`/health` 公开，其余无/错 token 401；`P2_API_AUTH_OK`；仍 loopback/无限流/TLS | 用户 m09353；T-198 |
 | 2026-12-04 | **P2/P3 整体回归**：P2-01…P2-07 + P3-01 全 exit 0；99 tests；证据 `FULL_REGRESSION_20261204.md`；未重跑 M1–M6/P1 SQL、无独立 QA | 用户 m09353；T-200 |
+| 2026-12-04 | **API `/metrics`**：进程内请求计数（状态/路径/uptime，重启清零）；P2-02 断言；T-201 | 用户 m09353；T-201 |
