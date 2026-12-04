@@ -67,10 +67,25 @@ def main() -> int:
         if bad:
             print(f"P2_09_COUNTS_FAIL {bad} got={json.dumps(c, ensure_ascii=False)}", file=sys.stderr)
             return 1
+        q = subprocess.run(
+            [sys.executable, str(ROOT / "src" / "loregraph" / "quality_scan.py"),
+             "--database", DATABASE, "--json"],
+            capture_output=True, text=True, encoding="utf-8",
+            env=dict(os.environ, PGCLIENTENCODING="UTF-8"),
+        )
+        if q.returncode != 0:
+            print(f"P2_09_QUALITY_FAIL {q.stderr.strip()}", file=sys.stderr)
+            return 1
+        report = json.loads(q.stdout)
+        cross = report["metrics"]["cross_type_duplicate_entity_names"]
+        if cross != 1 or not any("cross-type duplicate" in w for w in report["warnings"]):
+            print(f"P2_09_QUALITY_COUNTS_FAIL cross={cross} warnings={report['warnings']}", file=sys.stderr)
+            return 1
         print(
             "P2_09_AMBIGUITY_OK "
             f"total={c['total']} subject_ambiguous={c['subject_ambiguous']} "
-            f"subject_missing={c['subject_missing']} fully_bound={c['fully_bound']}"
+            f"subject_missing={c['subject_missing']} fully_bound={c['fully_bound']} "
+            f"cross_type_duplicates={cross}"
         )
         return 0
     finally:

@@ -108,6 +108,9 @@ def _query_metrics() -> str:
         (SELECT count(*) FROM (
            SELECT type, lower(canonical_name) FROM knowledge.entity
             GROUP BY type, lower(canonical_name) HAVING count(*) > 1) AS duplicate_entity_names) AS duplicate_entity_names,
+        (SELECT count(*) FROM (
+           SELECT lower(canonical_name) FROM knowledge.entity
+            GROUP BY lower(canonical_name) HAVING count(DISTINCT type) > 1) AS cross_type) AS cross_type_duplicate_entity_names,
         (SELECT count(*) FROM source.version_alignment WHERE status = 'active') AS alignments_active,
         (SELECT count(*) FROM source.version_alignment
           WHERE status = 'active' AND (from_version_id = to_version_id
@@ -167,6 +170,8 @@ def warning_issues(metrics: dict[str, Any]) -> list[str]:
         issues.append(f"assertion entity objects not found in entity table: {metrics['assertions_object_unresolved']}")
     if metrics.get("duplicate_entity_names", 0):
         issues.append(f"duplicate entity names: {metrics['duplicate_entity_names']}")
+    if metrics.get("cross_type_duplicate_entity_names", 0):
+        issues.append(f"cross-type duplicate entity names: {metrics['cross_type_duplicate_entity_names']}")
     return issues
 
 

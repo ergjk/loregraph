@@ -104,3 +104,7 @@ ok = true, critical = []
 - `assertions_subject_unresolved`/`assertions_object_unresolved` 改为同时排除 canonical_name 与 entity_alias.alias，与 `assertion_readiness` 保持一致。
 - `P2-06_readiness_alias.py` 增加扫描断言：临时别名断言后 `assertions_subject_unresolved` 不应增加；实测 `P2_READINESS_ALIAS_OK before=0 after=1`。
 
+### 2026-12-05 跨 type 重名告警
+
+- 新增 `cross_type_duplicate_entity_names` warning：同名不同 type 会被绑定层按名称匹配，可能歧义；`P2-09` 插入 person/place 同名后实测 metric=1、warning 文案存在。
+- `P3-01` 在无实体库上 warning 数不变（5）；`lg_p1_align` 仍 4 主语/2 宾语未解析。

@@ -23,6 +23,7 @@ class QualityScanTests(unittest.TestCase):
             "assertions_subject_unresolved": 0,
             "assertions_object_unresolved": 0,
             "duplicate_entity_names": 0,
+            "cross_type_duplicate_entity_names": 0,
         }
         self.assertEqual(critical_issues(metrics), [])
         self.assertEqual(warning_issues(metrics), [])
@@ -40,9 +41,10 @@ class QualityScanTests(unittest.TestCase):
             "assertions_subject_unresolved": 8,
             "assertions_object_unresolved": 9,
             "duplicate_entity_names": 10,
+            "cross_type_duplicate_entity_names": 2,
         }
         self.assertEqual(len(critical_issues(metrics)), 5)
-        self.assertEqual(len(warning_issues(metrics)), 6)
+        self.assertEqual(len(warning_issues(metrics)), 7)
         self.assertIn("duplicate active versions: 1", critical_issues(metrics)[0])
         self.assertIn("accepted assertions without valid evidence: 1", critical_issues(metrics)[-1])
         self.assertIn("assertions without evidence links: 5", warning_issues(metrics)[0])
