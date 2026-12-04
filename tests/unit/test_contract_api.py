@@ -8,6 +8,8 @@ SRC = pathlib.Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+import loregraph.contract_api as contract_api  # noqa: E402
+
 from loregraph.contract_api import (  # noqa: E402
     decode_cursor,
     encode_cursor,
@@ -95,6 +97,15 @@ class TokenFileTests(unittest.TestCase):
     def test_missing_file_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             read_token_file(pathlib.Path(tempfile.gettempdir()) / "no-such-loregraph-token")
+
+    def test_empty_token_is_rejected(self):
+        import contextlib
+        import io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+            contract_api.main(["--token", "   ", "--database", "x"])
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("non-empty", err.getvalue())
 
 if __name__ == "__main__":
     unittest.main()

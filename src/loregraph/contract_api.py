@@ -410,6 +410,8 @@ def main(argv: list[str] | None = None) -> int:
             token = read_token_file(args.token_file)
         except ValueError as exc:
             parser.error(str(exc))
+    if token is not None and not token.strip():
+        parser.error("--token/--token-file must be non-empty")
     serve(
         host=args.host, port=args.port, psql=args.psql,
         db_host=args.db_host, db_port=args.db_port,
