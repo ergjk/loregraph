@@ -27,6 +27,7 @@ try {
     }
     if (-not $ready) { throw "API did not start: $(Get-Content $log -Tail 5 -ErrorAction SilentlyContinue)" }
     if ($health.contract_version -ne '1.0.0') { throw "unexpected contract version: $($health.contract_version)" }
+    if (-not $health.schema_version -or [int]$health.schema_version -lt 19) { throw "schema_version missing/stale: $($health.schema_version)" }
 
     $coverage = Get-Json '/coverage'
     if (-not $coverage.supported -or -not $coverage.unsupported) { throw "coverage manifest missing" }

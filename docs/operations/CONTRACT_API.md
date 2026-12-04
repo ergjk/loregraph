@@ -17,7 +17,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/` | 端点列表 |
-| GET | `/health` | 数据库、契约版本、`read_only=true` |
+| GET | `/health` | 数据库、已应用迁移版本 `schema_version`、契约版本、`read_only=true` |
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
 | GET | `/schema` | 返回冻结的 `KB_CONTRACT_SCHEMA.json`（v1.0.0 JSON Schema） |
 | GET | `/review/entities` | 只读 Assertion 实体复核队列；`?limit=1..500`、`?all=1`；不创建实体 |

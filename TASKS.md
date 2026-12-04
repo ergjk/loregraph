@@ -380,3 +380,4 @@
 | T-196 | **API/导出 QA 修复**：死单测移入类内、Entity 口径澄清、计数/文档统一 | `DONE`（2026-12-04；99 tests；QA_API 报告 #383） | T-195；BL-029 | QA_API_20261204.md；test_contract_export.py；CONTRACT_API.md | 不实现 Entity 导出 |
 | T-197 | **API 未知 type 400**：未知对象类型从 200 空页改为 400；已知未导出保持 501 | `DONE`（2026-12-04；P2_API_OK） | T-195；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §10.3 | 不改变 supported/unsupported 清单 |
 | T-198 | **API 可选 Bearer 鉴权**：`--token`；`/health` 公开，其余 401/200 | `DONE`（2026-12-04；P2_API_AUTH_OK） | T-197；BL-029 | `contract_api.py`；`P2-07_api_auth.ps1`；`P2_API_20261203.md` §11 | 仍 loopback/无限流/TLS |
+| T-199 | **/health 暴露迁移版本**：返回 `schema_version`，P2-02 断言 ≥19 | `DONE`（2026-12-04；P2_API_OK） | T-198；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §11.1 | 只读；不改变迁移 |

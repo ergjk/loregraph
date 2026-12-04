@@ -196,13 +196,14 @@ class ContractHandler(BaseHTTPRequestHandler):
     def _health(self) -> None:
         rows = _psql_json(
             **self.db_config,
-            sql="SELECT json_build_array(json_build_object('db', current_database(), 'now', now())) AS x",
+            sql="SELECT json_build_array(json_build_object('db', current_database(), 'now', now(), 'schema_version', (SELECT max(version) FROM admin.schema_migration))) AS x",
         )
-        db = rows[0].get("db") if rows else None
+        row = rows[0] if rows else {}
         self._send(200, {
             "ok": True,
             "contract_version": CONTRACT_VERSION,
-            "database": db,
+            "database": row.get("db"),
+            "schema_version": row.get("schema_version"),
             "read_only": True,
         })
 
