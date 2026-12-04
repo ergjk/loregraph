@@ -20,7 +20,8 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/health` | 数据库、已应用迁移版本 `schema_version`、契约版本、`read_only=true` |
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
 | GET | `/schema` | 返回冻结的 `KB_CONTRACT_SCHEMA.json`（v1.0.0 JSON Schema） |
-| GET | `/review/entities`、`/review/assertions` | 只读 Assertion 实体复核队列；`?limit=1..500`、`?all=1`；不创建实体 |
+| GET | `/review/entities` | 只读实体复核队列；`?limit=1..500`、`?all=1`（含已解析）；不创建实体 |
+| GET | `/review/assertions` | 只读 Assertion 绑定队列；`?limit=1..500`；当前只返回 blocked rows/reasons |
 | GET | `/quality` | 只读结构质量扫描：metrics、work_summary、critical、warnings、ok；支持 `?max_warnings=N`、`?strict=1`，返回 `gate_ok`/`gate_exit` |
 | GET | `/metrics` | 进程内请求计数（状态/路径/uptime；重启清零） |
 | GET | `/readiness` | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
