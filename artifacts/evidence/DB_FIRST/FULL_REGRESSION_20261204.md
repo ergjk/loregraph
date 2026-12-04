@@ -26,3 +26,20 @@
 - `P2-03` 只证明 32 并发请求均 200，不证明延迟/吞吐/结果一致性。
 - 未重跑 M1–M6/P1 SQL（本轮未改 schema）；未连接生产/staging；无独立 QA。
 - 结论：P2/P3 只读面在本机隔离库上无回归；不是生产验收。
+
+## 2026-12-05 全套只读接口回归
+
+在 `lg_p1_align`（隔离库）顺序执行 10 个脚本，全部 exit 0：
+
+- P2-01 `P2_EXPORT_OK objects=26`
+- P2-02 `P2_API_OK objects=8 pages=3 changes=2`
+- P2-03 `P2_API_CONCURRENCY_OK requests=32 status=200`
+- P2-04 `P2_04_CLEANUP_OK requests=0 changesets=0`
+- P2-05 `P2_DETERMINISM_OK objects=25`
+- P2-06 `P2_READINESS_ALIAS_OK before=0 after=1`
+- P2-07 `P2_API_AUTH_OK`
+- P2-08 `P2_08_BINDING_OK total=4 fully_bound=4`
+- P2-09 `P2_09_AMBIGUITY_OK subject_ambiguous=2 cross_type_duplicates=1`
+- P3-01 `P3_QUALITY_OK warnings=5 strict_exit=1`
+
+限制：P2-08/09 临时插入实体并 finally 清理；仅本机隔离库，不代表生产。

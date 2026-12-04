@@ -398,3 +398,4 @@
 | T-214 | **空 token 拒绝**：`--token`/`--token-file` 解析后若为空白，`parser.error` exit 2；避免空串绕过鉴权 | `DONE`（2026-12-05） | T-203 | `tests/unit/test_contract_api.py::TokenFileTests::test_empty_token_is_rejected` | 113 tests；不做生产鉴权 |
 | T-215 | **绑定歧义路径验证**：插入同名不同 type 的两个实体（person/place `林舟`），分析结果 subject_ambiguous=2、subject_missing=2、fully_bound=0；finally 清理 | `DONE`（2026-12-05） | T-213 | `tests/pg/P2-09_binding_ambiguity.py`；`P2_09_AMBIGUITY_OK` | 仅 `lg_p1_align`；不持久化 |
 | T-216 | **跨 type 重名质量告警**：新增 `cross_type_duplicate_entity_names`，绑定按名称匹配时同名不同 type 可产生歧义；P2-09 断言 metric=1 + warning | `DONE`（2026-12-05） | T-215 | `QUALITY_SCAN.md`；`P3_QUALITY_SCAN_20261203.md` | 仅静态/隔离；不改变绑定决策 |
+| T-217 | **全套 P2/P3 回归**：P2-01…P2-09 + P3-01 共 10 个脚本全部 exit 0；P2-08/09 临时实体清理 | `DONE`（2026-12-05） | T-213/T-215 | `FULL_REGRESSION_20261204.md` §2026-12-05 | 113 tests；仅隔离库 |
