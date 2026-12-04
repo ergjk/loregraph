@@ -197,6 +197,52 @@ class TestContract(unittest.TestCase):
     def test_cli_check_schema(self):
         self.assertEqual(contract.main(["check-schema"]), 0)
 
+    def test_schema_integrity_rejects_bad_pattern_and_required(self):
+        schema = copy.deepcopy(contract.load_schema())
+        schema["$defs"]["Work"]["properties"]["title"]["pattern"] = "("
+        errors = contract.schema_integrity_errors(schema)
+        self.assertTrue(any("invalid regex" in error for error in errors), errors)
+
+        schema = copy.deepcopy(contract.load_schema())
+        schema["$defs"]["Work"]["required"].append("not_a_property")
+        errors = contract.schema_integrity_errors(schema)
+        self.assertTrue(any("not in properties" in error for error in errors), errors)
+
+    def test_schema_integrity_rejects_duplicate_enum(self):
+        schema = copy.deepcopy(contract.load_schema())
+        schema["$defs"]["Envelope"]["properties"]["object_type"]["enum"].append("Work")
+        errors = contract.schema_integrity_errors(schema)
+        self.assertTrue(any("duplicate values" in error for error in errors), errors)
+
+    def test_id_max_length_is_enforced(self):
+        doc = load_fixture("valid_assertion.json")
+        doc["object"]["id"] = "wrk_" + "a" * 130
+        errors = contract.validate_document(doc)
+        self.assertTrue(any("maxLength 128" in e for e in errors), errors)
+
+    def test_unicode_evidence_uses_codepoint_offsets(self):
+        import hashlib
+
+        quote = "\U0001f642e\u0301中"
+        text = "x" + quote + "y"
+        doc = contract.make_envelope(
+            "Evidence",
+            {
+                "id": "evd_unicode",
+                "version_id": "ver_unicode",
+                "span_id": "spn_unicode",
+                "span": {"start": 1, "end": 1 + len(quote)},
+                "quote": quote,
+                "quote_hash": "sha256:" + hashlib.sha256(quote.encode("utf-8")).hexdigest(),
+                "created_at": "2026-12-04T00:00:00Z",
+            },
+        )
+        self.assertEqual(contract.validate_document(doc, text=text), [])
+        bad = copy.deepcopy(doc)
+        bad["object"]["span"]["end"] = 1 + len(quote) - 1
+        errors = contract.validate_document(bad, text=text)
+        self.assertTrue(any("text[start:end]" in error for error in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

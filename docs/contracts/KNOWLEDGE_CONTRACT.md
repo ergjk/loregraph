@@ -205,6 +205,7 @@ python -m unittest tests.unit.test_contract -v
 |---|---|---|
 | 0.1.0 | 2026-11-30 | 初稿：对象/ID/证据/版本/变更/游标 |
 | 0.1.1 | 2026-12-02 | G-04 自审修订：证据引用统一、`span` 校验、`evidence_status`、Event/Interpretation 状态完整、ID 补 `int_`、ChangeRequest 最小操作集、ChangeSet/Cursor `seq`、envelope、错误码、半开区间、`work_date/recorded_at`、词表版本 |
+| 1.0.0 | 2026-12-04 | **BL-025 校验器加固**：Schema 轻量元检查、Unicode 码点用例、Python/DB 哈希一致性；契约测试 21→24；契约语义/版本不变 |
 | 1.0.0 | 2026-12-02 | **冻结**：D-C01…D-C05 裁定；SourceVersion `content/content_policy`；Alignment 移除 token 级；ChangeSet/Cursor 提交可见序约束；Schema/validator 升 1.0.0（21 tests） |
 
 **状态：** FROZEN v1.0.0；已由用户授权决策；G-09 独立复核尚未建立；DDL 已在 M1–M6 本机隔离范围执行并验证。

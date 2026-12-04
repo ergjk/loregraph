@@ -198,9 +198,10 @@
 | T-172 | **6h 末轮独立 QA**：qa-session 复核 `af2b2fd`（最终树 `91a4dea`） | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/1H/2M/5L；M-1 恢复日志、M-2 首轮 FAIL、H-1 工时已修） | T-171；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_20261203.md` |
 | T-173 | **恢复库验收留存日志**：`RESTORE_6H_20261203.log` | `DONE`（2026-12-04；源库 1/2/8/8/4/1；8 SQL exit 0） | T-146；T-172 | `artifacts/evidence/DB_FIRST/RESTORE_6H_20261203.log` |
 | T-174 | **6h 修复轮独立复核**：qa-session-verify 复核 4edf0cf | `DONE`（2026-12-04；`PASS WITH ISSUES` 0C/0H/0M/2L/4I；H-1/M-2 CLOSED，M-1 按口径 CLOSED） | T-172；BL-028 | `artifacts/evidence/DB_FIRST/QA_SESSION_6H_VERIFY_20261203.md` |
-| T-175 | **冷克隆 + 全新库交付验证** | `DONE`（2026-12-04；001–019、v1/v2、`P1_ACCEPTANCE_OK` exit 0；临时库已删） | T-175 | `artifacts/evidence/DB_FIRST/COLD_CLONE_DB_20261203.log` |
-| T-176 | **冷克隆 + 全 SQL + 导出验证** | `DONE`（2026-12-04；001–019、v1/v2、M1–M6/P1-01/P1-02、导出全 0；临时库已删） | T-176 | `artifacts/evidence/DB_FIRST/COLD_FULL_DB_20261203.log` |
-| T-177 | **恢复自动回放脚本** | `DONE`（2026-12-04；`RESTORE_VERIFY_OK`，源/目标哈希、计数、seq、约束/触发器一致；临时库已删） | T-177 | `scripts/harness/restore_verify.ps1` |
+| T-175 | **冷克隆 + 全新库交付验证** | `DONE`（2026-12-04；001–019、v1/v2、`P1_ACCEPTANCE_OK` exit 0；临时库已删） | T-174 | `artifacts/evidence/DB_FIRST/COLD_CLONE_DB_20261203.log` |
+| T-176 | **冷克隆 + 全 SQL + 导出验证** | `DONE`（2026-12-04；001–019、v1/v2、M1–M6/P1-01/P1-02、导出全 0；临时库已删） | T-175 | `artifacts/evidence/DB_FIRST/COLD_FULL_DB_20261203.log` |
+| T-177 | **恢复自动回放脚本** | `DONE`（2026-12-04；`RESTORE_VERIFY_OK`，源/目标哈希、计数、seq、约束/触发器一致；临时库已删） | T-176 | `scripts/harness/restore_verify.ps1` |
+| T-178 | **BL-025 校验器加固（无 schema 变更）**：Schema 轻量元检查、Unicode 码点测试、Python/DB 哈希一致性；修复 T-175–T-177 自依赖 | `DONE`（2026-12-04；契约 25 tests、全量 88 tests；`P0_02_DB_PARITY_OK`；新增 `maxLength` 强制；仅隔离库） | T-137；BL-025 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`tests/pg/P0-02_validator_db_parity.sql`；`artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` |
 
 ## 3. 新任务登记格式
 

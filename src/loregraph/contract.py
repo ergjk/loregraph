@@ -150,6 +150,8 @@ def _validate(
     if isinstance(instance, str):
         if "minLength" in schema and len(instance) < schema["minLength"]:
             errors.append(f"{path}: shorter than minLength {schema['minLength']}")
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            errors.append(f"{path}: longer than maxLength {schema['maxLength']}")
         if "pattern" in schema:
             try:
                 if re.search(schema["pattern"], instance) is None:
@@ -340,6 +342,49 @@ def schema_integrity_errors(schema: dict[str, Any] | None = None) -> list[str]:
                 walk(child, f"{path}[{index}]")
 
     walk(root, "$")
+
+    def check_meta(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            pattern = node.get("pattern")
+            if isinstance(pattern, str):
+                try:
+                    re.compile(pattern)
+                except re.error as exc:
+                    errors.append(f"{path}.pattern: invalid regex: {exc}")
+            required = node.get("required")
+            if required is not None:
+                if not isinstance(required, list) or not all(isinstance(item, str) for item in required):
+                    errors.append(f"{path}.required: must be a list of strings")
+                else:
+                    properties = node.get("properties")
+                    if isinstance(properties, dict):
+                        missing = [name for name in required if name not in properties]
+                        if missing:
+                            errors.append(f"{path}.required: names not in properties: {missing}")
+            enum = node.get("enum")
+            if enum is not None:
+                if not isinstance(enum, list) or not enum:
+                    errors.append(f"{path}.enum: must be a non-empty list")
+                else:
+                    seen = {json.dumps(value, sort_keys=True) for value in enum}
+                    if len(seen) != len(enum):
+                        errors.append(f"{path}.enum: duplicate values")
+            min_items = node.get("minItems")
+            if min_items is not None and (not isinstance(min_items, int) or isinstance(min_items, bool) or min_items < 0):
+                errors.append(f"{path}.minItems: must be a non-negative integer")
+            max_length = node.get("maxLength")
+            if max_length is not None and (not isinstance(max_length, int) or isinstance(max_length, bool) or max_length < 0):
+                errors.append(f"{path}.maxLength: must be a non-negative integer")
+            minimum = node.get("minimum")
+            if minimum is not None and (not isinstance(minimum, (int, float)) or isinstance(minimum, bool)):
+                errors.append(f"{path}.minimum: must be a number")
+            for key, child in node.items():
+                check_meta(child, f"{path}.{key}")
+        elif isinstance(node, list):
+            for index, child in enumerate(node):
+                check_meta(child, f"{path}[{index}]")
+
+    check_meta(root, "$")
 
     if root.get("contract_version") is not None:
         errors.append("$: contract_version must live in Envelope, not at schema root")

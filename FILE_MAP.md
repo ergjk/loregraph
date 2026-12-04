@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**372 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 379）
+## 2. 当前实际存在的文件登记（**374 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 381）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `0F6369419EFDC9F53FD18EFB360D78C4FDEDA4A18F679B614F4BFF3433C80AAC`（67,115 B / 400 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `5DC7FB94C5DC902149DB84D04BD9A5F5DF6E46BEF6DB51D67A3870194FD1C7C7`（67,115 B / 400 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -320,7 +320,7 @@
 | 264 | `docs/research/README.md` | **研究/技术积累索引（长期储备入口）** | `docs/research/` | 同 | **已落地（2026-11-22）** | 索引：R-001…R-014 + 关键词 + 外部参考 + 维护规则；SHA256 `5F8D7A56F3D3D8AA09D487A049ED1DAEC690F7C27D78E498B237FDF6B095BA11`（10,492 B / 73 行） |
 | 265 | `docs/decisions/DB_KB_DIRECTION_20261130.md` | 产品方向决策记录（DB-first 知识库） | `docs\decisions/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `914D14594D21E2889E4405A07C60A8EC7320EA15A851852F908F7A6458DAC7CD`（5,426 B / 92 行） |
 | 266 | `docs/plans/DB_FIRST_KB_ROADMAP.md` | DB-first 路线图（P0–P4） | `docs\plans/` | 同 | **已落地（2026-11-30；方向记录/路线草案）** | DB-first 知识库；SHA256 `BF65BD3B8B0A0D4B9D63FF05E1EB34458CEEC91AADDD2AE8D44B5917D42F737A`（7,617 B / 110 行） |
-| 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v1.0.0（FROZEN） | `docs\contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定）** | DB-first P0；SHA256 `545B44B6B1512E2777BE2117787B623DE6270EEF54EC0C5E6D4E928E91C24391`（13,195 B / 213 行） |
+| 267 | `docs/contracts/KNOWLEDGE_CONTRACT.md` | 知识库数据契约 v1.0.0（FROZEN） | `docs\contracts/` | 同 | **FROZEN（2026-12-02；D-C01…D-C05 已裁定）** | DB-first P0；SHA256 `CFE95DE1E25E4A5279930DB9CCEFAC45F3DA529867FF483660E155A28FAAA53B`（13,195 B / 213 行） |
 | 268 | `docs/architecture/VERSIONING_AND_CHANGESET_MODEL.md` | 四层版本与变更模型 | `docs\architecture/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `974E86EB6E9452D5F612B215322A3C4B7DE6D77E6670CB6726F9FB6048CBC7CA`（3,912 B / 76 行） |
 | 269 | `docs/plans/DB_FIRST_MIGRATION_PLAN.md` | 迁移计划 M1–M6（未执行） | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `08B8267C393B049F7898E3A79B5F2DC0C90898B6E03D710B426A27F84BAD29AF`（6,517 B / 72 行） |
 | 270 | `docs/plans/KB_UI_SPEC.md` | 知识库 UI 规格 | `docs\plans/` | 同 | **已落地（2026-11-30；前期 DRAFT）** | DB-first 前期工作；SHA256 `9BCE19812389805A6F439F956434CF8614114D5384A1D67CEF1F10F1FBF27A33`（3,107 B / 54 行） |
@@ -333,7 +333,7 @@
 | 277 | `docs/plans/LONG_TERM_PLAN_DEEP_RESEARCH.md` | DB-first 长期计划深度研究 | `docs/plans/` | 同 | **DRAFT（2026-12-02；待用户批准）** | DB-first P0；SHA256 `1BEC39843F039C5D33ED118F0374FADF643DD69E11CE98ED1555D009BA5BC53C`（22,695 B / 248 行） |
 | 278 | `docs/contracts/KB_CONTRACT_SCHEMA.json` | 知识契约 JSON Schema 2020-12 | `docs\contracts/` | 同 | **FROZEN（2026-12-02；contract_version=1.0.0）** | DB-first P0.1；SHA256 `A8A3D4D3FAE9751F...`（23,942 B / 1,066 行） |
 | 279 | `src/loregraph/contract.py` | 知识契约标准库校验器（Schema 子集 + JSONL + 领域不变量 + CLI） | `src/loregraph/` | 同 | **已落地（2026-12-02；21 项测试 PASS）** | DB-first P0.1/P0.2；SHA256 `FBBD5C02DF0B6FF1...`（18,581 B / 451 行） |
-| 280 | `tests/unit/test_contract.py` | 契约校验器 21 项正反例/CLI/JSONL/内容策略测试 | `tests/unit/` | 同 | **已落地（2026-12-02；unittest OK）** | DB-first P0.1/P0.2；SHA256 `9CEDC5D3795A27E7...`（8,746 B / 202 行） |
+| 280 | `tests/unit/test_contract.py` | 契约校验器 24 项正反例/CLI/JSONL/内容策略测试 | `tests/unit/` | 同 | **已落地（2026-12-02；unittest OK）** | DB-first P0.1/P0.2；SHA256 `9CEDC5D3795A27E7...`（8,746 B / 202 行） |
 | 281 | `tests/fixtures/contracts/valid_assertion.json` | 契约正例：Assertion | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `D89CAEC084D989EF6E559A677EC5F2819D93BAC2F03EB307E99AD9620D701255`（520 B / 26 行） |
 | 282 | `tests/fixtures/contracts/invalid_accepted_pending.json` | 契约反例：accepted + pending 证据 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `A934CA6CA4DB9FB29C55B429B1A75353331BEC8C1EB56C8E5ECA2AAF96877F9E`（522 B / 26 行） |
 | 283 | `tests/fixtures/contracts/valid_evidence.json` | 契约正例：Evidence + 原文切片 | `tests/fixtures/contracts/` | 同 | **已落地（2026-12-02）** | 测试夹具；SHA256 `E6551D9827C82BEC1140318330A5ADC6199A0B9918594E7B72A870651E25B469`（390 B / 17 行） |
@@ -430,8 +430,10 @@
 | 370 | `artifacts/evidence/DB_FIRST/COLD_CLONE_DB_20261203.log` | 冷克隆 + 全新库交付验证日志 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-175；SHA256 `5C12972CAC31FDAB0AC93CE789393FF16718DD03005092540376514B22FBEA21`（774 B / 18 行） |
 | 371 | `artifacts/evidence/DB_FIRST/COLD_FULL_DB_20261203.log` | 冷克隆 + 全 SQL + 导出验证日志 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-176；SHA256 `91EE3B5CE0919343E27344FD3EC6C230C1E45C6B8FF04DE86D2943147CB44708`（976 B / 26 行） |
 | 372 | `scripts/harness/restore_verify.ps1` | 逻辑备份→恢复→哈希/计数/seq/约束比对脚本 | `scripts\harness\` | 同 | **已落地（2026-12-04）** | T-177；SHA256 `4885CA4F178921C3CA2D7F403D23F6DAD7A1E3A67A7B5412D27B8688FFD87D19`（4,481 B / 74 行） |
+| 373 | `tests/pg/P0-02_validator_db_parity.sql` | Python/DB Unicode 码点与引文哈希一致性测试 | `tests\pg/` | 同 | **已落地（2026-12-04；PASS）** | T-178；SHA256 `07181F38F15D25787FEA0C634264BD9A61F32BB9630CAD41C7C74C44E566ABB4`（2,218 B / 63 行） |
+| 374 | `artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` | BL-025 校验器加固证据 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-178；SHA256 `4489591FE2DD49E43E2275AC6AF4CBF94D130BBC3E66280F16A5D03BC48804CD`（3,021 B / 77 行） |
 
-> 统计时点：2026-12-03。登记 **372**；磁盘 **379** = 登记 372 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-03。登记 **374**；磁盘 **381** = 登记 374 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
