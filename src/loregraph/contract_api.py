@@ -42,6 +42,7 @@ from loregraph.contract_export import (
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
+SCHEMA_PATH = Path(__file__).resolve().parents[2] / "docs" / "contracts" / "KB_CONTRACT_SCHEMA.json"
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 200
 
@@ -146,6 +147,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._coverage()
             elif parsed.path == "/readiness":
                 self._readiness()
+            elif parsed.path == "/schema":
+                self._schema()
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -156,7 +159,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/readiness", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -193,6 +196,13 @@ class ContractHandler(BaseHTTPRequestHandler):
     def _readiness(self) -> None:
         report = assertion_readiness(**self.db_config)
         self._send(200, {"ok": True, **report})
+
+    def _schema(self) -> None:
+        try:
+            schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ExportError(f"contract schema unavailable: {type(exc).__name__}") from exc
+        self._send(200, schema)
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]

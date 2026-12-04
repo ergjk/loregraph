@@ -19,6 +19,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/` | 端点列表 |
 | GET | `/health` | 数据库、契约版本、`read_only=true` |
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
+| GET | `/schema` | 返回冻结的 `KB_CONTRACT_SCHEMA.json`（v1.0.0 JSON Schema） |
 | GET | `/readiness` | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
 | GET | `/objects?type=Work&limit=50&cursor=...` | 稳定排序的分页对象；`type` 可选，`limit` 1–200；未导出的 type 返回 501 |
 | GET | `/objects/<id>` | 按稳定 ID 取单个 envelope；未知 404 |

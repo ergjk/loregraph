@@ -38,6 +38,9 @@ try {
     if ((Get-Status '/objects?type=Assertion') -ne 501) { throw "supported type Assertion must be 501" }
     if ((Get-Status '/objects?type=NoSuchType') -ne 200) { throw "unknown type should page empty (200)" }
 
+    $schema = Get-Json '/schema'
+    if (-not $schema.'$defs'.Envelope -or -not $schema.'$defs'.Assertion) { throw "schema endpoint mismatch" }
+
     $ready = Get-Json '/readiness'
     if ($ready.assertions_total -ne 4 -or $ready.exportable -ne 0) { throw "readiness mismatch" }
     if (-not $ready.blocked -or -not $ready.reasons) { throw "readiness blockers missing" }
