@@ -205,6 +205,7 @@
 | T-179 | **P2 导出确定性**：导出结果按类型顺序+对象 ID 稳定排序；同一库连续两次导出字节一致；新增 `P2-05_export_determinism.py`（`obj=25 hash=...`） | `DONE`（2026-12-04；`P2_DETERMINISM_OK objects=25`；仅隔离库） | T-150；BL-029 | `src/loregraph/contract_export.py`；`tests/unit/test_contract_export.py`；`tests/pg/P2-05_export_determinism.py` | 两次导出 SHA256 相同 |
 | T-180 | **契约测试与验收矩阵**：新增 `CONTRACT_TEST_MATRIX.md`（16 类对象/导出/DB 来源/T1–T8/缺口）与一致性单测，防止文档与 Schema/导出面漂移 | `DONE`（2026-12-04；2 tests；91 tests） | T-179；BL-024 | `docs/contracts/CONTRACT_TEST_MATRIX.md`；`tests/unit/test_contract_matrix.py` | 文档行与 `PREFIX_BY_TYPE`/导出面一致 |
 | T-181 | **质量阈值门禁**：`quality_scan.py` 增加 `gate_status` 与 `--max-warnings`；单测覆盖 strict/上限边界 | `DONE`（2026-12-04；3 tests；92 tests；`lg_p1_align` max1=exit1/max2=exit0） | T-152；BL-030 | `src/loregraph/quality_scan.py`；`tests/unit/test_quality_scan.py`；`artifacts/evidence/DB_FIRST/P3_QUALITY_SCAN_20261203.md` §8 | 阈值行为可重复；正式阈值/精度仍待用户裁定 |
+| T-182 | **Assertion 导出 readiness 诊断**：`contract_export readiness` 统计可安全映射条数，不合成 ID、不写库 | `DONE`（2026-12-04；`lg_p1_align` 4/0、样书 81/0 exportable；8 tests；全量 94） | T-166；BL-029 | `src/loregraph/contract_export.py`；`tests/unit/test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §12 | `readiness` 可重复；Assertion 仍不导出 |
 
 ## 3. 新任务登记格式
 

@@ -37,6 +37,14 @@ python src\loregraph\contract_export.py export `
 
 **不导出 Assertion：** 现有 `knowledge.assertion` 无 `contract_id`、无 `work_id`，subject/object 仍是 legacy 文本；按契约伪造 `asr_` 或 work 绑定会违反证据优先原则。该缺口登记在 BL-029，待 M7/回填或专门映射器。
 
+### Assertion readiness（只读诊断）
+
+```powershell
+python -m loregraph.contract_export readiness --database lg_p1_align --json
+```
+
+输出 `assertions_total/subject_resolved/literal_objects/entity_objects_resolved/with_evidence/exportable/blocked/reasons`。它只统计“在不伪造 ID 的前提下可安全映射多少条”，不做导出、不写库。`--require-exportable` 在存在 blocked 行时返回 4。当前 `lg_p1_align`（4 条）与 `lg_p1_20261203`（81 条）均 `exportable=0`，原因：`knowledge.entity` 为空，主语/实体宾语无法解析；样书另有 77 条无证据链接。
+
 ## 覆盖清单
 
 `--coverage-out` 输出机器可读的 `{contract_version,supported,unsupported}`；JSONL 结果的

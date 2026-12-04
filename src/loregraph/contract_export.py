@@ -310,6 +310,52 @@ def validate_envelopes(envelopes: Iterable[dict[str, Any]], schema: dict[str, An
     return errors
 
 
+def assertion_readiness(*, psql: str = DEFAULT_PSQL, host: str = "127.0.0.1", port: int = 55432,
+                        user: str = "loregraph", database: str = "postgres") -> dict[str, Any]:
+    """Read-only readiness report for Assertion export.
+
+    Assertion requires work_id and EntityRef subjects/objects; the legacy
+    `knowledge.assertion` table has neither.  This reports how many rows could
+    be mapped without inventing IDs, instead of exporting partial fabrications.
+    """
+    sql = """
+SELECT json_build_array(json_build_object(
+         'assertions_total', count(*),
+         'subject_resolved', count(*) FILTER (WHERE a.subject_ref IN (SELECT canonical_name FROM knowledge.entity)),
+         'literal_objects', count(*) FILTER (WHERE a.object_kind = 'literal'),
+         'entity_objects_resolved', count(*) FILTER (WHERE a.object_kind = 'entity' AND a.object_ref IN (SELECT canonical_name FROM knowledge.entity)),
+         'with_evidence', count(*) FILTER (WHERE EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)),
+         'exportable', count(*) FILTER (WHERE a.subject_ref IN (SELECT canonical_name FROM knowledge.entity)
+                          AND (a.object_kind = 'literal' OR a.object_ref IN (SELECT canonical_name FROM knowledge.entity))
+                          AND EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id))
+       ))
+FROM knowledge.assertion a
+"""
+    rows = _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=sql)
+    result = rows[0] if rows else {}
+    total = int(result.get("assertions_total", 0))
+    exportable = int(result.get("exportable", 0))
+    reasons: list[str] = []
+    if int(result.get("subject_resolved", 0)) < total:
+        reasons.append("subject not in knowledge.entity")
+    if int(result.get("literal_objects", 0)) + int(result.get("entity_objects_resolved", 0)) < total:
+        reasons.append("object entity not in knowledge.entity")
+    if int(result.get("with_evidence", 0)) < total:
+        reasons.append("no evidence link")
+    return {
+        "ok": exportable == total,
+        "contract_version": CONTRACT_VERSION,
+        "assertions_total": total,
+        "subject_resolved": int(result.get("subject_resolved", 0)),
+        "literal_objects": int(result.get("literal_objects", 0)),
+        "entity_objects_resolved": int(result.get("entity_objects_resolved", 0)),
+        "with_evidence": int(result.get("with_evidence", 0)),
+        "exportable": exportable,
+        "blocked": total - exportable,
+        "reasons": reasons,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Contract v1.0.0 JSONL export")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -329,7 +375,27 @@ def main(argv: list[str] | None = None) -> int:
     exp.add_argument("--no-validate", dest="validate", action="store_false")
     exp.add_argument("--quiet", action="store_true")
 
+    ready = sub.add_parser("readiness", help="report Assertion export readiness without fabricating IDs")
+    ready.add_argument("--database", required=True)
+    ready.add_argument("--host", default="127.0.0.1")
+    ready.add_argument("--port", type=int, default=55432)
+    ready.add_argument("--user", default="loregraph")
+    ready.add_argument("--psql", default=DEFAULT_PSQL)
+    ready.add_argument("--json", action="store_true")
+    ready.add_argument("--require-exportable", action="store_true")
+
     args = parser.parse_args(argv)
+    if args.command == "readiness":
+        try:
+            report = assertion_readiness(psql=args.psql, host=args.host, port=args.port,
+                                         user=args.user, database=args.database)
+        except ExportError as exc:
+            print(f"READINESS_ERROR: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(report, ensure_ascii=False, indent=None if args.json else 2))
+        if args.require_exportable and report["exportable"] != report["assertions_total"]:
+            return 4
+        return 0
     if args.command != "export":
         return 2
 

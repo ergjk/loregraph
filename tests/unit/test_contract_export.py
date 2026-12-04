@@ -3,12 +3,13 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.contract_export import _normalise, build_envelopes, coverage, validate_envelopes
+from loregraph.contract_export import _normalise, assertion_readiness, build_envelopes, coverage, validate_envelopes
 
 
 class ContractExportTests(unittest.TestCase):
@@ -26,6 +27,18 @@ class ContractExportTests(unittest.TestCase):
         self.assertNotIn("Span", cov["unsupported"])
         self.assertNotIn("ExtractionRun", cov["unsupported"])
         self.assertNotIn("ChangeRequest", cov["unsupported"])
+    @patch("loregraph.contract_export._psql_json")
+    def test_assertion_readiness_does_not_fabricate(self, fake):
+        fake.return_value = [{
+            "assertions_total": 4, "subject_resolved": 0, "literal_objects": 2,
+            "entity_objects_resolved": 0, "with_evidence": 4, "exportable": 0,
+        }]
+        report = assertion_readiness(database="demo")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["blocked"], 4)
+        self.assertEqual(report["exportable"], 0)
+        self.assertIn("subject not in knowledge.entity", report["reasons"])
+
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
             "Work": [

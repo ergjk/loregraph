@@ -175,3 +175,11 @@ exit 0
 ```
 
 两次导出字节完全一致；限制：只验证同一数据库同一时刻的确定性，不覆盖数据变更/并发写入或跨平台字节序。
+
+## 12. Assertion readiness 诊断（2026-12-04）
+
+- 新增 `contract_export assertion_readiness()` 与 `readiness` 子命令；只读 SQL 统计 total/subject_resolved/literal_objects/entity_objects_resolved/with_evidence/exportable/blocked/reasons。
+- `lg_p1_align`：4 条，subject_resolved=0、literal_objects=2、entity_objects_resolved=0、with_evidence=4、exportable=0；`blocked=4`，原因 subject/entity object 未解析。
+- `lg_p1_20261203`：81 条，subject_resolved=0、literal_objects=41、entity_objects_resolved=0、with_evidence=4、exportable=0；`blocked=81`，另 77 条无证据链接。
+- 结论：Assertion 仍不导出；先补实体归并/`work_id`/证据绑定，不能用合成 ID 造假。
+
