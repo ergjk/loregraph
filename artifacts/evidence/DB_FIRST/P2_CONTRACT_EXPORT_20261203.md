@@ -163,3 +163,15 @@ exit 0
 ```
 
 当前支持 10 类、未导出 6 类（Collection/Entity/Assertion/Event/Interpretation/ChangeCursor）。`--require-full` 仍因 6 类未导出 exit 3。限制：导出经冻结 Schema 校验 `target_refs`/`evidence_ids` 的 ID 形态，但不校验目标是否存在、是否属于同一 Work，也不做业务语义判断；legacy 业务 ID（如真实 assertion UUID）会令导出失败，探针使用 contract-shaped `asr_p2_probe`。这不代表 Assertion 映射完成，也不代表治理审批语义已通过契约测试。
+
+
+## 12. 导出确定性（2026-12-04）
+
+`build_envelopes` 现按 `_QUERIES` 类型顺序 + 对象 `id` 排序，消除无 `ORDER BY` 查询的隐含物理顺序。实测：
+
+```text
+P2_DETERMINISM_OK objects=25 hash=9f52972aac5b2def1e93c8bc295c7200d9db066d360437a2600ab3feed733835
+exit 0
+```
+
+两次导出字节完全一致；限制：只验证同一数据库同一时刻的确定性，不覆盖数据变更/并发写入或跨平台字节序。

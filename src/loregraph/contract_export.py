@@ -278,6 +278,8 @@ def build_envelopes(rows_by_type: dict[str, list[dict[str, Any]]]) -> list[dict[
                 if not raw.startswith("sha256:"):
                     row["fingerprint"] = "sha256:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()
             envelopes.append(make_envelope(object_type, _normalise(row)))
+    type_order = {name: index for index, (name, _) in enumerate(_QUERIES)}
+    envelopes.sort(key=lambda item: (type_order[item["object_type"]], item["object"]["id"]))
     return envelopes
 
 

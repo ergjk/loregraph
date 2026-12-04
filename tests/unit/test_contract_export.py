@@ -28,7 +28,10 @@ class ContractExportTests(unittest.TestCase):
         self.assertNotIn("ChangeRequest", cov["unsupported"])
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {
-            "Work": [{"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None}],
+            "Work": [
+                {"id": "wrk_z", "title": "Z", "recorded_at": "2026-01-01T00:00:00Z"},
+                {"id": "wrk_demo", "title": "T", "recorded_at": "2026-01-01T00:00:00Z", "author": None},
+            ],
             "Document": [{"id": "doc_demo", "work_id": "wrk_demo", "source_type": "original_txt", "language": "zh"}],
             "SourceVersion": [{
                 "id": "ver_demo", "document_id": "doc_demo", "content_hash": "sha256:" + "a" * 64,
@@ -49,7 +52,8 @@ class ContractExportTests(unittest.TestCase):
             "ChangeSet": [],
         }
         envelopes = build_envelopes(rows)
-        self.assertEqual([e["object_type"] for e in envelopes], ["Work", "Document", "SourceVersion", "Chapter", "Evidence", "Alignment"])
+        self.assertEqual([e["object_type"] for e in envelopes], ["Work", "Work", "Document", "SourceVersion", "Chapter", "Evidence", "Alignment"])
+        self.assertEqual([e["object"]["id"] for e in envelopes[:2]], ["wrk_demo", "wrk_z"])
         self.assertNotIn("author", envelopes[0]["object"])
         self.assertEqual(validate_envelopes(envelopes), [])
 
