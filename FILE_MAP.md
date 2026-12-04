@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**375 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 382）
+## 2. 当前实际存在的文件登记（**377 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 384）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `AD26917476B2EFB60ECD8FC82FBA3EC0A8C3314A95E825E0FB95B500084FBC94`（67,115 B / 400 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `98CE7D9E5A3A13F641EEABB5B2E5200EE296483D1E85295EF189EE18B94FE691`（67,115 B / 400 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -433,8 +433,10 @@
 | 373 | `tests/pg/P0-02_validator_db_parity.sql` | Python/DB Unicode 码点与引文哈希一致性测试 | `tests\pg/` | 同 | **已落地（2026-12-04；PASS）** | T-178；SHA256 `07181F38F15D25787FEA0C634264BD9A61F32BB9630CAD41C7C74C44E566ABB4`（2,218 B / 63 行） |
 | 374 | `artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` | BL-025 校验器加固证据 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-178；SHA256 `BF54647C6EBBB923B0080812847526E24569D914377DF379E84AD8DC25686D36`（3,021 B / 77 行） |
 | 375 | `tests/pg/P2-05_export_determinism.py` | 导出确定性验收（连续两次字节一致） | `tests\pg/` | 同 | **已落地（2026-12-04；`P2_DETERMINISM_OK objects=25`）** | T-179/BL-029；SHA256 `5D0EB8F752DED9E3956341A6DA53F045244D31DB8FAE45EE10CD32467B7FCF72`（1,726 B / 53 行） |
+| 376 | `docs/contracts/CONTRACT_TEST_MATRIX.md` | 契约对象/验收场景测试矩阵 | `docs/contracts/` | 同 | **已落地（2026-12-04）** | T-180/BL-024；SHA256 `EE75B1A8FA5843ABB0033107766ACAD85885D256C8ED8E1111A338AC8F1833DD`（4,206 B / 62 行） |
+| 377 | `tests/unit/test_contract_matrix.py` | 矩阵与 Schema/导出面一致性单测 | `tests\unit/` | 同 | **已落地（2026-12-04；2 tests）** | T-180；SHA256 `F4D15AD5BAEC8C509C8BFE13895B79D526E41C0C1486771C2833AAB53528FE3A`（1,211 B / 35 行） |
 
-> 统计时点：2026-12-04。登记 **375**；磁盘 **382** = 登记 375 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-04。登记 **377**；磁盘 **384** = 登记 377 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 

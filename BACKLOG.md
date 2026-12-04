@@ -41,7 +41,7 @@
 | BL-021 | **AP-07 迁移批次批准**（M1–M6） | P1 | `DONE`（M1–M6 已按用户 2026-12-02 授权执行，仅本机隔离） | G-05 / R-018 | 契约冻结 + 用户授权 | M1–M6 已实现并隔离验证；生产/新批次另批 | 批准后才可写 DDL |
 | BL-022 | **复用组件评估**（Dolt/Wikibase/CollateX/Recogito 等；默认不引入） | P2 | `PENDING` | G-07 / R-017 | 用户决定是否评估 | 只读对比/许可证/离线约束 | 评估报告 + 决定记录 |
 | BL-023 | **多人协同维护**（角色/权限/冲突/通知/审计） | P3 | `OPEN`（留 issue） | G-11 / R-019 | 单用户版本稳定后 | 拆分为 issue | 设计文档 + issue 跟踪 |
-| BL-024 | **契约测试与验收脚本清单**（T1–T8 场景） | P2 | `OPEN` | R-019 | 契约冻结 | 编写只读验收脚本计划 | 场景/命令/证据要求成文 |
+| BL-024 | **契约测试与验收脚本清单**（T1–T8 场景） | P2 | `DONE`（2026-12-04；契约测试矩阵+2 一致性测试） | R-019 | 契约冻结 | 矩阵已写；一致性测试已加 | 场景/命令/证据要求成文 |
 | BL-025 | **契约校验器加固**：Schema 轻量元检查（pattern/required/enum/minItems/minimum）、Unicode 码点口径、Python/DB 哈希一致性已做；完整 JSON Schema meta-schema、grapheme 语义、全表约束映射未做 | P1 | `PARTIAL`（2026-12-04；契约 26 tests、全量 89 tests、`P0_02_DB_PARITY_OK`；`maxLength` 已强制） | P0.1 证据 §4 | 后续需完整 meta-schema/DB 约束矩阵 | 补元 schema 校验、Unicode 用例、DB 约束映射 | 无第三方依赖；与 DB 行为一致；证据落库 |
 | BL-026 | **M1/013 已实现并隔离验证** | P1 | `DONE`（2026-12-02；仅本机隔离） | T-141 / `DB_FIRST_M1_DDL_DRAFT.md` | AP-07-M1；契约 v1.0.0 | 已执行 `MIGRATIONS_OK`/`M1_ACCEPTANCE_OK`/`M1_LEGACY_OK`；M2–M6 另批 | 迁移在隔离库通过；无生产连接 |
 | BL-027 | **M1–M6 残留验证**：回滚演练、并发 ChangeSet 提交序实测、跨 Document 父链拒绝、独立 QA（G-09） | P1 | `PARTIAL`（2026-12-03：并发探针 PASS；fresh QA 完成 `PASS WITH ISSUES`，F1/F2 已修；逻辑备份/恢复演练 PASS；019 跨 Document/自父/父缺失 DB 约束 PASS；物理 PITR 时间点恢复 PASS；019 down-path PASS；013–018 破坏性 down/重装 PASS；并发 review/apply 冲突 PASS；最终整体回归 PASS；完整 G-09 仍缺） | T-141/T-142/T-143/T-144/T-145/T-146/T-147/T-148/T-149/T-153/T-156/T-163 | 无（可只读/隔离） | 完整 G-09 独立 QA；不扩大 DDL 除非批准 | 剩余项均有命令/退出码或明确 BLOCKED；013–018 down 不保全数据 |
