@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `8B8F4A7BB60B66711212E7439AFCF87880215E5FC8D763364E2143EEA2E3D131`（67,115 B / 400 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-03；QA3/P2-04/ChangeRequest 导出/361 登记）** | DB-first P1/P2/P3 + 三轮 QA；SHA256 `AD26917476B2EFB60ECD8FC82FBA3EC0A8C3314A95E825E0FB95B500084FBC94`（67,115 B / 400 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -431,7 +431,7 @@
 | 371 | `artifacts/evidence/DB_FIRST/COLD_FULL_DB_20261203.log` | 冷克隆 + 全 SQL + 导出验证日志 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-176；SHA256 `91EE3B5CE0919343E27344FD3EC6C230C1E45C6B8FF04DE86D2943147CB44708`（976 B / 26 行） |
 | 372 | `scripts/harness/restore_verify.ps1` | 逻辑备份→恢复→哈希/计数/seq/约束比对脚本 | `scripts\harness\` | 同 | **已落地（2026-12-04）** | T-177；SHA256 `4885CA4F178921C3CA2D7F403D23F6DAD7A1E3A67A7B5412D27B8688FFD87D19`（4,481 B / 74 行） |
 | 373 | `tests/pg/P0-02_validator_db_parity.sql` | Python/DB Unicode 码点与引文哈希一致性测试 | `tests\pg/` | 同 | **已落地（2026-12-04；PASS）** | T-178；SHA256 `07181F38F15D25787FEA0C634264BD9A61F32BB9630CAD41C7C74C44E566ABB4`（2,218 B / 63 行） |
-| 374 | `artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` | BL-025 校验器加固证据 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-178；SHA256 `4489591FE2DD49E43E2275AC6AF4CBF94D130BBC3E66280F16A5D03BC48804CD`（3,021 B / 77 行） |
+| 374 | `artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` | BL-025 校验器加固证据 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-178；SHA256 `BF54647C6EBBB923B0080812847526E24569D914377DF379E84AD8DC25686D36`（3,021 B / 77 行） |
 | 375 | `tests/pg/P2-05_export_determinism.py` | 导出确定性验收（连续两次字节一致） | `tests\pg/` | 同 | **已落地（2026-12-04；`P2_DETERMINISM_OK objects=25`）** | T-179/BL-029；SHA256 `5D0EB8F752DED9E3956341A6DA53F045244D31DB8FAE45EE10CD32467B7FCF72`（1,726 B / 53 行） |
 
 > 统计时点：2026-12-04。登记 **375**；磁盘 **382** = 登记 375 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。

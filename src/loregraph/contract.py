@@ -29,6 +29,14 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA_PATH = ROOT / "docs" / "contracts" / "KB_CONTRACT_SCHEMA.json"
 CONTRACT_VERSION = "1.0.0"
 
+SCHEMA_KEYWORDS = {
+    "$defs", "$id", "$ref", "$schema", "additionalProperties", "const",
+    "description", "enum", "items", "maxLength", "maximum", "minItems",
+    "minLength", "minimum", "oneOf", "pattern", "properties", "required",
+    "title", "type",
+}
+TYPE_NAMES = {"array", "boolean", "integer", "null", "number", "object", "string"}
+
 PREFIX_BY_TYPE = {
     "Work": "wrk_",
     "Collection": "col_",
@@ -425,6 +433,40 @@ def schema_integrity_errors(schema: dict[str, Any] | None = None) -> list[str]:
     for object_type, def_name in [(name, OBJECT_TYPE_TO_DEF.get(name, name)) for name in PREFIX_BY_TYPE]:
         if def_name not in defs:
             errors.append(f"$defs: missing definition {def_name!r} for object_type {object_type!r}")
+
+    def audit(node: Any, path: str) -> None:
+        if not isinstance(node, dict):
+            return
+        for key, child in node.items():
+            if key in ("properties", "$defs"):
+                if not isinstance(child, dict):
+                    errors.append(f"{path}.{key}: must be an object")
+                    continue
+                for name, sub in child.items():
+                    audit(sub, f"{path}.{key}.{name}")
+                continue
+            if key in ("items", "additionalProperties"):
+                audit(child, f"{path}.{key}")
+                continue
+            if key == "oneOf":
+                if not isinstance(child, list) or not child:
+                    errors.append(f"{path}.oneOf: must be a non-empty list")
+                    continue
+                for index, sub in enumerate(child):
+                    audit(sub, f"{path}.oneOf[{index}]")
+                continue
+            if key in ("required", "enum"):
+                continue
+            if key not in SCHEMA_KEYWORDS:
+                errors.append(f"{path}: unsupported schema keyword {key!r}")
+                continue
+            if key == "type":
+                names = child if isinstance(child, list) else [child]
+                bad = [name for name in names if not isinstance(name, str) or name not in TYPE_NAMES]
+                if bad:
+                    errors.append(f"{path}.type: unsupported type names {bad!r}")
+
+    audit(root, "$")
     return errors
 
 

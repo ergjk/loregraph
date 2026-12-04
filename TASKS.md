@@ -201,7 +201,7 @@
 | T-175 | **冷克隆 + 全新库交付验证** | `DONE`（2026-12-04；001–019、v1/v2、`P1_ACCEPTANCE_OK` exit 0；临时库已删） | T-174 | `artifacts/evidence/DB_FIRST/COLD_CLONE_DB_20261203.log` |
 | T-176 | **冷克隆 + 全 SQL + 导出验证** | `DONE`（2026-12-04；001–019、v1/v2、M1–M6/P1-01/P1-02、导出全 0；临时库已删） | T-175 | `artifacts/evidence/DB_FIRST/COLD_FULL_DB_20261203.log` |
 | T-177 | **恢复自动回放脚本** | `DONE`（2026-12-04；`RESTORE_VERIFY_OK`，源/目标哈希、计数、seq、约束/触发器一致；临时库已删） | T-176 | `scripts/harness/restore_verify.ps1` |
-| T-178 | **BL-025 校验器加固（无 schema 变更）**：Schema 轻量元检查、Unicode 码点测试、Python/DB 哈希一致性；修复 T-175–T-177 自依赖 | `DONE`（2026-12-04；契约 25 tests、全量 88 tests；`P0_02_DB_PARITY_OK`；新增 `maxLength` 强制；仅隔离库） | T-137；BL-025 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`tests/pg/P0-02_validator_db_parity.sql`；`artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` |
+| T-178 | **BL-025 校验器加固（无 schema 变更）**：Schema 轻量元检查、Unicode 码点测试、Python/DB 哈希一致性；修复 T-175–T-177 自依赖 | `DONE`（2026-12-04；契约 26 tests、全量 89 tests；`P0_02_DB_PARITY_OK`；新增 `maxLength` 强制；仅隔离库） | T-137；BL-025 | `src/loregraph/contract.py`；`tests/unit/test_contract.py`；`tests/pg/P0-02_validator_db_parity.sql`；`artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` |
 | T-179 | **P2 导出确定性**：导出结果按类型顺序+对象 ID 稳定排序；同一库连续两次导出字节一致；新增 `P2-05_export_determinism.py`（`obj=25 hash=...`） | `DONE`（2026-12-04；`P2_DETERMINISM_OK objects=25`；仅隔离库） | T-150；BL-029 | `src/loregraph/contract_export.py`；`tests/unit/test_contract_export.py`；`tests/pg/P2-05_export_determinism.py` | 两次导出 SHA256 相同 |
 
 ## 3. 新任务登记格式

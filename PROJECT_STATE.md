@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-04（持续工作；BL-025 校验器加固已完成：Schema 轻量元检查/Unicode 码点/DB 哈希一致；契约 25 tests、全量 88 tests；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 均已在隔离库验证；登记 375/382；生产/staging 未连接）
+**最后更新：** 2026-12-04（持续工作；BL-025 校验器加固已完成：Schema 轻量元检查/Unicode 码点/DB 哈希一致；契约 26 tests、全量 89 tests；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 均已在隔离库验证；登记 375/382；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03 指令“准备今晚6个小时的任务，必须完成既定任务且工作6小时” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -22,7 +22,7 @@
 | 任务 ID | T-140…T-178（T-140…T-177 已完成；T-178 BL-025 DONE）；当前重点 T-178/BL-025、BL-027/028/029 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
 | Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD `540a580`（内容基线；BL-025 与状态提交后以前移一格为准）；工作区 dirty；登记 374 受管/磁盘 381；origin 已同步至 `540a580`；生产/staging 未连接 |
-| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA 多轮；2026-12-04 BL-025 校验器加固（Schema 元检查/Unicode/DB parity）完成；**88 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
+| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA 多轮；2026-12-04 BL-025 校验器加固（Schema 元检查/Unicode/DB parity）完成；**89 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -280,7 +280,7 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0–P3 + BL-025 校验器加固**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；BL-025 完成 Schema 元检查/Unicode/DB parity；87 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
-| 最近完成 | **2026-12-04**：BL-025 校验器加固（元检查、Unicode 码点、Python/DB 哈希一致）——契约 25 tests、全量 88 tests、`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；此前 6h P1/P2/P3/恢复/QA 已收口 |
+| 最近完成 | **2026-12-04**：BL-025 校验器加固（元检查、Unicode 码点、Python/DB 哈希一致）——契约 26 tests、全量 89 tests、`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；此前 6h P1/P2/P3/恢复/QA 已收口 |
 | ready-set | 提交 BL-025；BL-029 剩余（Assertion/Event/Interpretation 导出、鉴权/生产化）；BL-027 剩余（完整 G-09）；BL-028 剩余（真实重跑/UI/API/审计）；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
 | 下一步 | 完成 BL-025 的哈希/precommit/提交；继续 BL-025 完整 meta-schema 或 BL-029 可隔离映射；不连接生产/staging；HEAD/提交数一律实测 |
@@ -399,4 +399,4 @@
 | 2026-12-04 | **全新库 6h 最终回归**：`lg_6h_final` 001–019 `MIGRATIONS_OK`；P1 mini v1/v2 导入（2 versions/8 spans/8 valid evidence/4 assertions/1 alignment）；M1–M6、P1-01/02 全 exit 0；导出 25 对象；质量 critical=0/warnings=2；证据 `FRESH_6H_FINAL_20261203.md` | 用户 m03771 + m06322；T-167 |
 
 | 2026-12-04 | **P2 导出确定性**：`contract_export.build_envelopes` 按类型顺序+对象 ID 排序；`P2-05_export_determinism.py` 连续两次导出字节一致（25 对象，SHA256 `9f52972a…`）；T-179；登记 375/382 | 用户 m09353；T-179/BL-029 |
-| 2026-12-04 | **BL-025 校验器加固**：Schema 元检查（pattern/required/enum/minItems/minimum）、Unicode 码点证据测试、Python/DB 哈希一致；契约 25 tests、全量 88 tests；`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；登记 375/382；未改 schema/契约版本 | 用户 m09353；T-178/BL-025 |
+| 2026-12-04 | **BL-025 校验器加固**：Schema 元检查（pattern/required/enum/minItems/minimum）、Unicode 码点证据测试、Python/DB 哈希一致；契约 26 tests、全量 89 tests；`P0_02_DB_PARITY_OK`；证据 `BL_025_VALIDATOR_20261204.md`；登记 375/382；未改 schema/契约版本 | 用户 m09353；T-178/BL-025 |

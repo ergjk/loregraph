@@ -220,6 +220,16 @@ class TestContract(unittest.TestCase):
         errors = contract.validate_document(doc)
         self.assertTrue(any("maxLength 128" in e for e in errors), errors)
 
+    def test_schema_integrity_rejects_unsupported_keyword_and_type(self):
+        schema = copy.deepcopy(contract.load_schema())
+        schema["$defs"]["ID"]["format"] = "uuid"
+        schema["$defs"]["ID"]["type"] = "uuid"
+        schema["$defs"]["Envelope"]["properties"]["object"]["oneOf"] = []
+        errors = contract.schema_integrity_errors(schema)
+        self.assertTrue(any("unsupported schema keyword 'format'" in e for e in errors), errors)
+        self.assertTrue(any("unsupported type names" in e for e in errors), errors)
+        self.assertTrue(any("oneOf: must be a non-empty list" in e for e in errors), errors)
+
     def test_unicode_evidence_uses_codepoint_offsets(self):
         import hashlib
 
