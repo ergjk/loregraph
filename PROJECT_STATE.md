@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-04（持续工作；API 加固：metrics、psql 超时、token-file/常量时间比较、`read_token_file` 单测、安全响应头；全量 109 tests；登记 390/397；HEAD `ad56bd9`；生产/staging 未连接）
+**最后更新：** 2026-12-04（持续工作；API 加固：metrics、psql 超时、token-file/常量时间比较、`read_token_file` 单测、安全响应头；全量 110 tests；登记 390/397；HEAD `21e7a99`；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03“持续工作，直到我说暂停” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -21,8 +21,8 @@
 | 阶段 | **DB-first P0–P3 + AI 只读接口持续加固**：N1 v0.4.0/ADR-010/契约 v1.0.0 FROZEN；M1–M6/013–019、P1、P2 导出/API、P3 质量扫描、恢复/PITR/down 均隔离验证；导出支持 11 类（5 类未导出），API 已加只读 metrics/超时/鉴权/安全头并持续加固；**未做真实模型重跑、完整 G-09、Assertion/Entity/Event 导出、生产/staging** |
 | 任务 ID | T-140…T-205（T-190–T-205 为 API/导出增量）；当前重点 BL-025/027/028/029/030 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD 以 `git rev-parse` 为准（本行不固化提交哈希）；工作区 clean；登记 390/397；origin 已同步至 `8328b07`（a22f676/ad56bd9 待推送）；生产/staging 未连接 |
-| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**109 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
+| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD 以 `git rev-parse` 为准（本行不固化提交哈希）；工作区 clean；登记 390/397；origin 已同步至 `21e7a99`；生产/staging 未连接 |
+| 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**110 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
 ---
@@ -33,8 +33,8 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `ad56bd9`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
-| 工作区 | clean（本状态提交前）；登记 **390 个受管文件**，磁盘 **397**；origin 已同步至 `8328b07`（a22f676/ad56bd9 待推送） | `git status --short`、`precommit_check.ps1` |
+| HEAD | `21e7a99`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
+| 工作区 | clean（本状态提交前）；登记 **390 个受管文件**，磁盘 **397**；origin 已同步至 `21e7a99` | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -417,3 +417,4 @@
 | 2026-12-04 | **Assertion 绑定就绪分析**：`assertion_binding.py` 只读统计 work/主语/宾语；lg_p1_align 4 条全 blocked、样书 81 条全 blocked；107 tests；T-206/BL-033；登记 389/396 | 用户 m09353；T-206 |
 | 2026-12-04 | **Assertion 复核队列 API**：`/review/assertions` blocked rows/reasons；109 tests；T-207 | 用户 m09353；T-207 |
 | 2026-12-04 | **Assertion/Entity 绑定方案**：迁移 020 草案（DESIGN ONLY，未执行；需批准）；T-208/BL-033；登记 390/397 | 用户 m09353；T-208 |
+| 2026-12-04 | **FILE_MAP 未哈希行可见性**：`check_file_hashes` 新增 `unhashed`/`--require-all`；110 tests；提交 21e7a99 | T-209；BL-031 |
