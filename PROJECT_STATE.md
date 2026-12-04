@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-04（持续工作；API 加固：metrics、psql 超时、token-file/常量时间比较、`read_token_file` 单测、安全响应头；全量 110 tests；登记 390/397；HEAD `21e7a99`；生产/staging 未连接）
+**最后更新：** 2026-12-04（持续工作；API 加固：metrics、psql 超时、token-file/常量时间比较、`read_token_file` 单测、安全响应头；全量 110 tests；登记 390/397；HEAD 见 §2（以 `git rev-parse` 为准）；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03“持续工作，直到我说暂停” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -33,7 +33,7 @@
 |---|---|---|
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
-| HEAD | `21e7a99`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
+| HEAD | `1408e50`；本状态提交会前进一格；最终以 `git rev-parse --short HEAD` 为准 | `git rev-parse` |
 | 工作区 | clean（本状态提交前）；登记 **390 个受管文件**，磁盘 **397**；origin 已同步至 `21e7a99` | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
