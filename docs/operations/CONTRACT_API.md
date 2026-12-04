@@ -56,3 +56,15 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 ## 错误语义
 
 - 未知 `type`（不在 supported/unsupported 清单）→ 400；已知但未导出（Entity/Assertion/Event/Collection/ChangeCursor）→ 501 并附原因。
+
+## 鉴权（可选）
+
+默认无鉴权（仅 loopback）。加 `--token <TOKEN>` 后，除 `/health` 外所有端点要求 `Authorization: Bearer <TOKEN>`，否则 401。
+
+```powershell
+python src/loregraph/contract_api.py --database lg_p1_align --token $env:LOREGRAPH_API_TOKEN
+Invoke-RestMethod http://127.0.0.1:8791/coverage -Headers @{ Authorization = "Bearer $env:LOREGRAPH_API_TOKEN" }
+```
+
+仍无限流/TLS；不要用于公网。
+
