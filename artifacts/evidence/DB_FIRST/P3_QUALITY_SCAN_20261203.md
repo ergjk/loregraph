@@ -99,3 +99,8 @@ ok = true, critical = []
 - 探针：临时插入 `quality_probe` accepted 断言后扫描，得到 `critical=["accepted assertions without valid evidence: 1"]`、`ok=false`、exit 1；清理后恢复。
 - 未改 schema；与契约“accepted 必须有有效证据”一致。
 
+## 11. 质量扫描别名一致性（2026-12-04）
+
+- `assertions_subject_unresolved`/`assertions_object_unresolved` 改为同时排除 canonical_name 与 entity_alias.alias，与 `assertion_readiness` 保持一致。
+- `P2-06_readiness_alias.py` 增加扫描断言：临时别名断言后 `assertions_subject_unresolved` 不应增加；实测 `P2_READINESS_ALIAS_OK before=0 after=1`。
+

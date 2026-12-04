@@ -100,9 +100,11 @@ def _query_metrics() -> str:
            UNION ALL SELECT contract_id FROM knowledge.interpretation WHERE contract_id IS NULL OR contract_id = ''
         ) bad) AS missing_contract_ids,
         (SELECT count(*) FROM knowledge.assertion a WHERE NOT EXISTS
-           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.subject_ref)) AS assertions_subject_unresolved,
+           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.subject_ref)
+           AND NOT EXISTS (SELECT 1 FROM knowledge.entity_alias al WHERE al.alias = a.subject_ref)) AS assertions_subject_unresolved,
         (SELECT count(*) FROM knowledge.assertion a WHERE a.object_kind = 'entity' AND NOT EXISTS
-           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.object_ref)) AS assertions_object_unresolved,
+           (SELECT 1 FROM knowledge.entity e WHERE e.canonical_name = a.object_ref)
+           AND NOT EXISTS (SELECT 1 FROM knowledge.entity_alias al WHERE al.alias = a.object_ref)) AS assertions_object_unresolved,
         (SELECT count(*) FROM (
            SELECT type, lower(canonical_name) FROM knowledge.entity
             GROUP BY type, lower(canonical_name) HAVING count(*) > 1) AS duplicate_entity_names) AS duplicate_entity_names,

@@ -45,3 +45,6 @@ python src\loregraph\quality_scan.py --database lg_p1_20261203 --strict
 - 输出是快照，不作为发布门禁阈值；阈值需用户裁定。
 
 - 2026-12-04：新增 `accepted_assertions_without_valid_evidence` critical 检查（accepted 断言缺 valid 证据即失败）。
+
+- 2026-12-04：主语/实体宾语未解析统计同时匹配 `entity_alias`，与 readiness 一致。
+

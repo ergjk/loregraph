@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from loregraph.contract_export import ExportError, assertion_readiness  # noqa: E402
+from loregraph.quality_scan import scan  # noqa: E402
 
 ENTITY = "00000000-0000-0000-0000-0000000000a1"
 ASSERTION = "00000000-0000-0000-0000-0000000000a2"
@@ -44,6 +45,7 @@ def main() -> int:
     parser.add_argument("--psql", default=r"C:\Program Files\PostgreSQL\18\bin\psql.exe")
     args = parser.parse_args()
     before = assertion_readiness(psql=args.psql, database=args.database)
+    before_scan = scan(psql=args.psql, host="127.0.0.1", port=55432, user="loregraph", database=args.database)
     try:
         cleanup(args.psql, args.database)
         run_sql(args.psql, args.database, f"""
@@ -65,6 +67,9 @@ def main() -> int:
             raise SystemExit(f"alias row not exportable: {before} -> {after}")
         if after["assertions_total"] <= before["assertions_total"]:
             raise SystemExit("probe row missing")
+        after_scan = scan(psql=args.psql, host="127.0.0.1", port=55432, user="loregraph", database=args.database)
+        if after_scan["metrics"]["assertions_subject_unresolved"] > before_scan["metrics"]["assertions_subject_unresolved"]:
+            raise SystemExit("quality scan does not resolve alias subject")
     finally:
         cleanup(args.psql, args.database)
     print(f"P2_READINESS_ALIAS_OK before={before['subject_resolved']} after={after['subject_resolved']}")
