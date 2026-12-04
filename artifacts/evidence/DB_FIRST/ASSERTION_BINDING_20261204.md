@@ -65,3 +65,8 @@ python -m unittest discover -s tests\unit            -> Ran 107 tests / OK / exi
 - `work_ids` 改为从 `source.novel.contract_id` 映射的 `wrk_`；内部 ID 另存 `work_ids_internal`。
 - 空/空白 literal 宾语、`object_kind='event'` 不再误算 literal/object_missing；event 返回 `object_event_unsupported`。
 - 8 项单测通过；`lg_p1_align` 仍 4 blocked（subject_missing 4、object_missing 2）。
+
+### 2026-12-05 实体解析路径验证
+
+- `tests/pg/P2-08_binding_entities.py` 临时插入 5 个 accepted 实体（林舟/信/白发老人/北塔/旧书店），运行分析后断言 `total=4, fully_bound=4, subject_resolved=4, object_resolved=2`，`finally` 按 entity_id 清理；实测 `P2_08_BINDING_OK`，exit 0。
+- 清理后 `knowledge.entity` 计数 0；不持久化实体、不改 schema。

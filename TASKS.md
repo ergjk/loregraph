@@ -394,3 +394,4 @@
 | T-210 | **冷克隆 110 tests/导出复验**：干净 clone 跑 110 tests、25 对象导出、JSONL 校验 0 错误 | `DONE`（2026-12-05） | T-209；BL-029 | `COLD_CLONE_110_20261205.md` | 只读；临时 clone 已删除 |
 | T-211 | **API `/health` 暴露 `token_required`**：不泄露 token，仅标识是否启用鉴权；P2-02/P2-07 断言 | `DONE`（2026-12-05） | T-198；BL-029 | `contract_api.py` | 110 tests；P2_API_OK/P2_API_AUTH_OK |
 | T-212 | **QA_API_BINDING 修复**：`/changes` 超大 since→400；非 ASCII token→401；空 literal/event 宾语 reasons；`work_ids` 映射契约 `wrk_`；`read_token_file` 测试名更正 | `DONE`（2026-12-05） | T-211；BL-029/BL-030 | `QA_API_BINDING_20261204.md` | 112 tests；P2-02/P2-07 通过 |
+| T-213 | **Assertion 绑定实体路径验证**：临时插入 5 个 accepted 实体（林舟/信/白发老人/北塔/旧书店），分析 4 条断言全部 fully_bound（subject 4/object 2），finally 按 entity_id 清理 | `DONE`（2026-12-05） | T-212 | `tests/pg/P2-08_binding_entities.py`；`P2_08_BINDING_OK total=4 fully_bound=4` | 仅 `lg_p1_align`；未改 schema |
