@@ -280,7 +280,7 @@
 | 项 | 内容 |
 |---|---|
 | 当前阶段 | **DB-first P0–P3 + AI 只读接口**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；导出 11 类/API `/schema` `/quality`/`--type` 过滤；API metrics/超时/鉴权/安全头；Assertion 绑定就绪分析/复核队列；110 tests；完整 G-09、真实重跑、Assertion 导出、生产/staging 未做 |
-| 最近完成 | **2026-12-05**：冷克隆 110 tests/25 对象、`/health.token_required`、`/changes` 边界 400、非 ASCII token 401、绑定 work_id 映射；110 tests；此前质量门禁/readiness/BL-025/恢复/QA 已收口 |
+| 最近完成 | **2026-12-05**：独立 QA `QA_API_BINDING_20261204`（PASS WITH ISSUES）后修复 `/changes` 超大 since→400、非 ASCII token→401、binding work_ids 映射与空 literal/event 原因；112 tests；提交 `6c893e3`（push 因 GitHub 网络失败待重试）；此前质量门禁/readiness/BL-025/恢复/QA 已收口 |
 | ready-set | BL-029 剩余（Assertion/Entity/Event 导出、鉴权/生产化）；BL-027（完整 G-09）；BL-028（真实重跑/UI/API/审计）；BL-030 正式阈值/精度；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
 | 下一步 | 补 Assertion/Entity/Event 的真实绑定前置（不伪造）；继续 BL-029 剩余与公共 API 只读加固；不连接生产/staging |
