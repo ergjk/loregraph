@@ -43,6 +43,10 @@ try {
 
     $quality = Get-Json '/quality'
     if ($quality.metrics.assertions_total -ne 4 -or $quality.critical.Count -ne 0) { throw "quality endpoint mismatch" }
+    $qWarn = Get-Json '/quality?max_warnings=1'
+    if ($qWarn.gate_ok -ne $false -or $qWarn.gate_exit -ne 1) { throw "quality gate mismatch" }
+    $qOk = Get-Json '/quality?max_warnings=3'
+    if ($qOk.gate_ok -ne $true -or $qOk.gate_exit -ne 0) { throw "quality gate mismatch" }
 
     $ready = Get-Json '/readiness'
     if ($ready.assertions_total -ne 4 -or $ready.exportable -ne 0) { throw "readiness mismatch" }

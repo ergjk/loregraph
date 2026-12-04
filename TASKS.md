@@ -216,6 +216,7 @@
 | T-190 | **API `/schema` 端点**：只读返回冻结 JSON Schema | `DONE`（2026-12-04；`$defs.Envelope/Assertion` 断言通过） | T-184；BL-029 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9 | 不替代契约变更流程 |
 | T-191 | **契约导出 `--type` 过滤**：按对象类型导出，供 AI 消费者按需拉取 | `DONE`（2026-12-04；单类型 Evidence=8，9 tests） | T-162；BL-029 | `contract_export.py`；`test_contract_export.py`；`P2_CONTRACT_EXPORT_20261203.md` §14 | 过滤不改 coverage 语义 |
 | T-192 | **API `/quality` 端点**：只读结构质量扫描 | `DONE`（2026-12-04；P2-02 通过） | T-184/T-190；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9 | 只诊断不修数据 |
+| T-193 | **API `/quality` 阈值参数**：`max_warnings`/`strict` 返回 `gate_ok`/`gate_exit` | `DONE`（2026-12-04；P2-02 通过） | T-192；BL-030 | `contract_api.py`；`P2-02_api.ps1`；`P2_API_20261203.md` §9.1 | 参数非法 400；只读 |
 
 ## 3. 新任务登记格式
 

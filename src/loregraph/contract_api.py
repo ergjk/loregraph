@@ -39,7 +39,7 @@ from loregraph.contract_export import (
     export,
     validate_envelopes,
 )
-from loregraph.quality_scan import scan as quality_scan
+from loregraph.quality_scan import gate_status, scan as quality_scan
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
@@ -151,7 +151,7 @@ class ContractHandler(BaseHTTPRequestHandler):
             elif parsed.path == "/schema":
                 self._schema()
             elif parsed.path == "/quality":
-                self._quality()
+                self._quality(query)
             elif parsed.path == "/objects":
                 self._objects(query)
             elif parsed.path.startswith("/objects/"):
@@ -207,8 +207,20 @@ class ContractHandler(BaseHTTPRequestHandler):
             raise ExportError(f"contract schema unavailable: {type(exc).__name__}") from exc
         self._send(200, schema)
 
-    def _quality(self) -> None:
-        self._send(200, quality_scan(**self.db_config))
+    def _quality(self, query: dict[str, list[str]]) -> None:
+        raw = (query.get("max_warnings") or [None])[0]
+        max_warnings = None
+        if raw is not None:
+            try:
+                max_warnings = int(raw)
+            except ValueError as exc:
+                raise ValueError("max_warnings must be an integer") from exc
+            if max_warnings < 0:
+                raise ValueError("max_warnings must be >= 0")
+        strict = (query.get("strict") or ["0"])[0] in {"1", "true"}
+        report = quality_scan(**self.db_config)
+        gate = gate_status(report, strict=strict, max_warnings=max_warnings)
+        self._send(200, {**report, "gate_exit": gate, "gate_ok": gate == 0})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]
