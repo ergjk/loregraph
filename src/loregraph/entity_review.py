@@ -132,6 +132,25 @@ def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> 
     return out
 
 
+REASON_NAMES = ("subject_unresolved", "subject_ambiguous", "subject_unapproved",
+                "object_unresolved", "object_ambiguous", "object_unapproved")
+
+
+def filter_rows(rows: list[dict[str, Any]], *, reason: str | None = None,
+                work_id: str | None = None) -> list[dict[str, Any]]:
+    """Filter already-built review rows without touching the database."""
+    out = rows
+    if reason:
+        out = [row for row in out if reason in row.get("reasons", [])]
+    if work_id:
+        out = [row for row in out if work_id in row.get("work_ids", [])]
+    return out
+
+
+def reason_counts(rows: list[dict[str, Any]]) -> dict[str, int]:
+    return {name: sum(name in row.get("reasons", []) for row in rows) for name in REASON_NAMES}
+
+
 def fetch_rows(*, psql: str, host: str, port: int, user: str, database: str) -> list[dict[str, Any]]:
     return _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=SQL)
 
@@ -145,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--psql", default=DEFAULT_PSQL)
     ap.add_argument("--out", default=None)
     ap.add_argument("--all", action="store_true", help="include resolved assertions")
+    ap.add_argument("--reason", default=None, help="only rows with this blocked reason")
+    ap.add_argument("--work-id", default=None, help="only rows whose evidence belongs to this contract Work")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args(argv)
     try:
@@ -154,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REVIEW_ERROR: {exc}", file=sys.stderr)
         return 2
     queue = review_rows(rows, unresolved_only=not args.all)
+    queue = filter_rows(queue, reason=args.reason, work_id=args.work_id)
     if args.limit > 0:
         queue = queue[:args.limit]
     if args.out:
@@ -163,11 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             for row in queue:
                 handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     print(json.dumps({"ok": True, "total": len(rows), "queued": len(queue),
-                      "reasons": {reason: sum(reason in row["reasons"] for row in queue)
-                                  for reason in ("subject_unresolved", "subject_ambiguous",
-                                                 "subject_unapproved", "object_unresolved",
-                                                 "object_ambiguous", "object_unapproved")},
-                      "file": args.out}, ensure_ascii=False))
+                      "reason": args.reason, "work_id": args.work_id,
+                      "reasons": reason_counts(queue), "file": args.out}, ensure_ascii=False))
     return 0
 
 

@@ -43,7 +43,7 @@ from loregraph.contract_export import (
     validate_envelopes,
 )
 from loregraph.quality_scan import gate_status, scan as quality_scan
-from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue
+from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts
 from loregraph.assertion_binding import report as assertion_binding_report
 
 DEFAULT_HOST = "127.0.0.1"
@@ -309,13 +309,8 @@ class ContractHandler(BaseHTTPRequestHandler):
         work_id = (query.get("work_id") or [None])[0]
         rows = entity_review_rows(**self.db_config)
         queue = entity_review_queue(rows, unresolved_only=not include_resolved)
-        if reason:
-            queue = [row for row in queue if reason in row.get("reasons", [])]
-        if work_id:
-            queue = [row for row in queue if work_id in row.get("work_ids", [])]
-        reasons = {name: sum(name in row["reasons"] for row in queue)
-                   for name in ("subject_unresolved", "subject_ambiguous", "subject_unapproved",
-                                "object_unresolved", "object_ambiguous", "object_unapproved")}
+        queue = entity_review_filter(queue, reason=reason, work_id=work_id)
+        reasons = entity_review_reason_counts(queue)
         self._send(200, {"ok": True, "total": len(rows), "queued": len(queue),
                          "reason": reason, "work_id": work_id, "reasons": reasons,
                          "rows": queue[:limit]})

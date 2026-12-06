@@ -7,7 +7,7 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.entity_review import needs_review, review_rows
+from loregraph.entity_review import filter_rows, needs_review, reason_counts, review_rows
 
 
 class EntityReviewTests(unittest.TestCase):
@@ -42,3 +42,24 @@ class EntityReviewTests(unittest.TestCase):
         self.assertIsNone(row["subject_entity_id"])
         self.assertIsNone(row["object_entity_id"])
         self.assertEqual(row["reasons"], ["subject_ambiguous", "object_ambiguous"])
+
+    def test_filter_rows_by_reason_and_work(self):
+        rows = [
+            {"assertion_id": "a", "reasons": ["subject_unresolved"], "work_ids": ["wrk_1"]},
+            {"assertion_id": "b", "reasons": ["object_unresolved"], "work_ids": ["wrk_2"]},
+            {"assertion_id": "c", "reasons": [], "work_ids": ["wrk_1"]},
+        ]
+        self.assertEqual([r["assertion_id"] for r in filter_rows(rows, reason="subject_unresolved")], ["a"])
+        self.assertEqual([r["assertion_id"] for r in filter_rows(rows, work_id="wrk_1")], ["a", "c"])
+        self.assertEqual([r["assertion_id"] for r in filter_rows(rows, reason="object_unresolved", work_id="wrk_1")], [])
+
+    def test_reason_counts(self):
+        rows = [{"reasons": ["subject_unresolved", "object_unresolved"]}, {"reasons": ["subject_unresolved"]}]
+        counts = reason_counts(rows)
+        self.assertEqual(counts["subject_unresolved"], 2)
+        self.assertEqual(counts["object_unresolved"], 1)
+        self.assertEqual(counts["object_ambiguous"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
