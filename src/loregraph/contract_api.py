@@ -332,6 +332,13 @@ class ContractHandler(BaseHTTPRequestHandler):
             raise ValueError("limit must be an integer") from exc
         if not 1 <= limit <= 500:
             raise ValueError("limit must be between 1 and 500")
+        raw_offset = (query.get("offset") or ["0"])[0]
+        try:
+            offset = int(raw_offset)
+        except ValueError as exc:
+            raise ValueError("offset must be an integer") from exc
+        if offset < 0 or offset > 1_000_000:
+            raise ValueError("offset must be between 0 and 1000000")
         result = assertion_binding_report(**self.db_config, with_details=True)
         details = result.pop("details", [])
         reason = (query.get("reason") or [None])[0]
@@ -340,9 +347,11 @@ class ContractHandler(BaseHTTPRequestHandler):
             details = [row for row in details if reason in row.get("reasons", [])]
         if work_id:
             details = [row for row in details if work_id in row.get("work_ids", [])]
+        page, has_more = entity_review_page(details, limit=limit, offset=offset)
         self._send(200, {"ok": True, "total": result["counts"]["total"],
-                         "queued": len(details), "reason": reason, "work_id": work_id,
-                         "rows": details[:limit], **result})
+                         "queued": len(details), "returned": len(page), "offset": offset,
+                         "has_more": has_more, "reason": reason, "work_id": work_id,
+                         "rows": page, **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         raw_type = (query.get("type") or [None])[0]

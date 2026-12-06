@@ -426,3 +426,4 @@
 | T-239 | **accepted-only 绑定单测补强** | `DONE`（2026-12-06） | T-238 | `tests/unit/test_assertion_binding.py` | 新增 3 项（unapproved subject/object、1 accepted 绑定）；125 tests |
 | T-238 | **实体状态纳入绑定/readiness** | `DONE`（2026-12-06） | T-237 | `assertion_binding`/`contract_export`/`entity_review`/P2-11 | 122 tests；P2-11 `subject_unapproved=2`、exportable=0；p2p3 12/12（运行器已纳入 P2-11） |
 | T-244 | **`/review/entities` 稳定排序与分页**：SQL `ORDER BY assertion_id`；CLI/API `offset`、`returned`、`has_more`；P2-02 三页/非法 offset 断言 | `DONE`（2026-12-06；129 tests） | T-242/T-243 | `entity_review.py`；`contract_api.py`；`P2-02_api.ps1`；`ENTITY_REVIEW.md` | 仅隔离库；只读 |
+| T-245 | **`/review/assertions` 稳定分页**：复用 `page_rows`；`offset`/`returned`/`has_more`；P2-02 两页与非法 offset 断言 | `DONE`（2026-12-06；129 tests） | T-244 | `contract_api.py`；`P2-02_api.ps1`；`CONTRACT_API.md` | 仅隔离库；只读 |
