@@ -102,12 +102,16 @@ WITH candidate AS (
          e.status,
          e.work_id,
          (SELECT count(*) FROM knowledge.assertion a
-          WHERE lower(a.subject_ref) = lower(e.canonical_name)
-             OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
-                        WHERE ea.entity_id = e.entity_id
-                          AND lower(ea.alias) = lower(a.subject_ref))) AS subject_mentions,
+          WHERE a.work_id = e.work_id
+            AND a.state IN ('candidate', 'accepted')
+            AND (lower(a.subject_ref) = lower(e.canonical_name)
+                 OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
+                            WHERE ea.entity_id = e.entity_id
+                              AND lower(ea.alias) = lower(a.subject_ref)))) AS subject_mentions,
          (SELECT count(*) FROM knowledge.assertion a
-          WHERE a.object_kind = 'entity'
+          WHERE a.work_id = e.work_id
+            AND a.state IN ('candidate', 'accepted')
+            AND a.object_kind = 'entity'
             AND (lower(a.object_ref) = lower(e.canonical_name)
                  OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
                             WHERE ea.entity_id = e.entity_id

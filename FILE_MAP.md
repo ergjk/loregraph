@@ -394,7 +394,7 @@
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `969C10597C3718090F4CD1A4CB03D172D6A3EBC206E4175DE9116CC45C6A6A99`（4,681 B / 125 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本（含 Entity 020 覆盖） | `tests\pg/` | 同 | **已落地（2026-12-06；P2_API_OK + coverage/501 + Entity）** | P2/T-151/T-155/T-226/T-247；SHA256 `2F5956D049472CDA216C1746ABFC66C5E78CD119567058F3FC203C8D05EBC5D7`（11,817 B / 163 行） |
 | 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（13 类/3 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-06；含覆盖/限制）** | P2/T-151/T-155/T-247；SHA256 `D3432944CFCD3316F63E8CFBBC5AE7ADCEB11303F1E8B48DB78767C0530E2805`（5,097 B / 76 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-06；含 Assertion 导出回归 §17）** | P2/T-151/T-155；SHA256 `A51583CDBF36F76F253A8E5094F4651FEB09E006CF54DAA5CB820A126B4D9427`（19,356 B / 323 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-06；含 Assertion 导出回归 §17）** | P2/T-151/T-155；SHA256 `15AE91E45D8037C6CBE5C8873D7FE95F8BAD7042C6D880A5E01972E1BBD31A5D`（19,445 B / 323 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `DBA82E638DFF7D618E05C6E28E3C9BF50668EB88B88EC077425B47348A74D437`（12,739 B / 220 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `C75287F27C760888AE0A2E8E08C5A600EE2FA0F98A42949CD070B479B2DB0923`（2,931 B / 71 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `45B30F99F2ED1784DF5930106809DA13A6DF5DED510D24A8B135096928A8A861`（1,683 B / 24 行） |
@@ -438,9 +438,9 @@
 
 | 378 | `tests/pg/P2-06_readiness_alias.py` | readiness 别名解析探针 | `tests\pg/` | 同 | **已落地（2026-12-04；P2_READINESS_ALIAS_OK）** | T-187；SHA256 `C4FC0EA2A1DF4C4359F8210A6EE6D637A998B84052D417F4BABE94AC66C2F8D0`（3,775 B / 80 行） |
 
-| 379 | `src/loregraph/entity_review.py` | Assertion 实体复核队列（只读 CLI） | `src\loregraph\` | 同 | **已落地（2026-12-04；work_ids 2026-12-05）** | T-194/T-226/BL-030；SHA256 `4D1359710B9ACFFB03E2AB2B32DE6E7230BD47E7C4355A2EF294DDCBFBC141D1`（12,210 B / 265 行） |
-| 380 | `tests/unit/test_entity_review.py` | 实体复核纯逻辑单测（2 tests） | `tests\unit\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `BF69778C8C3B59960C1240DFDC57BF88FE2BEE2982D5D783093752C7EA833808`（5,452 B / 97 行） |
-| 381 | `docs/operations/ENTITY_REVIEW.md` | 实体复核队列用法/边界 | `docs\operations\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `4C764ED38FE91D32DE66C306D7121D31BE3B0751B6F133F9BFB5C43570DB3559`（3,221 B / 45 行） |
+| 379 | `src/loregraph/entity_review.py` | Assertion 实体复核队列（只读 CLI） | `src\loregraph\` | 同 | **已落地（2026-12-04；work_ids 2026-12-05）** | T-194/T-226/BL-030；SHA256 `46253BE0ABD512D203888E8DFFB972CF018BB7A8C7A8C629C35C0275363EB7BF`（12,406 B / 269 行） |
+| 380 | `tests/unit/test_entity_review.py` | 实体复核纯逻辑单测（2 tests） | `tests\unit\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `EDA8A72B62E9A0CE29967C1E3C236729EF1C0EA909289846FA5EFC8863BF4953`（5,591 B / 99 行） |
+| 381 | `docs/operations/ENTITY_REVIEW.md` | 实体复核队列用法/边界 | `docs\operations\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `954CAA8515830CAA1B21D6303B09D49E3865D54036FDC3241C17E1C07DF56564`（3,274 B / 45 行） |
 | 382 | `artifacts/evidence/DB_FIRST/ENTITY_REVIEW_20261204.md` | 实体复核队列证据（4 入队/4 主语/2 宾语） | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `5DA2256B6801B1A9ADC021CD3647D809035FCF9DE9D15EBE3094B82DCB6A5E81`（1,297 B / 30 行） |
 | 383 | `artifacts/evidence/DB_FIRST/QA_API_20261204.md` | 独立 QA：API/导出增量复核（PASS WITH ISSUES；Entity 未导出、死单测、计数/文档问题） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-196；SHA256 `DE21CAEB8C7C073AC17905707F4CEB8F9586B9838A5CEB9AE6C5B78E2490C912`（16,316 B / 153 行） |
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `E1B4DFB9B15DA887EA34858600DF0BCE31AC373BD356B49C02FFDFD8F0DDCA7B`（2,036 B / 33 行） |

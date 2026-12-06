@@ -89,6 +89,8 @@ class EntityReviewTests(unittest.TestCase):
         self.assertIn("work_id IS NOT NULL", CANDIDATE_SQL)
         self.assertIn("subject_mentions", CANDIDATE_SQL)
         self.assertIn("object_mentions", CANDIDATE_SQL)
+        self.assertIn("a.work_id = e.work_id", CANDIDATE_SQL)
+        self.assertIn("a.state IN ('candidate', 'accepted')", CANDIDATE_SQL)
         self.assertNotIn("UPDATE knowledge.entity", CANDIDATE_SQL)
         self.assertNotIn("DELETE FROM", CANDIDATE_SQL)
 
