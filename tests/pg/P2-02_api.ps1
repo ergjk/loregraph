@@ -54,6 +54,7 @@ try {
     $review = Get-Json '/review/entities?limit=2'
     if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
     if ((Get-Status '/review/entities?limit=0') -ne 400) { throw "review limit=0 must be 400" }
+if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'entity review work_ids must use contract IDs' }
     if ((Get-Status '/quality?max_warnings=abc') -ne 400) { throw "bad max_warnings must be 400" }
 
     $quality = Get-Json '/quality'

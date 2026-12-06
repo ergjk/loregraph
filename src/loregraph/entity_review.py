@@ -33,7 +33,25 @@ WITH resolved AS (
                (SELECT e.entity_id FROM knowledge.entity e
                 JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
                 WHERE lower(ea.alias) = lower(a.object_ref) LIMIT 1)
-           )::text END AS object_entity_id
+           )::text END AS object_entity_id,
+           COALESCE((
+               SELECT jsonb_agg(DISTINCT n.contract_id ORDER BY n.contract_id)
+               FROM knowledge.evidence_assertion_link l
+               JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+               JOIN source.source_version v ON v.version_id = e.version_id
+               JOIN source.document d ON d.document_id = v.document_id
+               JOIN source.novel n ON n.novel_id = d.work_id
+               WHERE l.assertion_id = a.assertion_id AND n.contract_id IS NOT NULL
+           ), '[]'::jsonb) AS work_ids,
+           COALESCE((
+               SELECT jsonb_agg(DISTINCT n.novel_id ORDER BY n.novel_id)
+               FROM knowledge.evidence_assertion_link l
+               JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+               JOIN source.source_version v ON v.version_id = e.version_id
+               JOIN source.document d ON d.document_id = v.document_id
+               JOIN source.novel n ON n.novel_id = d.work_id
+               WHERE l.assertion_id = a.assertion_id
+           ), '[]'::jsonb) AS work_ids_internal
     FROM knowledge.assertion a
 )
 SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved

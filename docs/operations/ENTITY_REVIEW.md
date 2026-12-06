@@ -20,3 +20,7 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 - 只按 `lower(canonical_name)` 或 `entity_alias.alias` 精确匹配，不做模糊/语义匹配。
 - 不判断证据是否充分；证据覆盖用 `quality_scan`/`readiness`。
 - 输出是人工复核队列，不是自动归并结果；`entity` 表为空时所有断言都会入队。
+
+## 2026-12-05 Contract work_id
+
+`/review/entities` 与 CLI 的每行新增 `work_ids`（`wrk_` 契约 ID）与 `work_ids_internal`（legacy `novel_id`）。通过 evidence→version→document→novel 推导；无证据的行两者为空数组。P2-02 已断言 `work_ids[0]` 以 `wrk_` 开头。
