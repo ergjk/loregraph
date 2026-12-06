@@ -412,3 +412,4 @@
 | T-228 | **`/review/assertions?reason=` 过滤** | `DONE`（2026-12-06） | T-207/T-226 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
 | T-229 | **`/review/assertions?work_id=` 过滤** | `DONE`（2026-12-06） | T-207/T-228 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
 | T-230 | **`/objects?type=A,B` 多类型过滤** | `DONE`（2026-12-06） | T-228/T-229 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
+| T-231 | **多类型/reason/work_id 过滤后全量验收** | `DONE`（2026-12-06） | T-228–T-230 | `ACCEPTANCE_RUN_20261206B.json` | p2p3 11/11；120 tests |

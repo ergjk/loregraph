@@ -22,7 +22,7 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**403 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 410）
+## 2. 当前实际存在的文件登记（**404 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 411）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
@@ -462,6 +462,7 @@
 | 401 | `tests/pg/P2-10_readiness_valid_evidence.py` | readiness 仅统计 valid 证据的临时 pending 探针（恢复原状态） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-225；SHA256 `05CF72CC01C209175FB42D5F3809F6331CA3C7ABAA31F334BA8DA3CAB0292ED1`（4,025 B / 110 行） |
 | 402 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206.json` | P2/P3 全量验收运行结果（11/11，P2-02 含 entity work_ids） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-227；SHA256 `963486A63C43EC7FACEC34F99FDC6AE5CA0ABA732D0EE72B2B5749BF92C3150B`（3,164 B / 116 行） |
 | 403 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261206.json` | SQL 全量验收运行结果（9/9，M1–M6/P0-02/P1-01/P1-02） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-227；SHA256 `FFD140A4E4C78CEDBC67427613F42EA770FCA741BD07B13DCE13814379EBD391`（3,203 B / 124 行） |
+| 404 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206B.json` | P2/P3 全量验收运行结果（多类型/reason/work_id 过滤后 11/11） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-231；SHA256 `B3D26AA479DDC9C5584C3F27439DAE519CB341B506994CF18056905EC26CB85A`（3,164 B / 116 行） |
 | 400 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261205.json` | 9 项 SQL 验收的机器可读结果（M1–M6/P0-02/P1-01/P1-02 全 exit 0） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-224；SHA256 `46B4DE25957633D7D4173D6494D13912ACAB9C24E0963A1CD0AB41E4A52B0FF0`（3,203 B / 124 行） |
 
 > 统计时点：2026-12-05。登记 **401**；磁盘 **408** = 登记 401 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
