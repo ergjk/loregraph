@@ -51,13 +51,13 @@ python tests\pg\P2-03_api_concurrency.py lg_p1_align
 
 - 仅本机；可选 `--token`/`--token-file` Bearer 鉴权（`/health` 公开），仍无限流/TLS，不是公网服务。
 - 每次请求重新查询并校验全部对象；数据量大时性能不足，需分页下推/SQL 过滤。
-- 未导出 4 类：Collection / Assertion / Event / ChangeCursor；`/coverage` 列出完整清单。Assertion 缺 `contract_id/work_id`，请求返回 501 并附原因；`/readiness` 给出 Assertion 的 exportable/blocked 诊断。Entity 自 020 起可导出；Span / ExtractionRun / ChangeRequest / Interpretation 自 2026-12-04 起可导出。
+- 未导出 3 类：Collection / Event / ChangeCursor；`/coverage` 列出完整清单。Assertion 自 021 起可导出（仅 accepted 实体可解析 + valid 证据的行）；`/readiness` 仍给出 Assertion 的 exportable/blocked 诊断。Entity 自 020 起可导出；Span / ExtractionRun / ChangeRequest / Interpretation 自 2026-12-04 起可导出。
 - 无写接口、无 CORS、无压缩；`/changes` 只返回 seq/kind/id/revision，不返回对象快照。
 - 不连接生产/staging；不构成生产接口验收。
 
 ## 错误语义
 
-- 未知 `type`（不在 supported/unsupported 清单）→ 400；已知但未导出（Assertion/Event/Collection/ChangeCursor）→ 501 并附原因。
+- 未知 `type`（不在 supported/unsupported 清单）→ 400；已知但未导出（Event/Collection/ChangeCursor）→ 501 并附原因。
 - `/changes?since=` 仅接受 `0..2^63-1`；超大/非整数 → 400。
 - 非 ASCII `Authorization` 头 → 401（不抛 500）。
 - `--token`/`--token-file` 解析结果为空/纯空白 → 启动参数错误 exit 2，不启用“无鉴权”模式；token 必须为 ASCII，否则 exit 2。

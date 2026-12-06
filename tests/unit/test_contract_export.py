@@ -23,13 +23,14 @@ class ContractExportTests(unittest.TestCase):
         self.assertIn("ChangeRequest", cov["supported"])
         self.assertIn("Interpretation", cov["supported"])
         self.assertIn("Entity", cov["supported"])
-        self.assertIn("Assertion", cov["unsupported"])
+        self.assertIn("Assertion", cov["supported"])
         self.assertNotIn("Work", cov["unsupported"])
         self.assertNotIn("Span", cov["unsupported"])
         self.assertNotIn("ExtractionRun", cov["unsupported"])
         self.assertNotIn("ChangeRequest", cov["unsupported"])
         self.assertNotIn("Interpretation", cov["unsupported"])
         self.assertNotIn("Entity", cov["unsupported"])
+        self.assertNotIn("Assertion", cov["unsupported"])
     @patch("loregraph.contract_export._psql_json")
     def test_assertion_readiness_does_not_fabricate(self, fake):
         fake.return_value = [{
@@ -144,6 +145,27 @@ class ContractExportTests(unittest.TestCase):
         self.assertEqual(envelope["object_type"], "Entity")
         self.assertEqual(envelope["object"]["work_id"], "wrk_demo")
         self.assertEqual(validate_envelopes([envelope]), [])
+
+    def test_assertion_is_exported(self):
+        rows = {
+            "Assertion": [{
+                "id": "asr_demo",
+                "work_id": "wrk_demo",
+                "subject": {"kind": "entity", "entity_id": "ent_demo"},
+                "predicate": "located_at",
+                "object": {"kind": "entity", "entity_id": "ent_demo2"},
+                "modality": "world_fact",
+                "truth_status": "UNDECIDED",
+                "evidence_ids": ["evd_demo"],
+                "evidence_status": "valid",
+                "status": "candidate",
+                "revision": 1,
+            }],
+        }
+        envelopes = build_envelopes(rows)
+        self.assertEqual([e["object_type"] for e in envelopes], ["Assertion"])
+        self.assertEqual(envelopes[0]["object"]["id"], "asr_demo")
+        self.assertEqual(validate_envelopes(envelopes), [])
 
     def test_filter_envelopes_by_type(self):
         envelopes = [

@@ -1,7 +1,7 @@
 # Assertion / Entity 契约绑定方案（DRAFT）
 
-> 状态：**DESIGN ONLY**。未创建迁移、未改 schema、未回填、未导出 Assertion/Entity。
-> 需要用户批准新的 schema 变更（迁移 020）后才能实施。
+> 状态：**IMPLEMENTED（020/021，仅隔离库）**。020 Entity、021 Assertion 已实现并导出；Event 仍未实现。
+> 设计保留为历史依据；生产/新迁移批次仍需批准。
 
 ## 1. 问题
 
@@ -20,7 +20,7 @@
 | `lg_p1_align` | 4 | 4 | 4 | 0 | 0 |
 | `lg_p1_20261203` | 81 | 4 | 4 | 0 | 0 |
 
-结论：当前不能导出 Assertion/Entity；伪造 ID 或把名称当 ID 都违反冻结契约。
+结论（2026-12-06 前）：当时不能导出 Assertion/Entity；伪造 ID 或把名称当 ID 都违反冻结契约。现 020/021 已按“仅可解析/valid/accepted”边界实施。
 
 ## 2. 目标与非目标
 
@@ -125,4 +125,10 @@ ALTER TABLE knowledge.assertion
 
 1. 用户评审本方案，确认是否进入迁移 020。
 2. 若批准：先写迁移/回滚/测试，空库+样书各验证一次。
-3. 未批准前：只读工具/队列继续；不导出 Assertion/Entity，不伪造 ID。
+3. 已批准范围（020/021）内：Assertion/Entity 仅在可解析 + valid + accepted 时导出；Event 仍不导出，不伪造 ID。
+
+## 6. 实施记录
+
+- 2026-12-06：020 Entity 导出（`ent_`/`wrk_`）；021 Assertion 导出（`asr_`/`wrk_`，accepted 实体 + valid 证据 + 单 Work）。
+- 证据：`artifacts/evidence/DB_FIRST/ENTITY_CONTRACT_020_20261206.md`、`ASSERTION_CONTRACT_021_20261206.md`。
+- Event：仍 blocked（无 contract_id/work 绑定）；实体接受工作流未实现。

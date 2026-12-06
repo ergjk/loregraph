@@ -31,13 +31,14 @@ python src\loregraph\contract_export.py export `
 | Span | `source.span` | 独立 span 记录；`fingerprint` 二次哈希为契约 `sha256:` 形式 |
 | Evidence | `evidence.evidence` + `source.span` | `span` 与 `quote`、`quote_hash`；写入时已由 017 校验 |
 | Entity | `knowledge.entity` | `contract_id`（`ent_`）、`work_id`（`wrk_`）、type/canonical_name、aliases、status 映射；020 起可导出 |
+| Assertion | `knowledge.assertion` | 021 起 `contract_id`（`asr_`）、`work_id`；主语/宾语需 accepted 实体唯一解析或 literal；valid 证据；candidate/accepted/superseded 映射 |
 | Alignment | `source.version_alignment` | 章/段映射，自动或手工生成 |
 | ExtractionRun | `contract.v_extraction_run` | 抽取运行版本账；`version_id` 为 SourceVersion 契约 ID |
 | Interpretation | `knowledge.interpretation` | `work_id` 映射 Work 契约 ID，`evidence_ids` 映射 `evd_`；`provenance=import` 不导出 |
 | ChangeRequest | `governance.change_request` | 治理申请；导出经契约校验器，`target_refs`/`evidence_ids` 必须是契约 ID 形态；legacy 业务 ID 会令整包 `EXPORT_INVALID`（不导出、不静默降级） |
 | ChangeSet | `governance.change_set` | 已应用/回滚变更；seq 来自共享行锁序列 |
 
-**不导出 Assertion：** 现有 `knowledge.assertion` 无 `contract_id`、无 `work_id`，subject/object 仍是 legacy 文本；按契约伪造 `asr_` 或 work 绑定会违反证据优先原则。该缺口登记在 BL-029，待 M7/回填或专门映射器。Entity 自 020 起可导出（仍为 candidate/approved 状态；见 `ASSERTION_ENTITY_BINDING_PLAN.md` 的 Assertion 部分）。
+**Assertion 导出边界：** 021 只导出主语/宾语均可唯一解析到 accepted 实体（或非空 literal）、至少 1 条 valid 契约证据、且恰好 1 个 Work 的断言；candidate 实体、拒绝/歧义/跨 Work/无有效证据的断言不导出。`/readiness` 仍用于解释 blocked 原因，不会把不可导出行伪造为已导出。
 
 ### Assertion readiness（只读诊断）
 
@@ -51,11 +52,10 @@ python -m loregraph.contract_export readiness --database lg_p1_align --json
 
 `--coverage-out` 输出机器可读的 `{contract_version,supported,unsupported}`；JSONL 结果的
 `unsupported` 字段列出所有未导出的契约类型及原因。`--require-full` 用于发布门禁：只要
-仍有未导出类型就 `exit 3`，避免把“导出 12 类”误称为完整导出。
+仍有未导出类型就 `exit 3`，避免把“导出 13 类”误称为完整导出。
 
 当前不导出 4 类：
 - Collection：无持久绑定；
-- Assertion：缺 contract_id/work_id，文本主语/宾语不能安全映射；
 - Event：缺 contract_id/work_id/participants；
 - ChangeCursor：是查询结果而非持久行。
 

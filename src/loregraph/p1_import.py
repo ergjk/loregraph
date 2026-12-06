@@ -470,8 +470,8 @@ def _version_sql(args, book, plan, state, parent_contract, meta: dict):
     for item in plan["assertions"]:
         lines.append(
             "INSERT INTO knowledge.assertion "
-            "(subject_ref, predicate_id, object_kind, object_ref, modality, truth_status, state) "
-            "SELECT %s, %s, %s, %s, %s, 'UNDECIDED', 'candidate' "
+            "(work_id, subject_ref, predicate_id, object_kind, object_ref, modality, truth_status, state) "
+            "SELECT :'work_contract', %s, %s, %s, %s, %s, 'UNDECIDED', 'candidate' "
             "WHERE NOT EXISTS (SELECT 1 FROM knowledge.assertion WHERE subject_ref = %s "
             "AND predicate_id = %s AND object_kind = %s AND coalesce(object_ref, '') = %s "
             "AND modality = %s AND state IN ('candidate', 'accepted'));" % (

@@ -2,13 +2,13 @@
 """Export the isolated LoreGraph database as contract v1.0.0 JSONL.
 
 This is a read-only P2 vertical slice: Work, Document, SourceVersion, Chapter,
-Span, Evidence, Entity, Alignment, ExtractionRun, Interpretation, ChangeRequest
-and ChangeSet objects are emitted as envelope records and validated with
-:mod:`loregraph.contract`.  Span fingerprints are hashed again into the
+Span, Evidence, Entity, Assertion, Alignment, ExtractionRun, Interpretation,
+ChangeRequest and ChangeSet objects are emitted as envelope records and validated
+with :mod:`loregraph.contract`.  Span fingerprints are hashed again into the
 contract's ``sha256:`` fingerprint form; the raw legacy fingerprint remains in
-the database.  It deliberately does not export Assertion rows: the legacy table
-has no contract ID/work binding yet and fabricating one would violate the frozen
-contract.  That gap is recorded in the evidence file and ticket BL-029.
+the database.  Assertion rows are exported only when their subject and object resolve to
+exactly one accepted entity (or a non-empty literal) and they have valid evidence;
+unbound rows are omitted rather than fabricated.
 
 Usage:
     python src/loregraph/contract_export.py export --database lg_p1_align \
@@ -191,6 +191,62 @@ def _query_entities() -> str:
     """
 
 
+def _query_assertions() -> str:
+    return f"""
+    WITH data AS (
+      SELECT a.contract_id AS id, a.work_id,
+             jsonb_build_object('kind', 'entity', 'entity_id', se.cid) AS subject,
+             a.predicate_id AS predicate,
+             CASE WHEN a.object_kind = 'literal'
+                  THEN jsonb_build_object('kind', 'literal', 'value', a.object_ref)
+                  ELSE jsonb_build_object('kind', 'entity', 'entity_id', oe.cid)
+             END AS object,
+             a.modality, a.truth_status,
+             ev.ids AS evidence_ids, 'valid'::text AS evidence_status,
+             a.state AS status, a.revision
+        FROM knowledge.assertion a
+        JOIN LATERAL (
+          SELECT count(*) AS n, min(e.contract_id) AS cid
+            FROM knowledge.entity e
+           WHERE e.work_id = a.work_id
+             AND e.status = 'accepted'
+             AND e.contract_id IS NOT NULL
+             AND (lower(e.canonical_name) = lower(a.subject_ref)
+                  OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
+                              WHERE ea.entity_id = e.entity_id
+                                AND lower(ea.alias) = lower(a.subject_ref)))
+        ) se ON se.n = 1
+        LEFT JOIN LATERAL (
+          SELECT count(*) AS n, min(e.contract_id) AS cid
+            FROM knowledge.entity e
+           WHERE a.object_kind = 'entity'
+             AND e.work_id = a.work_id
+             AND e.status = 'accepted'
+             AND e.contract_id IS NOT NULL
+             AND (lower(e.canonical_name) = lower(a.object_ref)
+                  OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
+                              WHERE ea.entity_id = e.entity_id
+                                AND lower(ea.alias) = lower(a.object_ref)))
+        ) oe ON true
+        JOIN LATERAL (
+          SELECT array_agg(e.contract_id ORDER BY e.contract_id) AS ids
+            FROM knowledge.evidence_assertion_link l
+            JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+           WHERE l.assertion_id = a.assertion_id
+             AND e.contract_id IS NOT NULL
+             AND e.validation_status = 'valid'
+        ) ev ON ev.ids IS NOT NULL
+       WHERE a.contract_id IS NOT NULL
+         AND a.work_id IS NOT NULL
+         AND a.state IN ('candidate', 'accepted', 'superseded')
+         AND a.predicate_id ~ '^[a-z][a-z0-9_]*$'
+         AND (a.object_kind = 'literal' AND btrim(a.object_ref) <> ''
+              OR a.object_kind = 'entity' AND oe.n = 1)
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_alignments() -> str:
     return f"""
     WITH data AS (
@@ -275,6 +331,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Span", _query_spans),
     ("Evidence", _query_evidence),
     ("Entity", _query_entities),
+    ("Assertion", _query_assertions),
     ("Alignment", _query_alignments),
     ("ExtractionRun", _query_extraction_runs),
     ("Interpretation", _query_interpretations),
@@ -288,7 +345,6 @@ _QUERIES: tuple[tuple[str, str], ...] = (
 # ``--require-full`` can turn it into a hard failure for release gates.
 UNSUPPORTED_TYPES: dict[str, str] = {
     "Collection": "no persisted collection binding in the current schema",
-    "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
     "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",
 }

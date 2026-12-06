@@ -60,7 +60,7 @@ python src\loregraph\p1_import.py import `
 4. `source.chapter` 与 `source.chapter_version`；
 5. `source.version_alignment`（仅在有父版本时，章级映射）；
 6. `source.span`、`evidence.evidence`（逐字引文）；
-7. `knowledge.assertion`（候选态；不自动接受）；
+7. `knowledge.assertion`（候选态；不自动接受；021 起写 `contract_id`/`work_id`）；
 8. `knowledge.evidence_assertion_link`。
 
 不写 canonical/review 表，不自动提升断言，不生成 Interpretation。
