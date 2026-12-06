@@ -36,10 +36,17 @@ powershell -File scripts\harness\apply_migrations.ps1 -Database lg_cold_127
 
 ## 结论
 
-`VERIFIED`（隔离范围）：冷克隆单测 127/127、迁移 001–019 从零成功、M1–M6 六项 SQL 验收全部 exit 0。
+`VERIFIED`（隔离范围）：冷克隆单测 127/127、迁移 001–019 从零成功、M1–M6 六项 SQL 验收全部 exit 0；P1 冷启动导入 v1/v2 并通过 P1-01。
 
 ## 限制
 
-- 未在冷库导入 P1 样书，因此未重跑 P1-01/P2 API；这些已在 `lg_p1_align` 单独验证。
+- P1 冷启动补充见文末；P2 API 未在冷库重跑（依赖其自有夹具/种子），已在 `lg_p1_align` 验证。
 - 未做 M1–M6 回滚演练、并发/独立 QA，未连接 staging/生产。
 - 冷克隆与新库已在验证后清理（不保留临时数据）。
+
+## P1 冷启动补充（同轮）
+
+- 另建 `lg_cold_p1`，从 001–019 `MIGRATIONS_OK`。
+- 在冷克隆中运行 `p1_import.py`：v1 `stored_authorized`、4 spans/4 evidence/4 assertions，v1 contract `ver_p1_minisha25683357202a53_8966bf2d`；v2 以 v1 为父版本，v2 contract `ver_p1_minisha2564384b60eedd_f76452f9`，v1 `superseded`、v2 `active`。
+- `P1-01_correction_alignment.sql` → `P1_ACCEPTANCE_OK`，exit 0（含 CR→review→apply→rollback 与章级 Alignment）。
+- 临时库与冷克隆已清理。仍未在冷库重跑 P2 API（P2 依赖其自有夹具/种子）。
