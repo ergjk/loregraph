@@ -12,8 +12,9 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 
 - `--all`：包含已解析断言。
 - `--limit N`：只输出前 N 条。
-- 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`reasons`。
-- `reasons` 目前只有 `subject_unresolved` / `object_unresolved`；literal 宾语不要求实体。
+- 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`subject_matches`、`object_matches`、`reasons`。
+- `reasons`：`subject_unresolved` / `subject_ambiguous` / `object_unresolved` / `object_ambiguous`；literal 宾语不要求实体。
+- `subject_matches` / `object_matches` 是 canonical+alias 去重后的匹配实体数；`>1` 表示歧义，不会静默取第一个实体。
 
 ## 边界
 
@@ -24,3 +25,8 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 ## 2026-12-05 Contract work_id
 
 `/review/entities` 与 CLI 的每行新增 `work_ids`（`wrk_` 契约 ID）与 `work_ids_internal`（legacy `novel_id`）。通过 evidence→version→document→novel 推导；无证据的行两者为空数组。P2-02 已断言 `work_ids[0]` 以 `wrk_` 开头。
+
+
+## 2026-12-06 歧义标记
+
+队列不再把“有多个同名实体”的主语当作已解析：`subject_matches>1` 标 `subject_ambiguous`，宾语同理。P2-09 在跨类型同名实体场景下断言 2 条 `subject_ambiguous`，并同时校验 `/review/assertions` 与 readiness 的 `subject_ambiguous=2`。

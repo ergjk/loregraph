@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from loregraph.contract_export import assertion_readiness  # noqa: E402
+from loregraph.entity_review import fetch_rows as fetch_entity_rows, review_rows  # noqa: E402
 
 DATABASE = os.environ.get("LGRAPH_DB", "lg_p1_align")
 HOST = os.environ.get("LGRAPH_HOST", "127.0.0.1")
@@ -80,6 +81,12 @@ def main() -> int:
         if r["exportable"] != 0 or r["subject_ambiguous"] != 2:
             print(f"P2_09_READINESS_FAIL {json.dumps(r, ensure_ascii=False)}", file=sys.stderr)
             return 1
+        erows = fetch_entity_rows(psql="psql", host=HOST, port=int(PORT), user=USER, database=DATABASE)
+        ambiguous = [r for r in review_rows(erows, unresolved_only=False)
+                     if "subject_ambiguous" in r["reasons"]]
+        if len(ambiguous) < 2:
+            print(f"P2_09_ENTITY_REVIEW_FAIL ambiguous={len(ambiguous)}", file=sys.stderr)
+            return 1
         if q.returncode != 0:
             print(f"P2_09_QUALITY_FAIL {q.stderr.strip()}", file=sys.stderr)
             return 1
@@ -92,7 +99,7 @@ def main() -> int:
             "P2_09_AMBIGUITY_OK "
             f"total={c['total']} subject_ambiguous={c['subject_ambiguous']} "
             f"subject_missing={c['subject_missing']} fully_bound={c['fully_bound']} "
-            f"cross_type_duplicates={cross}"
+            f"cross_type_duplicates={cross} entity_review_ambiguous={len(ambiguous)}"
         )
         return 0
     finally:

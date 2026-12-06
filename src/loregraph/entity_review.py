@@ -34,6 +34,22 @@ WITH resolved AS (
                 JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
                 WHERE lower(ea.alias) = lower(a.object_ref) LIMIT 1)
            )::text END AS object_entity_id,
+           (SELECT count(*) FROM (
+               SELECT e.entity_id FROM knowledge.entity e
+               WHERE lower(e.canonical_name) = lower(a.subject_ref)
+               UNION
+               SELECT e.entity_id FROM knowledge.entity e
+               JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+               WHERE lower(ea.alias) = lower(a.subject_ref)
+           ) s) AS subject_matches,
+           CASE WHEN a.object_kind = 'entity' THEN (SELECT count(*) FROM (
+               SELECT e.entity_id FROM knowledge.entity e
+               WHERE lower(e.canonical_name) = lower(a.object_ref)
+               UNION
+               SELECT e.entity_id FROM knowledge.entity e
+               JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+               WHERE lower(ea.alias) = lower(a.object_ref)
+           ) o) ELSE 0 END AS object_matches,
            COALESCE((
                SELECT jsonb_agg(DISTINCT n.contract_id ORDER BY n.contract_id)
                FROM knowledge.evidence_assertion_link l
@@ -62,8 +78,13 @@ def needs_review(row: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     if not row.get("subject_entity_id"):
         reasons.append("subject_unresolved")
-    if row.get("object_kind") == "entity" and not row.get("object_entity_id"):
-        reasons.append("object_unresolved")
+    elif int(row.get("subject_matches") or 0) > 1:
+        reasons.append("subject_ambiguous")
+    if row.get("object_kind") == "entity":
+        if not row.get("object_entity_id"):
+            reasons.append("object_unresolved")
+        elif int(row.get("object_matches") or 0) > 1:
+            reasons.append("object_ambiguous")
     return reasons
 
 
@@ -109,7 +130,8 @@ def main(argv: list[str] | None = None) -> int:
                 handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     print(json.dumps({"ok": True, "total": len(rows), "queued": len(queue),
                       "reasons": {reason: sum(reason in row["reasons"] for row in queue)
-                                  for reason in ("subject_unresolved", "object_unresolved")},
+                                  for reason in ("subject_unresolved", "subject_ambiguous",
+                                                 "object_unresolved", "object_ambiguous")},
                       "file": args.out}, ensure_ascii=False))
     return 0
 

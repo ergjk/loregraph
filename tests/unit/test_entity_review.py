@@ -15,6 +15,8 @@ class EntityReviewTests(unittest.TestCase):
         self.assertEqual(needs_review({"subject_entity_id": None, "object_kind": "literal"}), ["subject_unresolved"])
         self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": None}), ["object_unresolved"])
         self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2"}), [])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_matches": 2, "object_kind": "literal"}), ["subject_ambiguous"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2", "object_matches": 2}), ["object_ambiguous"])
 
     def test_review_rows_filters_resolved(self):
         rows = [
