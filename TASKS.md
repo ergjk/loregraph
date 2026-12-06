@@ -408,3 +408,4 @@
 | T-224 | **验收运行器 SQL 套件**：M1-01…M6-01、P0-02、P1-01、P1-02 共 9 项全 exit 0；`sql_command` 单测 | `DONE`（2026-12-05） | T-223 | `acceptance_runner.py` / `ACCEPTANCE_RUN_SQL_20261205.json` | 120 tests；仅隔离 |
 | T-225 | **readiness 只统计有效证据**：新增 `with_valid_evidence`，exportable/reasons 改用 valid；P2-10 临时置 pending 验证并恢复 | `DONE`（2026-12-05） | T-183/T-224 | `P2-10_readiness_valid_evidence.py` | 120 tests；仅隔离 |
 | T-226 | **`/review/entities` 契约 work_id**：行级 `work_ids`/`work_ids_internal`，P2-02 断言 `wrk_` 前缀 | `DONE`（2026-12-05） | T-207/T-221 | `entity_review.py` / `P2-02_api.ps1` | 120 tests；仅隔离 |
+| T-227 | **2026-12-06 全量验收复跑**：p2p3 11/11、SQL 9/9 | `DONE`（2026-12-06） | T-225/T-226 | 两份 `ACCEPTANCE_RUN_*_20261206.json` | 隔离库；120 tests |
