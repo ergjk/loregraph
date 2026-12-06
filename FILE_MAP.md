@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**406 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 413）
+## 2. 当前实际存在的文件登记（**407 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 414）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `C6DFD3158F1A09F3979866FEBE9F7567A283C96F85ED57350EE1D684A13A5BA6`（67,842 B / 425 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `B0BF96610F07D52D447A2556FA13352023E2F7B80CC5C716B4AFDA9E2F966946`（67,842 B / 425 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -464,10 +464,11 @@
 | 403 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261206.json` | SQL 全量验收运行结果（9/9，M1–M6/P0-02/P1-01/P1-02） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-227；SHA256 `FFD140A4E4C78CEDBC67427613F42EA770FCA741BD07B13DCE13814379EBD391`（3,203 B / 124 行） |
 | 404 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206B.json` | P2/P3 全量验收运行结果（多类型/reason/work_id 过滤后 11/11） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-231；SHA256 `B3D26AA479DDC9C5584C3F27439DAE519CB341B506994CF18056905EC26CB85A`（3,164 B / 116 行） |
 | 405 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206C.json` | P2/P3 全量验收结果（readiness 精确匹配/valid 证据修复后 11/11） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-235；SHA256 `BC090E820AB14FBD608BE2DFBFC36D2C3EFA6516E0778624B5BE450E96C1F99B`（3,178 B / 116 行） |
+| 407 | `artifacts/evidence/DB_FIRST/COLD_START_20261206.md` | 冷启动验证：clone 后 127 tests、001–019 迁移、M1–M6 六项 SQL 全绿 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-243；SHA256 `B087DB3891E29B743F4D7792090CE960120FE61FF459EA5418D33E43DCA248EC`（1,720 B / 45 行） |
 | 406 | `tests/pg/P2-11_binding_unapproved.py` | candidate 实体不得满足 binding/readiness 的负例探针（临时实体/自动清理） | `tests\pg/` | 同 | **已落地（2026-12-06）** | T-238；SHA256 `54CE3E8DAF448A1C1AB9554BD8D36AA3A9660D281DA6B19D4CDE0187859EADD4`（4,150 B / 101 行） |
 | 400 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261205.json` | 9 项 SQL 验收的机器可读结果（M1–M6/P0-02/P1-01/P1-02 全 exit 0） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-224；SHA256 `46B4DE25957633D7D4173D6494D13912ACAB9C24E0963A1CD0AB41E4A52B0FF0`（3,203 B / 124 行） |
 
-> 统计时点：2026-12-06。登记 **406**；磁盘 **413** = 登记 406 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-06。登记 **407**；磁盘 **414** = 登记 407 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 

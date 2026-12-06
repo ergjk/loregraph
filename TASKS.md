@@ -419,6 +419,7 @@
 | T-235 | **readiness 修复后全量验收** | `DONE`（2026-12-06） | T-233/T-234 | `ACCEPTANCE_RUN_20261206C.json` | p2p3 11/11；121 tests |
 | T-236 | **实体复核队列歧义标记** | `DONE`（2026-12-06） | T-229/T-233 | `entity_review.py`/P2-09 | 121 tests；P2-09 `entity_review_ambiguous=2` |
 | T-237 | **歧义实体不得暴露任意 ID** | `DONE`（2026-12-06） | T-236 | `entity_review.py`/单测/P2-09 | 122 tests；P2-09 断言 ambiguous 行 ID 为空 |
+| T-243 | **当前 HEAD 冷启动验证** | `DONE`（2026-12-06） | T-242 | `COLD_START_20261206.md` | clone 127 tests；001–019；M1–M6 exit 0 |
 | T-242 | **实体复核 CLI reason/work_id 过滤** | `DONE`（2026-12-06） | T-240 | `entity_review.py`/单测 | 与 API 共用 `filter_rows`/`reason_counts`；127 tests |
 | T-241 | **修正 P2-02 未定义的 Status 调用** | `DONE`（2026-12-06） | T-240 | `tests/pg/P2-02_api.ps1` | `Status`→`Get-Status`；P2-02 OK |
 | T-240 | **实体复核 reason/work_id 过滤** | `DONE`（2026-12-06） | T-238/T-239 | `contract_api.py`/P2-02 | `?reason`/`?work_id` 与断言队列一致；125 tests；P2-02 OK |
