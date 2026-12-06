@@ -42,4 +42,5 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 
 ## 2026-12-06 候选实体列表
 
-`/review/entity-candidates` 返回绑定 Work 的 candidate 实体，按 subject/object mentions 降序（只统计同 Work 的 candidate/accepted 断言），供人工决定先接受哪些实体。支持 `limit`/`offset`/`work_id`；不含状态变更，也不把 candidate 当作可导出绑定。`entity_review.candidate_rows()` 与 API 共用同一 SQL；P2-02 用临时候选实体验证分页与 `wrk_` Work 绑定，测试后删除临时数据。
+`/review/entity-candidates` 返回绑定 Work 的 candidate 实体，按 subject/object mentions 降序（只统计同 Work 的 candidate/accepted 断言），同分时按 `canonical_name, type, entity_id` 排序，保证 offset 分页稳定。支持 `limit`/`offset`/`work_id`；不含状态变更，也不把 candidate 当作可导出绑定。`entity_review.candidate_rows()` 默认库名是 `postgres`，脚本调用时显式传 `database`；`work_id` 为空的实体、未绑定 Work 的实体不出现；同名跨 type 实体分别计数，不合并。
+ 与 API 共用同一 SQL；P2-02 用临时候选实体验证分页与 `wrk_` Work 绑定，测试后删除临时数据。

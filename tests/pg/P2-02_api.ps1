@@ -55,16 +55,22 @@ try {
 
     $review = Get-Json '/review/entities?limit=2'
     if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
-$work = (& psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -At -c "SELECT contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1").Trim()
-if ($work -notlike 'wrk_*') { throw "candidate fixture missing work" }
-& psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -q -c "DELETE FROM knowledge.entity WHERE canonical_name IN ('Candidate Alpha','Candidate Beta'); INSERT INTO knowledge.entity(type,canonical_name,status,work_id) SELECT 'person','Candidate Alpha','candidate',contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1; INSERT INTO knowledge.entity(type,canonical_name,status,work_id) SELECT 'place','Candidate Beta','candidate',contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1;" | Out-Null
-$candidates = Get-Json '/review/entity-candidates?limit=1'
-if ($candidates.total -lt 2 -or $candidates.returned -ne 1 -or -not $candidates.has_more) { throw "entity candidates first page mismatch" }
-if ($candidates.rows[0].work_id -notlike 'wrk_*' -or -not $candidates.rows[0].canonical_name) { throw "entity candidate row missing work/name" }
-$candidates2 = Get-Json '/review/entity-candidates?limit=1&offset=1'
-if ($candidates2.returned -lt 1 -or $candidates2.has_more) { throw "entity candidates second page mismatch" }
-if ((Get-Status '/review/entity-candidates?limit=0') -ne 400) { throw "entity candidates limit=0 must be 400" }
-& psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -q -c "DELETE FROM knowledge.entity WHERE canonical_name IN ('Candidate Alpha','Candidate Beta');" | Out-Null
+try {
+    $work = (& psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -At -c "SELECT contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1").Trim()
+    if ($work -notlike 'wrk_*') { throw "candidate fixture missing work" }
+    & psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -q -c "DELETE FROM knowledge.entity WHERE canonical_name IN ('Candidate Alpha','Candidate Beta'); INSERT INTO knowledge.entity(type,canonical_name,status,work_id) SELECT 'person','Candidate Alpha','candidate',contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1; INSERT INTO knowledge.entity(type,canonical_name,status,work_id) SELECT 'place','Candidate Beta','candidate',contract_id FROM source.novel WHERE contract_id IS NOT NULL LIMIT 1;" | Out-Null
+    $candidates = Get-Json '/review/entity-candidates?limit=1'
+    if ($candidates.total -lt 2 -or $candidates.returned -ne 1 -or -not $candidates.has_more) { throw "entity candidates first page mismatch" }
+    if ($candidates.rows[0].work_id -notlike 'wrk_*' -or -not $candidates.rows[0].canonical_name) { throw "entity candidate row missing work/name" }
+    $candidates2 = Get-Json '/review/entity-candidates?limit=1&offset=1'
+    if ($candidates2.returned -lt 1 -or $candidates2.has_more) { throw "entity candidates second page mismatch" }
+    if ((Get-Status '/review/entity-candidates?limit=0') -ne 400) { throw "entity candidates limit=0 must be 400" }
+    $byWork = Get-Json "/review/entity-candidates?limit=500&work_id=$work"
+    if ($byWork.total -lt 2 -or $byWork.work_id -ne $work) { throw "entity candidates work filter mismatch" }
+    foreach ($row in $byWork.rows) { if ($row.work_id -ne $work) { throw "entity candidates work filter leaked" } }
+} finally {
+    & psql -h 127.0.0.1 -p 55432 -U loregraph -d lg_p1_align -q -c "DELETE FROM knowledge.entity WHERE canonical_name IN ('Candidate Alpha','Candidate Beta');" | Out-Null
+}
     if (-not $review.has_more -or $review.offset -ne 0) { throw "entity review first page must report more" }
     $page2 = Get-Json '/review/entities?limit=2&offset=2'
     if ($page2.rows.Count -ne 2 -or $page2.has_more) { throw "entity review second page mismatch" }

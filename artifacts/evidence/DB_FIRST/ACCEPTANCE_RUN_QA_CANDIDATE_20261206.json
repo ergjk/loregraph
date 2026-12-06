@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "suite": "p2p3",
+  "total": 15,
+  "completed": 15,
+  "failed": [],
+  "results": [
+    {
+      "script": "P2-01_export.ps1",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "  \"errors\": []",
+        "}",
+        "P2_EXPORT_OK objects=26 by_type={\"Alignment\": 1, \"Chapter\": 4, \"Document\": 1, \"Evidence\": 8, \"ExtractionRun\": 1, \"SourceVersion\": 2, \"Span\": 8, \"Work\": 1}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-02_api.ps1",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_API_OK objects=8 pages=3 changes=2 contract=1.0.0"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-03_api_concurrency.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "{\"database\": \"lg_p1_align\", \"failures\": [], \"requests\": 32, \"statuses\": {\"200\": 32}, \"workers\": 8}",
+        "P2_API_CONCURRENCY_OK requests=32 status=200"
+      ],
+      "stderr_tail": [
+        "127.0.0.1 \"GET /objects?limit=3 HTTP/1.1\" 200 -",
+        "127.0.0.1 \"GET /objects?type=Evidence&limit=2 HTTP/1.1\" 200 -",
+        "127.0.0.1 \"GET /objects?limit=3 HTTP/1.1\" 200 -"
+      ]
+    },
+    {
+      "script": "P2-04_changeset_export.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_04_CHANGESET_EXPORT_OK id=chg_5c97d7f9-245a-4f48-aa79-_7c94d2e9 seq=85 request=crq_811cb618-705d-4cac-8dd7-_4abea5a1",
+        "P2_04_CLEANUP_OK requests=0 changesets=0"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-05_export_determinism.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_DETERMINISM_OK objects=25 hash=9f52972aac5b2def1e93c8bc295c7200d9db066d360437a2600ab3feed733835"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-06_readiness_alias.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_READINESS_ALIAS_OK before=0 after=1"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-07_api_auth.ps1",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_API_AUTH_OK"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-08_binding_entities.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_08_BINDING_OK total=4 fully_bound=4 subject_resolved=4 object_resolved=2 assertion_envelopes=4"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-09_binding_ambiguity.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_09_AMBIGUITY_OK total=4 subject_ambiguous=2 subject_missing=2 fully_bound=0 cross_type_duplicates=1 entity_review_ambiguous=2"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-10_readiness_valid_evidence.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_10_VALID_EVIDENCE_OK with_evidence=4 with_valid=0 exportable=0"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-11_binding_unapproved.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_11_UNAPPROVED_OK subject_unapproved=2 subject_resolved=0 exportable=0"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-12_empty_literal.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_12_EMPTY_LITERAL_OK reasons=object_literal_empty subject_entity=yes"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-13_event_object.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_13_EVENT_OBJECT_OK reasons=object_event_unsupported subject_entity=yes"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P2-15_candidate_semantics.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_15_CANDIDATE_SEMANTICS_OK total=3 rows=3 filtered=2"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "P3-01_quality.ps1",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P3_QUALITY_OK assertions=81 orphans=77 warnings=5 strict_exit=1"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}

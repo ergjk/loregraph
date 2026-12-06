@@ -31,6 +31,7 @@ SCRIPTS = [
     "P2-11_binding_unapproved.py",
     "P2-12_empty_literal.py",
     "P2-13_event_object.py",
+    "P2-15_candidate_semantics.py",
     "P3-01_quality.ps1",
 ]
 

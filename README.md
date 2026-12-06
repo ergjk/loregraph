@@ -44,7 +44,7 @@ python -m unittest discover -s tests\unit -q
 
 ---
 
-## 1. 当前目录包含什么（实测：**413 个受管文件**，磁盘 420；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
+## 1. 当前目录包含什么（实测：**416 个受管文件**，磁盘 423；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
 
 ### 1.1 状态、导航与代理契约（9）
 

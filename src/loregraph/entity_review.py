@@ -122,7 +122,7 @@ WITH candidate AS (
     AND e.work_id IS NOT NULL
 )
 SELECT COALESCE(json_agg(row_to_json(candidate) ORDER BY subject_mentions + object_mentions DESC,
-                                                    canonical_name), '[]'::json)
+                                                    canonical_name, type, entity_id), '[]'::json)
 FROM candidate
 """
 
