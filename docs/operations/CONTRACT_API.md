@@ -24,7 +24,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/review/assertions` | 只读 Assertion 绑定队列；`?limit=1..500`；当前只返回 blocked rows/reasons |
 | GET | `/quality` | 只读结构质量扫描：metrics、work_summary、critical、warnings、ok；支持 `?max_warnings=N`、`?strict=1`，返回 `gate_ok`/`gate_exit` |
 | GET | `/metrics` | 进程内请求计数（状态/路径/uptime；重启清零）；`/objects/<id>` 归并为 `/objects/:id`，未知路径归为 `/other` |
-| GET | `/readiness` | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
+| GET | `/readiness`（含 `with_evidence` 与 `with_valid_evidence`） | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |
 | GET | `/objects?type=Work&limit=50&cursor=...` | 稳定排序的分页对象；`type` 可选，`limit` 1–200；未导出的 type 返回 501 |
 | GET | `/objects/<id>` | 按稳定 ID 取单个 envelope；未知 404 |
 | GET | `/changes?since=0&limit=50` | 复用 `contract.read_changes` 的提交可见变更页 |

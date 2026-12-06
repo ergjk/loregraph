@@ -1,11 +1,13 @@
 {
   "ok": true,
-  "total": 10,
-  "completed": 10,
+  "suite": "p2p3",
+  "total": 11,
+  "completed": 11,
   "failed": [],
   "results": [
     {
       "script": "P2-01_export.ps1",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "  \"errors\": []",
@@ -16,6 +18,7 @@
     },
     {
       "script": "P2-02_api.ps1",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_API_OK objects=8 pages=3 changes=2 contract=1.0.0"
@@ -24,28 +27,31 @@
     },
     {
       "script": "P2-03_api_concurrency.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "{\"database\": \"lg_p1_align\", \"failures\": [], \"requests\": 32, \"statuses\": {\"200\": 32}, \"workers\": 8}",
         "P2_API_CONCURRENCY_OK requests=32 status=200"
       ],
       "stderr_tail": [
-        "127.0.0.1 \"GET /objects?limit=3 HTTP/1.1\" 200 -",
-        "127.0.0.1 \"GET /objects?limit=3 HTTP/1.1\" 200 -",
-        "127.0.0.1 \"GET /objects?type=Evidence&limit=2 HTTP/1.1\" 200 -"
+        "127.0.0.1 \"GET /objects?type=Evidence&limit=2 HTTP/1.1\" 200 -",
+        "127.0.0.1 \"GET /objects?type=Evidence&limit=2 HTTP/1.1\" 200 -",
+        "127.0.0.1 \"GET /objects?limit=3 HTTP/1.1\" 200 -"
       ]
     },
     {
       "script": "P2-04_changeset_export.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
-        "P2_04_CHANGESET_EXPORT_OK id=chg_4227c04e-6c6a-4e61-86fd-_deca0fb4 seq=33 request=crq_daeaf9c5-a0ea-4622-b115-_d6077dd3",
+        "P2_04_CHANGESET_EXPORT_OK id=chg_c46f12db-b1a2-423f-8048-_e4245562 seq=35 request=crq_3f07b1ca-ba17-4349-a851-_7ad66d8e",
         "P2_04_CLEANUP_OK requests=0 changesets=0"
       ],
       "stderr_tail": []
     },
     {
       "script": "P2-05_export_determinism.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_DETERMINISM_OK objects=25 hash=9f52972aac5b2def1e93c8bc295c7200d9db066d360437a2600ab3feed733835"
@@ -54,6 +60,7 @@
     },
     {
       "script": "P2-06_readiness_alias.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_READINESS_ALIAS_OK before=0 after=1"
@@ -62,6 +69,7 @@
     },
     {
       "script": "P2-07_api_auth.ps1",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_API_AUTH_OK"
@@ -70,6 +78,7 @@
     },
     {
       "script": "P2-08_binding_entities.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_08_BINDING_OK total=4 fully_bound=4 subject_resolved=4 object_resolved=2"
@@ -78,6 +87,7 @@
     },
     {
       "script": "P2-09_binding_ambiguity.py",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P2_09_AMBIGUITY_OK total=4 subject_ambiguous=2 subject_missing=2 fully_bound=0 cross_type_duplicates=1"
@@ -85,7 +95,17 @@
       "stderr_tail": []
     },
     {
+      "script": "P2-10_readiness_valid_evidence.py",
+      "kind": "script",
+      "exit": 0,
+      "stdout_tail": [
+        "P2_10_VALID_EVIDENCE_OK with_evidence=4 with_valid=0 exportable=0"
+      ],
+      "stderr_tail": []
+    },
+    {
       "script": "P3-01_quality.ps1",
+      "kind": "script",
       "exit": 0,
       "stdout_tail": [
         "P3_QUALITY_OK assertions=81 orphans=77 warnings=5 strict_exit=1"

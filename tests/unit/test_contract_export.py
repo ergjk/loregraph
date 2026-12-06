@@ -33,12 +33,14 @@ class ContractExportTests(unittest.TestCase):
     def test_assertion_readiness_does_not_fabricate(self, fake):
         fake.return_value = [{
             "assertions_total": 4, "subject_resolved": 0, "literal_objects": 2,
-            "entity_objects_resolved": 0, "with_evidence": 4, "exportable": 0,
+            "entity_objects_resolved": 0, "with_evidence": 4,
+            "with_valid_evidence": 4, "exportable": 0,
         }]
         report = assertion_readiness(database="demo")
         self.assertFalse(report["ok"])
         self.assertEqual(report["blocked"], 4)
         self.assertEqual(report["exportable"], 0)
+        self.assertEqual(report["with_valid_evidence"], 4)
         self.assertIn("subject not in knowledge.entity", report["reasons"])
 
     def test_build_envelopes_drops_none_and_orders(self):

@@ -361,9 +361,18 @@ WITH names AS (
          count(*) FILTER (WHERE a.object_kind = 'literal') AS literal_objects,
          count(*) FILTER (WHERE a.object_kind = 'entity' AND a.object_ref IN (SELECT name FROM names)) AS entity_objects_resolved,
          count(*) FILTER (WHERE EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS with_evidence,
+         count(*) FILTER (WHERE EXISTS (
+             SELECT 1 FROM knowledge.evidence_assertion_link l
+             JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+             WHERE l.assertion_id = a.assertion_id AND e.validation_status = 'valid'
+         )) AS with_valid_evidence,
          count(*) FILTER (WHERE a.subject_ref IN (SELECT name FROM names)
                           AND (a.object_kind = 'literal' OR a.object_ref IN (SELECT name FROM names))
-                          AND EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS exportable
+                          AND EXISTS (
+                              SELECT 1 FROM knowledge.evidence_assertion_link l
+                              JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
+                              WHERE l.assertion_id = a.assertion_id AND e.validation_status = 'valid'
+                          )) AS exportable
   FROM knowledge.assertion a
 )
 SELECT json_build_array(json_build_object(
@@ -372,6 +381,7 @@ SELECT json_build_array(json_build_object(
   'literal_objects', literal_objects,
   'entity_objects_resolved', entity_objects_resolved,
   'with_evidence', with_evidence,
+  'with_valid_evidence', with_valid_evidence,
   'exportable', exportable
 )) FROM readiness
 """
@@ -384,8 +394,8 @@ SELECT json_build_array(json_build_object(
         reasons.append("subject not in knowledge.entity")
     if int(result.get("literal_objects", 0)) + int(result.get("entity_objects_resolved", 0)) < total:
         reasons.append("object entity not in knowledge.entity")
-    if int(result.get("with_evidence", 0)) < total:
-        reasons.append("no evidence link")
+    if int(result.get("with_valid_evidence", 0)) < total:
+        reasons.append("no valid evidence link")
     return {
         "ok": exportable == total,
         "contract_version": CONTRACT_VERSION,
@@ -394,6 +404,7 @@ SELECT json_build_array(json_build_object(
         "literal_objects": int(result.get("literal_objects", 0)),
         "entity_objects_resolved": int(result.get("entity_objects_resolved", 0)),
         "with_evidence": int(result.get("with_evidence", 0)),
+        "with_valid_evidence": int(result.get("with_valid_evidence", 0)),
         "exportable": exportable,
         "blocked": total - exportable,
         "reasons": reasons,

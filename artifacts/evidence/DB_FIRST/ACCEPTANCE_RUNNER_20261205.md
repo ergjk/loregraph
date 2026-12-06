@@ -56,3 +56,4 @@ python -m loregraph.acceptance_runner --json --out artifacts\evidence\DB_FIRST\A
 - 结果：`{"ok": true, "suite": "sql", "total": 9, "completed": 9, "failed": []}`；JSON 见 `ACCEPTANCE_RUN_SQL_20261205.json`。
 - 单测更新为 5 项（增加 `sql_command` 检查），全量 120 tests。
 - SQL 脚本均为 rollback-only 或自清理；down/legacy 脚本刻意不纳入。
+- 2026-12-05 追加 P2-10：`p2p3` 套件 11/11 通过；`P2_10_VALID_EVIDENCE_OK`。
