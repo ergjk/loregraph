@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `F57B0C8F000F5E226D697304410507EC16F04BB94DC38FEECD3E07D03079FB1C`（67,824 B / 425 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `A6C57CA529B39AAB4713D9C5920E78BC4B71284CB2CFBA801591462ED8332EEC`（67,842 B / 425 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -446,7 +446,7 @@
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `E1B4DFB9B15DA887EA34858600DF0BCE31AC373BD356B49C02FFDFD8F0DDCA7B`（2,036 B / 33 行） |
 | 385 | `artifacts/evidence/DB_FIRST/FULL_REGRESSION_20261204.md` | P2/P3 只读面整体回归证据（8 脚本） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-200；SHA256 `57542510C25CF3AB66BF48A88CA85B641F51186C11905EBD01BE4A3394F8B88D`（3,074 B / 52 行） |
 | 386 | `src/loregraph/assertion_binding.py` | Assertion 绑定就绪只读分析（work/主语/宾语；不写库） | `src/loregraph/` | 同 | **已落地（2026-12-04；107 tests）** | T-206/BL-033；SHA256 `EA3BF2B2DCA0A70608B7CA54AD40A87DBEF87A7758544ACDA3E7D567C589509E`（10,252 B / 262 行） |
-| 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 4 项单测 | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `F34B3C5151B646348FFBBB11FADA3194A641FC4A8E40D3C53A679E6563F9CE73`（3,284 B / 82 行） |
+| 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 12 项单测（含 accepted-only） | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `678E87D1DB93207537D49EF19DAAAD374396DCB9B71E9A6FAF92CFB451D0F407`（4,347 B / 101 行） |
 | 388 | `docs/operations/ASSERTION_BINDING.md` | 绑定就绪分析说明/判定/限制 | `docs/operations/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `2DFAD697B00E91F8C05CC5B206C81532F6860DBF742F313D6F62A859365CCAC6`（3,099 B / 58 行） |
 | 389 | `artifacts/evidence/DB_FIRST/ASSERTION_BINDING_20261204.md` | 只读分析实测证据 | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `A938C87AD9D3C8A6CEB75EA6D4ECABDE97EFA0FB2B9C8A94CD2BB6A3A0037DF5`（3,912 B / 82 行） |
 | 390 | `docs/plans/ASSERTION_ENTITY_BINDING_PLAN.md` | Assertion/Entity 迁移 020 方案（DESIGN ONLY；未执行） | `docs/plans/` | 同 | **已落地（2026-12-04；草案）** | T-208/BL-033；SHA256 `C407AA032C8C5EEC306941963E1EA11B17EC3F29532602FE4CC66DB41F80A1C3`（5,748 B / 128 行） |

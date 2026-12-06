@@ -73,6 +73,25 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(out["details"][0]["assertion_id"], "a2")
         self.assertIn("subject_missing", out["details"][0]["reasons"])
 
+    def test_unapproved_subject_is_blocked(self) -> None:
+        out = analyze([row(subject_matches=1, subject_accepted=0)], with_details=True)
+        self.assertEqual(out["counts"]["fully_bound"], 0)
+        self.assertEqual(out["counts"]["subject_unapproved"], 1)
+        self.assertIn("subject_unapproved", out["blockers"])
+        self.assertIn("subject_unapproved", out["details"][0]["reasons"])
+
+    def test_unapproved_entity_object_is_blocked(self) -> None:
+        out = analyze([row(object_kind="entity", object_matches=1, object_accepted=0)])
+        self.assertEqual(out["counts"]["fully_bound"], 0)
+        self.assertEqual(out["counts"]["object_unapproved"], 1)
+        self.assertIn("object_unapproved", out["blockers"])
+
+    def test_one_accepted_entity_binds(self) -> None:
+        out = analyze([row(subject_matches=2, subject_accepted=1, object_kind="entity", object_matches=1, object_accepted=1)])
+        self.assertEqual(out["counts"]["fully_bound"], 1)
+        self.assertEqual(out["counts"]["subject_ambiguous"], 0)
+
+
     def test_no_details_by_default(self) -> None:
         out = analyze([row(subject_matches=0)])
         self.assertNotIn("details", out)
