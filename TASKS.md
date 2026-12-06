@@ -419,6 +419,7 @@
 | T-235 | **readiness 修复后全量验收** | `DONE`（2026-12-06） | T-233/T-234 | `ACCEPTANCE_RUN_20261206C.json` | p2p3 11/11；121 tests |
 | T-236 | **实体复核队列歧义标记** | `DONE`（2026-12-06） | T-229/T-233 | `entity_review.py`/P2-09 | 121 tests；P2-09 `entity_review_ambiguous=2` |
 | T-237 | **歧义实体不得暴露任意 ID** | `DONE`（2026-12-06） | T-236 | `entity_review.py`/单测/P2-09 | 122 tests；P2-09 断言 ambiguous 行 ID 为空 |
+| T-241 | **修正 P2-02 未定义的 Status 调用** | `DONE`（2026-12-06） | T-240 | `tests/pg/P2-02_api.ps1` | `Status`→`Get-Status`；P2-02 OK |
 | T-240 | **实体复核 reason/work_id 过滤** | `DONE`（2026-12-06） | T-238/T-239 | `contract_api.py`/P2-02 | `?reason`/`?work_id` 与断言队列一致；125 tests；P2-02 OK |
 | T-239 | **accepted-only 绑定单测补强** | `DONE`（2026-12-06） | T-238 | `tests/unit/test_assertion_binding.py` | 新增 3 项（unapproved subject/object、1 accepted 绑定）；125 tests |
 | T-238 | **实体状态纳入绑定/readiness** | `DONE`（2026-12-06） | T-237 | `assertion_binding`/`contract_export`/`entity_review`/P2-11 | 122 tests；P2-11 `subject_unapproved=2`、exportable=0；p2p3 12/12（运行器已纳入 P2-11） |

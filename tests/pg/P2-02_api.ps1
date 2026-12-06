@@ -29,7 +29,7 @@ try {
     if ($health.contract_version -ne '1.0.0') { throw "unexpected contract version: $($health.contract_version)" }
     if (-not $health.schema_version -or [int]$health.schema_version -lt 19) { throw "schema_version missing/stale: $($health.schema_version)" }
     if ($health.token_required) { throw 'health token_required should be false without --token' }
-    if ((Status '/changes?since=999999999999999999999') -ne 400) { throw 'huge since must be 400' }
+    if ((Get-Status '/changes?since=999999999999999999999') -ne 400) { throw 'huge since must be 400' }
     $healthResponse = Invoke-WebRequest -Uri 'http://127.0.0.1:8791/health' -TimeoutSec 10
     if ($healthResponse.Headers['X-Content-Type-Options'] -ne 'nosniff') { throw 'missing nosniff' }
     if ($healthResponse.Headers['Referrer-Policy'] -ne 'no-referrer') { throw 'missing referrer policy' }
