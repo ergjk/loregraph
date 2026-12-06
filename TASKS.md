@@ -414,3 +414,4 @@
 | T-230 | **`/objects?type=A,B` 多类型过滤** | `DONE`（2026-12-06） | T-228/T-229 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
 | T-231 | **多类型/reason/work_id 过滤后全量验收** | `DONE`（2026-12-06） | T-228–T-230 | `ACCEPTANCE_RUN_20261206B.json` | p2p3 11/11；120 tests |
 | T-232 | **binding 与 readiness 的 valid 证据口径统一** | `DONE`（2026-12-06） | T-225/T-206 | `assertion_binding.py` / `P2-10` | 121 tests；隔离 |
+| T-233 | **readiness 精确匹配/歧义统计** | `DONE`（2026-12-06） | T-225/T-232 | `contract_export.py` / `P2-09` | 121 tests；隔离 |

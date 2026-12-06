@@ -44,7 +44,7 @@ python src\loregraph\contract_export.py export `
 python -m loregraph.contract_export readiness --database lg_p1_align --json
 ```
 
-输出 `assertions_total/subject_resolved/literal_objects/entity_objects_resolved/with_evidence/with_valid_evidence/exportable/blocked/reasons`。`with_evidence` 只表示有链接；`with_valid_evidence` 只统计 `validation_status=valid` 的证据，exportable 以后者为准。它只统计“在不伪造 ID 的前提下可安全映射多少条”，不做导出、不写库。`--require-exportable` 在存在 blocked 行时返回 4。当前 `lg_p1_align`（4 条）与 `lg_p1_20261203`（81 条）均 `exportable=0`，原因：`knowledge.entity`/`entity_alias` 无匹配，主语/实体宾语无法解析；样书另有 77 条无证据链接。别名与 canonical_name 都参与解析。
+输出 `assertions_total/subject_resolved/subject_ambiguous/literal_objects/entity_objects_resolved/entity_objects_ambiguous/with_evidence/with_valid_evidence/with_single_work/exportable/blocked/reasons`。`with_evidence` 只表示有链接；`with_valid_evidence` 只统计 `validation_status=valid` 的证据；`subject_resolved`/`entity_objects_resolved` 只统计“恰好一个实体匹配”，多个匹配记为 ambiguous，exportable 要求主语恰好 1、宾语恰好 1 或非空 literal、至少 1 条 valid 证据且恰好 1 个 Work。它只统计“在不伪造 ID 的前提下可安全映射多少条”，不做导出、不写库。`--require-exportable` 在存在 blocked 行时返回 4。当前 `lg_p1_align`（4 条）与 `lg_p1_20261203`（81 条）均 `exportable=0`，原因：`knowledge.entity`/`entity_alias` 无匹配，主语/实体宾语无法解析；样书另有 77 条无证据链接。别名与 canonical_name 都参与解析。
 
 ## 覆盖清单
 

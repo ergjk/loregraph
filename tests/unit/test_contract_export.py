@@ -32,16 +32,17 @@ class ContractExportTests(unittest.TestCase):
     @patch("loregraph.contract_export._psql_json")
     def test_assertion_readiness_does_not_fabricate(self, fake):
         fake.return_value = [{
-            "assertions_total": 4, "subject_resolved": 0, "literal_objects": 2,
-            "entity_objects_resolved": 0, "with_evidence": 4,
-            "with_valid_evidence": 4, "exportable": 0,
+            "assertions_total": 4, "subject_resolved": 0, "subject_ambiguous": 0,
+            "literal_objects": 2, "entity_objects_resolved": 0, "entity_objects_ambiguous": 0,
+            "with_evidence": 4, "with_valid_evidence": 4,
+            "with_single_work": 4, "exportable": 0,
         }]
         report = assertion_readiness(database="demo")
         self.assertFalse(report["ok"])
         self.assertEqual(report["blocked"], 4)
         self.assertEqual(report["exportable"], 0)
         self.assertEqual(report["with_valid_evidence"], 4)
-        self.assertIn("subject not in knowledge.entity", report["reasons"])
+        self.assertIn("subject not exactly one knowledge.entity", report["reasons"])
 
     def test_build_envelopes_drops_none_and_orders(self):
         rows = {

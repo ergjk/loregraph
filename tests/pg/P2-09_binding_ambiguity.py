@@ -16,6 +16,9 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from loregraph.contract_export import assertion_readiness  # noqa: E402
+
 DATABASE = os.environ.get("LGRAPH_DB", "lg_p1_align")
 HOST = os.environ.get("LGRAPH_HOST", "127.0.0.1")
 PORT = os.environ.get("LGRAPH_PORT", "55432")
@@ -73,6 +76,10 @@ def main() -> int:
             capture_output=True, text=True, encoding="utf-8",
             env=dict(os.environ, PGCLIENTENCODING="UTF-8"),
         )
+        r = assertion_readiness(database=DATABASE, host=HOST, port=int(PORT), user=USER)
+        if r["exportable"] != 0 or r["subject_ambiguous"] != 2:
+            print(f"P2_09_READINESS_FAIL {json.dumps(r, ensure_ascii=False)}", file=sys.stderr)
+            return 1
         if q.returncode != 0:
             print(f"P2_09_QUALITY_FAIL {q.stderr.strip()}", file=sys.stderr)
             return 1

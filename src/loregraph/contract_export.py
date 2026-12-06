@@ -351,60 +351,110 @@ def assertion_readiness(*, psql: str = DEFAULT_PSQL, host: str = "127.0.0.1", po
     be mapped without inventing IDs, instead of exporting partial fabrications.
     """
     sql = """
-WITH names AS (
-  SELECT canonical_name AS name FROM knowledge.entity
-  UNION
-  SELECT alias AS name FROM knowledge.entity_alias
+WITH subj AS (
+  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  FROM knowledge.assertion a
+  LEFT JOIN knowledge.entity e
+    ON lower(e.canonical_name) = lower(a.subject_ref)
+    OR EXISTS (
+      SELECT 1 FROM knowledge.entity_alias ea
+      WHERE ea.entity_id = e.entity_id AND lower(ea.alias) = lower(a.subject_ref)
+    )
+  GROUP BY a.assertion_id
+), obj AS (
+  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  FROM knowledge.assertion a
+  LEFT JOIN knowledge.entity e
+    ON a.object_kind = 'entity' AND (
+      lower(e.canonical_name) = lower(a.object_ref)
+      OR EXISTS (
+        SELECT 1 FROM knowledge.entity_alias ea
+        WHERE ea.entity_id = e.entity_id AND lower(ea.alias) = lower(a.object_ref)
+      )
+    )
+  GROUP BY a.assertion_id
+), ev AS (
+  SELECT l.assertion_id,
+         count(DISTINCT x.evidence_id) AS total,
+         count(DISTINCT x.evidence_id) FILTER (WHERE x.validation_status = 'valid') AS valid,
+         count(DISTINCT n.contract_id) FILTER (WHERE x.validation_status = 'valid') AS works
+  FROM knowledge.evidence_assertion_link l
+  JOIN evidence.evidence x ON x.evidence_id = l.evidence_id
+  JOIN source.span spn ON spn.span_id = x.span_id
+  JOIN source.source_version sv ON sv.version_id = spn.version_id
+  JOIN source.document d ON d.document_id = sv.document_id
+  LEFT JOIN source.novel n ON n.novel_id = d.work_id
+  GROUP BY l.assertion_id
 ), readiness AS (
   SELECT count(*) AS assertions_total,
-         count(*) FILTER (WHERE a.subject_ref IN (SELECT name FROM names)) AS subject_resolved,
-         count(*) FILTER (WHERE a.object_kind = 'literal') AS literal_objects,
-         count(*) FILTER (WHERE a.object_kind = 'entity' AND a.object_ref IN (SELECT name FROM names)) AS entity_objects_resolved,
-         count(*) FILTER (WHERE EXISTS (SELECT 1 FROM knowledge.evidence_assertion_link l WHERE l.assertion_id = a.assertion_id)) AS with_evidence,
-         count(*) FILTER (WHERE EXISTS (
-             SELECT 1 FROM knowledge.evidence_assertion_link l
-             JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
-             WHERE l.assertion_id = a.assertion_id AND e.validation_status = 'valid'
-         )) AS with_valid_evidence,
-         count(*) FILTER (WHERE a.subject_ref IN (SELECT name FROM names)
-                          AND (a.object_kind = 'literal' OR a.object_ref IN (SELECT name FROM names))
-                          AND EXISTS (
-                              SELECT 1 FROM knowledge.evidence_assertion_link l
-                              JOIN evidence.evidence e ON e.evidence_id = l.evidence_id
-                              WHERE l.assertion_id = a.assertion_id AND e.validation_status = 'valid'
-                          )) AS exportable
+         count(*) FILTER (WHERE coalesce(subj.n, 0) = 1) AS subject_resolved,
+         count(*) FILTER (WHERE coalesce(subj.n, 0) > 1) AS subject_ambiguous,
+         count(*) FILTER (WHERE a.object_kind = 'literal' AND btrim(a.object_ref) <> '') AS literal_objects,
+         count(*) FILTER (WHERE a.object_kind = 'entity' AND coalesce(obj.n, 0) = 1) AS entity_objects_resolved,
+         count(*) FILTER (WHERE a.object_kind = 'entity' AND coalesce(obj.n, 0) > 1) AS entity_objects_ambiguous,
+         count(*) FILTER (WHERE coalesce(ev.total, 0) > 0) AS with_evidence,
+         count(*) FILTER (WHERE coalesce(ev.valid, 0) > 0) AS with_valid_evidence,
+         count(*) FILTER (WHERE coalesce(ev.works, 0) = 1) AS with_single_work,
+         count(*) FILTER (
+           WHERE coalesce(subj.n, 0) = 1
+             AND (a.object_kind = 'literal' AND btrim(a.object_ref) <> ''
+                  OR a.object_kind = 'entity' AND coalesce(obj.n, 0) = 1)
+             AND coalesce(ev.valid, 0) > 0
+             AND coalesce(ev.works, 0) = 1
+         ) AS exportable
   FROM knowledge.assertion a
+  LEFT JOIN subj ON subj.assertion_id = a.assertion_id
+  LEFT JOIN obj ON obj.assertion_id = a.assertion_id
+  LEFT JOIN ev ON ev.assertion_id = a.assertion_id
 )
 SELECT json_build_array(json_build_object(
   'assertions_total', assertions_total,
   'subject_resolved', subject_resolved,
+  'subject_ambiguous', subject_ambiguous,
   'literal_objects', literal_objects,
   'entity_objects_resolved', entity_objects_resolved,
+  'entity_objects_ambiguous', entity_objects_ambiguous,
   'with_evidence', with_evidence,
   'with_valid_evidence', with_valid_evidence,
+  'with_single_work', with_single_work,
   'exportable', exportable
-)) FROM readiness
+)) FROM readiness;
 """
     rows = _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=sql)
     result = rows[0] if rows else {}
     total = int(result.get("assertions_total", 0))
     exportable = int(result.get("exportable", 0))
     reasons: list[str] = []
-    if int(result.get("subject_resolved", 0)) < total:
-        reasons.append("subject not in knowledge.entity")
-    if int(result.get("literal_objects", 0)) + int(result.get("entity_objects_resolved", 0)) < total:
-        reasons.append("object entity not in knowledge.entity")
-    if int(result.get("with_valid_evidence", 0)) < total:
+    subject_resolved = int(result.get("subject_resolved", 0))
+    subject_ambiguous = int(result.get("subject_ambiguous", 0))
+    literal_objects = int(result.get("literal_objects", 0))
+    entity_objects_resolved = int(result.get("entity_objects_resolved", 0))
+    entity_objects_ambiguous = int(result.get("entity_objects_ambiguous", 0))
+    with_valid = int(result.get("with_valid_evidence", 0))
+    if subject_resolved < total:
+        reasons.append("subject not exactly one knowledge.entity")
+    if subject_ambiguous:
+        reasons.append("subject ambiguous")
+    if literal_objects + entity_objects_resolved < total:
+        reasons.append("object not exactly one entity or non-empty literal")
+    if entity_objects_ambiguous:
+        reasons.append("object ambiguous")
+    if with_valid < total:
         reasons.append("no valid evidence link")
+    if int(result.get("with_single_work", 0)) < total:
+        reasons.append("work not exactly one")
     return {
         "ok": exportable == total,
         "contract_version": CONTRACT_VERSION,
         "assertions_total": total,
-        "subject_resolved": int(result.get("subject_resolved", 0)),
-        "literal_objects": int(result.get("literal_objects", 0)),
-        "entity_objects_resolved": int(result.get("entity_objects_resolved", 0)),
+        "subject_resolved": subject_resolved,
+        "subject_ambiguous": subject_ambiguous,
+        "literal_objects": literal_objects,
+        "entity_objects_resolved": entity_objects_resolved,
+        "entity_objects_ambiguous": entity_objects_ambiguous,
         "with_evidence": int(result.get("with_evidence", 0)),
-        "with_valid_evidence": int(result.get("with_valid_evidence", 0)),
+        "with_valid_evidence": with_valid,
+        "with_single_work": int(result.get("with_single_work", 0)),
         "exportable": exportable,
         "blocked": total - exportable,
         "reasons": reasons,
