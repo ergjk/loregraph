@@ -75,3 +75,8 @@ python -m unittest discover -s tests\unit            -> Ran 107 tests / OK / exi
 
 - `tests/pg/P2-09_binding_ambiguity.py` 插入同名不同 type 的两个 accepted 实体（person/place `林舟`），分析结果 `subject_ambiguous=2, subject_missing=2, fully_bound=0`，`P2_09_AMBIGUITY_OK`，exit 0。
 - `knowledge.entity_type_name_uidx` 只阻止同 type 同名；跨 type 同名仍可能出现，绑定层必须报歧义而不是任选。`finally` 按 entity_id 清理，实体计数回到 0。
+
+### 2026-12-05 别名解析路径
+
+- P2-08 的 `旧书店` 改为 canonical `旧书店（分店）` + alias `旧书店`，其余实体不变；分析仍 `fully_bound=4`，证明 binding 的 alias EXISTS 路径生效。
+- 事务内插入/清理 alias 与 entity；测试后两张表计数均 0。

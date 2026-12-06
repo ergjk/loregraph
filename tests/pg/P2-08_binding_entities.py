@@ -40,14 +40,18 @@ def psql_file(sql: str) -> subprocess.CompletedProcess[str]:
 
 
 def main() -> int:
-    names = [("person", "林舟"), ("concept", "信"), ("person", "白发老人"), ("place", "北塔"), ("place", "旧书店")]
+    names = [("person", "林舟"), ("concept", "信"), ("person", "白发老人"), ("place", "北塔"), ("place", "旧书店（分店）")]
     ids = [str(uuid.uuid4()) for _ in names]
     values = ",\n".join(
         f"('{eid}','{kind}','{name}','accepted')" for eid, (kind, name) in zip(ids, names)
     )
     insert = psql_file(
+        "BEGIN;\n"
         "INSERT INTO knowledge.entity(entity_id,type,canonical_name,status) VALUES\n"
         + values + ";\n"
+        "INSERT INTO knowledge.entity_alias(entity_id,alias,alias_type) VALUES\n"
+        + f"('{ids[-1]}','旧书店','short');\n"
+        "COMMIT;\n"
     )
     if insert.returncode != 0:
         print(f"P2_08_INSERT_FAIL {insert.stderr.strip()}", file=sys.stderr)
@@ -85,8 +89,12 @@ def main() -> int:
         return 0
     finally:
         cleanup = psql_file(
+            "BEGIN;\n"
+            "DELETE FROM knowledge.entity_alias WHERE entity_id IN ("
+            + ",".join(f"'{eid}'" for eid in ids) + ");\n"
             "DELETE FROM knowledge.entity WHERE entity_id IN ("
             + ",".join(f"'{eid}'" for eid in ids) + ");\n"
+            "COMMIT;\n"
         )
         if cleanup.returncode != 0:
             print(f"P2_08_CLEANUP_FAIL {cleanup.stderr.strip()}", file=sys.stderr)

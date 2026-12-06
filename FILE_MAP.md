@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/115 tests/394 登记）** | DB-first P0–P3 + API；SHA256 `F373FC6DB7D67011EA3B899CBC8D05A1C283E44046D7B2C3D6E8224437E1D5CF`（67,498 B / 422 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/115 tests/394 登记）** | DB-first P0–P3 + API；SHA256 `2EBBC7233C11C096E2EAD9D9E02243A0E08E9D9D27A9679E3E62CC026049DFEB`（67,505 B / 422 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -448,11 +448,11 @@
 | 386 | `src/loregraph/assertion_binding.py` | Assertion 绑定就绪只读分析（work/主语/宾语；不写库） | `src/loregraph/` | 同 | **已落地（2026-12-04；107 tests）** | T-206/BL-033；SHA256 `1F2F41D1AED1B5487C893D87D217C97DAC1A10C3EB4527AF95C75E8B069B83BA`（8,726 B / 233 行） |
 | 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 4 项单测 | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `41060DF1FCE1D6531A67EC8553F7C49FBFA95D349347E1BC94F444E504DAD741`（2,894 B / 75 行） |
 | 388 | `docs/operations/ASSERTION_BINDING.md` | 绑定就绪分析说明/判定/限制 | `docs/operations/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `19F9B7DAD6AF7F9BCF55D7B6BDE2F481F0E522F7406AA76A456371BB647FAEF0`（2,352 B / 50 行） |
-| 389 | `artifacts/evidence/DB_FIRST/ASSERTION_BINDING_20261204.md` | 只读分析实测证据 | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `F093AACBB5A424049EFCF7ED77F73C8E6819A35D2D8833C170AADA07E65FCFC1`（3,610 B / 77 行） |
+| 389 | `artifacts/evidence/DB_FIRST/ASSERTION_BINDING_20261204.md` | 只读分析实测证据 | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `A938C87AD9D3C8A6CEB75EA6D4ECABDE97EFA0FB2B9C8A94CD2BB6A3A0037DF5`（3,912 B / 82 行） |
 | 390 | `docs/plans/ASSERTION_ENTITY_BINDING_PLAN.md` | Assertion/Entity 迁移 020 方案（DESIGN ONLY；未执行） | `docs/plans/` | 同 | **已落地（2026-12-04；草案）** | T-208/BL-033；SHA256 `C407AA032C8C5EEC306941963E1EA11B17EC3F29532602FE4CC66DB41F80A1C3`（5,748 B / 128 行） |
 | 391 | `artifacts/evidence/DB_FIRST/COLD_CLONE_110_20261205.md` | 冷克隆 110 tests + 25 对象导出/校验证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-210；SHA256 `31AC3E10DBC9088B9DBD477DE7F256B852068A3D4BA2F1C9946CE696588C5C64`（1,559 B / 35 行） |
 | 392 | `artifacts/evidence/DB_FIRST/QA_API_BINDING_20261204.md` | 独立 QA：API/binding 复核 PASS WITH ISSUES（0C/0H/1M/9L/4I） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-212；SHA256 `05F6FD0799EC8A200B071ADCD1ADF0E186CFD2506DF86F9613DEEFB85FF8794B`（28,902 B / 249 行） |
-| 393 | `tests/pg/P2-08_binding_entities.py` | Assertion 绑定实体解析路径探针（临时实体/自动清理） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-213；SHA256 `516A669112024DA7F3FA5CD2B1BCC71A43CAB073DD2E9B7302EA40A614109D19`（3,498 B / 96 行） |
+| 393 | `tests/pg/P2-08_binding_entities.py` | Assertion 绑定实体/别名解析路径探针（临时实体/自动清理） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-213/T-220；SHA256 `1FFA36802972EA9F655F280B3BC54EF5F8E3473EE2DDE1C9ACD56D0841A336EC`（3,865 B / 104 行） |
 | 394 | `tests/pg/P2-09_binding_ambiguity.py` | 绑定歧义探针 + 跨 type 重名质量告警 | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-215/T-216；SHA256 `FA8EEB719FFCB68FECDD3AA712E79B7E8E195B18540E5EE1B54A616F5A8FABD8`（3,961 B / 101 行） |
 
 > 统计时点：2026-12-05。登记 **394**；磁盘 **401** = 登记 394 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。

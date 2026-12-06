@@ -401,3 +401,4 @@
 | T-217 | **全套 P2/P3 回归**：P2-01…P2-09 + P3-01 共 10 个脚本全部 exit 0；P2-08/09 临时实体清理 | `DONE`（2026-12-05） | T-213/T-215 | `FULL_REGRESSION_20261204.md` §2026-12-05 | 113 tests；仅隔离库 |
 | T-218 | **非 ASCII token 拒绝**：启动时校验 token 为 ASCII，避免 compare_digest TypeError 造成“配置成功但永远 401” | `DONE`（2026-12-05） | T-214 | `tests/unit/test_contract_api.py` | 114 tests |
 | T-219 | **metrics 路径基数收敛**：`/objects/<id>`→`/objects/:id`，未知路径→`/other`；P2-02 断言 | `DONE`（2026-12-05） | T-201 | `tests/unit/test_contract_api.py`、`P2-02_api.ps1` | 115 tests |
+| T-220 | **绑定别名路径**：P2-08 用 canonical `旧书店（分店）` + alias `旧书店`，4 条仍 fully_bound；清理 alias/entity | `DONE`（2026-12-05） | T-213 | `tests/pg/P2-08_binding_entities.py` | 仅隔离库 |
