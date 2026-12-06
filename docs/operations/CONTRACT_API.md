@@ -21,7 +21,7 @@ python src\loregraph\contract_api.py --database lg_p1_align
 | GET | `/coverage` | 导出覆盖清单：supported / unsupported（含原因） |
 | GET | `/schema` | 返回冻结的 `KB_CONTRACT_SCHEMA.json`（v1.0.0 JSON Schema） |
 | GET | `/review/entities` | 只读实体复核队列；`?limit=1..500`、`?all=1`（含已解析）；不创建实体 |
-| GET | `/review/assertions` | 只读 Assertion 绑定队列；`?limit=1..500`、`?reason=<reason>`（按 blocked reason 过滤）；当前只返回 blocked rows/reasons |
+| GET | `/review/assertions` | 只读 Assertion 绑定队列；`?limit=1..500`、`?reason=<reason>`（按 blocked reason 过滤）、`?work_id=wrk_...`（按契约 Work 过滤）；当前只返回 blocked rows/reasons |
 | GET | `/quality` | 只读结构质量扫描：metrics、work_summary、critical、warnings、ok；支持 `?max_warnings=N`、`?strict=1`，返回 `gate_ok`/`gate_exit` |
 | GET | `/metrics` | 进程内请求计数（状态/路径/uptime；重启清零）；`/objects/<id>` 归并为 `/objects/:id`，未知路径归为 `/other` |
 | GET | `/readiness`（含 `with_evidence` 与 `with_valid_evidence`） | Assertion 导出 readiness：total/exportable/blocked/reasons（只读诊断，不导出） |

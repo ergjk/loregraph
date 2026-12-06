@@ -59,6 +59,11 @@ $byReason = Get-Json '/review/assertions?reason=subject_missing'
 if ($byReason.queued -lt 1) { throw "assertion reason filter must find subject_missing rows" }
 $none = Get-Json '/review/assertions?reason=nonexistent_reason'
 if ($none.queued -ne 0) { throw "assertion reason filter must return 0 for unknown reason" }
+$workId = $review.rows[0].work_ids[0]
+$byWork = Get-Json ("/review/assertions?work_id=" + $workId)
+if ($byWork.queued -lt 1) { throw "assertion work filter must find rows for $workId" }
+$noWork = Get-Json '/review/assertions?work_id=wrk_nonexistent'
+if ($noWork.queued -ne 0) { throw "assertion work filter must return 0 for unknown work" }
     if ((Get-Status '/quality?max_warnings=abc') -ne 400) { throw "bad max_warnings must be 400" }
 
     $quality = Get-Json '/quality'

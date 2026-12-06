@@ -321,10 +321,13 @@ class ContractHandler(BaseHTTPRequestHandler):
         result = assertion_binding_report(**self.db_config, with_details=True)
         details = result.pop("details", [])
         reason = (query.get("reason") or [None])[0]
+        work_id = (query.get("work_id") or [None])[0]
         if reason:
             details = [row for row in details if reason in row.get("reasons", [])]
+        if work_id:
+            details = [row for row in details if work_id in row.get("work_ids", [])]
         self._send(200, {"ok": True, "total": result["counts"]["total"],
-                         "queued": len(details), "reason": reason,
+                         "queued": len(details), "reason": reason, "work_id": work_id,
                          "rows": details[:limit], **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
