@@ -331,26 +331,34 @@ class ContractHandler(BaseHTTPRequestHandler):
                          "rows": details[:limit], **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
-        object_type = (query.get("type") or [None])[0]
-        if object_type == "":
-            object_type = None
+        raw_type = (query.get("type") or [None])[0]
+        object_types: list[str] = []
+        if raw_type:
+            object_types = [part.strip() for part in raw_type.split(",") if part.strip()]
         known = set(coverage()["supported"]) | set(UNSUPPORTED_TYPES)
-        if object_type is not None and object_type not in known:
-            raise ValueError(f"unknown object type: {object_type}")
-        if object_type in UNSUPPORTED_TYPES:
+        unknown = [t for t in object_types if t not in known]
+        if unknown:
+            raise ValueError(f"unknown object type: {unknown[0]}")
+        unsupported = [t for t in object_types if t in UNSUPPORTED_TYPES]
+        if unsupported:
             self._error(
                 501,
-                f"object type {object_type} is not exported: {UNSUPPORTED_TYPES[object_type]}",
+                f"object type {unsupported[0]} is not exported: {UNSUPPORTED_TYPES[unsupported[0]]}",
             )
             return
         limit = int((query.get("limit") or [str(DEFAULT_LIMIT)])[0])
         cursor = (query.get("cursor") or [None])[0]
         envelopes = load_envelopes(**self.db_config)
-        page, next_cursor = page_objects(envelopes, object_type, limit, cursor)
+        if object_types:
+            wanted = set(object_types)
+            envelopes = [env for env in envelopes if env["object_type"] in wanted]
+        page, next_cursor = page_objects(envelopes, None, limit, cursor)
+        object_type = object_types[0] if len(object_types) == 1 else None
         self._send(200, {
             "ok": True,
             "contract_version": CONTRACT_VERSION,
             "object_type": object_type,
+            "object_types": object_types or None,
             "items": page,
             "next_cursor": next_cursor,
         })

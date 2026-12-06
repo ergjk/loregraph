@@ -411,3 +411,4 @@
 | T-227 | **2026-12-06 全量验收复跑**：p2p3 11/11、SQL 9/9 | `DONE`（2026-12-06） | T-225/T-226 | 两份 `ACCEPTANCE_RUN_*_20261206.json` | 隔离库；120 tests |
 | T-228 | **`/review/assertions?reason=` 过滤** | `DONE`（2026-12-06） | T-207/T-226 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
 | T-229 | **`/review/assertions?work_id=` 过滤** | `DONE`（2026-12-06） | T-207/T-228 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |
+| T-230 | **`/objects?type=A,B` 多类型过滤** | `DONE`（2026-12-06） | T-228/T-229 | `contract_api.py` / `P2-02_api.ps1` | 120 tests；隔离 |

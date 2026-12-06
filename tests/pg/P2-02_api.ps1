@@ -94,6 +94,9 @@ if ($noWork.queued -ne 0) { throw "assertion work filter must return 0 for unkno
     } while ($cursor)
     if ($pages -ne 3 -or $seen.Count -ne 8) { throw "pagination count pages=$pages objects=$($seen.Count)" }
     if (($seen | Sort-Object -Unique).Count -ne 8) { throw "duplicate object across pages" }
+$multi = Get-Json '/objects?type=Evidence,Span&limit=200'
+if (($multi.items | Where-Object { $_.object_type -notin @('Evidence','Span') }).Count -ne 0) { throw 'multi-type filter returned unexpected types' }
+if ($multi.items.Count -ne 16) { throw "multi-type filter expected 16 items" }
 
     $one = Get-Json ('/objects/' + [uri]::EscapeDataString($seen[0]))
     if ($one.item.object.id -ne $seen[0]) { throw "object lookup mismatch" }
