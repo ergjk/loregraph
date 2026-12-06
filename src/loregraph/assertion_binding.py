@@ -28,6 +28,7 @@ _SQL = """
 WITH ev AS (
   SELECT eal.assertion_id,
          count(DISTINCT ev.evidence_id) AS evidence_count,
+         count(DISTINCT ev.evidence_id) FILTER (WHERE ev.validation_status = 'valid') AS valid_evidence_count,
          array_agg(DISTINCT d.work_id) FILTER (WHERE d.work_id IS NOT NULL) AS work_ids_internal,
          array_agg(DISTINCT n.contract_id) FILTER (WHERE n.contract_id IS NOT NULL) AS work_ids
   FROM knowledge.evidence_assertion_link eal
@@ -66,6 +67,7 @@ SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM (
 SELECT a.assertion_id,
        a.state, a.subject_ref, a.object_kind, a.object_ref,
        coalesce(ev.evidence_count, 0) AS evidence_count,
+       coalesce(ev.valid_evidence_count, 0) AS valid_evidence_count,
        coalesce(ev.work_ids, ARRAY[]::text[]) AS work_ids,
        coalesce(ev.work_ids_internal, ARRAY[]::text[]) AS work_ids_internal,
        coalesce(subj.n, 0) AS subject_matches,
@@ -81,6 +83,7 @@ ORDER BY a.assertion_id
 
 def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     evidence = int(row.get("evidence_count") or 0)
+    valid_evidence = int(row.get("valid_evidence_count", evidence))
     works = row.get("work_ids") or []
     subject_n = int(row.get("subject_matches") or 0)
     object_n = int(row.get("object_matches") or 0)
@@ -116,8 +119,10 @@ def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     else:
         object_ok = False
         reasons.append("object_missing")
-    if not evidence:
+    if evidence == 0:
         reasons.append("no_evidence")
+    elif valid_evidence == 0:
+        reasons.append("no_valid_evidence")
     return work_ok, subject_ok, object_ok, reasons
 
 
@@ -143,6 +148,7 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
     details: list[dict[str, Any]] = []
     for row in rows:
         evidence = int(row.get("evidence_count") or 0)
+        valid_evidence = int(row.get("valid_evidence_count", evidence))
         works = row.get("work_ids") or []
         subject_n = int(row.get("subject_matches") or 0)
         object_n = int(row.get("object_matches") or 0)
@@ -187,6 +193,7 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
                 "object_kind": row.get("object_kind"),
                 "object_ref": row.get("object_ref"),
                 "evidence_count": evidence,
+                "valid_evidence_count": valid_evidence,
                 "work_ids": works,
                 "reasons": reasons,
             })

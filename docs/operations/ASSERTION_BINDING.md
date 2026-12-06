@@ -48,3 +48,7 @@ python src\loregraph\assertion_binding.py --database lg_p1_align --json
 2. 先回填“唯一可绑定”的行；其余保持 blocked，禁止伪造。
 3. 增加实体归并/别名治理与人工复核；再实现 Assertion/Entity 导出。
 4. 验收需金标准与逐条证据，不以本工具计数替代。
+
+## valid evidence requirement
+
+绑定分析现在与 `assertion_readiness` 一致：`evidence_count` 统计全部链接证据，`valid_evidence_count` 只统计 `validation_status='valid'`。存在链接但无 valid 证据时，blocker 为 `no_valid_evidence`，`fully_bound=0`。P2-10 在临时将证据置 pending 时同时断言 readiness `exportable=0` 与 binding `fully_bound=0`。

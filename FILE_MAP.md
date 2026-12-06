@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `ABD1E1F19B5701E802756616C2351195E82CF5F91E8B402E00FD003DB4671B3A`（67,680 B / 424 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `087810030A0BCE4E898FD638CD6A9651B6AC2313DA6AF3F50D40CCEC452C78B9`（67,824 B / 425 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -394,7 +394,7 @@
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `969C10597C3718090F4CD1A4CB03D172D6A3EBC206E4175DE9116CC45C6A6A99`（4,681 B / 125 行） |
 | 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P2_API_OK + coverage/501 + entity work_ids）** | P2/T-151/T-155/T-226；SHA256 `864B5511768ABBE4C9BB91ABDA0B3437FE6DCF4417E94733ECA9441297992D34`（8,424 B / 131 行） |
 | 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（11 类/5 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-03；含覆盖/限制）** | P2/T-151/T-155；SHA256 `5BFED4C7DCE06CC6265B75557E4359E552C5BC53BACC9B24E55D8A95CB508D9B`（4,683 B / 75 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `3BB8706DCF07F0FE268450345B30A3FA8A0ED00AB23619A3FF0FAEF648B687DE`（12,747 B / 229 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅本机隔离；含 coverage/501）** | P2/T-151/T-155；SHA256 `7531637B09790400248954E7DEC709A121CED6DE4F86280FE54C1B9185A66569`（13,034 B / 234 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `DBA82E638DFF7D618E05C6E28E3C9BF50668EB88B88EC077425B47348A74D437`（12,739 B / 220 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `C75287F27C760888AE0A2E8E08C5A600EE2FA0F98A42949CD070B479B2DB0923`（2,931 B / 71 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `45B30F99F2ED1784DF5930106809DA13A6DF5DED510D24A8B135096928A8A861`（1,683 B / 24 行） |
@@ -445,9 +445,9 @@
 | 383 | `artifacts/evidence/DB_FIRST/QA_API_20261204.md` | 独立 QA：API/导出增量复核（PASS WITH ISSUES；Entity 未导出、死单测、计数/文档问题） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-196；SHA256 `DE21CAEB8C7C073AC17905707F4CEB8F9586B9838A5CEB9AE6C5B78E2490C912`（16,316 B / 153 行） |
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `E1B4DFB9B15DA887EA34858600DF0BCE31AC373BD356B49C02FFDFD8F0DDCA7B`（2,036 B / 33 行） |
 | 385 | `artifacts/evidence/DB_FIRST/FULL_REGRESSION_20261204.md` | P2/P3 只读面整体回归证据（8 脚本） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-200；SHA256 `57542510C25CF3AB66BF48A88CA85B641F51186C11905EBD01BE4A3394F8B88D`（3,074 B / 52 行） |
-| 386 | `src/loregraph/assertion_binding.py` | Assertion 绑定就绪只读分析（work/主语/宾语；不写库） | `src/loregraph/` | 同 | **已落地（2026-12-04；107 tests）** | T-206/BL-033；SHA256 `1F2F41D1AED1B5487C893D87D217C97DAC1A10C3EB4527AF95C75E8B069B83BA`（8,726 B / 233 行） |
-| 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 4 项单测 | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `41060DF1FCE1D6531A67EC8553F7C49FBFA95D349347E1BC94F444E504DAD741`（2,894 B / 75 行） |
-| 388 | `docs/operations/ASSERTION_BINDING.md` | 绑定就绪分析说明/判定/限制 | `docs/operations/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `19F9B7DAD6AF7F9BCF55D7B6BDE2F481F0E522F7406AA76A456371BB647FAEF0`（2,352 B / 50 行） |
+| 386 | `src/loregraph/assertion_binding.py` | Assertion 绑定就绪只读分析（work/主语/宾语；不写库） | `src/loregraph/` | 同 | **已落地（2026-12-04；107 tests）** | T-206/BL-033；SHA256 `3F331CA1C47143714CECC4457069DEEBF4CD8500169070F1F366BF1A5D2F09F7`（9,184 B / 240 行） |
+| 387 | `tests/unit/test_assertion_binding.py` | 绑定分析 4 项单测 | `tests/unit/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `F34B3C5151B646348FFBBB11FADA3194A641FC4A8E40D3C53A679E6563F9CE73`（3,284 B / 82 行） |
+| 388 | `docs/operations/ASSERTION_BINDING.md` | 绑定就绪分析说明/判定/限制 | `docs/operations/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `FF5AB451F3087832EE12376B20CFB0A12D5814D2C86BF8C73D864C2005C7E78D`（2,745 B / 54 行） |
 | 389 | `artifacts/evidence/DB_FIRST/ASSERTION_BINDING_20261204.md` | 只读分析实测证据 | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-206；SHA256 `A938C87AD9D3C8A6CEB75EA6D4ECABDE97EFA0FB2B9C8A94CD2BB6A3A0037DF5`（3,912 B / 82 行） |
 | 390 | `docs/plans/ASSERTION_ENTITY_BINDING_PLAN.md` | Assertion/Entity 迁移 020 方案（DESIGN ONLY；未执行） | `docs/plans/` | 同 | **已落地（2026-12-04；草案）** | T-208/BL-033；SHA256 `C407AA032C8C5EEC306941963E1EA11B17EC3F29532602FE4CC66DB41F80A1C3`（5,748 B / 128 行） |
 | 391 | `artifacts/evidence/DB_FIRST/COLD_CLONE_110_20261205.md` | 冷克隆 110 tests + 25 对象导出/校验证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-210；SHA256 `31AC3E10DBC9088B9DBD477DE7F256B852068A3D4BA2F1C9946CE696588C5C64`（1,559 B / 35 行） |
@@ -459,7 +459,7 @@
 | 397 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261205.json` | 11 项 P2/P3 验收的机器可读结果（全部 exit 0） | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-05；11/11）** | T-223/T-225；SHA256 `26B2BE3B2A40A93D0F68BCDA77AD9D7177C24C92735197777D58F57A5937F2AA`（3,178 B / 116 行） |
 | 398 | `docs/operations/ACCEPTANCE_RUNNER.md` | 验收运行器用法/边界（p2p3/sql 两套件） | `docs/operations/` | 同 | **已更新（2026-12-05）** | T-223/T-224；SHA256 `F34D2EF5D809E0283300BFA75D6C30B50E2A0901EE7805ACC5830972E4BE4B4A`（1,364 B / 25 行） |
 | 399 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUNNER_20261205.md` | 验收运行器证据（p2p3 11/11、sql 9/9、单测、限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-05）** | T-223/T-224/T-225；SHA256 `10E4C92F68C53DF175FCC978CEFCE251A35EEAA1730F4AF952870FA3987B0908`（2,605 B / 59 行） |
-| 401 | `tests/pg/P2-10_readiness_valid_evidence.py` | readiness 仅统计 valid 证据的临时 pending 探针（恢复原状态） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-225；SHA256 `05CF72CC01C209175FB42D5F3809F6331CA3C7ABAA31F334BA8DA3CAB0292ED1`（4,025 B / 110 行） |
+| 401 | `tests/pg/P2-10_readiness_valid_evidence.py` | readiness 仅统计 valid 证据的临时 pending 探针（恢复原状态） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-225；SHA256 `14A6BFCE1884C28BC57C1514DC62B64B54703353CBA27D83024EC5A10CD5DEF0`（4,560 B / 118 行） |
 | 402 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206.json` | P2/P3 全量验收运行结果（11/11，P2-02 含 entity work_ids） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-227；SHA256 `963486A63C43EC7FACEC34F99FDC6AE5CA0ABA732D0EE72B2B5749BF92C3150B`（3,164 B / 116 行） |
 | 403 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261206.json` | SQL 全量验收运行结果（9/9，M1–M6/P0-02/P1-01/P1-02） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-227；SHA256 `FFD140A4E4C78CEDBC67427613F42EA770FCA741BD07B13DCE13814379EBD391`（3,203 B / 124 行） |
 | 404 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261206B.json` | P2/P3 全量验收运行结果（多类型/reason/work_id 过滤后 11/11） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-06）** | T-231；SHA256 `B3D26AA479DDC9C5584C3F27439DAE519CB341B506994CF18056905EC26CB85A`（3,164 B / 116 行） |

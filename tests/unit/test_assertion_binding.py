@@ -17,6 +17,7 @@ def row(**overrides):
         "object_kind": "literal",
         "object_ref": "v",
         "evidence_count": 1,
+        "valid_evidence_count": 1,
         "work_ids": ["w1"],
         "subject_matches": 1,
         "object_matches": 0,
@@ -56,9 +57,15 @@ class AnalyzeTests(unittest.TestCase):
         self.assertIn("object_event_unsupported", out["blockers"])
 
     def test_no_evidence(self) -> None:
-        out = analyze([row(evidence_count=0, work_ids=[])])
+        out = analyze([row(evidence_count=0, valid_evidence_count=0, work_ids=[])])
         self.assertEqual(out["counts"]["no_work"], 1)
         self.assertEqual(out["counts"]["with_evidence"], 0)
+
+    def test_pending_evidence_blocks_binding(self) -> None:
+        out = analyze([row(valid_evidence_count=0)], with_details=True)
+        self.assertEqual(out["counts"]["fully_bound"], 0)
+        self.assertIn("no_valid_evidence", out["blockers"])
+        self.assertIn("no_valid_evidence", out["details"][0]["reasons"])
 
     def test_details_only_for_blocked_rows(self) -> None:
         out = analyze([row(), row(assertion_id="a2", subject_matches=0)], with_details=True)

@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from loregraph.assertion_binding import report as binding_report  # noqa: E402
 from loregraph.contract_export import assertion_readiness  # noqa: E402
 
 DATABASE = os.environ.get("LGRAPH_DB", "lg_p1_align")
@@ -83,6 +84,13 @@ def main() -> int:
             and pending["exportable"] == 0
             and "no valid evidence link" in pending["reasons"]
         )
+        binding = binding_report(
+            psql="psql", host=HOST, port=int(PORT), user=USER, database=DATABASE,
+            with_details=True,
+        )
+        if binding["counts"]["fully_bound"] != 0:
+            print(f"P2_10_BINDING_FAIL {json.dumps(binding['counts'], ensure_ascii=False)}", file=sys.stderr)
+            return 1
         if not ok:
             print(f"P2_10_PENDING_FAIL {json.dumps(pending, ensure_ascii=False)}", file=sys.stderr)
             return 1
