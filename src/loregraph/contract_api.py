@@ -305,9 +305,19 @@ class ContractHandler(BaseHTTPRequestHandler):
         if not 1 <= limit <= 500:
             raise ValueError("limit must be between 1 and 500")
         include_resolved = (query.get("all") or ["0"])[0] in {"1", "true"}
+        reason = (query.get("reason") or [None])[0]
+        work_id = (query.get("work_id") or [None])[0]
         rows = entity_review_rows(**self.db_config)
         queue = entity_review_queue(rows, unresolved_only=not include_resolved)
+        if reason:
+            queue = [row for row in queue if reason in row.get("reasons", [])]
+        if work_id:
+            queue = [row for row in queue if work_id in row.get("work_ids", [])]
+        reasons = {name: sum(name in row["reasons"] for row in queue)
+                   for name in ("subject_unresolved", "subject_ambiguous", "subject_unapproved",
+                                "object_unresolved", "object_ambiguous", "object_unapproved")}
         self._send(200, {"ok": True, "total": len(rows), "queued": len(queue),
+                         "reason": reason, "work_id": work_id, "reasons": reasons,
                          "rows": queue[:limit]})
 
     def _assertion_review(self, query: dict[str, list[str]]) -> None:

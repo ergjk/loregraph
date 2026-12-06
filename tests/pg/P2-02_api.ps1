@@ -55,6 +55,16 @@ try {
     if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
     if ((Get-Status '/review/entities?limit=0') -ne 400) { throw "review limit=0 must be 400" }
 if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'entity review work_ids must use contract IDs' }
+$entityReason = $review.rows[0].reasons[0]
+$byEntityReason = Get-Json ("/review/entities?reason=" + $entityReason)
+if ($byEntityReason.queued -lt 1) { throw "entity reason filter must find $entityReason rows" }
+$noEntityReason = Get-Json '/review/entities?reason=nonexistent_reason'
+if ($noEntityReason.queued -ne 0) { throw 'entity reason filter must return 0 for unknown reason' }
+$entityWork = $review.rows[0].work_ids[0]
+$byEntityWork = Get-Json ("/review/entities?work_id=" + $entityWork)
+if ($byEntityWork.queued -lt 1) { throw "entity work filter must find rows for $entityWork" }
+$noEntityWork = Get-Json '/review/entities?work_id=wrk_nonexistent'
+if ($noEntityWork.queued -ne 0) { throw 'entity work filter must return 0 for unknown work' }
 $byReason = Get-Json '/review/assertions?reason=subject_missing'
 if ($byReason.queued -lt 1) { throw "assertion reason filter must find subject_missing rows" }
 $none = Get-Json '/review/assertions?reason=nonexistent_reason'
