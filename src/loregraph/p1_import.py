@@ -112,6 +112,9 @@ def load_texts(book: dict, text_dir: Path | None):
     return full, offsets, _sha256_text(full)
 
 
+ENTITY_TYPES = {"person", "place", "org", "item", "event", "concept", "work", "other"}
+
+
 def _entity_names(book: dict) -> set:
     names = set()
     for chapter in book["chapters"]:
@@ -121,7 +124,27 @@ def _entity_names(book: dict) -> set:
     return names
 
 
-def build_plan(book: dict, text_dir: Path | None, allow_missing_quotes: bool) -> dict:
+def _entity_records(book: dict) -> list:
+    seen = set()
+    records = []
+    for chapter in book["chapters"]:
+        for entity in chapter.get("entities", []) or []:
+            if not isinstance(entity, dict):
+                raise P1Error("entity must be an object in chapter %s" % chapter["no"])
+            name = str(entity.get("name") or "").strip()
+            kind = str(entity.get("type") or "").strip()
+            if not name or kind not in ENTITY_TYPES:
+                raise P1Error("invalid entity in chapter %s: %r" % (chapter["no"], entity))
+            key = (kind, name.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            records.append({"name": name, "type": kind})
+    return records
+
+
+def build_plan(book: dict, text_dir: Path | None, allow_missing_quotes: bool,
+               include_entities: bool = True) -> dict:
     content, chapter_offsets, content_hash = load_texts(book, text_dir)
     if content is None:
         content_policy = "ref_only"
@@ -129,6 +152,7 @@ def build_plan(book: dict, text_dir: Path | None, allow_missing_quotes: bool) ->
     else:
         content_policy = "stored_authorized"
     entities = _entity_names(book)
+    entity_records = _entity_records(book) if include_entities else []
     assertions = []
     spans = []
     evidence = []
@@ -184,6 +208,7 @@ def build_plan(book: dict, text_dir: Path | None, allow_missing_quotes: bool) ->
         "assertions": assertions,
         "spans": spans,
         "evidence": evidence,
+        "entities": entity_records,
         "missing_quotes": missing,
     }
 
@@ -333,6 +358,14 @@ def _version_sql(args, book, plan, state, parent_contract, meta: dict):
                      "FROM source.document WHERE work_id = %s AND doc_type = 'book' "
                      "ORDER BY created_at LIMIT 1 \\gset" % _sql_lit(book["book_id"]))
 
+    for entity in plan.get("entities", []):
+        lines.append(
+            "INSERT INTO knowledge.entity (type, canonical_name, status) "
+            "SELECT %s, %s, 'candidate' WHERE NOT EXISTS "
+            "(SELECT 1 FROM knowledge.entity WHERE type = %s AND lower(canonical_name) = lower(%s));" % (
+                _sql_lit(entity["type"]), _sql_lit(entity["name"]),
+                _sql_lit(entity["type"]), _sql_lit(entity["name"])))
+
     if parent_contract:
         lines.append("SELECT version_id::text AS parent_id, document_id::text AS parent_doc "
                      "FROM source.source_version WHERE contract_id = %s \\gset" % _sql_lit(parent_contract))
@@ -472,10 +505,10 @@ def _version_sql(args, book, plan, state, parent_contract, meta: dict):
         "'document_id', :'doc_id', "
         "'version_id', :'version_id', 'version_contract', :'version_contract', "
         "'version_no', :version_no, 'chapters', %s, 'assertions', %s, "
-        "'spans', %s, 'evidence', %s, 'content_policy', %s, "
+        "'spans', %s, 'evidence', %s, 'entities', %s, 'content_policy', %s, "
         "'content_hash', %s)::text;" % (
             len(book["chapters"]), len(plan["assertions"]), len(plan["spans"]),
-            len(plan["evidence"]), _sql_lit(plan["content_policy"]), _sql_lit(plan["content_hash"])))
+            len(plan["evidence"]), len(plan.get("entities", [])), _sql_lit(plan["content_policy"]), _sql_lit(plan["content_hash"])))
     return "\n".join(lines) + "\n"
 
 
@@ -496,7 +529,7 @@ def run_import(args) -> dict:
         "import_schema": "p1",
     }
     plan = build_plan(book, Path(args.text_dir) if args.text_dir else None,
-                      args.allow_missing_quotes)
+                      args.allow_missing_quotes, include_entities=not args.skip_entities)
     args.parent_version = _resolve_parent_contract(args, args.parent_version)
     state, status = _preflight(args, book, plan, args.parent_version)
     if status == "already_imported":
@@ -509,6 +542,7 @@ def run_import(args) -> dict:
             "content_hash": plan["content_hash"],
             "chapters": len(book["chapters"]), "assertions": len(plan["assertions"]),
             "spans": len(plan["spans"]), "evidence": len(plan["evidence"]),
+            "entities": len(plan.get("entities", [])),
             "content_policy": plan["content_policy"],
         }
     if args.dry_run:
@@ -516,6 +550,7 @@ def run_import(args) -> dict:
             "ok": True, "status": "dry_run", "dry_run": True, "book_id": book["book_id"],
             "chapters": len(book["chapters"]), "assertions": len(plan["assertions"]),
             "spans": len(plan["spans"]), "evidence": len(plan["evidence"]),
+            "entities": len(plan.get("entities", [])),
             "content_policy": plan["content_policy"], "content_hash": plan["content_hash"],
             "parent_version": args.parent_version,
         }
@@ -544,6 +579,7 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument("--change-reason", default=None,
                      help="reason recorded on the source version (default: P1 import)")
     imp.add_argument("--allow-missing-quotes", action="store_true")
+    imp.add_argument("--skip-entities", action="store_true", help="do not import candidate entities")
     imp.add_argument("--dry-run", action="store_true")
     imp.add_argument("--json", action="store_true")
     for name, default in (("host", DEFAULT_HOST), ("port", DEFAULT_PORT),
@@ -567,9 +603,10 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     else:
-        print("P1_IMPORT_%s book=%s chapters=%s assertions=%s spans=%s evidence=%s" % (
+        print("P1_IMPORT_%s book=%s chapters=%s assertions=%s spans=%s evidence=%s entities=%s" % (
             result["status"].upper(), result["book_id"], result["chapters"],
-            result["assertions"], result["spans"], result["evidence"]))
+            result["assertions"], result["spans"], result["evidence"],
+            result.get("entities", 0)))
     return 0
 
 

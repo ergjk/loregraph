@@ -1,7 +1,7 @@
 # P1 导入与版本化（本地隔离）
 
 **状态：** IMPLEMENTED + 本机隔离 DB_ACCEPTED（2026-12-03）
-**范围：** `book.json` → Work/Document/SourceVersion/ChapterVersion/Span/Evidence/Assertion；有父版本时自动生成章级 Alignment；不包含 AI 抽取、生产写入。
+**范围：** `book.json` → Work/Document/SourceVersion/ChapterVersion/Span/Evidence/Assertion/候选 Entity；有父版本时自动生成章级 Alignment；不包含 AI 抽取、生产写入。
 
 ## 1. 入口
 
@@ -29,6 +29,13 @@ python src\loregraph\p1_import.py import `
 `ref_only` 的 content hash 是 `sha256("book-json:" + canonical book.json)`；文本模式是全文 sha256。
 当前样书 `books/mojiaoxueyuan` 只有 book.json，因此只能 `ref_only`。
 
+### 2.1 候选实体
+
+`book.json` 每章的 `entities` 会在同一事务内写入 `knowledge.entity`，状态固定为
+`candidate`（不自动接受）。`(type, lower(canonical_name))` 去重；已有同名同类实体时跳过，因此重复导入
+不会重复建实体。`type` 只接受 `person/place/org/item/event/concept/work/other`；非法实体导致整单失败。
+`--skip-entities` 可跳过实体写入，用于只验证断言/证据路径。
+
 ## 3. 版本语义
 
 - 首次导入：`version_no=1`，`status=active`，无父版本。
@@ -48,12 +55,13 @@ python src\loregraph\p1_import.py import `
 单事务写入：
 
 1. `source.novel`（Work 适配）与 `source.document`；
-2. `source.source_version`（内容、policy、parent、change_reason）；
-3. `source.chapter` 与 `source.chapter_version`；
-4. `source.version_alignment`（仅在有父版本时，章级映射）；
-5. `source.span`、`evidence.evidence`（逐字引文）；
-6. `knowledge.assertion`（候选态；不自动接受）；
-7. `knowledge.evidence_assertion_link`。
+2. `knowledge.entity`（候选态；按 type+名称去重；不自动接受）；
+3. `source.source_version`（内容、policy、parent、change_reason）；
+4. `source.chapter` 与 `source.chapter_version`；
+5. `source.version_alignment`（仅在有父版本时，章级映射）；
+6. `source.span`、`evidence.evidence`（逐字引文）；
+7. `knowledge.assertion`（候选态；不自动接受）；
+8. `knowledge.evidence_assertion_link`。
 
 不写 canonical/review 表，不自动提升断言，不生成 Interpretation。
 
@@ -62,6 +70,7 @@ python src\loregraph\p1_import.py import `
 - 不做 AI 抽取；只导入已有 book.json。
 - 自动对齐只到章级，按 `order_index` 1:1 建立；不做章内段落/句子对齐，也不做语义校验。
 - 不替代治理审核；纠错链路需显式 `governance.change_request`。
+- 实体只写 `candidate`，不自动转 `accepted`；binding/readiness 仍只认 accepted。
 - 仅在本机隔离 PostgreSQL 验证；未接 staging/生产；未做 M1–M6 回滚演练和独立 QA。
 - 跨 Document 父版本由 CLI 预检和 019 `source_version_parent_same_document` 触发器双重拒绝（包括目标 Work 尚无 Document 的情况）；019 已独立验证。
 - `content` 只应在文本授权明确时使用；默认优先 `ref_only`。

@@ -38,6 +38,18 @@ class TestP1Import(unittest.TestCase):
             self.assertEqual(plan["content"][span["start"]:span["end"]], item["quote"])
             self.assertEqual(item["quote_hash"], p1_import._sha256_text(item["quote"]))
 
+    def test_entities_are_deduplicated_candidates(self):
+        plan = p1_import.build_plan(self.book, None, False)
+        self.assertEqual(len(plan["entities"]), 5)
+        names = {e["name"] for e in plan["entities"]}
+        self.assertIn("林舟", names)
+        self.assertEqual(sum(1 for e in plan["entities"] if e["name"] == "林舟"), 1)
+        self.assertTrue(all(e["type"] in p1_import.ENTITY_TYPES for e in plan["entities"]))
+
+    def test_skip_entities(self):
+        plan = p1_import.build_plan(self.book, None, False, include_entities=False)
+        self.assertEqual(plan["entities"], [])
+
     def test_ref_only_plan_has_no_quotes(self):
         plan = p1_import.build_plan(self.book, None, allow_missing_quotes=False)
         self.assertEqual(plan["content_policy"], "ref_only")
@@ -78,6 +90,14 @@ class TestP1Import(unittest.TestCase):
         self.assertIn("SET status = 'superseded'", sql)
         self.assertNotIn(":'span_id'", sql)
         self.assertIn("contract.make_id('ver'", sql)
+
+    def test_version_sql_inserts_candidate_entities(self):
+        plan = p1_import.build_plan(self.book, os.path.join(FIXTURES, "text"), False)
+        state = {"novel": {"contract_id": "wrk_x"}, "doc": {"contract_id": "doc_x"}}
+        args = SimpleNamespace(change_reason="a reason")
+        sql = p1_import._version_sql(args, self.book, plan, state, None, {})
+        self.assertIn("INSERT INTO knowledge.entity", sql)
+        self.assertIn("'candidate'", sql)
 
     def test_parent_version_adds_chapter_alignment(self):
         plan = p1_import.build_plan(self.book, os.path.join(FIXTURES, "text"), False)

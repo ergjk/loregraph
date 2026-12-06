@@ -427,3 +427,4 @@
 | T-238 | **实体状态纳入绑定/readiness** | `DONE`（2026-12-06） | T-237 | `assertion_binding`/`contract_export`/`entity_review`/P2-11 | 122 tests；P2-11 `subject_unapproved=2`、exportable=0；p2p3 12/12（运行器已纳入 P2-11） |
 | T-244 | **`/review/entities` 稳定排序与分页**：SQL `ORDER BY assertion_id`；CLI/API `offset`、`returned`、`has_more`；P2-02 三页/非法 offset 断言 | `DONE`（2026-12-06；129 tests） | T-242/T-243 | `entity_review.py`；`contract_api.py`；`P2-02_api.ps1`；`ENTITY_REVIEW.md` | 仅隔离库；只读 |
 | T-245 | **`/review/assertions` 稳定分页**：复用 `page_rows`；`offset`/`returned`/`has_more`；P2-02 两页与非法 offset 断言 | `DONE`（2026-12-06；129 tests） | T-244 | `contract_api.py`；`P2-02_api.ps1`；`CONTRACT_API.md` | 仅隔离库；只读 |
+| T-246 | **P1 候选实体导入**：`book.json` entities 去重写入 `knowledge.entity`（candidate，幂等）；`--skip-entities`；2 项单测；`lg_p1_entity` v1/v2 + P1-01 通过 | `DONE`（2026-12-06；132 tests） | T-143/T-144 | `p1_import.py`；`P1_IMPORT.md`；`P1_IMPORT_20261203.md` | 仅隔离库；实体不自动 accepted |
