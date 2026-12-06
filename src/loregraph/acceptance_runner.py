@@ -30,6 +30,21 @@ SCRIPTS = [
     "P3-01_quality.ps1",
 ]
 
+# SQL scripts that are safe to run against the isolated acceptance database.
+# They are rollback-only or explicitly self-cleaning; down/legacy scripts are
+# intentionally excluded because they need a fresh or specially prepared DB.
+SQL_SCRIPTS = [
+    "M1-01.sql",
+    "M2-01.sql",
+    "M3-01.sql",
+    "M4-01.sql",
+    "M5-01.sql",
+    "M6-01.sql",
+    "P0-02_validator_db_parity.sql",
+    "P1-01_correction_alignment.sql",
+    "P1-02_parent_guard.sql",
+]
+
 
 def script_path(name: str) -> Path:
     return PG_DIR / name
@@ -48,7 +63,7 @@ def check_environment(env: dict[str, str] | None = None) -> list[str]:
     missing: list[str] = []
     if not actual.get("PGPASSWORD"):
         missing.append("PGPASSWORD")
-    for name in SCRIPTS:
+    for name in [*SCRIPTS, *SQL_SCRIPTS]:
         if not script_path(name).is_file():
             missing.append(name)
     return missing
@@ -66,23 +81,68 @@ def run_one(path: Path, *, timeout: int = 180) -> dict[str, Any]:
     )
     return {
         "script": path.name,
+        "kind": "script",
         "exit": proc.returncode,
         "stdout_tail": proc.stdout.strip().splitlines()[-3:],
         "stderr_tail": proc.stderr.strip().splitlines()[-3:],
     }
 
 
-def run_all(*, timeout: int = 180) -> dict[str, Any]:
+def sql_command(
+    path: Path,
+    *,
+    database: str,
+    psql: str = "psql",
+    host: str = "127.0.0.1",
+    port: int = 55432,
+    user: str = "loregraph",
+) -> list[str]:
+    return [
+        psql,
+        "-h", host,
+        "-p", str(port),
+        "-U", user,
+        "-d", database,
+        "-v", "ON_ERROR_STOP=1",
+        "-f", str(path),
+    ]
+
+
+def run_sql_one(path: Path, *, database: str, psql: str = "psql", timeout: int = 180) -> dict[str, Any]:
+    proc = subprocess.run(
+        sql_command(path, database=database, psql=psql),
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+    )
+    return {
+        "script": path.name,
+        "kind": "sql",
+        "exit": proc.returncode,
+        "stdout_tail": proc.stdout.strip().splitlines()[-3:],
+        "stderr_tail": proc.stderr.strip().splitlines()[-3:],
+    }
+
+
+def run_all(*, timeout: int = 180, suite: str = "p2p3", database: str = "lg_p1_align", psql: str = "psql") -> dict[str, Any]:
+    names = SCRIPTS if suite == "p2p3" else SQL_SCRIPTS
     results: list[dict[str, Any]] = []
-    for name in SCRIPTS:
-        result = run_one(script_path(name), timeout=timeout)
+    for name in names:
+        if suite == "p2p3":
+            result = run_one(script_path(name), timeout=timeout)
+        else:
+            result = run_sql_one(script_path(name), database=database, psql=psql, timeout=timeout)
         results.append(result)
         if result["exit"] != 0:
             break
     failed = [r for r in results if r["exit"] != 0]
     return {
-        "ok": not failed and len(results) == len(SCRIPTS),
-        "total": len(SCRIPTS),
+        "ok": not failed and len(results) == len(names),
+        "suite": suite,
+        "total": len(names),
         "completed": len(results),
         "failed": failed,
         "results": results,
@@ -94,13 +154,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="print one JSON document")
     ap.add_argument("--out", default=None, help="write JSON result to this UTF-8 file")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--suite", choices=["p2p3", "sql"], default="p2p3")
+    ap.add_argument("--database", default="lg_p1_align", help="database for the sql suite")
+    ap.add_argument("--psql", default="psql")
     args = ap.parse_args(argv)
 
     missing = check_environment()
     if missing:
         print(f"ACCEPTANCE_PREREQ_MISSING {','.join(missing)}", file=sys.stderr)
         return 2
-    result = run_all(timeout=args.timeout)
+    result = run_all(timeout=args.timeout, suite=args.suite, database=args.database, psql=args.psql)
     text = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:
         path = Path(args.out)

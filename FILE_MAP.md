@@ -22,13 +22,13 @@
 
 ---
 
-## 2. 当前实际存在的文件登记（**399 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 406）
+## 2. 当前实际存在的文件登记（**400 个受管文件**；另有 1 个被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak`、1 个本地交接文件 `HANDOFF-新Agent完整说明.md`；另有 7 份未登记 TECH-AUDIT 材料，磁盘实际 407）
 
 ### 2.1 根目录：状态/导航/项目书/N0/Harness（25）
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `0AFAF7CDEEE2608E24172016E8D5FE8C86D3D6837ED1BE40E4FA672A8D7F1443`（67,631 B / 424 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-05；P2/API 增量/119 tests/399 登记）** | DB-first P0–P3 + API；SHA256 `33561936B8EC345C1FCD32804D90307296137D05ED4419BC60B03C500D3F6B02`（67,645 B / 424 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -454,13 +454,14 @@
 | 392 | `artifacts/evidence/DB_FIRST/QA_API_BINDING_20261204.md` | 独立 QA：API/binding 复核 PASS WITH ISSUES（0C/0H/1M/9L/4I） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-212；SHA256 `05F6FD0799EC8A200B071ADCD1ADF0E186CFD2506DF86F9613DEEFB85FF8794B`（28,902 B / 249 行） |
 | 393 | `tests/pg/P2-08_binding_entities.py` | Assertion 绑定实体/别名解析路径探针（临时实体/自动清理） | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-213/T-220；SHA256 `1FFA36802972EA9F655F280B3BC54EF5F8E3473EE2DDE1C9ACD56D0841A336EC`（3,865 B / 104 行） |
 | 394 | `tests/pg/P2-09_binding_ambiguity.py` | 绑定歧义探针 + 跨 type 重名质量告警 | `tests/pg/` | 同 | **已落地（2026-12-05）** | T-215/T-216；SHA256 `FA8EEB719FFCB68FECDD3AA712E79B7E8E195B18540E5EE1B54A616F5A8FABD8`（3,961 B / 101 行） |
-| 395 | `src/loregraph/acceptance_runner.py` | P2/P3 固定顺序验收运行器（显式清单、前置检查、JSON 输出） | `src/loregraph/` | 同 | **已落地（2026-12-05）** | T-223；SHA256 `BAA96693537D6729964DBAE7A23953190BF35551FB9D3BAA69745BC8A3877CD6`（3,682 B / 119 行） |
-| 396 | `tests/unit/test_acceptance_runner.py` | 验收运行器单测（脚本存在、命令构造、前置检查） | `tests/unit/` | 同 | **已落地（2026-12-05）** | T-223；SHA256 `0EEDF0EE77EB79CD1C289329D43D3887D591208FEEE5E25C22E7A558C57EE7F5`（1,162 B / 34 行） |
+| 395 | `src/loregraph/acceptance_runner.py` | P2/P3 与 SQL 双套件验收运行器（显式清单、前置检查、JSON 输出） | `src/loregraph/` | 同 | **已更新（2026-12-05；p2p3 10/10、sql 9/9）** | T-223/T-224；SHA256 `6F8F1B1FECFB1293AC39614374E0F398B88B48DAB027E62B3E537182C25661D7`（5,677 B / 182 行） |
+| 396 | `tests/unit/test_acceptance_runner.py` | 验收运行器单测（脚本存在、命令构造、SQL 命令、前置检查） | `tests/unit/` | 同 | **已更新（2026-12-05；5 tests）** | T-223/T-224；SHA256 `FC1958A3706EDEE411AC4A6BCE8D6777998C636A1DA86500A60624DEE9B165C1`（1,636 B / 49 行） |
 | 397 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_20261205.json` | 10 项 P2/P3 验收的机器可读结果（全部 exit 0） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-223；SHA256 `C03B9DA0C9FBFB07BA8AA071893B4455CDB83C247C125619DA61DDB00324EC0B`（2,666 B / 96 行） |
-| 398 | `docs/operations/ACCEPTANCE_RUNNER.md` | 验收运行器用法/边界 | `docs/operations/` | 同 | **已落地（2026-12-05）** | T-223；SHA256 `B8665D7C8F25B25355CA4AF496D127CB54EB629A75E7DB6C41032D24352E5791`（1,052 B / 23 行） |
-| 399 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUNNER_20261205.md` | 验收运行器证据（10/10、单测、限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-223；SHA256 `60EFAE83316DB809A71C79965E7D724CAD2B60B912481FB52BB70E5A8AC53A00`（2,025 B / 51 行） |
+| 398 | `docs/operations/ACCEPTANCE_RUNNER.md` | 验收运行器用法/边界（p2p3/sql 两套件） | `docs/operations/` | 同 | **已更新（2026-12-05）** | T-223/T-224；SHA256 `F34D2EF5D809E0283300BFA75D6C30B50E2A0901EE7805ACC5830972E4BE4B4A`（1,364 B / 25 行） |
+| 399 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUNNER_20261205.md` | 验收运行器证据（p2p3 10/10、sql 9/9、单测、限制） | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-05）** | T-223/T-224；SHA256 `04A5DC3193721C733EE98FB516B9701B7E6D5091EF5DAFB996A4C7F4994ED0E0`（2,518 B / 58 行） |
+| 400 | `artifacts/evidence/DB_FIRST/ACCEPTANCE_RUN_SQL_20261205.json` | 9 项 SQL 验收的机器可读结果（M1–M6/P0-02/P1-01/P1-02 全 exit 0） | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-05）** | T-224；SHA256 `46B4DE25957633D7D4173D6494D13912ACAB9C24E0963A1CD0AB41E4A52B0FF0`（3,203 B / 124 行） |
 
-> 统计时点：2026-12-05。登记 **399**；磁盘 **406** = 登记 399 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
+> 统计时点：2026-12-05。登记 **400**；磁盘 **407** = 登记 400 + 7 份未登记 TECH-AUDIT 材料；另 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md` 不计入。
 
 > 说明：`目标路径（规划）` = 已批准结构中该文件的最终归属；按 DS-D-07 路线 A **当前不作迁移**，登记于此以保证可追溯。
 
@@ -611,3 +612,5 @@
 | 2026-12-04 | **P2/P3 整体回归**：新增 #385 证据；P2-01…P2-07 + P3-01 全部 exit 0；单元 99；未重跑 M1–M6/P1 SQL、无 QA；登记 385、磁盘 392 | 用户 m09353；T-200 |
 
 | 2026-12-05 | **P2/P3 验收运行器**：新增 #395–#399（模块、单测、JSON 结果、文档、证据）；10 项全部 exit 0；119 tests；登记 399、磁盘 406 | 用户 m09353；T-223 |
+
+| 2026-12-05 | **验收运行器 SQL 套件**：新增 #400；`--suite sql` M1–M6/P0-02/P1-01/P1-02 9/9 exit 0；120 tests；登记 400、磁盘 407 | T-224 |

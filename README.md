@@ -44,7 +44,7 @@ python -m unittest discover -s tests\unit -q
 
 ---
 
-## 1. 当前目录包含什么（实测：**399 个受管文件**，磁盘 406；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
+## 1. 当前目录包含什么（实测：**400 个受管文件**，磁盘 407；子目录 `.git/`、`docs/`、`agents/`、`artifacts/`、`config/`、`scripts/`、`src/`、`migrations/`、`tests/`；另有被 `.gitignore` 忽略的回滚备份 `PROJECT_STATE.md.bak` 与本地交接 `HANDOFF-新Agent完整说明.md`）
 
 ### 1.1 状态、导航与代理契约（9）
 
@@ -283,7 +283,7 @@ python -m unittest discover -s tests\unit -q
 - 新增文件/目录须同批登记 `FILE_MAP.md`，并在此补导航行。
 - 结构类变更需用户批准；本文件随阶段增量修订，不整体重写。
 - **文件身份登记：**
-  - PROJECT_STATE.md SHA256 = `A440A593CD981AE96FC7B5AC69CF610FCB9BDFD74E9167D281B115A542710826`（67,548 B / 422 行）。
+  - PROJECT_STATE.md SHA256 = `33561936B8EC345C1FCD32804D90307296137D05ED4419BC60B03C500D3F6B02`（67,645 B / 424 行）。
   - `AGENTS.md` SHA256 = `2B9BAA63A5A117C11E9FD1B5B5615445DEBFC6CEABC75E55614BD77CDF3A5B3F`（23,047 B / 450 行；v1.0.4，Part C 增加 C12 与阶段预算口径，Part A/B 未变）。
   - `docs/product/N1_PRODUCT_REQUIREMENTS.md`（N1 基线 v0.4.0，当前批准）SHA256 = `0C15CC3F3AB3FDB0075FEFE5FE08FB8327577955469927601F66D3F30FE22FDF`（34,106 B / 315 行；2026-12-02 应用）；v0.3 归档 `N1_PRODUCT_REQUIREMENTS_v0.3_applied.md`（31,121 B / 306 行，`229CB4F7…`）；v0.2/v0.1 原样保留。
   - `docs/contracts/KNOWLEDGE_CONTRACT.md`（契约 v1.0.0 FROZEN）SHA256 = `545B44B6B1512E2777BE2117787B623DE6270EEF54EC0C5E6D4E928E91C24391`（13,195 B / 212 行）。

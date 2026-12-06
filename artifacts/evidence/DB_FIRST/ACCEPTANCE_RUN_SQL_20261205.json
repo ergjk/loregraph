@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "suite": "sql",
+  "total": 9,
+  "completed": 9,
+  "failed": [],
+  "results": [
+    {
+      "script": "M1-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "(1 row)",
+        "",
+        "ROLLBACK"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "M2-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/M2-01.sql:84: NOTICE:  M2_ACCEPTANCE_OK alignment=aln_005081fe-d524-4e0a-9247-_f5992110"
+      ]
+    },
+    {
+      "script": "M3-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/M3-01.sql:98: NOTICE:  M3_ACCEPTANCE_OK request=b733c2df-fd0b-4eda-89ea-76a5533a7b33 change=d980fd9d-3c36-4371-87bb-9464871b6293 rollback=9467b9e9-e8d2-4615-b0d0-e5f0b78e08d7"
+      ]
+    },
+    {
+      "script": "M4-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/M4-01.sql:101: NOTICE:  M4_ACCEPTANCE_OK cursor_next=25 v2_seq=26"
+      ]
+    },
+    {
+      "script": "M5-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/M5-01.sql:101: NOTICE:  M5_ACCEPTANCE_OK valid_and_pending_checks"
+      ]
+    },
+    {
+      "script": "M6-01.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/M6-01.sql:66: NOTICE:  M6_ACCEPTANCE_OK run=run_84ebbd2c-717c-4299-b537-_a87fa3ec version=ver_b6e753bf-e76b-4640-9851-_12034fa9"
+      ]
+    },
+    {
+      "script": "P0-02_validator_db_parity.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/P0-02_validator_db_parity.sql:60: NOTICE:  P0_02_DB_PARITY_OK length=6 quote_len=3"
+      ]
+    },
+    {
+      "script": "P1-01_correction_alignment.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/P1-01_correction_alignment.sql:131: NOTICE:  P1_ACCEPTANCE_OK doc=5b6e78e3-3d8e-4bc8-8a3d-34725af17960 v1=944b5926-fc4c-4ba1-9fbe-d79700847dad v2=98ee5559-1c0b-4df5-91ee-08c3d23cc8e9 alignment=78fabc48-e10d-4f5f-9291-d45bf5b45f2b change=4aceb28a-082d-4e39-ac53-f542bf3c4e62 rollback=e8825023-4f0a-4223-9d60-5dbdbe0f963f"
+      ]
+    },
+    {
+      "script": "P1-02_parent_guard.sql",
+      "kind": "sql",
+      "exit": 0,
+      "stdout_tail": [
+        "BEGIN",
+        "DO",
+        "ROLLBACK"
+      ],
+      "stderr_tail": [
+        "psql:D:/loregraph-next/tests/pg/P1-02_parent_guard.sql:88: NOTICE:  P1_PARENT_GUARD_OK"
+      ]
+    }
+  ]
+}

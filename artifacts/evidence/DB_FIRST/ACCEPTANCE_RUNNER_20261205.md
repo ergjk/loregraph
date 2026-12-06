@@ -49,3 +49,10 @@ python -m loregraph.acceptance_runner --json --out artifacts\evidence\DB_FIRST\A
 - 固定顺序、串行执行，不是并行 CI。
 - 只覆盖 P2/P3；M1–M6、P1、PITR/down 仍由各自脚本负责。
 - 不连接生产/staging，不产生正式验收结论。
+
+## 2026-12-05 SQL 套件补充
+
+- `--suite sql --database lg_p1_align`：M1-01…M6-01、P0-02、P1-01、P1-02 共 9 项全部 exit 0。
+- 结果：`{"ok": true, "suite": "sql", "total": 9, "completed": 9, "failed": []}`；JSON 见 `ACCEPTANCE_RUN_SQL_20261205.json`。
+- 单测更新为 5 项（增加 `sql_command` 检查），全量 120 tests。
+- SQL 脚本均为 rollback-only 或自清理；down/legacy 脚本刻意不纳入。

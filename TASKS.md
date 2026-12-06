@@ -405,3 +405,4 @@
 | T-221 | **`/review/assertions` 契约 work_id 断言**：P2-02 校验 `rows[0].work_ids[0]` 以 `wrk_` 开头 | `DONE`（2026-12-05） | T-207/T-212 | `P2-02_api.ps1` | 115 tests；仅隔离 |
 | T-222 | **P2/P3 复跑**：7 个 PowerShell + 6 个 Python 验收脚本全部 exit 0；记录对象数差异原因 | `DONE`（2026-12-05） | T-221 | `FULL_REGRESSION_20261204.md` | 仅隔离 |
 | T-223 | **P2/P3 验收运行器**：显式 10 项脚本、前置检查、JSON 输出；单测 4 项；实跑 10/10 exit 0 | `DONE`（2026-12-05） | T-222 | `acceptance_runner.py` / `ACCEPTANCE_RUNNER_20261205.md` | 仅隔离；119 tests |
+| T-224 | **验收运行器 SQL 套件**：M1-01…M6-01、P0-02、P1-01、P1-02 共 9 项全 exit 0；`sql_command` 单测 | `DONE`（2026-12-05） | T-223 | `acceptance_runner.py` / `ACCEPTANCE_RUN_SQL_20261205.json` | 120 tests；仅隔离 |
