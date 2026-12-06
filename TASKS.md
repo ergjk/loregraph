@@ -402,3 +402,4 @@
 | T-218 | **非 ASCII token 拒绝**：启动时校验 token 为 ASCII，避免 compare_digest TypeError 造成“配置成功但永远 401” | `DONE`（2026-12-05） | T-214 | `tests/unit/test_contract_api.py` | 114 tests |
 | T-219 | **metrics 路径基数收敛**：`/objects/<id>`→`/objects/:id`，未知路径→`/other`；P2-02 断言 | `DONE`（2026-12-05） | T-201 | `tests/unit/test_contract_api.py`、`P2-02_api.ps1` | 115 tests |
 | T-220 | **绑定别名路径**：P2-08 用 canonical `旧书店（分店）` + alias `旧书店`，4 条仍 fully_bound；清理 alias/entity | `DONE`（2026-12-05） | T-213 | `tests/pg/P2-08_binding_entities.py` | 仅隔离库 |
+| T-221 | **`/review/assertions` 契约 work_id 断言**：P2-02 校验 `rows[0].work_ids[0]` 以 `wrk_` 开头 | `DONE`（2026-12-05） | T-207/T-212 | `P2-02_api.ps1` | 115 tests；仅隔离 |

@@ -99,6 +99,7 @@ try {
     if ($review.total -ne 4 -or $review.queued -lt 1) { throw "unexpected assertion review: $($review.total)/$($review.queued)" }
     if ($review.rows.Count -gt 2) { throw 'assertion review limit ignored' }
     if ($review.rows[0].reasons.Count -lt 1) { throw 'assertion review missing reasons' }
+if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'assertion review work_ids must use contract IDs' }
     $metrics = Get-Json '/metrics'
     if ($metrics.requests_total -lt 5) { throw "metrics requests_total too low: $($metrics.requests_total)" }
     if (-not $metrics.by_status.'200') { throw "metrics missing 200 status" }
