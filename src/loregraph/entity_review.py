@@ -22,17 +22,17 @@ WITH resolved AS (
            a.object_ref,
            COALESCE(
                (SELECT e.entity_id FROM knowledge.entity e
-                WHERE lower(e.canonical_name) = lower(a.subject_ref) LIMIT 1),
+                WHERE e.status = 'accepted' AND lower(e.canonical_name) = lower(a.subject_ref) LIMIT 1),
                (SELECT e.entity_id FROM knowledge.entity e
                 JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
-                WHERE lower(ea.alias) = lower(a.subject_ref) LIMIT 1)
+                WHERE e.status = 'accepted' AND lower(ea.alias) = lower(a.subject_ref) LIMIT 1)
            )::text AS subject_entity_id,
            CASE WHEN a.object_kind = 'entity' THEN COALESCE(
                (SELECT e.entity_id FROM knowledge.entity e
-                WHERE lower(e.canonical_name) = lower(a.object_ref) LIMIT 1),
+                WHERE e.status = 'accepted' AND lower(e.canonical_name) = lower(a.object_ref) LIMIT 1),
                (SELECT e.entity_id FROM knowledge.entity e
                 JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
-                WHERE lower(ea.alias) = lower(a.object_ref) LIMIT 1)
+                WHERE e.status = 'accepted' AND lower(ea.alias) = lower(a.object_ref) LIMIT 1)
            )::text END AS object_entity_id,
            (SELECT count(*) FROM (
                SELECT e.entity_id FROM knowledge.entity e
@@ -42,6 +42,14 @@ WITH resolved AS (
                JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
                WHERE lower(ea.alias) = lower(a.subject_ref)
            ) s) AS subject_matches,
+           (SELECT count(*) FROM (
+               SELECT e.entity_id FROM knowledge.entity e
+               WHERE e.status = 'accepted' AND lower(e.canonical_name) = lower(a.subject_ref)
+               UNION
+               SELECT e.entity_id FROM knowledge.entity e
+               JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+               WHERE e.status = 'accepted' AND lower(ea.alias) = lower(a.subject_ref)
+           ) sa) AS subject_accepted,
            CASE WHEN a.object_kind = 'entity' THEN (SELECT count(*) FROM (
                SELECT e.entity_id FROM knowledge.entity e
                WHERE lower(e.canonical_name) = lower(a.object_ref)
@@ -50,6 +58,14 @@ WITH resolved AS (
                JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
                WHERE lower(ea.alias) = lower(a.object_ref)
            ) o) ELSE 0 END AS object_matches,
+           CASE WHEN a.object_kind = 'entity' THEN (SELECT count(*) FROM (
+               SELECT e.entity_id FROM knowledge.entity e
+               WHERE e.status = 'accepted' AND lower(e.canonical_name) = lower(a.object_ref)
+               UNION
+               SELECT e.entity_id FROM knowledge.entity e
+               JOIN knowledge.entity_alias ea ON ea.entity_id = e.entity_id
+               WHERE e.status = 'accepted' AND lower(ea.alias) = lower(a.object_ref)
+           ) oa) ELSE 0 END AS object_accepted,
            COALESCE((
                SELECT jsonb_agg(DISTINCT n.contract_id ORDER BY n.contract_id)
                FROM knowledge.evidence_assertion_link l
@@ -76,14 +92,26 @@ SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved
 
 def needs_review(row: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
-    if int(row.get("subject_matches") or 0) > 1:
+    subject_all = int(row.get("subject_matches") or 0)
+    subject_ok = int(row.get("subject_accepted", subject_all) or 0)
+    if subject_ok > 1:
         reasons.append("subject_ambiguous")
-    elif not row.get("subject_entity_id"):
+    elif subject_ok == 1:
+        pass
+    elif subject_all > 0:
+        reasons.append("subject_unapproved")
+    else:
         reasons.append("subject_unresolved")
     if row.get("object_kind") == "entity":
-        if int(row.get("object_matches") or 0) > 1:
+        object_all = int(row.get("object_matches") or 0)
+        object_ok = int(row.get("object_accepted", object_all) or 0)
+        if object_ok > 1:
             reasons.append("object_ambiguous")
-        elif not row.get("object_entity_id"):
+        elif object_ok == 1:
+            pass
+        elif object_all > 0:
+            reasons.append("object_unapproved")
+        else:
             reasons.append("object_unresolved")
     return reasons
 
@@ -92,10 +120,10 @@ def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> 
     out: list[dict[str, Any]] = []
     for row in rows:
         row = dict(row)
-        # Never expose an arbitrary "first" entity for an ambiguous name.
-        if int(row.get("subject_matches") or 0) > 1:
+        # Never expose an arbitrary "first" entity unless exactly one is accepted.
+        if int(row.get("subject_accepted", row.get("subject_matches") or 0) or 0) != 1:
             row["subject_entity_id"] = None
-        if int(row.get("object_matches") or 0) > 1:
+        if int(row.get("object_accepted", row.get("object_matches") or 0) or 0) != 1:
             row["object_entity_id"] = None
         reasons = needs_review(row)
         if unresolved_only and not reasons:
@@ -137,7 +165,8 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({"ok": True, "total": len(rows), "queued": len(queue),
                       "reasons": {reason: sum(reason in row["reasons"] for row in queue)
                                   for reason in ("subject_unresolved", "subject_ambiguous",
-                                                 "object_unresolved", "object_ambiguous")},
+                                                 "subject_unapproved", "object_unresolved",
+                                                 "object_ambiguous", "object_unapproved")},
                       "file": args.out}, ensure_ascii=False))
     return 0
 

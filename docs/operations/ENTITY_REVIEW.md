@@ -13,8 +13,8 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 - `--all`：包含已解析断言。
 - `--limit N`：只输出前 N 条。
 - 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`subject_matches`、`object_matches`、`reasons`。
-- `reasons`：`subject_unresolved` / `subject_ambiguous` / `object_unresolved` / `object_ambiguous`；literal 宾语不要求实体。
-- `subject_matches` / `object_matches` 是 canonical+alias 去重后的匹配实体数；`>1` 表示歧义，`subject_entity_id`/`object_entity_id` 会被清空，不会暴露任意“第一个”实体。
+- `reasons`：`subject_unresolved` / `subject_ambiguous` / `subject_unapproved` / `object_unresolved` / `object_ambiguous` / `object_unapproved`；literal 宾语不要求实体。
+- `subject_matches` / `object_matches` 是 canonical+alias 去重后的全部匹配数；`subject_accepted` / `object_accepted` 只统计 `status='accepted'`。只有恰好 1 个 accepted 匹配才给出实体 ID；歧义或仅 candidate/rejected 时 ID 为空，并分别标记 ambiguous/unapproved。
 
 ## 边界
 

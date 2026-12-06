@@ -352,7 +352,9 @@ def assertion_readiness(*, psql: str = DEFAULT_PSQL, host: str = "127.0.0.1", po
     """
     sql = """
 WITH subj AS (
-  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  SELECT a.assertion_id,
+         count(DISTINCT e.entity_id) AS all_n,
+         count(DISTINCT e.entity_id) FILTER (WHERE e.status = 'accepted') AS n
   FROM knowledge.assertion a
   LEFT JOIN knowledge.entity e
     ON lower(e.canonical_name) = lower(a.subject_ref)
@@ -362,7 +364,9 @@ WITH subj AS (
     )
   GROUP BY a.assertion_id
 ), obj AS (
-  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  SELECT a.assertion_id,
+         count(DISTINCT e.entity_id) AS all_n,
+         count(DISTINCT e.entity_id) FILTER (WHERE e.status = 'accepted') AS n
   FROM knowledge.assertion a
   LEFT JOIN knowledge.entity e
     ON a.object_kind = 'entity' AND (
@@ -389,9 +393,11 @@ WITH subj AS (
   SELECT count(*) AS assertions_total,
          count(*) FILTER (WHERE coalesce(subj.n, 0) = 1) AS subject_resolved,
          count(*) FILTER (WHERE coalesce(subj.n, 0) > 1) AS subject_ambiguous,
+         count(*) FILTER (WHERE coalesce(subj.n, 0) = 0 AND coalesce(subj.all_n, 0) > 0) AS subject_unapproved,
          count(*) FILTER (WHERE a.object_kind = 'literal' AND btrim(a.object_ref) <> '') AS literal_objects,
          count(*) FILTER (WHERE a.object_kind = 'entity' AND coalesce(obj.n, 0) = 1) AS entity_objects_resolved,
          count(*) FILTER (WHERE a.object_kind = 'entity' AND coalesce(obj.n, 0) > 1) AS entity_objects_ambiguous,
+         count(*) FILTER (WHERE a.object_kind = 'entity' AND coalesce(obj.n, 0) = 0 AND coalesce(obj.all_n, 0) > 0) AS entity_objects_unapproved,
          count(*) FILTER (WHERE coalesce(ev.total, 0) > 0) AS with_evidence,
          count(*) FILTER (WHERE coalesce(ev.valid, 0) > 0) AS with_valid_evidence,
          count(*) FILTER (WHERE coalesce(ev.works, 0) = 1) AS with_single_work,
@@ -411,9 +417,11 @@ SELECT json_build_array(json_build_object(
   'assertions_total', assertions_total,
   'subject_resolved', subject_resolved,
   'subject_ambiguous', subject_ambiguous,
+  'subject_unapproved', subject_unapproved,
   'literal_objects', literal_objects,
   'entity_objects_resolved', entity_objects_resolved,
   'entity_objects_ambiguous', entity_objects_ambiguous,
+  'entity_objects_unapproved', entity_objects_unapproved,
   'with_evidence', with_evidence,
   'with_valid_evidence', with_valid_evidence,
   'with_single_work', with_single_work,
@@ -427,18 +435,24 @@ SELECT json_build_array(json_build_object(
     reasons: list[str] = []
     subject_resolved = int(result.get("subject_resolved", 0))
     subject_ambiguous = int(result.get("subject_ambiguous", 0))
+    subject_unapproved = int(result.get("subject_unapproved", 0))
     literal_objects = int(result.get("literal_objects", 0))
     entity_objects_resolved = int(result.get("entity_objects_resolved", 0))
     entity_objects_ambiguous = int(result.get("entity_objects_ambiguous", 0))
+    entity_objects_unapproved = int(result.get("entity_objects_unapproved", 0))
     with_valid = int(result.get("with_valid_evidence", 0))
     if subject_resolved < total:
         reasons.append("subject not exactly one knowledge.entity")
     if subject_ambiguous:
         reasons.append("subject ambiguous")
+    if subject_unapproved:
+        reasons.append("subject matched only non-accepted entities")
     if literal_objects + entity_objects_resolved < total:
         reasons.append("object not exactly one entity or non-empty literal")
     if entity_objects_ambiguous:
         reasons.append("object ambiguous")
+    if entity_objects_unapproved:
+        reasons.append("object matched only non-accepted entities")
     if with_valid < total:
         reasons.append("no valid evidence link")
     if int(result.get("with_single_work", 0)) < total:
@@ -449,9 +463,11 @@ SELECT json_build_array(json_build_object(
         "assertions_total": total,
         "subject_resolved": subject_resolved,
         "subject_ambiguous": subject_ambiguous,
+        "subject_unapproved": subject_unapproved,
         "literal_objects": literal_objects,
         "entity_objects_resolved": entity_objects_resolved,
         "entity_objects_ambiguous": entity_objects_ambiguous,
+        "entity_objects_unapproved": entity_objects_unapproved,
         "with_evidence": int(result.get("with_evidence", 0)),
         "with_valid_evidence": with_valid,
         "with_single_work": int(result.get("with_single_work", 0)),

@@ -13,15 +13,16 @@ from loregraph.entity_review import needs_review, review_rows
 class EntityReviewTests(unittest.TestCase):
     def test_reasons(self):
         self.assertEqual(needs_review({"subject_entity_id": None, "object_kind": "literal"}), ["subject_unresolved"])
-        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": None}), ["object_unresolved"])
-        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2"}), [])
-        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_matches": 2, "object_kind": "literal"}), ["subject_ambiguous"])
-        self.assertEqual(needs_review({"subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2", "object_matches": 2}), ["object_ambiguous"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "entity", "object_entity_id": None}), ["object_unresolved"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "entity", "object_entity_id": "e2", "object_accepted": 1}), [])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_matches": 2, "subject_accepted": 2, "object_kind": "literal"}), ["subject_ambiguous"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "entity", "object_entity_id": "e2", "object_matches": 2, "object_accepted": 2}), ["object_ambiguous"])
+        self.assertEqual(needs_review({"subject_entity_id": None, "subject_matches": 1, "subject_accepted": 0, "object_kind": "literal"}), ["subject_unapproved"])
 
     def test_review_rows_filters_resolved(self):
         rows = [
             {"assertion_id": "a", "subject_entity_id": None, "object_kind": "literal"},
-            {"assertion_id": "b", "subject_entity_id": "e1", "object_kind": "entity", "object_entity_id": "e2"},
+            {"assertion_id": "b", "subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "entity", "object_entity_id": "e2", "object_accepted": 1},
         ]
         self.assertEqual([r["assertion_id"] for r in review_rows(rows)], ["a"])
         self.assertEqual([r["assertion_id"] for r in review_rows(rows, unresolved_only=False)], ["a", "b"])
@@ -31,9 +32,11 @@ class EntityReviewTests(unittest.TestCase):
             "assertion_id": "a",
             "subject_entity_id": "e1",
             "subject_matches": 2,
+            "subject_accepted": 2,
             "object_kind": "entity",
             "object_entity_id": "e2",
             "object_matches": 3,
+            "object_accepted": 3,
         }]
         row = review_rows(rows, unresolved_only=False)[0]
         self.assertIsNone(row["subject_entity_id"])

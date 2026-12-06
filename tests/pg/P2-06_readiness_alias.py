@@ -49,8 +49,8 @@ def main() -> int:
     try:
         cleanup(args.psql, args.database)
         run_sql(args.psql, args.database, f"""
-            INSERT INTO knowledge.entity (entity_id, type, canonical_name)
-            VALUES ('{ENTITY}', 'character', 'Alias Probe');
+            INSERT INTO knowledge.entity (entity_id, type, canonical_name, status)
+            VALUES ('{ENTITY}', 'character', 'Alias Probe', 'accepted');
             INSERT INTO knowledge.entity_alias (entity_id, alias)
             VALUES ('{ENTITY}', '{ALIAS}');
             INSERT INTO knowledge.assertion

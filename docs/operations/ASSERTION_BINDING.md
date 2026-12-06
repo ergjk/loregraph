@@ -52,3 +52,7 @@ python src\loregraph\assertion_binding.py --database lg_p1_align --json
 ## valid evidence requirement
 
 绑定分析现在与 `assertion_readiness` 一致：`evidence_count` 统计全部链接证据，`valid_evidence_count` 只统计 `validation_status='valid'`。存在链接但无 valid 证据时，blocker 为 `no_valid_evidence`，`fully_bound=0`。P2-10 在临时将证据置 pending 时同时断言 readiness `exportable=0` 与 binding `fully_bound=0`。
+
+## 2026-12-06 实体状态口径
+
+绑定只把 `knowledge.entity.status='accepted'` 的实体视为可解析：candidate/rejected 匹配计入 `subject_unapproved`/`object_unapproved`，不能使 `fully_bound=1`。P2-11 用一个 candidate 实体验证 binding/readiness 均为 0 可导出，并确认 `/review/entities` 不给出该实体的 ID。

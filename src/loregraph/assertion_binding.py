@@ -40,7 +40,9 @@ WITH ev AS (
   GROUP BY eal.assertion_id
 ),
 subj AS (
-  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  SELECT a.assertion_id,
+         count(DISTINCT e.entity_id) AS all_n,
+         count(DISTINCT e.entity_id) FILTER (WHERE e.status = 'accepted') AS n
   FROM knowledge.assertion a
   LEFT JOIN knowledge.entity e
     ON lower(e.canonical_name) = lower(a.subject_ref)
@@ -51,7 +53,9 @@ subj AS (
   GROUP BY a.assertion_id
 ),
 obj AS (
-  SELECT a.assertion_id, count(DISTINCT e.entity_id) AS n
+  SELECT a.assertion_id,
+         count(DISTINCT e.entity_id) AS all_n,
+         count(DISTINCT e.entity_id) FILTER (WHERE e.status = 'accepted') AS n
   FROM knowledge.assertion a
   LEFT JOIN knowledge.entity e
     ON a.object_kind = 'entity' AND (
@@ -70,8 +74,10 @@ SELECT a.assertion_id,
        coalesce(ev.valid_evidence_count, 0) AS valid_evidence_count,
        coalesce(ev.work_ids, ARRAY[]::text[]) AS work_ids,
        coalesce(ev.work_ids_internal, ARRAY[]::text[]) AS work_ids_internal,
-       coalesce(subj.n, 0) AS subject_matches,
-       coalesce(obj.n, 0) AS object_matches
+       coalesce(subj.all_n, 0) AS subject_matches,
+       coalesce(subj.n, 0) AS subject_accepted,
+       coalesce(obj.all_n, 0) AS object_matches,
+       coalesce(obj.n, 0) AS object_accepted
 FROM knowledge.assertion a
 LEFT JOIN ev ON ev.assertion_id = a.assertion_id
 LEFT JOIN subj ON subj.assertion_id = a.assertion_id
@@ -85,8 +91,10 @@ def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     evidence = int(row.get("evidence_count") or 0)
     valid_evidence = int(row.get("valid_evidence_count", evidence))
     works = row.get("work_ids") or []
-    subject_n = int(row.get("subject_matches") or 0)
-    object_n = int(row.get("object_matches") or 0)
+    subject_n = int(row.get("subject_accepted", row.get("subject_matches")) or 0)
+    object_n = int(row.get("object_accepted", row.get("object_matches")) or 0)
+    subject_all = int(row.get("subject_matches") or 0)
+    object_all = int(row.get("object_matches") or 0)
     reasons: list[str] = []
     if len(works) == 1:
         work_ok = True
@@ -98,6 +106,9 @@ def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     elif subject_n > 1:
         subject_ok = False
         reasons.append("subject_ambiguous")
+    elif subject_all > 0:
+        subject_ok = False
+        reasons.append("subject_unapproved")
     else:
         subject_ok = False
         reasons.append("subject_missing")
@@ -113,6 +124,9 @@ def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     elif kind == "entity" and object_n > 1:
         object_ok = False
         reasons.append("object_ambiguous")
+    elif kind == "entity" and object_all > 0:
+        object_ok = False
+        reasons.append("object_unapproved")
     elif kind == "event":
         object_ok = False
         reasons.append("object_event_unsupported")
@@ -137,10 +151,12 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
         "no_work": 0,
         "subject_resolved": 0,
         "subject_ambiguous": 0,
+        "subject_unapproved": 0,
         "subject_missing": 0,
         "object_literal": 0,
         "object_resolved": 0,
         "object_ambiguous": 0,
+        "object_unapproved": 0,
         "object_missing": 0,
         "fully_bound": 0,
     }
@@ -150,8 +166,10 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
         evidence = int(row.get("evidence_count") or 0)
         valid_evidence = int(row.get("valid_evidence_count", evidence))
         works = row.get("work_ids") or []
-        subject_n = int(row.get("subject_matches") or 0)
-        object_n = int(row.get("object_matches") or 0)
+        subject_all = int(row.get("subject_matches") or 0)
+        object_all = int(row.get("object_matches") or 0)
+        subject_n = int(row.get("subject_accepted", subject_all) or 0)
+        object_n = int(row.get("object_accepted", object_all) or 0)
         if evidence:
             counts["with_evidence"] += 1
         if len(works) == 1:
@@ -164,6 +182,8 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
             counts["subject_resolved"] += 1
         elif subject_n > 1:
             counts["subject_ambiguous"] += 1
+        elif subject_all > 0:
+            counts["subject_unapproved"] += 1
         else:
             counts["subject_missing"] += 1
         kind = row.get("object_kind")
@@ -173,6 +193,8 @@ def analyze(rows: list[dict[str, Any]], *, with_details: bool = False) -> dict[s
             counts["object_resolved"] += 1
         elif kind == "entity" and object_n > 1:
             counts["object_ambiguous"] += 1
+        elif kind == "entity" and object_all > 0:
+            counts["object_unapproved"] += 1
         else:
             counts["object_missing"] += 1
         _, _, _, reasons = _reasons(row)
