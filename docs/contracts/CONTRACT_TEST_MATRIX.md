@@ -40,7 +40,7 @@
 | T4 同版本重跑幂等 | `PARTIAL` | M6-01、`runtime` 表 | 无真实模型重跑/计费 |
 | T5 跨 Work 对齐/解释分离 | `PARTIAL` | M2-01、P1 自动章级 | 无跨 Work 真实样本 |
 | T6 非逐字引文拒绝 | `VERIFIED`（DB/工具层） | M5-01、`validator` | 不覆盖所有入口 |
-| T7 Schema 导出 | `PARTIAL` | P2-01、`--require-full`、Entity 020 | 4 类未导出；Assertion 映射缺失 |
+| T7 Schema 导出 | `PARTIAL` | P2-01、P2-02、`--require-full`、Entity 020 | 4 类未导出；Assertion 映射缺失 |
 | T8 revision 冲突不静默覆盖 | `PARTIAL` | M3-01、P1-03 | 无端到端 UI/API 冲突 |
 
 ## 3. 运行入口

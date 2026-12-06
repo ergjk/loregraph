@@ -62,6 +62,15 @@ P201=0
 - 未重跑完整 P2/P3 运行器/冷启动；未独立 QA；未生产/staging。
 - 020 属 schema 变更；本证据仅覆盖隔离批准范围。
 
-## 6. 结论
+## 6. 回归（P2-02/P2-04）
+
+- 在 `lg_p1_align` 上运行 `P2-02_api.ps1`：`P2_API_OK objects=8 pages=3 changes=2 contract=1.0.0`，exit 0；覆盖清单支持 `Entity`，未导出 4 类。
+- `lg_final_e2e`/`lg_p1_20261203` 先应用 020（否则导出查询缺 `entity.contract_id`），再跑 `P2-04`：
+  - `P2_04_CHANGESET_EXPORT_OK id=chg_bca9f9cb-c464-4229-8651-_0631fef0 seq=61 request=crq_58c123d6-b340-49f1-afdc-_5399bebf`
+  - `P2_04_CLEANUP_OK requests=0 changesets=0`，exit 0。
+- `python -m loregraph.acceptance_runner --suite p2p3` → **12/12 exit 0**。
+- 注意：验收运行器不会自动应用 020；使用旧测试库前必须手工应用，否则 P2-04 会因缺少 `entity.contract_id` 失败。
+
+## 7. 结论
 
 `IMPLEMENTED + DB_ACCEPTED`（Entity slice，仅隔离库）；Assertion 导出仍 `BLOCKED`。

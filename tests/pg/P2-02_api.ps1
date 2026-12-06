@@ -27,7 +27,7 @@ try {
     }
     if (-not $ready) { throw "API did not start: $(Get-Content $log -Tail 5 -ErrorAction SilentlyContinue)" }
     if ($health.contract_version -ne '1.0.0') { throw "unexpected contract version: $($health.contract_version)" }
-    if (-not $health.schema_version -or [int]$health.schema_version -lt 19) { throw "schema_version missing/stale: $($health.schema_version)" }
+    if (-not $health.schema_version -or [int]$health.schema_version -lt 20) { throw "schema_version missing/stale: $($health.schema_version)" }
     if ($health.token_required) { throw 'health token_required should be false without --token' }
     if ((Get-Status '/changes?since=999999999999999999999') -ne 400) { throw 'huge since must be 400' }
     $healthResponse = Invoke-WebRequest -Uri 'http://127.0.0.1:8791/health' -TimeoutSec 10
@@ -36,8 +36,8 @@ try {
 
     $coverage = Get-Json '/coverage'
     if (-not $coverage.supported -or -not $coverage.unsupported) { throw "coverage manifest missing" }
-    $expectedSupported = @('Work','Document','SourceVersion','Chapter','Span','Evidence','Alignment','Interpretation','ExtractionRun','ChangeRequest','ChangeSet') | Sort-Object
-    $expectedUnsupported = @('Collection','Entity','Assertion','Event','ChangeCursor') | Sort-Object
+    $expectedSupported = @('Work','Document','SourceVersion','Chapter','Span','Evidence','Entity','Alignment','Interpretation','ExtractionRun','ChangeRequest','ChangeSet') | Sort-Object
+    $expectedUnsupported = @('Collection','Assertion','Event','ChangeCursor') | Sort-Object
     if (Compare-Object ($coverage.supported | Sort-Object) $expectedSupported) { throw "supported list mismatch" }
     if (Compare-Object ($coverage.unsupported.PSObject.Properties.Name | Sort-Object) $expectedUnsupported) { throw "unsupported list mismatch" }
     if (-not $coverage.unsupported.Assertion) { throw "Assertion must be declared unsupported" }
@@ -45,7 +45,8 @@ try {
     if ((Get-Status '/objects?type=ChangeRequest') -ne 200) { throw "ChangeRequest endpoint must be 200" }
     if ($coverage.supported -notcontains 'Interpretation') { throw "Interpretation must be supported" }
     if ((Get-Status '/objects?type=Interpretation') -ne 200) { throw "Interpretation endpoint must be 200" }
-    if ((Get-Status '/objects?type=Assertion') -ne 501) { throw "supported type Assertion must be 501" }
+    if ((Get-Status '/objects?type=Assertion') -ne 501) { throw 'unsupported type Assertion must be 501' }
+    if ((Get-Status '/objects?type=Entity') -ne 200) { throw 'supported type Entity must be 200' }
     if ((Get-Status '/objects?type=NoSuchType') -ne 400) { throw "unknown type must be 400" }
 
     $schema = Get-Json '/schema'
