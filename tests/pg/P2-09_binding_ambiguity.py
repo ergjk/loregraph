@@ -87,6 +87,9 @@ def main() -> int:
         if len(ambiguous) < 2:
             print(f"P2_09_ENTITY_REVIEW_FAIL ambiguous={len(ambiguous)}", file=sys.stderr)
             return 1
+        if any(row.get("subject_entity_id") is not None for row in ambiguous):
+            print("P2_09_ENTITY_REVIEW_FAIL ambiguous rows leaked a subject_entity_id", file=sys.stderr)
+            return 1
         if q.returncode != 0:
             print(f"P2_09_QUALITY_FAIL {q.stderr.strip()}", file=sys.stderr)
             return 1

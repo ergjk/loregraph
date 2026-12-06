@@ -76,21 +76,27 @@ SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved
 
 def needs_review(row: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
-    if not row.get("subject_entity_id"):
-        reasons.append("subject_unresolved")
-    elif int(row.get("subject_matches") or 0) > 1:
+    if int(row.get("subject_matches") or 0) > 1:
         reasons.append("subject_ambiguous")
+    elif not row.get("subject_entity_id"):
+        reasons.append("subject_unresolved")
     if row.get("object_kind") == "entity":
-        if not row.get("object_entity_id"):
-            reasons.append("object_unresolved")
-        elif int(row.get("object_matches") or 0) > 1:
+        if int(row.get("object_matches") or 0) > 1:
             reasons.append("object_ambiguous")
+        elif not row.get("object_entity_id"):
+            reasons.append("object_unresolved")
     return reasons
 
 
 def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for row in rows:
+        row = dict(row)
+        # Never expose an arbitrary "first" entity for an ambiguous name.
+        if int(row.get("subject_matches") or 0) > 1:
+            row["subject_entity_id"] = None
+        if int(row.get("object_matches") or 0) > 1:
+            row["object_entity_id"] = None
         reasons = needs_review(row)
         if unresolved_only and not reasons:
             continue

@@ -418,3 +418,4 @@
 | T-234 | **readiness 与 binding 正例一致性** | `DONE`（2026-12-06） | T-232/T-233 | `P2-08_binding_entities.py` | 121 tests；隔离 |
 | T-235 | **readiness 修复后全量验收** | `DONE`（2026-12-06） | T-233/T-234 | `ACCEPTANCE_RUN_20261206C.json` | p2p3 11/11；121 tests |
 | T-236 | **实体复核队列歧义标记** | `DONE`（2026-12-06） | T-229/T-233 | `entity_review.py`/P2-09 | 121 tests；P2-09 `entity_review_ambiguous=2` |
+| T-237 | **歧义实体不得暴露任意 ID** | `DONE`（2026-12-06） | T-236 | `entity_review.py`/单测/P2-09 | 122 tests；P2-09 断言 ambiguous 行 ID 为空 |

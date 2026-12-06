@@ -25,3 +25,17 @@ class EntityReviewTests(unittest.TestCase):
         ]
         self.assertEqual([r["assertion_id"] for r in review_rows(rows)], ["a"])
         self.assertEqual([r["assertion_id"] for r in review_rows(rows, unresolved_only=False)], ["a", "b"])
+
+    def test_ambiguous_ids_are_not_exposed(self):
+        rows = [{
+            "assertion_id": "a",
+            "subject_entity_id": "e1",
+            "subject_matches": 2,
+            "object_kind": "entity",
+            "object_entity_id": "e2",
+            "object_matches": 3,
+        }]
+        row = review_rows(rows, unresolved_only=False)[0]
+        self.assertIsNone(row["subject_entity_id"])
+        self.assertIsNone(row["object_entity_id"])
+        self.assertEqual(row["reasons"], ["subject_ambiguous", "object_ambiguous"])

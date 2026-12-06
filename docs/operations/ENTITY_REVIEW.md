@@ -14,7 +14,7 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 - `--limit N`：只输出前 N 条。
 - 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`subject_matches`、`object_matches`、`reasons`。
 - `reasons`：`subject_unresolved` / `subject_ambiguous` / `object_unresolved` / `object_ambiguous`；literal 宾语不要求实体。
-- `subject_matches` / `object_matches` 是 canonical+alias 去重后的匹配实体数；`>1` 表示歧义，不会静默取第一个实体。
+- `subject_matches` / `object_matches` 是 canonical+alias 去重后的匹配实体数；`>1` 表示歧义，`subject_entity_id`/`object_entity_id` 会被清空，不会暴露任意“第一个”实体。
 
 ## 边界
 
