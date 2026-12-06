@@ -114,6 +114,10 @@ def needs_review(row: dict[str, Any]) -> list[str]:
             reasons.append("object_unapproved")
         else:
             reasons.append("object_unresolved")
+    elif row.get("object_kind") == "literal" and "object_ref" in row and not str(row.get("object_ref") or "").strip():
+        # A blank literal is not a resolvable object.  Keep it in the queue
+        # instead of silently reporting the assertion as resolved.
+        reasons.append("object_literal_empty")
     return reasons
 
 
@@ -134,7 +138,8 @@ def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> 
 
 
 REASON_NAMES = ("subject_unresolved", "subject_ambiguous", "subject_unapproved",
-                "object_unresolved", "object_ambiguous", "object_unapproved")
+                "object_unresolved", "object_ambiguous", "object_unapproved",
+                "object_literal_empty")
 
 
 def filter_rows(rows: list[dict[str, Any]], *, reason: str | None = None,

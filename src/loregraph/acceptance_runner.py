@@ -29,6 +29,7 @@ SCRIPTS = [
     "P2-09_binding_ambiguity.py",
     "P2-10_readiness_valid_evidence.py",
     "P2-11_binding_unapproved.py",
+    "P2-12_empty_literal.py",
     "P3-01_quality.ps1",
 ]
 

@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-06（持续工作；accepted-only 绑定/实体复核；验收运行器 p2p3 12/12；全量 134 tests；登记 411/418；HEAD 见 §2（以 `git rev-parse` 为准）；生产/staging 未连接）
+**最后更新：** 2026-12-06（持续工作；accepted-only 绑定/实体复核；验收运行器 p2p3 13/13；全量 134 tests；登记 412/419；HEAD 见 §2（以 `git rev-parse` 为准）；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03“持续工作，直到我说暂停” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -21,7 +21,7 @@
 | 阶段 | **DB-first P0–P3 + AI 只读接口持续加固**：N1 v0.4.0/ADR-010/契约 v1.0.0 FROZEN；M1–M6/013–019、P1、P2 导出/API、P3 质量扫描、恢复/PITR/down 均隔离验证；导出支持 13 类（3 类未导出；Entity 020、Assertion 021 可导出），API 已加只读 metrics/超时/鉴权/安全头并持续加固；**未做真实模型重跑、完整 G-09、Event 导出、生产/staging** |
 | 任务 ID | T-140…T-205（T-190–T-205 为 API/导出增量）；当前重点 BL-025/027/028/029/030 剩余；历史 N1–N9/N10/T-078/T-119…T-139 已完成 |
 | N0 交付物 | 历史交付已归档；不再作为当前阶段门禁 |
-| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD 以 `git rev-parse` 为准（本行不固化提交哈希）；工作区 clean；登记 411/418；origin 以 `git ls-remote` 为准；生产/staging 未连接 |
+| Harness 工程轨道 | 当前工作目录 `D:\loregraph-next`；HEAD 以 `git rev-parse` 为准（本行不固化提交哈希）；工作区 clean；登记 412/419；origin 以 `git ls-remote` 为准；生产/staging 未连接 |
 | 状态 | N1 出口历史 PASS；N4–N9 收口；2026-11-30 DB-first 方向；2026-12-02 决策/基线/契约/M1–M6；2026-12-03 P1/P2/P3/恢复/QA；2026-12-04 导出/API/质量门禁增量；**110 tests**；真实重跑/完整 G-09/Assertion 导出/生产未完成 |
 | 当前门禁 | M1–M6 与 019 仅本机隔离已执行；PITR/019 down 仅在临时隔离集群验证；生产/新批次仍需批准；G-09 仅 P1 局部 QA；G-06/G-07/G-08/G-11/G-12 未决/等待；G-10 CI scope 仍 BLOCKED；不得连接生产/staging |
 
@@ -34,7 +34,7 @@
 | 工作目录 | `D:\loregraph-next` | `Get-Location` |
 | 分支 | `main` | `git branch --show-current` |
 | HEAD | 以 `git rev-parse --short HEAD` 为准（本行不固化哈希） | `git rev-parse` |
-| 工作区 | clean（本状态提交前）；登记 **411 个受管文件**，磁盘 **418**；origin 以 `git ls-remote` 为准 | `git status --short`、`precommit_check.ps1` |
+| 工作区 | clean（本状态提交前）；登记 **412 个受管文件**，磁盘 **419**；origin 以 `git ls-remote` 为准 | `git status --short`、`precommit_check.ps1` |
 | remote | `origin` = https://github.com/ergjk/loregraph.git（**私有**；2026-11-17 用户授权发布，已推送 main + tags） | `gh repo view` / `git remote -v` |
 | 文件策略 | danger-full-access（当前会话；项目审批约束不变） | 运行时上下文 |
 
@@ -425,4 +425,4 @@
 | 2026-12-06 | **binding/readiness valid 口径统一**：`valid_evidence_count`、`no_valid_evidence`；P2-10 双断言；122 tests | T-232 |
 | 2026-12-06 | **P1 候选实体导入**：`p1_import.py` 将 book.json entities 去重写入 knowledge.entity（candidate，幂等）；`--skip-entities`；132 tests；`lg_p1_entity` v1/v2 + P1-01 通过；T-246 | 用户 m09353；T-246 |
 | 2026-12-06 | **Entity 020 契约导出**：`entity.contract_id/work_id`、P1 绑定 Work、导出 12 类/未导出 4 类；`lg_p1_entity2` 30 对象校验通过；133 tests；T-247/BL-033 | 用户 m09353；T-247 |
-| 2026-12-06 | **Assertion 021 契约导出**：`assertion.contract_id`/`work_id`、P1 绑定 Work、accepted 实体 + valid 证据 + 单 Work 才导出；13 类/未导出 3 类；22 对象/4 Assertion + JSONL `errors=[]`；P2-01 26 对象、P2/P3 12/12；134 tests；登记 411/418 | 用户 m09353；T-248/BL-033 |
+| 2026-12-06 | **Assertion 021 契约导出**：`assertion.contract_id`/`work_id`、P1 绑定 Work、accepted 实体 + valid 证据 + 单 Work 才导出；13 类/未导出 3 类；22 对象/4 Assertion + JSONL `errors=[]`；P2-01 26 对象、P2/P3 13/13；134 tests；登记 412/419 | 用户 m09353；T-248/BL-033 |

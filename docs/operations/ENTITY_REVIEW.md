@@ -35,3 +35,5 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 ## 2026-12-06 歧义标记
 
 队列不再把“有多个同名实体”的主语当作已解析：`subject_matches>1` 标 `subject_ambiguous`，宾语同理。P2-09 在跨类型同名实体场景下断言 2 条 `subject_ambiguous`，并同时校验 `/review/assertions` 与 readiness 的 `subject_ambiguous=2`。
+
+- `object_literal_empty`：宾语为 literal 但为空/空白，不能视为已解析。
