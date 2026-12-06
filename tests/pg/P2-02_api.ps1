@@ -55,6 +55,10 @@ try {
     if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
     if ((Get-Status '/review/entities?limit=0') -ne 400) { throw "review limit=0 must be 400" }
 if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'entity review work_ids must use contract IDs' }
+$byReason = Get-Json '/review/assertions?reason=subject_missing'
+if ($byReason.queued -lt 1) { throw "assertion reason filter must find subject_missing rows" }
+$none = Get-Json '/review/assertions?reason=nonexistent_reason'
+if ($none.queued -ne 0) { throw "assertion reason filter must return 0 for unknown reason" }
     if ((Get-Status '/quality?max_warnings=abc') -ne 400) { throw "bad max_warnings must be 400" }
 
     $quality = Get-Json '/quality'

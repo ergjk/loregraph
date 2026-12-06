@@ -320,8 +320,12 @@ class ContractHandler(BaseHTTPRequestHandler):
             raise ValueError("limit must be between 1 and 500")
         result = assertion_binding_report(**self.db_config, with_details=True)
         details = result.pop("details", [])
+        reason = (query.get("reason") or [None])[0]
+        if reason:
+            details = [row for row in details if reason in row.get("reasons", [])]
         self._send(200, {"ok": True, "total": result["counts"]["total"],
-                         "queued": len(details), "rows": details[:limit], **result})
+                         "queued": len(details), "reason": reason,
+                         "rows": details[:limit], **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
         object_type = (query.get("type") or [None])[0]
