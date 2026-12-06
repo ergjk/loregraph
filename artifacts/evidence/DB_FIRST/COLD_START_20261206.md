@@ -50,3 +50,8 @@ powershell -File scripts\harness\apply_migrations.ps1 -Database lg_cold_127
 - 在冷克隆中运行 `p1_import.py`：v1 `stored_authorized`、4 spans/4 evidence/4 assertions，v1 contract `ver_p1_minisha25683357202a53_8966bf2d`；v2 以 v1 为父版本，v2 contract `ver_p1_minisha2564384b60eedd_f76452f9`，v1 `superseded`、v2 `active`。
 - `P1-01_correction_alignment.sql` → `P1_ACCEPTANCE_OK`，exit 0（含 CR→review→apply→rollback 与章级 Alignment）。
 - 临时库与冷克隆已清理。仍未在冷库重跑 P2 API（P2 依赖其自有夹具/种子）。
+
+## 2026-12-06 增量复核（HEAD 9dc04f0）
+
+- 在 `9dc04f0` 冷克隆中复跑 `python -m unittest discover -s tests\unit -q`：129 tests OK，exit 0。
+- 覆盖新增的实体/断言复核分页单测；未重跑数据库迁移矩阵（001–019 与 M1–M6 已在 `c35f0ff` 验证，之后仅 API/测试变更）。
