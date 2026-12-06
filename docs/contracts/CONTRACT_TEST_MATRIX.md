@@ -17,7 +17,7 @@
 | `Chapter` | 是 | 是 | `source.chapter_version`；M1-01、P2-01 | 已验；ordinal 0-based |
 | `Span` | 是 | 是 | `source.span`；P2-01 | 已验；旧 fingerprint 二次哈希 |
 | `Evidence` | 是 | 是 | `evidence.evidence`；M1-01/M5-01、P2-01 | 已验；quote 必须逐字 |
-| `Entity` | 否 | 是 | `knowledge.entity` | 未导出；无 contract_id，P1 导入未建实体 |
+| `Entity` | 是 | 是 | `knowledge.entity` + 020；P1 导入绑定 Work，导出校验 | 已导出（contract_id/work_id；candidate/approved 映射）；旧无 Work 实体不导出 |
 | `Assertion` | 否 | 是 | `knowledge.assertion` | 未导出；无 contract_id/work_id，legacy 文本 |
 | `Event` | 否 | 是 | `knowledge.event` | 未导出；无 contract_id |
 | `Interpretation` | 是 | 是 | `knowledge.interpretation`；单元 `test_interpretation_is_exported`，集成临时 `int_p2_probe` | 已导出；work/evidence 契约为映射，`provenance=import` 不导出 |
@@ -27,7 +27,7 @@
 | `ExtractionRun` | 是 | 是 | `contract.v_extraction_run`；M6-01、P2-01 | 已验；临时记录 |
 | `ChangeCursor` | 否 | 是 | 值对象（`read_changes`） | 非持久对象，不导出；M4-01 验证 |
 
-**导出覆盖：** 11 类 / 26 对象（`lg_final_e2e` 口径，含 ExtractionRun；Interpretation 以临时行单独验证）；未导出 5 类：Collection、Entity、Assertion、Event、ChangeCursor。
+**导出覆盖：** 12 类 / 26 对象（`lg_p1_align` 口径，无 Entity；`lg_p1_entity2` 为 30 对象/5 Entity）；未导出 4 类：Collection、Assertion、Event、ChangeCursor。
 **API 覆盖：** `/objects?type=` 已导出类型分页；未导出类型 501 + 原因；`/coverage` 暴露清单。
 
 ## 2. 验收场景（T1–T8）
@@ -40,7 +40,7 @@
 | T4 同版本重跑幂等 | `PARTIAL` | M6-01、`runtime` 表 | 无真实模型重跑/计费 |
 | T5 跨 Work 对齐/解释分离 | `PARTIAL` | M2-01、P1 自动章级 | 无跨 Work 真实样本 |
 | T6 非逐字引文拒绝 | `VERIFIED`（DB/工具层） | M5-01、`validator` | 不覆盖所有入口 |
-| T7 Schema 导出 | `PARTIAL` | P2-01、`--require-full` | 5 类未导出；Assertion 映射缺失 |
+| T7 Schema 导出 | `PARTIAL` | P2-01、`--require-full`、Entity 020 | 4 类未导出；Assertion 映射缺失 |
 | T8 revision 冲突不静默覆盖 | `PARTIAL` | M3-01、P1-03 | 无端到端 UI/API 冲突 |
 
 ## 3. 运行入口
@@ -62,3 +62,4 @@ python tests\pg\P2-05_export_determinism.py
 4. 未导出对象必须写明原因；不得用“暂不支持”代替缺口。
 
 - 2026-12-04：`Interpretation` 已导出（work/evidence 契约 ID 映射；provenance=import 不导出），未导出降为 5 类。
+- 2026-12-06：`Entity` 已导出（020 contract_id/work_id；P1 绑定 Work），未导出降为 4 类。

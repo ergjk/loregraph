@@ -360,9 +360,9 @@ def _version_sql(args, book, plan, state, parent_contract, meta: dict):
 
     for entity in plan.get("entities", []):
         lines.append(
-            "INSERT INTO knowledge.entity (type, canonical_name, status) "
-            "SELECT %s, %s, 'candidate' WHERE NOT EXISTS "
-            "(SELECT 1 FROM knowledge.entity WHERE type = %s AND lower(canonical_name) = lower(%s));" % (
+            "INSERT INTO knowledge.entity (work_id, type, canonical_name, status) "
+            "SELECT :'work_contract', %s, %s, 'candidate' WHERE NOT EXISTS "
+            "(SELECT 1 FROM knowledge.entity WHERE work_id = :'work_contract' AND type = %s AND lower(canonical_name) = lower(%s));" % (
                 _sql_lit(entity["type"]), _sql_lit(entity["name"]),
                 _sql_lit(entity["type"]), _sql_lit(entity["name"])))
 

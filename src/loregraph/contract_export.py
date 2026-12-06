@@ -2,13 +2,13 @@
 """Export the isolated LoreGraph database as contract v1.0.0 JSONL.
 
 This is a read-only P2 vertical slice: Work, Document, SourceVersion, Chapter,
-Span, Evidence, Alignment, ExtractionRun and ChangeSet objects are emitted as
-envelope records and validated with :mod:`loregraph.contract`.  Span
-fingerprints are hashed again into the contract's ``sha256:`` fingerprint form;
-the raw legacy fingerprint remains in the database.  It deliberately does not
-export Assertion rows: the legacy table has no contract ID/work binding yet and
-fabricating one would violate the frozen contract.  That gap is recorded in
-the evidence file and ticket BL-029.
+Span, Evidence, Entity, Alignment, ExtractionRun, Interpretation, ChangeRequest
+and ChangeSet objects are emitted as envelope records and validated with
+:mod:`loregraph.contract`.  Span fingerprints are hashed again into the
+contract's ``sha256:`` fingerprint form; the raw legacy fingerprint remains in
+the database.  It deliberately does not export Assertion rows: the legacy table
+has no contract ID/work binding yet and fabricating one would violate the frozen
+contract.  That gap is recorded in the evidence file and ticket BL-029.
 
 Usage:
     python src/loregraph/contract_export.py export --database lg_p1_align \
@@ -166,6 +166,31 @@ def _query_evidence() -> str:
     """
 
 
+def _query_entities() -> str:
+    return f"""
+    WITH data AS (
+      SELECT e.contract_id AS id, e.work_id, e.type, e.canonical_name,
+             COALESCE((
+               SELECT jsonb_agg(a.alias ORDER BY a.alias)
+               FROM knowledge.entity_alias a
+               WHERE a.entity_id = e.entity_id
+             ), '[]'::jsonb) AS aliases,
+             CASE e.status
+               WHEN 'accepted' THEN 'approved'
+               WHEN 'rejected' THEN 'deprecated'
+               WHEN 'superseded' THEN 'deprecated'
+               ELSE 'candidate'
+             END AS status,
+             1 AS revision
+      FROM knowledge.entity e
+      WHERE e.contract_id IS NOT NULL
+        AND e.work_id IS NOT NULL
+        AND e.status <> 'rejected'
+    )
+    SELECT COALESCE(json_agg(row_to_json(data)), '[]'::json) FROM data;
+    """
+
+
 def _query_alignments() -> str:
     return f"""
     WITH data AS (
@@ -249,6 +274,7 @@ _QUERIES: tuple[tuple[str, str], ...] = (
     ("Chapter", _query_chapters),
     ("Span", _query_spans),
     ("Evidence", _query_evidence),
+    ("Entity", _query_entities),
     ("Alignment", _query_alignments),
     ("ExtractionRun", _query_extraction_runs),
     ("Interpretation", _query_interpretations),
@@ -262,7 +288,6 @@ _QUERIES: tuple[tuple[str, str], ...] = (
 # ``--require-full`` can turn it into a hard failure for release gates.
 UNSUPPORTED_TYPES: dict[str, str] = {
     "Collection": "no persisted collection binding in the current schema",
-    "Entity": "knowledge.entity is empty and entity resolution is not implemented",
     "Assertion": "knowledge.assertion has no contract_id/work_id and text subject/object cannot be mapped to EntityRef without entity resolution",
     "Event": "knowledge.event has no contract_id/work_id/description/participants",
     "ChangeCursor": "cursors are not persisted rows; they are produced by contract.read_changes",

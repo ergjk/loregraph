@@ -145,6 +145,13 @@ function Do-Apply {
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\011_wiki_detail.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\012_perf_indexes.sql')
   Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\013_work_document_version.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\014_version_alignment.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\015_correction_workflow.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\016_contract_views.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\017_evidence_quote.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\018_extraction_run_versions.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\019_work_import_run.sql')
+  Invoke-SqlFile 'postgres' (Join-Path $repo 'migrations\020_entity_contract_work.sql')
   Write-Host "APPLY_OK"
 }
 

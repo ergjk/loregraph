@@ -22,13 +22,14 @@ class ContractExportTests(unittest.TestCase):
         self.assertIn("ExtractionRun", cov["supported"])
         self.assertIn("ChangeRequest", cov["supported"])
         self.assertIn("Interpretation", cov["supported"])
+        self.assertIn("Entity", cov["supported"])
         self.assertIn("Assertion", cov["unsupported"])
-        self.assertIn("Entity", cov["unsupported"])
         self.assertNotIn("Work", cov["unsupported"])
         self.assertNotIn("Span", cov["unsupported"])
         self.assertNotIn("ExtractionRun", cov["unsupported"])
         self.assertNotIn("ChangeRequest", cov["unsupported"])
         self.assertNotIn("Interpretation", cov["unsupported"])
+        self.assertNotIn("Entity", cov["unsupported"])
     @patch("loregraph.contract_export._psql_json")
     def test_assertion_readiness_does_not_fabricate(self, fake):
         fake.return_value = [{
@@ -133,6 +134,16 @@ class ContractExportTests(unittest.TestCase):
         errors = validate_envelopes(build_envelopes(rows))
         self.assertTrue(errors)
         self.assertIn("line 0", errors[0])
+
+    def test_entity_is_exported(self):
+        rows = {"Entity": [{
+            "id": "ent_demo", "work_id": "wrk_demo", "type": "person",
+            "canonical_name": "林舟", "aliases": ["林"], "status": "candidate", "revision": 1,
+        }]}
+        envelope = build_envelopes(rows)[0]
+        self.assertEqual(envelope["object_type"], "Entity")
+        self.assertEqual(envelope["object"]["work_id"], "wrk_demo")
+        self.assertEqual(validate_envelopes([envelope]), [])
 
     def test_filter_envelopes_by_type(self):
         envelopes = [

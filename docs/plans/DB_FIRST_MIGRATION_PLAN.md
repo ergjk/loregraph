@@ -69,3 +69,8 @@
 - [ ] 完整 G-09 独立 QA（仅 P1 局部复核，报告为 PASS WITH ISSUES）
 
 **状态：** M1–M6 IMPLEMENTED + 隔离 DB 验证；P1 导入/自动对齐/019 父链约束已验；全新库 001–019 可从零安装；逻辑恢复与 PITR 已验证；019 down-path 与 013–018 破坏性 down/重装已验；未连接生产/staging；完整 G-09 QA 未做；真实抽取重跑未做。
+
+## 附：P1/Entity 增量（2026-12-06）
+
+- `019_work_import_run.sql`：Work/import_batch/extraction_run 幂等入口（P1）。
+- `020_entity_contract_work.sql`：`knowledge.entity.contract_id/work_id`，P1 绑定 Work，Entity 契约导出；仅隔离库执行。
