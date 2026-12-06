@@ -28,7 +28,7 @@
 | `ChangeCursor` | 否 | 是 | 值对象（`read_changes`） | 非持久对象，不导出；M4-01 验证 |
 
 **导出覆盖：** 13 类 / 26 对象（`lg_p1_align` 口径，无 Entity/Assertion；`lg_p1_entity2` 30 对象/5 Entity；`lg_assertion_export` 22 对象/4 Assertion）；未导出 3 类：Collection、Event、ChangeCursor。
-**API 覆盖：** `/objects?type=` 已导出类型分页；未导出类型 501 + 原因；`/coverage` 暴露清单。
+**API 覆盖：** `/objects?type=` 已导出类型分页；未导出类型 501 + 原因；`/coverage` 暴露清单。 复核端点另含 `/review/entities`、`/review/entity-candidates`、`/review/assertions`（只读）。
 
 ## 2. 验收场景（T1–T8）
 
@@ -64,3 +64,4 @@ python tests\pg\P2-05_export_determinism.py
 - 2026-12-04：`Interpretation` 已导出（work/evidence 契约 ID 映射；provenance=import 不导出），未导出降为 5 类。
 - 2026-12-06：`Entity` 已导出（020 contract_id/work_id；P1 绑定 Work），未导出降为 4 类。
 - 2026-12-06：`Assertion` 已导出（021 contract_id/work_id；accepted 实体 + valid 证据），未导出降为 3 类。
+- 2026-12-06：新增 `/review/entity-candidates`（candidate + Work 绑定 + mentions 排序）；P2-02 覆盖第一页/第二页/limit=0。

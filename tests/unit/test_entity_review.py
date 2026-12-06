@@ -83,5 +83,15 @@ class EntityReviewTests(unittest.TestCase):
         self.assertIn("ORDER BY a.assertion_id", SQL)
 
 
+    def test_candidate_query_is_read_only_and_ranked(self) -> None:
+        from loregraph.entity_review import CANDIDATE_SQL
+        self.assertIn("status = 'candidate'", CANDIDATE_SQL)
+        self.assertIn("work_id IS NOT NULL", CANDIDATE_SQL)
+        self.assertIn("subject_mentions", CANDIDATE_SQL)
+        self.assertIn("object_mentions", CANDIDATE_SQL)
+        self.assertNotIn("UPDATE knowledge.entity", CANDIDATE_SQL)
+        self.assertNotIn("DELETE FROM", CANDIDATE_SQL)
+
+
 if __name__ == "__main__":
     unittest.main()

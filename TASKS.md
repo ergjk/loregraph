@@ -433,3 +433,4 @@
 | T-250 | **实体复核空白 literal 宾语**：literal 为空白时进入 `object_literal_empty`，不视为已解析；新增 P2-12 并纳入 p2p3 13/13 | `DONE`（2026-12-06；隔离验证） | T-239/T-248 | `entity_review.py`；`tests/pg/P2-12_empty_literal.py`；`acceptance_runner.py` | `DONE` |
 | T-251 | **实体复核 event 宾语**：`object_kind=event` 标记 `object_event_unsupported`，不静默通过；新增 P2-13，p2p3 14/14 | `DONE`（2026-12-06；隔离验证） | T-239/T-250 | `entity_review.py`；`tests/pg/P2-13_event_object.py`；`acceptance_runner.py` | `DONE` |
 | T-252 | **复核端点 reason_names**：`/review/entities`、`/review/assertions` 公布完整原因清单；P2-02 断言新原因可发现 | `DONE`（2026-12-06；隔离验证） | T-250/T-251 | `contract_api.py`；`assertion_binding.py`；`P2-02_api.ps1` | `DONE` |
+| T-253 | **候选实体列表端点**：`/review/entity-candidates` 只读列出绑定 Work 的 candidate 实体与 mentions 排序；P2-02 临时数据覆盖分页/`limit=0`；135 tests | `DONE`（2026-12-06；隔离验证） | T-252/T-246 | `entity_review.py`；`contract_api.py`；`P2-02_api.ps1`；`ENTITY_REVIEW.md` | 仅隔离；mentions 精确匹配；不改状态 |

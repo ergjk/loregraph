@@ -4,7 +4,7 @@
 
 **维护者：** 首席工程代理（Harness）
 **唯一权威性：** 本文件是项目当前状态的唯一权威记录。任何对话中的口头描述、历史文档中的状态陈述，均不得覆盖本文件。
-**最后更新：** 2026-12-06（持续工作；accepted-only 绑定/实体复核；验收运行器 p2p3 14/14；全量 134 tests；登记 413/420；HEAD 见 §2（以 `git rev-parse` 为准）；生产/staging 未连接）
+**最后更新：** 2026-12-06（持续工作；accepted-only 绑定/实体复核；验收运行器 p2p3 14/14；全量 135 tests；登记 413/420；HEAD 见 §2（以 `git rev-parse` 为准）；生产/staging 未连接）
 **更新依据：** 用户 2026-12-03“持续工作，直到我说暂停” + 2026-12-02 授权 + 本机隔离 PostgreSQL 验收；历史 N0–N10 证据不变
 
 > 状态标记（双轴，见 `AGENTS.md` Part C3）：
@@ -279,7 +279,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 当前阶段 | **DB-first P0–P3 + AI 只读接口**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；导出 13 类/API `/schema` `/quality`/`--type` 过滤；Entity 020、Assertion 021 可导出；API metrics/超时/鉴权/安全头；Assertion 绑定就绪分析/复核队列（accepted-only）；134 tests；完整 G-09、真实重跑、Event 导出、生产/staging 未做 |
+| 当前阶段 | **DB-first P0–P3 + AI 只读接口**：契约 v1.0.0 FROZEN；M1–M6/013–019、P1/P2/P3、恢复/PITR/down 已隔离验证；导出 13 类/API `/schema` `/quality`/`--type` 过滤；Entity 020、Assertion 021 可导出；API metrics/超时/鉴权/安全头；Assertion 绑定就绪分析/复核队列（accepted-only）+ 候选实体列表；135 tests；完整 G-09、真实重跑、Event 导出、生产/staging 未做 |
 | 最近完成 | **2026-12-06**：Assertion 021 契约导出（13 类/未导出 3 类；22 对象/4 Assertion）；Entity 020；此前独立 QA `QA_API_BINDING_20261204`（PASS WITH ISSUES）后修复 `/changes` 超大 since→400、非 ASCII token→401、binding work_ids 映射与空 literal/event 原因；历史 122 tests（对应提交 `6c893e3`）；新增 P2-08 绑定实体/别名路径（fully_bound=4）、P2-09 歧义路径/跨 type 重名告警；P2/P3 10 脚本全绿、非 ASCII token 拒绝、metrics 路径收敛、review work_ids 契约化（assertions/entities）、P2/P3 复跑、验收运行器、空 token 拒绝；P1 候选实体导入（candidate，去重/幂等）+ Entity 020 可导出（133 tests）；此前质量门禁/readiness/BL-025/恢复/QA 已收口 |
 | ready-set | BL-029 剩余（Assertion/Event 导出、鉴权/生产化）；BL-027（完整 G-09）；BL-028（真实重跑/UI/API/审计）；BL-030 正式阈值/精度；外部 staging/金标准/CI scope 并行 |
 | 阻塞与待裁决 | 生产/新迁移批次需批准；完整 G-09 独立 QA 仍缺；013–018 down 仅空白库、不保全数据；staging 凭据（#3/#4）、正式金标准（#1/#2）、D-04（#6）、CI workflow scope（#10）仍待外部/用户 |
@@ -426,3 +426,4 @@
 | 2026-12-06 | **P1 候选实体导入**：`p1_import.py` 将 book.json entities 去重写入 knowledge.entity（candidate，幂等）；`--skip-entities`；132 tests；`lg_p1_entity` v1/v2 + P1-01 通过；T-246 | 用户 m09353；T-246 |
 | 2026-12-06 | **Entity 020 契约导出**：`entity.contract_id/work_id`、P1 绑定 Work、导出 12 类/未导出 4 类；`lg_p1_entity2` 30 对象校验通过；133 tests；T-247/BL-033 | 用户 m09353；T-247 |
 | 2026-12-06 | **Assertion 021 契约导出**：`assertion.contract_id`/`work_id`、P1 绑定 Work、accepted 实体 + valid 证据 + 单 Work 才导出；13 类/未导出 3 类；22 对象/4 Assertion + JSONL `errors=[]`；P2-01 26 对象、P2/P3 13/13；134 tests；登记 413/420 | 用户 m09353；T-248/BL-033 |
+| 2026-12-06 | **候选实体列表**：`/review/entity-candidates` 只读 candidate/Work/mentions；P2-02 分页/`limit=0`；135 tests；登记 413/420 | 用户 m09353；T-253 |

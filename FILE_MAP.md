@@ -28,7 +28,7 @@
 
 | # | 文件 | 类别 | 当前路径 | 目标路径 | 动作/状态 | 批次 | 保留原因 / 备注 |
 |---|---|---|---|---|---|---|---|
-| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-06；Assertion 021/134 tests/411 登记）** | DB-first P0–P3 + API；SHA256 `F7A1C3B8C44A7D6BA4FF41C98A5CEEA5DB20D3F8177C1BDF1F6F3D244A684AD9`（68,425 B / 428 行） |
+| 1 | `PROJECT_STATE.md` | 权威项目状态 | 根 | 同 | **已更新（2026-12-06；Assertion 021/134 tests/411 登记）** | DB-first P0–P3 + API；SHA256 `A4D09480C244FDE46F5FBBADC14DA82A6B0FD06F2E8E8D2E01489512C6D7FF0A`（68,624 B / 429 行） |
 | 2 | `README.md` | 导航 | 根 | 根 | **已落地（S1/S2 更新）** | — | 项目入口与导航；文件身份登记见 §7 |
 | 3 | `FILE_MAP.md` | 登记 | 根 | 根 | **已落地（S1/S2 更新）** | — | 本文件 |
 | 4 | `.gitignore` | 工程配置 | 根 | 根 | **已落地（S1）** | — | 仓库尚无提交；待决项以注释占位 |
@@ -390,11 +390,11 @@
 | 330 | `tests/pg/P2-01_export.ps1` | P2 导出隔离库验收脚本（26 对象） | `tests\pg/` | 同 | **已落地（2026-12-03；P2_EXPORT_OK objects=26）** | P2/T-150/T-161/T-162；SHA256 `09B8FF555FF6A6B7F95E4CB39C1746EFEDDC4CAFFB7243F2BD491507D188FC4C`（2,991 B / 57 行） |
 | 331 | `docs/operations/CONTRACT_EXPORT.md` | P2 只读契约导出说明（13 类/3 类未导出；Entity 020/Assertion 021） | `docs\operations/` | 同 | **已落地（2026-12-06；含覆盖清单/限制）** | P2/T-150/T-154/T-162/T-247；SHA256 `BD2C3522D2FAB22227EDC79913525FD402F9F13F6618C70CDB83B48DA7613453`（5,798 B / 75 行） |
 | 332 | `artifacts/evidence/DB_FIRST/P2_CONTRACT_EXPORT_20261203.md` | P2 导出证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已落地（2026-12-03；仅隔离库只读；含覆盖清单）** | P2/T-150/T-154/T-162；SHA256 `46C48691B928DF81B7A7469886B400C889B4E70C549D86E3AC0E17B46920D2AF`（12,651 B / 209 行） |
-| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `75FD6D8CA73B3930781388B9DD4CF4BD34F2B2DC2D1947DE21444E423FB21366`（19,791 B / 478 行） |
+| 333 | `src/loregraph/contract_api.py` | P2 本机只读契约 HTTP API | `src\loregraph/` | 同 | **已落地（2026-12-03；loopback，无鉴权；含 /coverage）** | P2/T-151/T-155；SHA256 `EDD56EA8672B569F684F98525625C0631FBBC7B3B20B4FD9220D766F3EC19212`（21,259 B / 511 行） |
 | 334 | `tests/unit/test_contract_api.py` | 契约 API 单测 | `tests\unit/` | 同 | **已落地（2026-12-03；6 tests）** | P2/T-151；SHA256 `969C10597C3718090F4CD1A4CB03D172D6A3EBC206E4175DE9116CC45C6A6A99`（4,681 B / 125 行） |
-| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本（含 Entity 020 覆盖） | `tests\pg/` | 同 | **已落地（2026-12-06；P2_API_OK + coverage/501 + Entity）** | P2/T-151/T-155/T-226/T-247；SHA256 `DC567376A5B9B2298CDE2B4E0F5B11E5556FF30B05B01104974F41B92BF97220`（10,261 B / 153 行） |
-| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（13 类/3 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-06；含覆盖/限制）** | P2/T-151/T-155/T-247；SHA256 `5C7F839D2F4AE2980BD74417F7B2B29F8C7E0A5A7EF27B9E51744D2D2F20F762`（4,830 B / 75 行） |
-| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-06；含 Assertion 导出回归 §17）** | P2/T-151/T-155；SHA256 `15F430C28C691AFBFA64E7AA22E6964A4B464897FF1FA23E5EF97618740D356C`（18,635 B / 315 行） |
+| 335 | `tests/pg/P2-02_api.ps1` | P2 API 隔离库验收脚本（含 Entity 020 覆盖） | `tests\pg/` | 同 | **已落地（2026-12-06；P2_API_OK + coverage/501 + Entity）** | P2/T-151/T-155/T-226/T-247；SHA256 `2F5956D049472CDA216C1746ABFC66C5E78CD119567058F3FC203C8D05EBC5D7`（11,817 B / 163 行） |
+| 336 | `docs/operations/CONTRACT_API.md` | P2 loopback API 说明（13 类/3 类未导出） | `docs\operations/` | 同 | **已落地（2026-12-06；含覆盖/限制）** | P2/T-151/T-155/T-247；SHA256 `D3432944CFCD3316F63E8CFBBC5AE7ADCEB11303F1E8B48DB78767C0530E2805`（5,097 B / 76 行） |
+| 337 | `artifacts/evidence/DB_FIRST/P2_API_20261203.md` | P2 API 证据 | `artifacts/evidence/DB_FIRST/` | 同 | **已更新（2026-12-06；含 Assertion 导出回归 §17）** | P2/T-151/T-155；SHA256 `A51583CDBF36F76F253A8E5094F4651FEB09E006CF54DAA5CB820A126B4D9427`（19,356 B / 323 行） |
 | 338 | `src/loregraph/quality_scan.py` | P3 只读结构质量扫描 + 本地阈值门禁 | `src\loregraph/` | 同 | **已落地（2026-12-04；`gate_status`/`--max-warnings`；非精度评测）** | P3/T-152、T-181；SHA256 `DBA82E638DFF7D618E05C6E28E3C9BF50668EB88B88EC077425B47348A74D437`（12,739 B / 220 行） |
 | 339 | `tests/unit/test_quality_scan.py` | 质量扫描单测 | `tests\unit/` | 同 | **已落地（2026-12-04；3 tests，实体告警+阈值边界）** | P3/T-152、T-181；SHA256 `C75287F27C760888AE0A2E8E08C5A600EE2FA0F98A42949CD070B479B2DB0923`（2,931 B / 71 行） |
 | 340 | `tests/pg/P3-01_quality.ps1` | 质量扫描隔离库验收脚本 | `tests\pg/` | 同 | **已落地（2026-12-03；P3_QUALITY_OK warning=4）** | P3/T-152；SHA256 `45B30F99F2ED1784DF5930106809DA13A6DF5DED510D24A8B135096928A8A861`（1,683 B / 24 行） |
@@ -433,14 +433,14 @@
 | 373 | `tests/pg/P0-02_validator_db_parity.sql` | Python/DB Unicode 码点与引文哈希一致性测试 | `tests\pg/` | 同 | **已落地（2026-12-04；PASS）** | T-178；SHA256 `07181F38F15D25787FEA0C634264BD9A61F32BB9630CAD41C7C74C44E566ABB4`（2,218 B / 62 行） |
 | 374 | `artifacts/evidence/DB_FIRST/BL_025_VALIDATOR_20261204.md` | BL-025 校验器加固证据 | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-178；SHA256 `BF54647C6EBBB923B0080812847526E24569D914377DF379E84AD8DC25686D36`（3,488 B / 81 行） |
 | 375 | `tests/pg/P2-05_export_determinism.py` | 导出确定性验收（连续两次字节一致） | `tests\pg/` | 同 | **已落地（2026-12-04；`P2_DETERMINISM_OK objects=25`）** | T-179/BL-029；SHA256 `5D0EB8F752DED9E3956341A6DA53F045244D31DB8FAE45EE10CD32467B7FCF72`（1,726 B / 53 行） |
-| 376 | `docs/contracts/CONTRACT_TEST_MATRIX.md` | 契约对象/验收场景测试矩阵 | `docs/contracts/` | 同 | **已落地（2026-12-04）** | T-180/BL-024；SHA256 `7173C39E9A40510B357D4355A263B2DB0F9D2ACB82976A9100CEE62FF5B68C72`（4,937 B / 66 行） |
+| 376 | `docs/contracts/CONTRACT_TEST_MATRIX.md` | 契约对象/验收场景测试矩阵 | `docs/contracts/` | 同 | **已落地（2026-12-04）** | T-180/BL-024；SHA256 `25FE012D34A2154926CC62E620EC6211845AE33D16F7AD9848507DE9AB7D448E`（5,185 B / 67 行） |
 | 377 | `tests/unit/test_contract_matrix.py` | 矩阵与 Schema/导出面一致性单测 | `tests\unit/` | 同 | **已落地（2026-12-04；2 tests）** | T-180；SHA256 `F4D15AD5BAEC8C509C8BFE13895B79D526E41C0C1486771C2833AAB53528FE3A`（1,211 B / 35 行） |
 
 | 378 | `tests/pg/P2-06_readiness_alias.py` | readiness 别名解析探针 | `tests\pg/` | 同 | **已落地（2026-12-04；P2_READINESS_ALIAS_OK）** | T-187；SHA256 `C4FC0EA2A1DF4C4359F8210A6EE6D637A998B84052D417F4BABE94AC66C2F8D0`（3,775 B / 80 行） |
 
-| 379 | `src/loregraph/entity_review.py` | Assertion 实体复核队列（只读 CLI） | `src\loregraph\` | 同 | **已落地（2026-12-04；work_ids 2026-12-05）** | T-194/T-226/BL-030；SHA256 `0DC243A6DD80E73297CA6B0E131ABDB1E86ADCC85A4FED0498EC72D54954D590`（10,456 B / 222 行） |
-| 380 | `tests/unit/test_entity_review.py` | 实体复核纯逻辑单测（2 tests） | `tests\unit\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `7B3C2E9A2207CAAFFA322F502E258505CFF69AE136F5B1A3408B5B8E708DDABB`（4,968 B / 87 行） |
-| 381 | `docs/operations/ENTITY_REVIEW.md` | 实体复核队列用法/边界 | `docs\operations\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `58627B33961F7B6D5365D581971922DA7ED6ED30C071518B53706221858B1519`（2,785 B / 41 行） |
+| 379 | `src/loregraph/entity_review.py` | Assertion 实体复核队列（只读 CLI） | `src\loregraph\` | 同 | **已落地（2026-12-04；work_ids 2026-12-05）** | T-194/T-226/BL-030；SHA256 `4D1359710B9ACFFB03E2AB2B32DE6E7230BD47E7C4355A2EF294DDCBFBC141D1`（12,210 B / 265 行） |
+| 380 | `tests/unit/test_entity_review.py` | 实体复核纯逻辑单测（2 tests） | `tests\unit\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `BF69778C8C3B59960C1240DFDC57BF88FE2BEE2982D5D783093752C7EA833808`（5,452 B / 97 行） |
+| 381 | `docs/operations/ENTITY_REVIEW.md` | 实体复核队列用法/边界 | `docs\operations\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `4C764ED38FE91D32DE66C306D7121D31BE3B0751B6F133F9BFB5C43570DB3559`（3,221 B / 45 行） |
 | 382 | `artifacts/evidence/DB_FIRST/ENTITY_REVIEW_20261204.md` | 实体复核队列证据（4 入队/4 主语/2 宾语） | `artifacts\evidence\DB_FIRST\` | 同 | **已落地（2026-12-04）** | T-194/BL-030；SHA256 `5DA2256B6801B1A9ADC021CD3647D809035FCF9DE9D15EBE3094B82DCB6A5E81`（1,297 B / 30 行） |
 | 383 | `artifacts/evidence/DB_FIRST/QA_API_20261204.md` | 独立 QA：API/导出增量复核（PASS WITH ISSUES；Entity 未导出、死单测、计数/文档问题） | `artifacts\evidence\DB_FIRST/` | 同 | **已落地（2026-12-04）** | T-196；SHA256 `DE21CAEB8C7C073AC17905707F4CEB8F9586B9838A5CEB9AE6C5B78E2490C912`（16,316 B / 153 行） |
 | 384 | `tests/pg/P2-07_api_auth.ps1` | API 可选 Bearer 鉴权验收（/health 公开、无/错 token 401、正确 200） | `tests\pg/` | 同 | **已落地（2026-12-04；P2_API_AUTH_OK）** | T-198/BL-029；SHA256 `E1B4DFB9B15DA887EA34858600DF0BCE31AC373BD356B49C02FFDFD8F0DDCA7B`（2,036 B / 33 行） |

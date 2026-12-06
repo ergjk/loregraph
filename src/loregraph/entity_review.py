@@ -91,6 +91,49 @@ SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved
 """
 
 
+
+
+CANDIDATE_SQL = """
+WITH candidate AS (
+  SELECT e.entity_id::text AS entity_id,
+         e.contract_id,
+         e.type,
+         e.canonical_name,
+         e.status,
+         e.work_id,
+         (SELECT count(*) FROM knowledge.assertion a
+          WHERE lower(a.subject_ref) = lower(e.canonical_name)
+             OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
+                        WHERE ea.entity_id = e.entity_id
+                          AND lower(ea.alias) = lower(a.subject_ref))) AS subject_mentions,
+         (SELECT count(*) FROM knowledge.assertion a
+          WHERE a.object_kind = 'entity'
+            AND (lower(a.object_ref) = lower(e.canonical_name)
+                 OR EXISTS (SELECT 1 FROM knowledge.entity_alias ea
+                            WHERE ea.entity_id = e.entity_id
+                              AND lower(ea.alias) = lower(a.object_ref)))) AS object_mentions
+  FROM knowledge.entity e
+  WHERE e.status = 'candidate'
+    AND e.contract_id IS NOT NULL
+    AND e.work_id IS NOT NULL
+)
+SELECT COALESCE(json_agg(row_to_json(candidate) ORDER BY subject_mentions + object_mentions DESC,
+                                                    canonical_name), '[]'::json)
+FROM candidate
+"""
+
+
+def candidate_rows(*, psql: str = "psql", host: str = "127.0.0.1", port: int = 55432,
+                   user: str = "loregraph", database: str = "postgres") -> list[dict[str, Any]]:
+    """List candidate entities that are bound to a Work, ranked by mentions.
+
+    This is a read-only planning aid for human entity acceptance.  It does not
+    change status and does not fabricate a contract ID.
+    """
+    return _psql_json(sql=CANDIDATE_SQL, psql=psql, host=host, port=port,
+                      user=user, database=database)
+
+
 def needs_review(row: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     subject_all = int(row.get("subject_matches") or 0)

@@ -43,7 +43,7 @@ from loregraph.contract_export import (
     validate_envelopes,
 )
 from loregraph.quality_scan import gate_status, scan as quality_scan
-from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts, page_rows as entity_review_page, REASON_NAMES as ENTITY_REASON_NAMES
+from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts, page_rows as entity_review_page, candidate_rows as entity_candidate_rows, REASON_NAMES as ENTITY_REASON_NAMES
 from loregraph.assertion_binding import report as assertion_binding_report, REASON_NAMES as ASSERTION_REASON_NAMES
 
 DEFAULT_HOST = "127.0.0.1"
@@ -152,7 +152,7 @@ class Metrics:
 
 _METRIC_PATHS = {
     "/", "/health", "/coverage", "/readiness", "/schema", "/quality",
-    "/metrics", "/review/entities", "/review/assertions", "/objects", "/changes",
+    "/metrics", "/review/entities", "/review/entity-candidates", "/review/assertions", "/objects", "/changes",
 }
 
 
@@ -219,6 +219,8 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._metrics()
             elif parsed.path == "/review/entities":
                 self._entity_review(query)
+            elif parsed.path == "/review/entity-candidates":
+                self._entity_candidates(query)
             elif parsed.path == "/review/assertions":
                 self._assertion_review(query)
             elif parsed.path == "/objects":
@@ -231,7 +233,7 @@ class ContractHandler(BaseHTTPRequestHandler):
                 self._send(200, {
                     "ok": True,
                     "contract_version": CONTRACT_VERSION,
-                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/metrics", "/review/entities", "/review/assertions", "/objects", "/objects/<id>", "/changes"],
+                    "endpoints": ["/health", "/coverage", "/schema", "/readiness", "/quality", "/metrics", "/review/entities", "/review/entity-candidates", "/review/assertions", "/objects", "/objects/<id>", "/changes"],
                 })
             else:
                 self._error(404, "not found")
@@ -323,6 +325,37 @@ class ContractHandler(BaseHTTPRequestHandler):
                          "returned": len(page), "offset": offset, "has_more": has_more,
                          "reason": reason, "work_id": work_id, "reasons": reasons,
                          "reason_names": list(ENTITY_REASON_NAMES), "rows": page})
+
+    def _entity_candidates(self, query: dict[str, list[str]]) -> None:
+        raw = (query.get("limit") or ["50"])[0]
+        try:
+            limit = int(raw)
+        except ValueError as exc:
+            raise ValueError("limit must be an integer") from exc
+        if not 1 <= limit <= 500:
+            raise ValueError("limit must be between 1 and 500")
+        raw_offset = (query.get("offset") or ["0"])[0]
+        try:
+            offset = int(raw_offset)
+        except ValueError as exc:
+            raise ValueError("offset must be an integer") from exc
+        if offset < 0 or offset > 1_000_000:
+            raise ValueError("offset must be between 0 and 1000000")
+        work_id = (query.get("work_id") or [None])[0]
+        rows = entity_candidate_rows(**self.db_config)
+        if work_id:
+            rows = [row for row in rows if row.get("work_id") == work_id]
+        page, has_more = entity_review_page(rows, limit=limit, offset=offset)
+        self._send(200, {
+            "ok": True,
+            "contract_version": CONTRACT_VERSION,
+            "total": len(rows),
+            "returned": len(page),
+            "offset": offset,
+            "has_more": has_more,
+            "work_id": work_id,
+            "rows": page,
+        })
 
     def _assertion_review(self, query: dict[str, list[str]]) -> None:
         raw = (query.get("limit") or ["50"])[0]
