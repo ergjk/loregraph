@@ -87,6 +87,14 @@ ORDER BY a.assertion_id
 """
 
 
+REASON_NAMES = (
+    "multiple_works", "no_evidence_work",
+    "subject_ambiguous", "subject_unapproved", "subject_missing",
+    "object_ambiguous", "object_unapproved", "object_event_unsupported",
+    "object_missing", "no_evidence", "no_valid_evidence",
+)
+
+
 def _reasons(row: dict[str, Any]) -> tuple[bool, bool, bool, list[str]]:
     evidence = int(row.get("evidence_count") or 0)
     valid_evidence = int(row.get("valid_evidence_count", evidence))

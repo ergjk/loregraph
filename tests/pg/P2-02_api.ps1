@@ -64,6 +64,8 @@ try {
     if ((Get-Status '/review/entities?offset=-1') -ne 400) { throw "review offset=-1 must be 400" }
     if ((Get-Status '/review/entities?offset=abc') -ne 400) { throw "review offset=abc must be 400" }
 if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'entity review work_ids must use contract IDs' }
+if ($review.reason_names -notcontains 'object_literal_empty') { throw 'entity review must advertise object_literal_empty' }
+if ($review.reason_names -notcontains 'object_event_unsupported') { throw 'entity review must advertise object_event_unsupported' }
 $entityReason = $review.rows[0].reasons[0]
 $byEntityReason = Get-Json ("/review/entities?reason=" + $entityReason)
 if ($byEntityReason.queued -lt 1) { throw "entity reason filter must find $entityReason rows" }
@@ -76,6 +78,7 @@ $noEntityWork = Get-Json '/review/entities?work_id=wrk_nonexistent'
 if ($noEntityWork.queued -ne 0) { throw 'entity work filter must return 0 for unknown work' }
 $byReason = Get-Json '/review/assertions?reason=subject_missing'
 if ($byReason.queued -lt 1) { throw "assertion reason filter must find subject_missing rows" }
+if ($byReason.reason_names -notcontains 'object_event_unsupported') { throw 'assertion review must advertise object_event_unsupported' }
 $none = Get-Json '/review/assertions?reason=nonexistent_reason'
 if ($none.queued -ne 0) { throw "assertion reason filter must return 0 for unknown reason" }
 $workId = $review.rows[0].work_ids[0]

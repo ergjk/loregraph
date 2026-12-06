@@ -43,8 +43,8 @@ from loregraph.contract_export import (
     validate_envelopes,
 )
 from loregraph.quality_scan import gate_status, scan as quality_scan
-from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts, page_rows as entity_review_page
-from loregraph.assertion_binding import report as assertion_binding_report
+from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts, page_rows as entity_review_page, REASON_NAMES as ENTITY_REASON_NAMES
+from loregraph.assertion_binding import report as assertion_binding_report, REASON_NAMES as ASSERTION_REASON_NAMES
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
@@ -322,7 +322,7 @@ class ContractHandler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True, "total": len(rows), "queued": len(queue),
                          "returned": len(page), "offset": offset, "has_more": has_more,
                          "reason": reason, "work_id": work_id, "reasons": reasons,
-                         "rows": page})
+                         "reason_names": list(ENTITY_REASON_NAMES), "rows": page})
 
     def _assertion_review(self, query: dict[str, list[str]]) -> None:
         raw = (query.get("limit") or ["50"])[0]
@@ -351,6 +351,7 @@ class ContractHandler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True, "total": result["counts"]["total"],
                          "queued": len(details), "returned": len(page), "offset": offset,
                          "has_more": has_more, "reason": reason, "work_id": work_id,
+                         "reason_names": list(ASSERTION_REASON_NAMES),
                          "rows": page, **result})
 
     def _objects(self, query: dict[str, list[str]]) -> None:
