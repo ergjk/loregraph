@@ -30,6 +30,7 @@ SCRIPTS = [
     "P2-10_readiness_valid_evidence.py",
     "P2-11_binding_unapproved.py",
     "P2-12_empty_literal.py",
+    "P2-13_event_object.py",
     "P3-01_quality.ps1",
 ]
 

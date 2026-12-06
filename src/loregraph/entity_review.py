@@ -118,6 +118,10 @@ def needs_review(row: dict[str, Any]) -> list[str]:
         # A blank literal is not a resolvable object.  Keep it in the queue
         # instead of silently reporting the assertion as resolved.
         reasons.append("object_literal_empty")
+    elif row.get("object_kind") == "event":
+        # Events have no label/participants/evidence binding in the current
+        # contract slice; they must not look resolved in the review queue.
+        reasons.append("object_event_unsupported")
     return reasons
 
 
@@ -139,7 +143,7 @@ def review_rows(rows: list[dict[str, Any]], *, unresolved_only: bool = True) -> 
 
 REASON_NAMES = ("subject_unresolved", "subject_ambiguous", "subject_unapproved",
                 "object_unresolved", "object_ambiguous", "object_unapproved",
-                "object_literal_empty")
+                "object_literal_empty", "object_event_unsupported")
 
 
 def filter_rows(rows: list[dict[str, Any]], *, reason: str | None = None,

@@ -20,6 +20,7 @@ class EntityReviewTests(unittest.TestCase):
         self.assertEqual(needs_review({"subject_entity_id": None, "subject_matches": 1, "subject_accepted": 0, "object_kind": "literal"}), ["subject_unapproved"])
         self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "literal", "object_ref": ""}), ["object_literal_empty"])
         self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "literal", "object_ref": "   "}), ["object_literal_empty"])
+        self.assertEqual(needs_review({"subject_entity_id": "e1", "subject_accepted": 1, "object_kind": "event", "object_ref": "evt_missing"}), ["object_event_unsupported"])
 
     def test_review_rows_filters_resolved(self):
         rows = [
