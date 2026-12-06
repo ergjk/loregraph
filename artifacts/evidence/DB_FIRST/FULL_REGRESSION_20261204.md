@@ -43,3 +43,10 @@
 - P3-01 `P3_QUALITY_OK warnings=5 strict_exit=1`
 
 限制：P2-08/09 临时插入实体并 finally 清理；仅本机隔离库，不代表生产。
+
+## 2026-12-05 复跑（HEAD 1901cb2）
+
+- 环境：本机隔离 PG 18.6，127.0.0.1:55432，`PGPASSWORD` 从 `D:\loregraph-pg-acceptance\pw.txt` 读取；`PGCLIENTENCODING=UTF8`。
+- PowerShell 脚本：P2-01、P2-02、P2-03、P2-07、P3-01；Python 脚本：P2-03、P2-04、P2-05、P2-06、P2-08、P2-09；全部 exit 0。
+- 关键输出：`P2_EXPORT_OK objects=26`、`P2_API_OK`、`P2_API_CONCURRENCY_OK 32/200`、`P2_04_CHANGESET_EXPORT_OK seq=31`、`P2_DETERMINISM_OK objects=25 hash=9f52972a…`、`P2_READINESS_ALIAS_OK before=0 after=1`、`P2_08_BINDING_OK total=4 fully_bound=4`、`P2_09_AMBIGUITY_OK subject_ambiguous=2 fully_bound=0`、`P3_QUALITY_OK warnings=5`。
+- 注：P2-01 的 26 对象包含临时 ExtractionRun；P2-05 的 25 对象是 `lg_p1_align` 当前无运行记录时的全量，不是矛盾。
