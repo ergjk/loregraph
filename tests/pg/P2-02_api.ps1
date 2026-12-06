@@ -53,7 +53,14 @@ try {
 
     $review = Get-Json '/review/entities?limit=2'
     if ($review.total -ne 4 -or $review.queued -ne 4 -or $review.rows.Count -ne 2) { throw "entity review endpoint mismatch" }
+    if (-not $review.has_more -or $review.offset -ne 0) { throw "entity review first page must report more" }
+    $page2 = Get-Json '/review/entities?limit=2&offset=2'
+    if ($page2.rows.Count -ne 2 -or $page2.has_more) { throw "entity review second page mismatch" }
+    $page3 = Get-Json '/review/entities?limit=2&offset=3'
+    if ($page3.rows.Count -ne 1 -or $page3.has_more) { throw "entity review tail page mismatch" }
     if ((Get-Status '/review/entities?limit=0') -ne 400) { throw "review limit=0 must be 400" }
+    if ((Get-Status '/review/entities?offset=-1') -ne 400) { throw "review offset=-1 must be 400" }
+    if ((Get-Status '/review/entities?offset=abc') -ne 400) { throw "review offset=abc must be 400" }
 if ($review.rows[0].work_ids.Count -lt 1 -or $review.rows[0].work_ids[0] -notlike 'wrk_*') { throw 'entity review work_ids must use contract IDs' }
 $entityReason = $review.rows[0].reasons[0]
 $byEntityReason = Get-Json ("/review/entities?reason=" + $entityReason)

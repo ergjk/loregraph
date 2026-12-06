@@ -7,7 +7,7 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from loregraph.entity_review import filter_rows, needs_review, reason_counts, review_rows
+from loregraph.entity_review import SQL, filter_rows, needs_review, page_rows, reason_counts, review_rows
 
 
 class EntityReviewTests(unittest.TestCase):
@@ -59,6 +59,25 @@ class EntityReviewTests(unittest.TestCase):
         self.assertEqual(counts["subject_unresolved"], 2)
         self.assertEqual(counts["object_unresolved"], 1)
         self.assertEqual(counts["object_ambiguous"], 0)
+
+    def test_page_rows(self):
+        rows = [{"assertion_id": x} for x in "abcd"]
+        page, more = page_rows(rows, limit=2)
+        self.assertEqual([r["assertion_id"] for r in page], ["a", "b"])
+        self.assertTrue(more)
+        page, more = page_rows(rows, limit=2, offset=2)
+        self.assertEqual([r["assertion_id"] for r in page], ["c", "d"])
+        self.assertFalse(more)
+        page, more = page_rows(rows, limit=2, offset=3)
+        self.assertEqual([r["assertion_id"] for r in page], ["d"])
+        self.assertFalse(more)
+        self.assertEqual(page_rows(rows, limit=0, offset=1), (rows[1:], False))
+        self.assertEqual(page_rows(rows, limit=2, offset=9), ([], False))
+        with self.assertRaises(ValueError):
+            page_rows(rows, limit=2, offset=-1)
+
+    def test_sql_has_stable_order(self):
+        self.assertIn("ORDER BY a.assertion_id", SQL)
 
 
 if __name__ == "__main__":

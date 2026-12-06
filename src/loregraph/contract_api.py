@@ -43,7 +43,7 @@ from loregraph.contract_export import (
     validate_envelopes,
 )
 from loregraph.quality_scan import gate_status, scan as quality_scan
-from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts
+from loregraph.entity_review import fetch_rows as entity_review_rows, review_rows as entity_review_queue, filter_rows as entity_review_filter, reason_counts as entity_review_reason_counts, page_rows as entity_review_page
 from loregraph.assertion_binding import report as assertion_binding_report
 
 DEFAULT_HOST = "127.0.0.1"
@@ -304,6 +304,13 @@ class ContractHandler(BaseHTTPRequestHandler):
             raise ValueError("limit must be an integer") from exc
         if not 1 <= limit <= 500:
             raise ValueError("limit must be between 1 and 500")
+        raw_offset = (query.get("offset") or ["0"])[0]
+        try:
+            offset = int(raw_offset)
+        except ValueError as exc:
+            raise ValueError("offset must be an integer") from exc
+        if offset < 0 or offset > 1_000_000:
+            raise ValueError("offset must be between 0 and 1000000")
         include_resolved = (query.get("all") or ["0"])[0] in {"1", "true"}
         reason = (query.get("reason") or [None])[0]
         work_id = (query.get("work_id") or [None])[0]
@@ -311,9 +318,11 @@ class ContractHandler(BaseHTTPRequestHandler):
         queue = entity_review_queue(rows, unresolved_only=not include_resolved)
         queue = entity_review_filter(queue, reason=reason, work_id=work_id)
         reasons = entity_review_reason_counts(queue)
+        page, has_more = entity_review_page(queue, limit=limit, offset=offset)
         self._send(200, {"ok": True, "total": len(rows), "queued": len(queue),
+                         "returned": len(page), "offset": offset, "has_more": has_more,
                          "reason": reason, "work_id": work_id, "reasons": reasons,
-                         "rows": queue[:limit]})
+                         "rows": page})
 
     def _assertion_review(self, query: dict[str, list[str]]) -> None:
         raw = (query.get("limit") or ["50"])[0]

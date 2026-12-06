@@ -85,6 +85,7 @@ WITH resolved AS (
                WHERE l.assertion_id = a.assertion_id
            ), '[]'::jsonb) AS work_ids_internal
     FROM knowledge.assertion a
+    ORDER BY a.assertion_id
 )
 SELECT COALESCE(json_agg(row_to_json(resolved)), '[]'::json) FROM resolved
 """
@@ -151,6 +152,18 @@ def reason_counts(rows: list[dict[str, Any]]) -> dict[str, int]:
     return {name: sum(name in row.get("reasons", []) for row in rows) for name in REASON_NAMES}
 
 
+def page_rows(rows: list[dict[str, Any]], *, limit: int, offset: int = 0) -> tuple[list[dict[str, Any]], bool]:
+    """Return a stable-order page and whether more rows exist after it."""
+    if offset < 0:
+        raise ValueError("offset must be >= 0")
+    if limit < 0:
+        raise ValueError("limit must be >= 0")
+    if offset >= len(rows):
+        return [], False
+    page = rows[offset:] if limit == 0 else rows[offset:offset + limit]
+    return page, offset + len(page) < len(rows)
+
+
 def fetch_rows(*, psql: str, host: str, port: int, user: str, database: str) -> list[dict[str, Any]]:
     return _psql_json(psql=psql, host=host, port=port, user=user, database=database, sql=SQL)
 
@@ -167,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reason", default=None, help="only rows with this blocked reason")
     ap.add_argument("--work-id", default=None, help="only rows whose evidence belongs to this contract Work")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--offset", type=int, default=0, help="skip this many filtered rows")
     args = ap.parse_args(argv)
     try:
         rows = fetch_rows(psql=args.psql, host=args.host, port=args.port,
@@ -176,15 +190,20 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     queue = review_rows(rows, unresolved_only=not args.all)
     queue = filter_rows(queue, reason=args.reason, work_id=args.work_id)
-    if args.limit > 0:
-        queue = queue[:args.limit]
+    filtered_count = len(queue)
+    try:
+        page, has_more = page_rows(queue, limit=args.limit, offset=args.offset)
+    except ValueError as exc:
+        print(f"REVIEW_ERROR: {exc}", file=sys.stderr)
+        return 2
     if args.out:
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("w", encoding="utf-8", newline="\n") as handle:
-            for row in queue:
+            for row in page:
                 handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-    print(json.dumps({"ok": True, "total": len(rows), "queued": len(queue),
+    print(json.dumps({"ok": True, "total": len(rows), "queued": filtered_count,
+                      "returned": len(page), "offset": args.offset, "has_more": has_more,
                       "reason": args.reason, "work_id": args.work_id,
                       "reasons": reason_counts(queue), "file": args.out}, ensure_ascii=False))
     return 0

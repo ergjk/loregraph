@@ -13,9 +13,11 @@ python src\loregraph\entity_review.py --database lg_p1_align --out artifacts\tmp
 - `--all`：包含已解析断言。
 - `--reason <reason>`：只保留含该 blocked reason 的行。
 - `--work-id wrk_...`：只保留证据链属于该契约 Work 的行。
-- `--limit N`：只输出前 N 条。
+- `--limit N`：本页最多 N 条（0=不限制）。
+- `--offset N`：跳过前 N 条；与 `--limit` 组合分页。
 - 输出 JSONL：`assertion_id`、`subject_ref`、`object_kind`、`object_ref`、`subject_entity_id`、`object_entity_id`、`subject_matches`、`object_matches`、`work_ids`、`reasons`。
-- 标准输出含 `reason`/`work_id` 与各 reason 计数。
+- 标准输出含 `queued`（过滤后总数）、`returned`、`offset`、`has_more`、`reason`/`work_id` 与各 reason 计数。
+- 排序固定为 `assertion_id`，因此分页可重复；API 与 CLI 共用 `page_rows()`。
 - `reasons`：`subject_unresolved` / `subject_ambiguous` / `subject_unapproved` / `object_unresolved` / `object_ambiguous` / `object_unapproved`；literal 宾语不要求实体。
 - `subject_matches` / `object_matches` 是 canonical+alias 去重后的全部匹配数；`subject_accepted` / `object_accepted` 只统计 `status='accepted'`。只有恰好 1 个 accepted 匹配才给出实体 ID；歧义或仅 candidate/rejected 时 ID 为空，并分别标记 ambiguous/unapproved。
 
